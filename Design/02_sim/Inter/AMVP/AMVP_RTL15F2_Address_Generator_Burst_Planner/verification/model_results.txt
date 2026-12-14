@@ -1,0 +1,13 @@
+RTL-15F2 revised — offline arithmetic check (not RTL simulation)
+addr=24 data=128: good=2469 beats1/2/3=922/1098/449 splits=121 active_lanes=21272 duplicate_lanes=1696
+addr=24 data=256: good=2469 beats1/2/3=1507/962/0 splits=121 active_lanes=21272 duplicate_lanes=1696
+addr=24 data=512: good=2469 beats1/2/3=1988/481/0 splits=121 active_lanes=21272 duplicate_lanes=1696
+addr=32 data=128: good=2469 beats1/2/3=922/1098/449 splits=121 active_lanes=21272 duplicate_lanes=1696
+addr=32 data=256: good=2469 beats1/2/3=1507/962/0 splits=121 active_lanes=21272 duplicate_lanes=1696
+addr=32 data=512: good=2469 beats1/2/3=1988/481/0 splits=121 active_lanes=21272 duplicate_lanes=1696
+addr=64 data=128: good=2469 beats1/2/3=922/1098/449 splits=121 active_lanes=21272 duplicate_lanes=1696
+addr=64 data=256: good=2469 beats1/2/3=1507/962/0 splits=121 active_lanes=21272 duplicate_lanes=1696
+addr=64 data=512: good=2469 beats1/2/3=1988/481/0 splits=121 active_lanes=21272 duplicate_lanes=1696
+Integrated TB good-plan oracle: 22221 cases, 9 parameter combinations; bad requests/configs use directed expected codes in TB.
+Additional full-page halfword alignment sweep: 98304 cases; exact-high-address checks: 144.
+AMVP_RTL15F2_READ_PLAN_OFFLINE_PASS

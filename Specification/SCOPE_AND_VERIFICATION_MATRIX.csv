@@ -1,0 +1,17 @@
+﻿Group,Feature,Frozen scope,Verification note
+In-loop,DBF,ON,Target frozen; normative cross-CTU redesign required
+In-loop,SAO,OFF,Need VTM v3 regression and SPS flag audit
+In-loop,ALF,OFF,Need VTM v3 regression and SPS flag audit
+In-loop,CC-ALF,OFF,May be omitted from SPS if ALF disabled
+In-loop,LMCS,OFF,Existing v2 PASS LMCS disabled; re-audit v3
+Inter,AMVP,ON,Normative MVP/MVD syntax
+Inter,Regular Merge,OFF,Requires VTM encoder decision-path restriction; syntax flag audit
+Inter,Regular Skip,OFF,Requires VTM encoder decision-path restriction; syntax flag audit
+Inter,Reference boundary padding,ON,"Clamp/replicate samples, obey normative MV constraints"
+Inter,L0 uni-prediction,ON,PU-level full audit pending
+Transform,Explicit MTS,ON,Re-audit v3 SPS and actual use
+Transform,LFNST,OFF,Re-audit v3 SPS
+Partition,QT BT TT,ON,Check HW 8..32 leaf vs VTM constraints
+Reference,DBF result is final picture,ON,Frame commit after DBF DONE
+Verification,VTM v3 complete roundtrip,PENDING,No new VTM run yet
+Verification,1080p30 throughput,PENDING,Not verified

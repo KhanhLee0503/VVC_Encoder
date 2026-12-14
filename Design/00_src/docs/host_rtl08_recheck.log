@@ -1,0 +1,3 @@
+primitive_vectors.txt: cases=3603 legal=3587 illegal=16 zero_bin=10 bins=62381
+integration_vectors.txt: cases=93 legal=93 illegal=0 zero_bin=3 bins=1672
+HOST_ORACLE_VS_PLAN_PASS (software only; not HDL simulation)

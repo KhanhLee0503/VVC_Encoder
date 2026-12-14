@@ -1,0 +1,7 @@
+77/77 production RTL files match F1 manifest; 2/2 previous F2 modules byte-identical.
+INTER_REF_DESCRIPTOR: 25/25 named ports connected once.
+INTER_REF_ADDRESS_GEN: 29/29 named ports connected once.
+INTER_AXI_BURST_PLANNER: 26/26 named ports connected once.
+INTER_REF_READ_PLAN: 40/40 named ports connected once.
+Self-contained TB, posedge-only, pre-NBA handshake + #1 post-edge sample. No vector file access.
+Static audit only; no HDL compiler/simulator present. No compilation/XSIM/synthesis claim.

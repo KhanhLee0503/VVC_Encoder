@@ -1,0 +1,4 @@
+Inherited RTL/package byte-identical: 17/17
+Named-port connections checked: 183/183
+No negedge-driven TB event controls.
+No HDL compilation/elaboration/simulation performed.

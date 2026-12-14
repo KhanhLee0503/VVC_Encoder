@@ -1,0 +1,20 @@
+{
+  "jobs": 62,
+  "trials": 16,
+  "inter": 13,
+  "rejected": 3,
+  "sad": 17424,
+  "ime_req": 6088,
+  "mc_req": 2052,
+  "beats": 2192,
+  "samples": 13152,
+  "mvp0": 8,
+  "mvp1": 8,
+  "orig_words": 2048,
+  "ctus": 1,
+  "requests": 8140,
+  "history": 5,
+  "clip_low": 140,
+  "clip_high": 224,
+  "search_attempts": 2163
+}

@@ -1,0 +1,47 @@
+syntax_id,stage,syntax,presence,value,primitive,mode,family,metadata,status
+1,partition,split_cu_flag,canNo && anySplit,selected != NONE,FLAG,REG,SPLITFLAG,normative mask + node geometry,FORK_CANDIDATE
+2,partition,split_qt_flag,selected != NONE && canQT && anyBTT,selected == QT,FLAG,REG,SPLITQTFLAG,same original mask,FORK_CANDIDATE
+3,partition,split_hv_flag,selected BTT && canHor && canVer,selected vertical,FLAG,REG,SPLITHVFLAG,same original mask,FORK_CANDIDATE
+4,partition,split_12_flag,selected BTT && selected direction allows BT and TT,selected BT,FLAG,REG,SPLIT12FLAG,vertical selector; original mask,FORK_CANDIDATE
+5,partition,mode_constraint_flag,signalModeCons == SIGNAL,child mode == INTRA,FLAG,REG,MODECONSFLAG,parent/child mode and tree; exact derivation required,OPEN_MODE_TREE
+6,cu,cu_skip_flag,P and eligible CU under decoder syntax,0 (no skip selection),FLAG,REG,SKIPFLAG,node metadata,FORK_CANDIDATE
+7,cu,pred_mode_flag,P and mode not inferred,is_intra,FLAG,REG,PREDMODE,mode constraint + node metadata,FORK_CANDIDATE
+8,intra,intra_mip_flag,if enabled and eligible,selected MIP flag; proposed off,FLAG,REG,MIPFLAG,header/geometry,OPEN_HEADER
+9,intra,intra_luma_mpm_flag,"conventional intra, MRL=0",mode in MPM list,FLAG,REG,INTRALUMAMPMFLAG,exact MPM list from upstream,FORK_CANDIDATE
+10,intra,intra_luma_not_planar_flag,MPM path and MRL=0,mpm_idx > 0,FLAG,REG,INTRALUMAPLANARFLAG,ISP=0,FORK_CANDIDATE
+11,intra,intra_luma_mpm_idx_tail,MPM index 1..5,"mpm_idx-1, cMax=4",TU,EP,NONE,"MPM index, not mode number",FORK_CANDIDATE
+12,intra,intra_luma_mpm_remainder,non-MPM path,rank among 61 non-MPM modes; N=61,TB,EP,NONE,sorted normative MPM exclusion list,FORK_CANDIDATE
+13,intra,cclm_mode_flag,CCLM enabled and eligible,is CCLM; proposed off,FLAG,REG,CCLMMODEFLAG,header/eligibility,OPEN_HEADER
+14,intra,cclm_mode_idx,CCLM selected if later supported,symbol != 0; EP symbol-1 if nonzero,FLAG + FLAG,REG then EP,CCLMMODEIDX,CCLM candidate list,OPEN_SCOPE
+15,intra,intra_chroma_pred_mode,non-CCLM conventional path,0 DM; 1 explicit,FLAG,REG,INTRACHROMAPREDMODE,chroma candidate mapping,FORK_CANDIDATE
+16,intra,intra_chroma_idx_tail,non-DM non-CCLM,candidate index 0..3,FL(2),EP,NONE,normative chroma list,FORK_CANDIDATE
+17,inter,merge_flag,non-skip Inter PU,0,FLAG,REG,MERGEFLAG,AMVP only,FORK_CANDIDATE
+18,inter,abs_mvd_greater0_X,AMVP L0,abs(mvd)>0,FLAG,REG,MVD,MVD_GT1=0; coded precision,FORK_CANDIDATE
+19,inter,abs_mvd_greater0_Y,AMVP L0,abs(mvd)>0,FLAG,REG,MVD,MVD_GT1=0; coded precision,FORK_CANDIDATE
+20,inter,abs_mvd_greater1_X,abs(mvd)>0,abs(mvd)>1,FLAG,REG,MVD,MVD_GT1=1,FORK_CANDIDATE
+21,inter,abs_mvd_greater1_Y,abs(mvd)>0,abs(mvd)>1,FLAG,REG,MVD,MVD_GT1=1,FORK_CANDIDATE
+22,inter,abs_mvd_minus2_X,abs(mvd)>1,abs(mvd)-2,EG(1) or FL(32),EP,NONE,"cutoff0 equivalent, see proof",FORK_CANDIDATE
+23,inter,mvd_sign_X,abs(mvd)>0,mvd<0,FLAG,EP,NONE,coded signed MVD,FORK_CANDIDATE
+24,inter,abs_mvd_minus2_Y,abs(mvd)>1,abs(mvd)-2,EG(1) or FL(32),EP,NONE,"cutoff0 equivalent, see proof",FORK_CANDIDATE
+25,inter,mvd_sign_Y,abs(mvd)>0,mvd<0,FLAG,EP,NONE,coded signed MVD,FORK_CANDIDATE
+26,inter,mvp_l0_flag,AMVP L0,MVP index 0/1,FLAG,REG,MVPIDX,normative candidate list,FORK_CANDIDATE
+27,inter,inter_pred_idc_ref_idx,P single active L0,L0 and refIdx=0 inferred,NONE,NONE,NONE,header proof needed,OPEN_HEADER
+28,transform,cu_cbf_root,non-merge Inter,OR of component CBF,FLAG,REG,QTROOTCBF,root=0 suppresses TU residual,FORK_CANDIDATE
+29,transform,tu_cbf_cb,active TU chroma valid,CBF Cb,FLAG,REG,QTCBF_1,no BDPCM,FORK_CANDIDATE
+30,transform,tu_cbf_cr,active TU chroma valid,CBF Cr,FLAG,REG,QTCBF_2,PREV_CBF=Cb,FORK_CANDIDATE
+31,transform,tu_cbf_luma,active TU except Inter root=1 and both chroma CBF=0,CBF Y; inferred 1 in exception,FLAG,REG,QTCBF_0,"ISP=0, no BDPCM, TU depth=0",FORK_CANDIDATE
+32,transform,joint_cbcr_flag,enabled and eligible (proposed off),joint mode flag,FLAG,REG,JOINTCBCRFLAG,CBF_MASK=2*Cb+Cr,OPEN_HEADER
+33,residual,last_sig_coeff_x_prefix,coded component,one flag per prefix bin,FLAG,REG,LASTX_0|LASTX_1,external exact ctxInc per bin,OPEN_DP05
+34,residual,last_sig_coeff_y_prefix,coded component,one flag per prefix bin,FLAG,REG,LASTY_0|LASTY_1,external exact ctxInc per bin,OPEN_DP05
+35,residual,last_sig_coeff_x_suffix,last X group requires suffix,position within group,FL,EP,NONE,exact scan group,OPEN_DP05
+36,residual,last_sig_coeff_y_suffix,last Y group requires suffix,position within group,FL,EP,NONE,exact scan group,OPEN_DP05
+37,residual,coded_sub_block_flag,per group when not inferred,group significance,FLAG,REG,SIGCOEFFGROUP_0|SIGCOEFFGROUP_1,"external ctxInc, scan",OPEN_DP05
+38,residual,sig_coeff_flag,regular pass when not inferred,coefficient significance,FLAG,REG,SIGFLAG_0|SIGFLAG_1|SIGFLAG_2|SIGFLAG_3|SIGFLAG_4|SIGFLAG_5,"external ctxInc, state and budget",OPEN_DP05
+39,residual,abs_level_gt1_flag,regular pass for significant coefficient,absLevel>1,FLAG,REG,GTXFLAG_0|GTXFLAG_1|GTXFLAG_2|GTXFLAG_3,exact sub-family/ctxInc from DP05,OPEN_DP05
+40,residual,par_level_flag,regular pass when gt1,parity,FLAG,REG,PARFLAG_0|PARFLAG_1,external ctxInc,OPEN_DP05
+41,residual,abs_level_gt3_flag,regular pass when gt1,absLevel>3,FLAG,REG,GTXFLAG_0|GTXFLAG_1|GTXFLAG_2|GTXFLAG_3,exact sub-family/ctxInc from DP05,OPEN_DP05
+42,residual,abs_remainder,second pass or other exact eligibility,mapped remainder,REM,EP,NONE,"Rice, cutoff, dynamic range from audited policy",OPEN_DP05
+43,residual,dec_abs_level,bypass pass after budget exhaustion,mapped absolute level including zero position,REM,EP,NONE,"Rice, zero-position mapping and scan",OPEN_DP05
+44,residual,coeff_sign_flag,"nonzero coefficients, sign hiding off",negative flag,FLAG or FL,EP,NONE,exact sign sequence,OPEN_DP05
+45,transform_post,mts_idx,"eligible luma, scan constraints satisfied, last scan condition true","normalized 0..4, cMax=4",TU,REG,MTSIDX,"single descriptor, all regular; after residual",FORK_CANDIDATE
+46,slice,end_of_slice,after all events and descriptors retire,slice end request,NONE,TRM_CORE,NONE,core owns termination and finish,FORK_CANDIDATE

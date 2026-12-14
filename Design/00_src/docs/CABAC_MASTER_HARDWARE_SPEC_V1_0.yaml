@@ -1,0 +1,201 @@
+document:
+  title: CABAC Master Hardware Specification
+  version: '1.0'
+  milestone: CABAC-ARCH-14
+  status: ARCHITECTURE_FROZEN__NORMATIVE_DATA_AND_RTL_GATES_OPEN
+  note: Architecture contract, not a VTM configuration or verified RTL.
+  supersedes: Previous CABAC architecture candidates only; excluded legacy CABAC RTL is not a baseline.
+  parent: H266_VVC_ENCODER_MASTER_HARDWARE_SPEC v3
+baseline:
+  dp05_archive: rtl(3).zip
+  dp05_sha256: 2559b8b5a4c855ae2dd4583bf59837af46ef57a6c7d6e201be83df0a888a87cc
+  dp05_sv_files: 327
+  vtm_tag: VTM-24.0
+  vtm_commit_reported_in_local_probe: ca331de230f27e0489df9d2fa6c006e2dcd2ed89
+  vtm_exact_source_verified: false
+  vtm_patch_hash: null
+scope:
+  resolution: [1920, 1080]
+  bit_depth: 10
+  chroma: YUV420
+  ctu_size: 128
+  ctu_columns: 15
+  ctu_rows: 9
+  picture_types: [I, P]
+  active_l0: 1
+  single_slice_and_tile: true
+  wpp: false
+  tree: single
+  partitions: [QT, BT, TT]
+  max_mtt_depth: 3
+  leaf_luma_dimensions: [8, 16, 32]
+  tu_equals_cu: supported_cases_only
+  inter: AMVP_only
+  merge_skip_selection: false
+  mandatory_inactive_tool_syntax: preserve_or_infer_normatively
+  mts: true
+  lfnst: false
+  transform_skip: false
+  residual_policy_to_match_headers: {dependent_quantization: false, sign_data_hiding: false, rice_extension: false, persistent_rice_adaptation: false}
+  filters: {dbf: true, sao: false, alf: false, cc_alf: false, lmcs: false}
+architecture:
+  active_bin_transactions: 1
+  active_syntax_transactions: 1
+  multiple_bypass: false
+  speculative_update: false
+  context_forwarding: false
+  rdo_rollback: false
+  output_fifo_inside_cabac: false
+  blocks:
+    B01: {name: Syntax Scheduler, ownership: ordered_record_and_lifecycle, record_buffer_entries: 1}
+    B02: {name: Binarization, ownership: per_bin_sequence_and_mode, implementation: shared_primitives_single_bin_serializer}
+    B03: {name: Context Derivation, ownership: context_registry_and_spatial_metadata, residual: reuse_dp05_ctxinc_and_map}
+    B04: {name: Context State Memory, ownership: committed_probability_state_and_init}
+    B05: {name: Probability Engine, ownership: pending_probability_result, algorithm: pinned_VVC_multi_hypothesis}
+    B06: {name: Arithmetic Encoder, ownership: committed_range_low_bitsleft, regular_termination_shared: true, bypass: single_bin}
+    B07: {name: Renormalization, implementation: LOD_and_parallel_barrel_shifters}
+    B08: {name: Byte Output, ownership: pending_byte_run_and_finish, implementation: buffered_anchor_counter_sequential_drain}
+    B09: {name: Main Controller, ownership: pending_transaction_and_global_lifecycle, implementation: hierarchical_slice_and_bin_FSM}
+interfaces:
+  clock: I_CLK
+  reset: I_RESETN
+  abort: I_ABORT
+  record:
+    valid: I_RECORD_VALID
+    ready: O_RECORD_READY
+    existing_payload_bits: 410
+    fields: {I_RECORD_CLASS: 2, I_RECORD_DATA: 256, I_RECORD_CTU_ID: 16, I_RECORD_CU_ID: 8, I_RECORD_TRANSFORM: 128}
+    extension: {I_RECORD_IS_EVENT: 1}
+    total_payload_bits_after_extension: 411
+    class_encoding: {partition: 0, cu_transform: 1, intra: 2, residual: 3}
+    event_encoding: {CTU_BEGIN: 0, NODE_DONE: 1, CU_BEGIN: 2, CU_END: 3, CTU_END: 4, SLICE_END: 5}
+    event_id_slice: 'I_RECORD_DATA[2:0]'
+    event_payload_remaining: TBD_by_DP05_adapter_contract
+    partition_normative_mask_proposed_slice: '[47:42] of 64-bit partition token'
+    partition_mask_must_be_valid_before_split_bin: true
+  slice_start:
+    valid: I_SLICE_START_VALID
+    ready: O_SLICE_START_READY
+    fields: {I_SLICE_ID: 16, I_SLICE_IS_I: 1, I_SLICE_QP: 8, I_CABAC_INIT_SEL: 1}
+    slice_qp_signed: true
+    use_normative_slice_qp_not_qp_prime: true
+    init_done: O_INIT_DONE
+  bin:
+    valid: I_BIN_VALID
+    ready: O_BIN_READY
+    value_bits: 1
+    mode_bits: 2
+    mode_encoding: {regular: 0, bypass: 1, termination: 2, invalid: 3}
+    ctx_idx_bits: parameterized
+    retirement: O_BIN_DONE
+    frontend_advance: on_retirement_not_accept
+  output:
+    valid: O_BYTE_VALID
+    ready: I_BYTE_READY
+    data: O_BYTE_DATA
+    data_bits: 8
+    last: O_BYTE_LAST
+    last_semantics: final_aligned_byte_of_slice_substream
+  completion: {valid: O_SLICE_DONE_VALID, ready: I_SLICE_DONE_READY, id: O_SLICE_DONE_ID, id_bits: 16}
+  status: {busy: O_BUSY, error: O_ERROR, error_code: O_ERROR_CODE, error_code_bits: 8}
+  handshake: valid_and_ready_at_rising_edge; hold_valid_and_payload_while_stalled
+arithmetic:
+  range_bits: 9
+  low_bits: 32
+  bits_left_bits: 5
+  initial_state: {range: 510, low: 0, bits_left: 23}
+  normalized_range: [256, 511]
+  pre_bin_bits_left: [12, 23]
+  post_renorm_bits_left: [5, 23]
+  regular_lps: derived_from_old_context_and_range
+  termination_upper_range: 2
+  renorm_shift_bits: 3
+  renorm_shift_stages: [1, 2, 4]
+  bypass_low_shift_owner: B06
+  bypass_b07_extra_shift: 0
+  bypass_bits_consumed: 1
+  terminal_one_shift: 7
+  writeout_when: bits_left_lt_12
+  writeout_feedback_bits_left_increment: 8
+  lead_byte_bits: 9
+  buffered_byte_initial: 255
+  pending_count_initial: 0
+  pending_count_bits: 32
+  unresolved_ff_comparison: '9-bit LeadByte == 0x0FF'
+  overflow_policy: detect_and_invalidate_slice_no_wrap
+  no_pending_anchor_carry_policy: verify_reachable_state_invariant_against_pinned_reference
+  finish: after_terminal_retirement_and_any_writeout
+  tail_word_bits: 16
+  alignment: one_stop_bit_then_zero_pad
+  alignment_owner: B08
+  cabac_zero_word_and_emulation_prevention_owner: external_RBSP_NAL
+memory:
+  context_entries_default_candidate: 512
+  context_address_bits_default_candidate: 9
+  context_entry_bits_candidate: 32
+  context_compact_candidate: {state_a: 10, state_b: 14, rate_a: 4, rate_b: 4}
+  context_packing_release_gate: prove_lossless_against_pinned_VTM_state_and_rates
+  context_ram_ports: one_logical_serial_port
+  context_count_and_registry: TBD_exact_VTM_export
+  spatial_grid_luma_candidate: 8
+  spatial_entries_candidate: {local: 256, left: 16, above: 240, bottom: 240}
+  spatial_entry_width: TBD_normative_dependency_audit
+  spatial_policy: preserve_boundary_availability_and_depth_geometry; update_only_at_normative_events
+  descriptor_bits_candidate: 224
+  descriptor_map: TBD_syntax_manifest
+  codeword_bits_candidate: 32
+  codeword_policy: no_truncation; chunked_or_incremental_generation_if_needed
+  coefficient_store: existing_DP05_only
+scheduling:
+  slice_states: [IDLE, INIT, RUN, DRAIN, TERMINATE, FINISH, DONE, ERROR]
+  bin_states: [IDLE, CTX_REQ, CTX_WAIT, PROB_REQ, PROB_WAIT, ARITHMETIC, RENORMALIZE, WRITE_REQ, WRITE_WAIT, COMMIT, ERROR]
+  init: parallel_subsystems_sticky_done_barrier
+  commit: exactly_once; context_write_only_regular; commit_after_backend_response
+  terminal_owner: B09
+  terminal_count_per_successful_slice: 1
+  ctu_boundary_resets_cabac: false
+  ready_valid_latency: handshake_driven
+  core_ii_candidate_no_stalls: {regular: 9, bypass: 4, termination_before_finish: 4}
+  writeout_extra_cycles_candidate: 3_plus_emitted_bytes_plus_stalls
+  completion_barrier: DP05_done_and_CABAC_done; full_system_also_requires_packaging_success
+  abort: discard_partial_slice_and_prevent_invalid_reference_picture_use
+implementation:
+  language: SystemVerilog
+  style: {indent_spaces: 2, tabs: false, user_defined_functions: false, milestone_prefix_in_signal_names: false, parameter_prefix: PARA_, input_prefix: I_, output_prefix: O_}
+  testbench: {drive: posedge_NBA_or_race_free_equivalent, sample_stable_state: posedge_plus_1, handshake_monitor: pre_NBA_edge_values, negedge: false}
+  phases:
+    - RTL-01 exact_context_registry_init_data_and_package
+    - RTL-02 context_state_memory
+    - RTL-03 probability_engine
+    - RTL-04 arithmetic_encoder
+    - RTL-05 renormalization
+    - RTL-06 byte_output
+    - RTL-07 main_controller_and_coding_core
+    - RTL-08 binarization
+    - RTL-09 context_derivation
+    - RTL-10 syntax_scheduler
+    - RTL-11 full_cabac_top
+    - RTL-12 dp05_adapter_and_lifecycle
+    - RTL-13 pinned_VTM_bit_exact_regression
+    - RTL-14 synthesis_and_profiling
+open_release_gates:
+  G01: exact_VTM_context_registry_init_rate_tables_and_provenance
+  G02: compact_probability_state_equivalence_and_range_domain
+  G03: syntax_presence_order_binarization_and_context_manifest
+  G04: ordered_lifecycle_payload_and_normative_mask_DP05_patch
+  G05: legal_picture_boundary_partition_and_partial_CU_guard
+  G06: selected_MTS_32_point_scan_zero_out_guard
+  G07: MVD_precision_and_fixed_QP_header_semantics
+  G08: residual_context_Rice_and_regular_bin_budget_trace
+  G09: abort_and_reference_commit_system_contract
+  G10: RBSP_NAL_headers_alignment_and_cabac_zero_word_ownership
+  G11: VTM_trace_replay_same_coding_decisions_and_decoder_recon
+  G12: actual_RTL_timing_and_end_to_end_1080p30
+verification:
+  source_audit: selected_DP05_modules_reopened_no_RTL_changes
+  new_rtl_implemented: false
+  xsim_executed: false
+  pinned_vtm_bit_exact: false
+  full_bitstream_conformance: false
+  performance_1080p30_verified: false
+  required_checkpoints: [syntax_to_bin, bin_context_and_arithmetic_commit, final_aligned_bytes, decoder_reconstruction]

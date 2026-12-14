@@ -1,0 +1,8 @@
+PICTURE 0 {'extra': 4605, 'neighbors': 57240, 'valid_inter': 0, 'valid_intra': 45170, 'invalid_local': 8970, 'neighbor_left': 2877, 'neighbor_line': 3152, 'grid': 32400, 'commits': 11448, 'inter': 0, 'intra': 11448, 'zero_mv': 0, 'readback': 32400, 'boundary_reads': 3698, 'corners': 112, 'left_writes': 1890, 'line_writes': 1920, 'ctus': 135, 'swaps': 8}
+PICTURE 1 {'extra': 4605, 'neighbors': 57240, 'valid_inter': 36213, 'valid_intra': 8963, 'invalid_local': 8976, 'neighbor_left': 2883, 'neighbor_line': 3152, 'grid': 32400, 'commits': 11448, 'inter': 9204, 'intra': 2244, 'zero_mv': 592, 'readback': 32400, 'boundary_reads': 3698, 'corners': 112, 'left_writes': 1890, 'line_writes': 1920, 'ctus': 135, 'swaps': 8}
+PICTURE 2 {'extra': 4605, 'neighbors': 57240, 'valid_inter': 36165, 'valid_intra': 9017, 'invalid_local': 8970, 'neighbor_left': 2889, 'neighbor_line': 3152, 'grid': 32400, 'commits': 11448, 'inter': 9145, 'intra': 2303, 'zero_mv': 616, 'readback': 32400, 'boundary_reads': 3698, 'corners': 112, 'left_writes': 1890, 'line_writes': 1920, 'ctus': 135, 'swaps': 8}
+CU_SIZE_COUNTS {(8, 8): 12600, (8, 16): 5940, (8, 32): 1188, (16, 8): 5940, (16, 16): 3330, (16, 32): 1782, (32, 8): 1188, (32, 16): 1782, (32, 32): 594}
+SOURCE_COUNTS {0: 11256, 1: 241944, 2: 14319, 3: 15216}
+TOTAL {'extra': 13815, 'neighbors': 171720, 'valid_inter': 72378, 'valid_intra': 63150, 'invalid_local': 26916, 'neighbor_left': 8649, 'neighbor_line': 9456, 'grid': 97200, 'commits': 34344, 'inter': 18349, 'intra': 15995, 'zero_mv': 1208, 'readback': 97200, 'boundary_reads': 11094, 'corners': 336, 'left_writes': 5670, 'line_writes': 5760, 'ctus': 405, 'swaps': 24}
+REQUESTS 282735
+AMVP_RTL07_OFFLINE_MODEL_PASS (not RTL simulation)

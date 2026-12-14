@@ -1,0 +1,22 @@
+{
+  "checked_instances": {
+    "rtl/CABAC_ENCODER_BRIDGE.sv": 4,
+    "encoder/rtl/integration/VVC_PREDICTION_RECON_TOP.sv": 4,
+    "encoder/rtl/loop/VVC_RECON_DBF_AXI_TOP.sv": 3,
+    "encoder/rtl/loop/VVC_RECON_DBF_TOP.sv": 2,
+    "encoder/rtl/partition/PARTITION_ENGINE.sv": 18,
+    "encoder/rtl/prediction/INTRA_FINAL_COMMIT_ENGINE.sv": 6,
+    "encoder/rtl/prediction/INTRA_PREDICTION_ENGINE.sv": 15,
+    "encoder/rtl/prediction/INTRA_SYNTAX_SUBSYSTEM.sv": 7,
+    "encoder/rtl/prediction/VVC_PREDICTION_MODE_TOP.sv": 5,
+    "encoder/rtl/syntax/VVC_PARTITION_SYNTAX_TOP.sv": 2,
+    "encoder/rtl/syntax/VVC_PREDICTION_SYNTAX_TOP.sv": 2,
+    "encoder/rtl/syntax/VVC_SYNTAX_PREPARATION_TOP.sv": 3,
+    "encoder/rtl/system/VVC_CTU_INPUT_INTEGRATION_TOP.sv": 2,
+    "encoder/rtl/system/VVC_ENCODER_TOP.sv": 2,
+    "tb/TB_VVC_ENCODER_TOP_12C_SMOKE.sv": 1,
+    "tb/TB_CABAC_REFERENCE_12C.sv": 1,
+    "tb/TB_CABAC_SYNTAX_PREPARATION_12C.sv": 1
+  },
+  "omitted_ports": []
+}

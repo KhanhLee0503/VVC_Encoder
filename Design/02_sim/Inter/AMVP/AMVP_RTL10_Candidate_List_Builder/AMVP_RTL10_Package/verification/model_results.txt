@@ -1,0 +1,8 @@
+Exhaustive abstract list scenarios: 6048
+Random delayed abstract FSM scenarios: 100000
+Scalar rounding comparisons: 262144 (65536 aligned identities)
+picture 0 {'lists': 11448, 'sp': 57240, 'hmvp': 0, 'pad': 11448, 'cycles': 137376}
+picture 1 {'lists': 11448, 'sp': 38689, 'hmvp': 3148, 'pad': 9, 'cycles': 95131}
+picture 2 {'lists': 11448, 'sp': 38684, 'hmvp': 3177, 'pad': 9, 'cycles': 95179}
+TOTAL {'lists': 34344, 'sp': 134613, 'hmvp': 6325, 'pad': 11466, 'cycles': 327686}
+AMVP_RTL10_OFFLINE_MODEL_PASS

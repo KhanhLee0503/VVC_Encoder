@@ -1,0 +1,10 @@
+HOST_RESIDUAL_RICE_PASS cases=131076 signed_min_mappings=4
+HOST_GROUP_SCAN_ROM_PASS entries=225
+HOST_RESIDUAL_ROUNDTRIP_PASS cases=72 components=117 groups=1512 reads=2410 res_desc=16798 res_bins=23281 nonzero=2151 budget_exhausted_components=38
+HOST_RESIDUAL_SYNTAX_COVERAGE {33: 513, 34: 561, 35: 65, 36: 76, 37: 691, 38: 6181, 39: 1861, 40: 1550, 41: 1550, 42: 1123, 43: 476, 44: 2151} signed_min_fl={4294963196: 1, 4294959096: 1, 4294950896: 1, 2147467232: 1}
+HOST_RESIDUAL_INTEGRATION is_i=0 cases=13 commits=3688 reg=1881 desc=2698 bypass=1807
+HOST_RESIDUAL_INTEGRATION is_i=1 cases=4 commits=874 reg=475 desc=624 bypass=399
+BASELINE_HASH_PASS inherited_files=122 previous_rtl=38 contract_package=1
+ORIGINAL_RTL10E_BYTE_COMPARE_PASS inherited_files=122
+PREFLIGHT10F_PASS previous_rtl=38 new_rtl=3 tb=2 named_instances=8
+NOTE: Static source checks only; no HDL compilation or simulation.

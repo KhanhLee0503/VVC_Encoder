@@ -1,0 +1,7 @@
+HOST_TRANSFORM10E_PLAN_PASS cases=1228 early=593 late=289 legal=346 descs=2376 residual=623 post=130
+HOST_TRANSFORM10E_INTEGRATION is_i=0 cus=234 commits=1536 regular=1090 bypass=446 descriptors_including_markers=1380
+HOST_TRANSFORM10E_INTEGRATION is_i=1 cus=112 commits=698 regular=490 bypass=208 descriptors_including_markers=626
+BASELINE_HASH_PASS inherited_files=109 previous_rtl=36 contract_package=1
+ORIGINAL_RTL10D_BYTE_COMPARE_PASS inherited_files=109
+PREFLIGHT10E_PASS previous_rtl=36 new_rtl=2 tb=2 named_instances=6
+NOTE: Static source checks only; no HDL compilation or simulation.

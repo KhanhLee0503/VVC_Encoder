@@ -1,0 +1,6 @@
+PASS axis validation: 16,384 cases
+PASS raster geometry: 2,684 placements, 13,034 address comparisons
+PASS signed quarter-pel alignment: 262,144 raw values
+PASS abstract handshake model: 10,000 randomized scenarios, 151,614 cycles
+PASS structural file/port checks: 7 RTL/package files, 6 instances
+NOT RUN: SystemVerilog compilation, RTL simulation, HDL lint, Vivado synthesis, VTM regression

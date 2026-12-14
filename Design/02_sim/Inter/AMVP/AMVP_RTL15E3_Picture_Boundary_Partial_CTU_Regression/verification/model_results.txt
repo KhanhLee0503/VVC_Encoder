@@ -1,0 +1,63 @@
+TL_F CU1 CTU0 (0,0) IMV=(-5,-1) MVQ4=(-76,-20) SAD=3432 ties=1 status=0 edge=5 syntax=(0,-19,-5)
+TL_I CU2 CTU0 (8,0) IMV=(-16,-16) MVQ4=(-256,-256) SAD=0 ties=20 status=2 edge=5 syntax=(0,-45,-59)
+T_F CU128 CTU7 (896,0) IMV=(3,-2) MVQ4=(40,-32) SAD=3690 ties=1 status=0 edge=4 syntax=(0,29,-3)
+T_I CU129 CTU7 (904,0) IMV=(6,-16) MVQ4=(96,-256) SAD=0 ties=10 status=2 edge=4 syntax=(0,14,-56)
+TR_I CU264 CTU14 (1904,0) IMV=(14,-16) MVQ4=(224,-256) SAD=0 ties=10 status=2 edge=6 syntax=(1,120,0)
+TR_F CU265 CTU14 (1912,0) IMV=(4,-5) MVQ4=(68,-84) SAD=422 ties=1 status=0 edge=6 syntax=(0,36,-16)
+L_F CU1006 CTU60 (0,512) IMV=(-5,6) MVQ4=(-84,96) SAD=3478 ties=1 status=0 edge=1 syntax=(0,-21,24)
+L_I CU1008 CTU60 (0,520) IMV=(-16,-11) MVQ4=(-256,-176) SAD=0 ties=10 status=2 edge=1 syntax=(0,-43,-68)
+R_F CU1255 CTU74 (1912,512) IMV=(4,0) MVQ4=(64,-4) SAD=4318 ties=1 status=0 edge=2 syntax=(0,37,-25)
+R_I CU1257 CTU74 (1912,520) IMV=(7,16) MVQ4=(112,256) SAD=0 ties=10 status=2 edge=2 syntax=(0,12,65)
+LINE_SOURCE CU1776 CTU105 (0,1016) IMV=(4,6) MVQ4=(64,96) SAD=0 ties=1 status=0 edge=0 syntax=(0,16,24)
+LINE_PROBE CU2011 CTU120 (0,1024) IMV=(4,6) MVQ4=(64,96) SAD=0 ties=1 status=3 edge=0 syntax=(0,0,0)
+LEFT_SOURCE CU2034 CTU120 (120,1024) IMV=(0,4) MVQ4=(0,64) SAD=0 ties=1 status=3 edge=0 syntax=(1,0,16)
+BL_F CU2049 CTU120 (0,1072) IMV=(-2,3) MVQ4=(-36,48) SAD=3524 ties=1 status=0 edge=9 syntax=(1,-9,-4)
+BL_I CU2050 CTU120 (8,1072) IMV=(-16,2) MVQ4=(-256,32) SAD=0 ties=2 status=2 edge=9 syntax=(0,-55,-4)
+LEFT_PROBE CU2056 CTU121 (128,1024) IMV=(0,4) MVQ4=(0,64) SAD=0 ties=1 status=0 edge=0 syntax=(0,0,0)
+B_F CU2151 CTU127 (896,1072) IMV=(-3,4) MVQ4=(-44,60) SAD=2145 ties=1 status=0 edge=8 syntax=(1,-2,3)
+B_I CU2152 CTU127 (904,1072) IMV=(-16,2) MVQ4=(-256,32) SAD=0 ties=1 status=2 edge=8 syntax=(0,-53,-7)
+BR_I CU2243 CTU134 (1904,1072) IMV=(11,2) MVQ4=(176,32) SAD=0 ties=1 status=0 edge=10 syntax=(0,28,-16)
+BR_F CU2244 CTU134 (1912,1072) IMV=(5,4) MVQ4=(88,64) SAD=279 ties=1 status=0 edge=10 syntax=(0,-22,8)
+trials=20
+sad=21780
+inter=17
+rejected=3
+ime_req=4000
+mc_req=384
+beats=320
+samples=1920
+orig_words=25728
+ctus=135
+jobs=2244
+requests=4384
+history=5
+clip_low=13
+clip_high=14
+attempts=35
+partial_loads=15
+full_loads=6
+F_edge_mask=1910
+I_edge_mask=1910
+pad_ime_0_0=4480
+pad_ime_0_1=3200
+pad_ime_0_2=3840
+pad_ime_0_3=3840
+pad_mc_0_0=432
+pad_mc_0_1=380
+pad_mc_0_2=432
+pad_mc_0_3=258
+pad_mc_1_0=125
+pad_mc_1_1=102
+pad_mc_1_2=97
+pad_mc_1_3=71
+pad_mc_2_0=125
+pad_mc_2_1=102
+pad_mc_2_2=97
+pad_mc_2_3=71
+trial_shape_mask=1
+inter_shape_mask=1
+probe LINE_PROBE: id, expected, if boundary missing = (2011, (0, 0, 0), (0, 16, 24))
+probe LEFT_PROBE: id, expected, if boundary missing = (2056, (0, 0, 0), (1, 0, 0))
+Grid coverage 32400/32400; synthetic non-overlapping tiles, not VTM partition replay
+AMVP_RTL15E3_OFFLINE_ORACLE_PASS
+HDL simulation: NOT RUN

@@ -1,0 +1,23 @@
+AMVP_RTL06_ABSTRACT_MODEL_PASS
+admission_combinations=768
+commit_done_stall_cycles=15161
+commits=5029
+control_cycles=112282
+control_scenarios=10000
+corners=1120
+ctus=1350
+drained_source_0=2542
+drained_source_1=2472
+drained_source_2=2480
+drained_source_3=2506
+history_checks=41850
+inherited_files_match=13
+instances_checked=6
+left=18900
+line=19200
+named_ports=225
+pictures=10
+reads=36980
+response_stall_cycles=30039
+swaps=80
+Scope: software control/memory model and named-port/hash checks only; no HDL compilation or simulation.

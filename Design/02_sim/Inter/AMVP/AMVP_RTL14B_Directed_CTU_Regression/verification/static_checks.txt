@@ -1,0 +1,8 @@
+63/63 external named ports match AMVP_TOP.sv from original RTL14 archive
+2177 records, 23 decimal fields each; sequential IDs; fscanf format 23 fields
+No DUT hierarchical references; no negedge TB; one automatic tick task
+No RTL files changed or delivered; baseline hashes recorded for comparison
+No SystemVerilog compiler or simulator available; static checks are not compilation
+23 fscanf conversion specifiers match 23 scalar arguments
+All final expected transaction/shape/tag/stall counters independently recomputed from vector text
+Capture ownership and boundary cycle counts independently recomputed from CTU modes

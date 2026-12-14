@@ -1,0 +1,7 @@
+MVD_CUTOFF0_MODEL_PASS total=131072 eg=65534 fl32=65538
+PARTITION_MASK_MODEL_PASS valid=192 invalid=192 zero_bin=6
+DESCRIPTOR_LAYOUT_PASS width=224 pack_unpack=1000
+SYNTAX_MANIFEST_FAMILY_PASS rows=46 registry=86
+FLAT_PORT_WIDTH_PASS B02=8 B03=16
+BASELINE_RTL_BYTE_COMPARE_PASS files=30 archive_sha256=5c57df883568e85f54ad24d70703061648990f05d5f3bde05c21a5b74f4dee0c
+HOST_ONLY: exact pinned VTM, DP05 adapter, HDL execution and full normative coverage remain open.

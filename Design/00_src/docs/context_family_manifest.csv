@@ -1,0 +1,87 @@
+family_id,family,base,count,rtl09_support,rule,scope_note
+0,SPLITFLAG,0,9,derived,left-height smaller + above-width smaller + 3*floor((weighted split options - 1)/2),B01 owns syntax presence/order; rule does not enable a coding tool.
+1,SPLITQTFLAG,9,6,derived,neighbor QT-depth comparisons + 3 if current QT depth >= 2,B01 owns syntax presence/order; rule does not enable a coding tool.
+2,SPLITHVFLAG,15,5,derived,horizontal/vertical option counts; tie uses integer size ratios,B01 owns syntax presence/order; rule does not enable a coding tool.
+3,SPLIT12FLAG,20,4,derived,2*vertical + (MT depth <= 1),B01 owns syntax presence/order; rule does not enable a coding tool.
+4,MODECONSFLAG,24,2,derived,either available neighbor intra,B01 owns syntax presence/order; rule does not enable a coding tool.
+5,SKIPFLAG,26,3,derived,count available skip neighbors,B01 owns syntax presence/order; rule does not enable a coding tool.
+6,MERGEFLAG,29,1,derived,0,B01 owns syntax presence/order; rule does not enable a coding tool.
+7,REGULARMERGEFLAG,30,2,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+8,MERGEIDX,32,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+9,MMVDFLAG,33,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+10,MMVDMERGEIDX,34,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+11,MMVDSTEPMVPIDX,35,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+12,PREDMODE,36,2,derived,either available neighbor intra,B01 owns syntax presence/order; rule does not enable a coding tool.
+13,MULTIREFLINEIDX,38,2,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+14,INTRALUMAMPMFLAG,40,1,derived,0,B01 owns syntax presence/order; rule does not enable a coding tool.
+15,INTRALUMAPLANARFLAG,41,2,derived,1 for no ISP; 0 for ISP,B01 owns syntax presence/order; rule does not enable a coding tool.
+16,CCLMMODEFLAG,43,1,derived,0,B01 owns syntax presence/order; rule does not enable a coding tool.
+17,CCLMMODEIDX,44,1,derived,0,B01 owns syntax presence/order; rule does not enable a coding tool.
+18,INTRACHROMAPREDMODE,45,1,derived,0,B01 owns syntax presence/order; rule does not enable a coding tool.
+19,MIPFLAG,46,4,derived,count MIP neighbors; aspect ratio > 2 selects 3,B01 owns syntax presence/order; rule does not enable a coding tool.
+20,DELTAQP,50,2,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+21,INTERDIR,52,6,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+22,REFPIC,58,2,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+23,SUBBLOCKMERGEFLAG,60,3,derived,count affine neighbors,B01 owns syntax presence/order; rule does not enable a coding tool.
+24,AFFINEFLAG,63,3,derived,count affine neighbors,B01 owns syntax presence/order; rule does not enable a coding tool.
+25,AFFINETYPE,66,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+26,AFFMERGEIDX,67,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+27,BCWIDX,68,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+28,MVD,69,2,derived,explicit greater-than-one flag selector,B01 owns syntax presence/order; rule does not enable a coding tool.
+29,BDPCMMODE,71,4,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+30,QTROOTCBF,75,1,derived,0,B01 owns syntax presence/order; rule does not enable a coding tool.
+31,ACTFLAG,76,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+32,QTCBF_0,77,4,derived,0 without ISP; otherwise 2 + prevCBF,B01 owns syntax presence/order; rule does not enable a coding tool.
+33,QTCBF_1,81,2,derived,0,B01 owns syntax presence/order; rule does not enable a coding tool.
+34,QTCBF_2,83,3,derived,previous Cb CBF,B01 owns syntax presence/order; rule does not enable a coding tool.
+35,SIGCOEFFGROUP_0,86,2,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+36,SIGCOEFFGROUP_1,88,2,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+37,SIGFLAG_0,90,12,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+38,SIGFLAG_1,102,8,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+39,SIGFLAG_2,110,12,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+40,SIGFLAG_3,122,8,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+41,SIGFLAG_4,130,12,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+42,SIGFLAG_5,142,8,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+43,PARFLAG_0,150,21,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+44,PARFLAG_1,171,11,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+45,GTXFLAG_0,182,21,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+46,GTXFLAG_1,203,11,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+47,GTXFLAG_2,214,21,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+48,GTXFLAG_3,235,11,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+49,LASTX_0,246,20,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+50,LASTX_1,266,3,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+51,LASTY_0,269,20,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+52,LASTY_1,289,3,external_residual_increment,"External ctxInc, explicit valid and registry bounds",DP05 source not present; component/state-to-family selection and ctxInc semantics not yet verified.
+53,MVPIDX,292,1,derived,0,B01 owns syntax presence/order; rule does not enable a coding tool.
+54,SMVDFLAG,293,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+55,SAOMERGEFLAG,294,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+56,SAOTYPEIDX,295,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+57,LFNSTIDX,296,3,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+58,PLTFLAG,299,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+59,ROTATIONFLAG,300,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+60,RUNTYPEFLAG,301,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+61,IDXRUNMODEL,302,5,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+62,COPYRUNMODEL,307,3,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+63,TRANSFORMSKIPFLAG,310,2,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+64,MTSIDX,312,4,derived,descriptor-relative regular bin index 0..3,B01 owns syntax presence/order; rule does not enable a coding tool.
+65,ISPMODE,316,2,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+66,SBTFLAG,318,2,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+67,SBTQUADFLAG,320,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+68,SBTHORFLAG,321,3,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+69,SBTPOSFLAG,324,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+70,CHROMAQPADJFLAG,325,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+71,CHROMAQPADJIDC,326,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+72,IMVFLAG,327,5,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+73,ALFCTBFLAG,332,9,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+74,CTBALFALTERNATIVE,341,2,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+75,ALFUSEAPSFLAG,343,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+76,CCALFFILTERCONTROLFLAG,344,6,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+77,CIIPFLAG,350,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+78,IBCFLAG,351,3,derived,count IBC neighbors,B01 owns syntax presence/order; rule does not enable a coding tool.
+79,JOINTCBCRFLAG,354,3,derived,CBF mask - 1,B01 owns syntax presence/order; rule does not enable a coding tool.
+80,TSSIGCOEFFGROUP,357,3,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+81,TSSIGFLAG,360,3,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+82,TSPARFLAG,363,1,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+83,TSGTXFLAG,364,5,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+84,TSLRG1FLAG,369,4,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.
+85,TSRESIDUALSIGN,373,6,rejected_regular,Not implemented in B03 V1,Must be inferred/absent under verified headers or implemented before use.

@@ -1,0 +1,11 @@
+UNIFIED_HASH_PASS 440
+UNIFIED_FILELIST_PASS sources=383 cabac=56 encoder=327 prep=63 definitions=383 duplicate=0
+HOST_SERIALIZED_TREE_PASS pictures=2 ctus=270 cus=4200 nodes=5730 cells=64800
+HOST_SERIALIZED_BINS_PASS bins=27334 I=12616 P=14718
+PREFLIGHT12C_PASS (no HDL simulation)
+CLOSURE_BASELINE_HASH_PASS old_rtl=382 unchanged=381 modified=1 old_tb=30 unchanged=29 modified=1 vectors=25 unchanged=25
+HOST_SELECTED_SPLIT_SCOPE_PASS allowed=74 rejected=51 (geometry only, not normative mask proof)
+HOST_DIAGONAL_SCAN_AUDIT_PASS group_positions=225 local_positions=16
+HOST_AXI_LAYOUT_PASS original_rows=32400 original_beats=388800 writes=777600 coeff_words=777600 frames=3 bytes=18662400
+CLOSURE_STATIC_PORT_PATH_PASS named_tb_instances=3 hierarchy_edges=7
+CLOSURE_HOST_PASS (no HDL compilation or simulation)

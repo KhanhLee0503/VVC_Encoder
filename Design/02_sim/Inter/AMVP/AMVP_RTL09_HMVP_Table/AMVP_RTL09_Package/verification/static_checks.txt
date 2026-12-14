@@ -1,0 +1,4 @@
+Inherited RTL files byte-identical: 16/16
+Named-port checks: 120/120
+No negedge-driven TB event controls.
+No HDL compilation or elaboration performed.

@@ -1,0 +1,2 @@
+PASS source naming and named-port sets: 21 RTL modules, 33 instantiation sites
+Not an SV parser: no syntax, elaboration, width or timing sign-off.

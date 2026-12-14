@@ -1,0 +1,5 @@
+Ref 7: 1089 SAD, unique IMV=(2,-2), determinant=24051712, offsets=(0,0), final Q4=(32,-32), empty history MVP0=(0,0), MVD=(8,-8)
+Ref 9: 1089 SAD, unique IMV=(2,-2), determinant=24051712, offsets=(0,0), final Q4=(32,-32), empty history MVP0=(0,0), MVD=(8,-8)
+Abstract responder: 4104 requests, 4104 responses, 133 long delays, 6790 admission stall cycles (not RTL measurements)
+Abstract reset flush: 2 queued responses discarded; recovery starts empty
+AMVP_RTL15E5_OFFLINE_ORACLE_PASS; HDL simulation NOT RUN

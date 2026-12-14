@@ -1,0 +1,6 @@
+INTEGER {'requests': 4712, 'AR': 4713, 'R': 5144, 'splits': 1, 'lanes': 39328, 'duplicates': 2912, 'trials': 12, 'pred_samples': 7008, 'pred_beats': 1168}
+FRACTIONAL {'requests': 8140, 'AR': 8140, 'R': 9242, 'splits': 0, 'lanes': 68493, 'duplicates': 2912, 'trials': 16, 'pred_samples': 13152, 'pred_beats': 2192}
+BOUNDARY {'requests': 4384, 'AR': 4392, 'R': 4429, 'splits': 8, 'lanes': 35115, 'duplicates': 7932, 'trials': 20, 'pred_samples': 1920, 'pred_beats': 320}
+RECOVERY {'requests': 1296, 'AR': 1296, 'R': 1344, 'splits': 0, 'lanes': 10176, 'duplicates': 0, 'trials': 6, 'pred_samples': 576, 'pred_beats': 96}
+TOTAL {'requests': 18532, 'AR': 18541, 'R': 20159, 'splits': 9, 'lanes': 153112, 'duplicates': 13756, 'trials': 54, 'pred_samples': 22656, 'pred_beats': 3776}
+AMVP_RTL15F4_OFFLINE_GEOMETRY_PAYLOAD_PASS (not RTL simulation)

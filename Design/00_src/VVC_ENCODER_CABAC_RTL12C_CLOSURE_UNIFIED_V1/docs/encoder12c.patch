@@ -1,0 +1,1559 @@
+--- a/rtl/integration/VVC_PREDICTION_RECON_TOP.sv
++++ b/rtl/integration/VVC_PREDICTION_RECON_TOP.sv
+@@ -257,7 +257,13 @@
+   output logic [1:0] O_ORIG_RD_PLANE,
+   output logic [15:0] O_ORIG_RD_ADDR,
+   input I_ORIG_RD_DATA_VALID,
+-  input [127:0] I_ORIG_RD_DATA
++  input [127:0] I_ORIG_RD_DATA,
++  output logic O_SEMANTIC_INTRA_VALID,
++  output logic [44:0] O_SEMANTIC_INTRA_DATA,
++  output logic [7:0] O_SEMANTIC_INTRA_EPOCH,
++  output logic [8:0] O_SEMANTIC_INTRA_CTU_ID,
++  output logic [7:0] O_SEMANTIC_INTRA_CU_ID,
++  output logic [15:0] O_SEMANTIC_INTRA_TU_ID
+ );
+   logic  w_pred_o_boundary_cmd_valid;
+   logic [4:0] w_pred_o_boundary_cmd_kind;
+@@ -421,6 +427,8 @@
+   logic  u_commit_o_busy;
+ 
+   VVC_PREDICTION_MODE_TOP #(.PARA_EXTERNAL_FINAL_COMMIT(1)) u_prediction (
++    .O_SEMANTIC_INTRA_VALID(O_SEMANTIC_INTRA_VALID),
++    .O_SEMANTIC_INTRA_DATA(O_SEMANTIC_INTRA_DATA),
+     .O_CU_ADMIT_VALID(O_CU_ADMIT_VALID),
+     .O_CU_ADMIT_EPOCH(O_CU_ADMIT_EPOCH),
+     .O_CU_ADMIT_CTU_ID(O_CU_ADMIT_CTU_ID),
+@@ -1007,4 +1015,8 @@
+     end
+   end
+ 
++  assign O_SEMANTIC_INTRA_EPOCH = w_pred_o_intra_final_ack_epoch;
++  assign O_SEMANTIC_INTRA_CTU_ID = w_pred_o_intra_final_ack_ctu_id;
++  assign O_SEMANTIC_INTRA_CU_ID = w_pred_o_intra_final_ack_cu_id;
++  assign O_SEMANTIC_INTRA_TU_ID = w_pred_o_intra_final_ack_tu_id;
+ endmodule: VVC_PREDICTION_RECON_TOP
+--- a/rtl/loop/VVC_RECON_DBF_AXI_TOP.sv
++++ b/rtl/loop/VVC_RECON_DBF_AXI_TOP.sv
+@@ -309,7 +309,36 @@
+   input          [3:0]           I_AXI_BID,
+   input          [1:0]           I_AXI_BRESP,
+   output logic                   O_REFERENCE_CONFIGURED,
+-  output logic                   O_REFERENCE_AXI_ERROR
++  output logic                   O_REFERENCE_AXI_ERROR,
++  input I_CABAC_SLICE_START_VALID,
++  input [15:0] I_CABAC_SLICE_ID,
++  input I_CABAC_SLICE_IS_I,
++  input I_CABAC_INIT_SEL,
++  input I_CABAC_PROFILE_VERIFIED,
++  input [2:0] I_CABAC_NODE_MODE,
++  input [9:0] I_CABAC_CU_PROFILE,
++  input I_CABAC_BYTE_READY,
++  output logic O_CABAC_SLICE_START_READY,
++  output logic O_CABAC_SLICE_FINISHED,
++  output logic O_CABAC_SLICE_INVALID,
++  output logic [15:0] O_CABAC_SLICE_INVALID_ID,
++  output logic O_CABAC_RESET_REQUIRED,
++  output logic [15:0] O_CABAC_ERROR_CODE,
++  output logic O_CABAC_BYTE_VALID,
++  output logic [7:0] O_CABAC_BYTE_DATA,
++  output logic O_CABAC_BYTE_LAST,
++  output logic [15:0] O_CABAC_BYTE_SLICE_ID,
++  output logic O_RECORD_IS_EVENT,
++  output logic O_CABAC_NODE_QUERY_VALID,
++  output logic [63:0] O_CABAC_NODE_QUERY_TOKEN,
++  output logic [15:0] O_CABAC_NODE_QUERY_CTU_ID,
++  output logic O_CABAC_CU_QUERY_VALID,
++  output logic [255:0] O_CABAC_CU_QUERY_HEADER,
++  output logic [127:0] O_CABAC_CU_QUERY_TRANSFORM,
++  output logic O_CABAC_TRACE_BIN_ACCEPT,
++  output logic O_CABAC_TRACE_BIN_VALUE,
++  output logic [1:0] O_CABAC_TRACE_BIN_MODE,
++  output logic [8:0] O_CABAC_TRACE_BIN_CTX
+ );
+   logic w_inter_ref_req_valid;
+   logic w_inter_ref_req_ready;
+@@ -368,6 +397,35 @@
+     .PARA_BASE0                                (PARA_BASE0),
+     .PARA_BASE1                                (PARA_BASE1)
+   ) u_encoder (
++    .I_CABAC_SLICE_START_VALID(I_CABAC_SLICE_START_VALID),
++    .I_CABAC_SLICE_ID(I_CABAC_SLICE_ID),
++    .I_CABAC_SLICE_IS_I(I_CABAC_SLICE_IS_I),
++    .I_CABAC_INIT_SEL(I_CABAC_INIT_SEL),
++    .I_CABAC_PROFILE_VERIFIED(I_CABAC_PROFILE_VERIFIED),
++    .I_CABAC_NODE_MODE(I_CABAC_NODE_MODE),
++    .I_CABAC_CU_PROFILE(I_CABAC_CU_PROFILE),
++    .I_CABAC_BYTE_READY(I_CABAC_BYTE_READY),
++    .O_CABAC_SLICE_START_READY(O_CABAC_SLICE_START_READY),
++    .O_CABAC_SLICE_FINISHED(O_CABAC_SLICE_FINISHED),
++    .O_CABAC_SLICE_INVALID(O_CABAC_SLICE_INVALID),
++    .O_CABAC_SLICE_INVALID_ID(O_CABAC_SLICE_INVALID_ID),
++    .O_CABAC_RESET_REQUIRED(O_CABAC_RESET_REQUIRED),
++    .O_CABAC_ERROR_CODE(O_CABAC_ERROR_CODE),
++    .O_CABAC_BYTE_VALID(O_CABAC_BYTE_VALID),
++    .O_CABAC_BYTE_DATA(O_CABAC_BYTE_DATA),
++    .O_CABAC_BYTE_LAST(O_CABAC_BYTE_LAST),
++    .O_CABAC_BYTE_SLICE_ID(O_CABAC_BYTE_SLICE_ID),
++    .O_RECORD_IS_EVENT(O_RECORD_IS_EVENT),
++    .O_CABAC_NODE_QUERY_VALID(O_CABAC_NODE_QUERY_VALID),
++    .O_CABAC_NODE_QUERY_TOKEN(O_CABAC_NODE_QUERY_TOKEN),
++    .O_CABAC_NODE_QUERY_CTU_ID(O_CABAC_NODE_QUERY_CTU_ID),
++    .O_CABAC_CU_QUERY_VALID(O_CABAC_CU_QUERY_VALID),
++    .O_CABAC_CU_QUERY_HEADER(O_CABAC_CU_QUERY_HEADER),
++    .O_CABAC_CU_QUERY_TRANSFORM(O_CABAC_CU_QUERY_TRANSFORM),
++    .O_CABAC_TRACE_BIN_ACCEPT(O_CABAC_TRACE_BIN_ACCEPT),
++    .O_CABAC_TRACE_BIN_VALUE(O_CABAC_TRACE_BIN_VALUE),
++    .O_CABAC_TRACE_BIN_MODE(O_CABAC_TRACE_BIN_MODE),
++    .O_CABAC_TRACE_BIN_CTX(O_CABAC_TRACE_BIN_CTX),
+     .I_CLK                                     (I_CLK),
+     .I_RESETN                                  (I_RESETN),
+     .I_FLUSH                                   (I_FLUSH),
+--- a/rtl/loop/VVC_RECON_DBF_TOP.sv
++++ b/rtl/loop/VVC_RECON_DBF_TOP.sv
+@@ -289,7 +289,36 @@
+   output logic   [31:0]          O_CURRENT_FRAME_BASE,
+   output logic   [17:0]          O_FILTERED_BLOCK_COUNT,
+   output logic   [7:0]           O_FILTER_ERROR_CODE,
+-  output logic                   O_LOOP_ERROR
++  output logic                   O_LOOP_ERROR,
++  input I_CABAC_SLICE_START_VALID,
++  input [15:0] I_CABAC_SLICE_ID,
++  input I_CABAC_SLICE_IS_I,
++  input I_CABAC_INIT_SEL,
++  input I_CABAC_PROFILE_VERIFIED,
++  input [2:0] I_CABAC_NODE_MODE,
++  input [9:0] I_CABAC_CU_PROFILE,
++  input I_CABAC_BYTE_READY,
++  output logic O_CABAC_SLICE_START_READY,
++  output logic O_CABAC_SLICE_FINISHED,
++  output logic O_CABAC_SLICE_INVALID,
++  output logic [15:0] O_CABAC_SLICE_INVALID_ID,
++  output logic O_CABAC_RESET_REQUIRED,
++  output logic [15:0] O_CABAC_ERROR_CODE,
++  output logic O_CABAC_BYTE_VALID,
++  output logic [7:0] O_CABAC_BYTE_DATA,
++  output logic O_CABAC_BYTE_LAST,
++  output logic [15:0] O_CABAC_BYTE_SLICE_ID,
++  output logic O_RECORD_IS_EVENT,
++  output logic O_CABAC_NODE_QUERY_VALID,
++  output logic [63:0] O_CABAC_NODE_QUERY_TOKEN,
++  output logic [15:0] O_CABAC_NODE_QUERY_CTU_ID,
++  output logic O_CABAC_CU_QUERY_VALID,
++  output logic [255:0] O_CABAC_CU_QUERY_HEADER,
++  output logic [127:0] O_CABAC_CU_QUERY_TRANSFORM,
++  output logic O_CABAC_TRACE_BIN_ACCEPT,
++  output logic O_CABAC_TRACE_BIN_VALUE,
++  output logic [1:0] O_CABAC_TRACE_BIN_MODE,
++  output logic [8:0] O_CABAC_TRACE_BIN_CTX
+ );
+   logic w_prefetch_desc_valid;
+   logic w_prefetch_desc_ready;
+@@ -346,6 +375,35 @@
+     .PARA_QP_CB_PRIME                          (PARA_QP_CB_PRIME),
+     .PARA_QP_CR_PRIME                          (PARA_QP_CR_PRIME)
+   ) u_encoder (
++    .I_CABAC_SLICE_START_VALID(I_CABAC_SLICE_START_VALID),
++    .I_CABAC_SLICE_ID(I_CABAC_SLICE_ID),
++    .I_CABAC_SLICE_IS_I(I_CABAC_SLICE_IS_I),
++    .I_CABAC_INIT_SEL(I_CABAC_INIT_SEL),
++    .I_CABAC_PROFILE_VERIFIED(I_CABAC_PROFILE_VERIFIED),
++    .I_CABAC_NODE_MODE(I_CABAC_NODE_MODE),
++    .I_CABAC_CU_PROFILE(I_CABAC_CU_PROFILE),
++    .I_CABAC_BYTE_READY(I_CABAC_BYTE_READY),
++    .O_CABAC_SLICE_START_READY(O_CABAC_SLICE_START_READY),
++    .O_CABAC_SLICE_FINISHED(O_CABAC_SLICE_FINISHED),
++    .O_CABAC_SLICE_INVALID(O_CABAC_SLICE_INVALID),
++    .O_CABAC_SLICE_INVALID_ID(O_CABAC_SLICE_INVALID_ID),
++    .O_CABAC_RESET_REQUIRED(O_CABAC_RESET_REQUIRED),
++    .O_CABAC_ERROR_CODE(O_CABAC_ERROR_CODE),
++    .O_CABAC_BYTE_VALID(O_CABAC_BYTE_VALID),
++    .O_CABAC_BYTE_DATA(O_CABAC_BYTE_DATA),
++    .O_CABAC_BYTE_LAST(O_CABAC_BYTE_LAST),
++    .O_CABAC_BYTE_SLICE_ID(O_CABAC_BYTE_SLICE_ID),
++    .O_RECORD_IS_EVENT(O_RECORD_IS_EVENT),
++    .O_CABAC_NODE_QUERY_VALID(O_CABAC_NODE_QUERY_VALID),
++    .O_CABAC_NODE_QUERY_TOKEN(O_CABAC_NODE_QUERY_TOKEN),
++    .O_CABAC_NODE_QUERY_CTU_ID(O_CABAC_NODE_QUERY_CTU_ID),
++    .O_CABAC_CU_QUERY_VALID(O_CABAC_CU_QUERY_VALID),
++    .O_CABAC_CU_QUERY_HEADER(O_CABAC_CU_QUERY_HEADER),
++    .O_CABAC_CU_QUERY_TRANSFORM(O_CABAC_CU_QUERY_TRANSFORM),
++    .O_CABAC_TRACE_BIN_ACCEPT(O_CABAC_TRACE_BIN_ACCEPT),
++    .O_CABAC_TRACE_BIN_VALUE(O_CABAC_TRACE_BIN_VALUE),
++    .O_CABAC_TRACE_BIN_MODE(O_CABAC_TRACE_BIN_MODE),
++    .O_CABAC_TRACE_BIN_CTX(O_CABAC_TRACE_BIN_CTX),
+     .I_CLK                                     (I_CLK),
+     .I_RESETN                                  (I_RESETN),
+     .I_FLUSH                                   (I_FLUSH),
+--- a/rtl/partition/PARTITION_ENGINE.sv
++++ b/rtl/partition/PARTITION_ENGINE.sv
+@@ -174,6 +174,7 @@
+   output logic [1:0]                      O_PART_TOKEN_PART_IDX,
+   output logic [2:0]                      O_PART_TOKEN_SPLIT_TYPE,
+   output logic                            O_PART_TOKEN_IS_LEAF,
++  output logic [5:0]                      O_PART_TOKEN_NORMATIVE_MASK,
+   output logic                            O_INTERPRETER_BUSY,
+   output logic                            O_INTERPRETER_ERROR,
+   output logic [3:0]                      O_INTERPRETER_ERROR_CODE,
+@@ -1368,6 +1369,7 @@
+   .O_PART_IDX            (O_PART_TOKEN_PART_IDX),
+   .O_SPLIT_TYPE          (O_PART_TOKEN_SPLIT_TYPE),
+   .O_NODE_IS_LEAF        (O_PART_TOKEN_IS_LEAF),
++  .O_TOKEN_NORMATIVE_MASK (O_PART_TOKEN_NORMATIVE_MASK),
+   .O_BUSY                (w_interp_busy),
+   .O_ERROR               (w_interp_error),
+   .O_ERROR_CODE          (w_interp_error_code)
+--- a/rtl/partition/PARTITION_SYNTAX_INTERPRETER.sv
++++ b/rtl/partition/PARTITION_SYNTAX_INTERPRETER.sv
+@@ -59,6 +59,7 @@
+   output logic [1:0]                 O_PART_IDX,
+   output logic [2:0]                 O_SPLIT_TYPE,
+   output logic                       O_NODE_IS_LEAF,
++  output logic [5:0]                 O_TOKEN_NORMATIVE_MASK,
+   output logic                       O_BUSY,
+   output logic                       O_ERROR,
+   output logic [3:0]                 O_ERROR_CODE
+@@ -463,5 +464,6 @@
+ assign O_PART_IDX    = r_part_idx;
+ assign O_SPLIT_TYPE  = r_split_type;
+ assign O_NODE_IS_LEAF = r_is_leaf;
++assign O_TOKEN_NORMATIVE_MASK = r_normative_mask;
+ 
+ endmodule: PARTITION_SYNTAX_INTERPRETER
+--- a/rtl/prediction/INTRA_FINAL_COMMIT_ENGINE.sv
++++ b/rtl/prediction/INTRA_FINAL_COMMIT_ENGINE.sv
+@@ -36,6 +36,8 @@
+   output logic      O_MAP_COMMIT_VALID,
+   input             I_MAP_COMMIT_READY,
+   output logic      O_SYNTAX_QUEUED_VALID,
++  output logic      O_SEMANTIC_INTRA_VALID,
++  output logic [44:0] O_SEMANTIC_INTRA_DATA,
+   input             I_SYNTAX_QUEUED_READY,
+   output logic [7:0] O_ACK_EPOCH,
+   output logic [8:0] O_ACK_CTU_ID,
+@@ -186,6 +188,9 @@
+       ((I_COMMIT_Y_MODE <= 7'd66) && (I_COMMIT_CHROMA_MODE <= 7'd66)));
+   assign w_ctu_fire = I_CTU_START && O_CTU_READY;
+   assign w_commit_fire = I_COMMIT_VALID && O_COMMIT_READY;
++  // Sample with the existing syntax-queued acknowledgement and owner tags.
++  assign O_SEMANTIC_INTRA_VALID = O_SYNTAX_QUEUED_VALID && I_SYNTAX_QUEUED_READY && r_is_intra;
++  assign O_SEMANTIC_INTRA_DATA = {r_chroma_syntax,r_mpm_4,r_mpm_3,r_mpm_2,r_mpm_1,r_mpm_0,r_y_mode};
+   assign O_ACK_EPOCH = r_epoch;
+   assign O_ACK_CTU_ID = r_cu_ctu_id;
+   assign O_ACK_CU_ID = r_cu_id;
+--- a/rtl/prediction/INTRA_PREDICTION_ENGINE.sv
++++ b/rtl/prediction/INTRA_PREDICTION_ENGINE.sv
+@@ -274,7 +274,9 @@
+   output logic [PARA_MODE_WD-1:0]           O_WINNER_Y_MODE,
+   output logic [PARA_MODE_WD-1:0]           O_WINNER_CHROMA_MODE,
+   output logic                              O_WINNER_Y_VALID,
+-  output logic                              O_WINNER_CHROMA_VALID
++  output logic                              O_WINNER_CHROMA_VALID,
++  output logic O_SEMANTIC_INTRA_VALID,
++  output logic [44:0] O_SEMANTIC_INTRA_DATA
+ );
+ 
+ localparam [1:0] PARA_COMPONENT_Y  = 2'd0;
+@@ -1387,7 +1389,9 @@
+   .PARA_ENABLE_SE_OUTPUT(PARA_ENABLE_SE_OUTPUT),
+   .PARA_FINAL_COMMIT_ENABLE(PARA_FINAL_COMMIT_ENABLE)
+ ) U_INTRA_SYNTAX_SUBSYSTEM (
+-  .I_CLK(I_CLK),
++  .O_SEMANTIC_INTRA_VALID(O_SEMANTIC_INTRA_VALID),
++    .O_SEMANTIC_INTRA_DATA(O_SEMANTIC_INTRA_DATA),
++    .I_CLK(I_CLK),
+   .I_RESETN(I_RESETN),
+   .I_CTU_START(w_ctu_start_fire),
+   .O_CTU_READY(w_syntax_ctu_ready),
+--- a/rtl/prediction/INTRA_SYNTAX_SUBSYSTEM.sv
++++ b/rtl/prediction/INTRA_SYNTAX_SUBSYSTEM.sv
+@@ -77,7 +77,9 @@
+   output logic [8:0]                    O_FINAL_ACK_CTU_ID,
+   output logic [7:0]                    O_FINAL_ACK_CU_ID,
+   output logic [15:0]                   O_FINAL_ACK_TU_ID,
+-  output logic                          O_FINAL_FATAL
++  output logic                          O_FINAL_FATAL,
++  output logic O_SEMANTIC_INTRA_VALID,
++  output logic [44:0] O_SEMANTIC_INTRA_DATA
+ );
+ 
+ 
+@@ -87,7 +89,9 @@
+       .PARA_FIFO_DEPTH(PARA_FIFO_DEPTH),
+       .PARA_ENABLE_SE_OUTPUT(PARA_ENABLE_SE_OUTPUT)
+     ) U_INTRA_FINAL_COMMIT_ENGINE (
+-      .I_CLK(I_CLK),
++      .O_SEMANTIC_INTRA_VALID(O_SEMANTIC_INTRA_VALID),
++    .O_SEMANTIC_INTRA_DATA(O_SEMANTIC_INTRA_DATA),
++    .I_CLK(I_CLK),
+       .I_RESETN(I_RESETN),
+       .I_CTU_START(I_CTU_START),
+       .O_CTU_READY(O_CTU_READY),
+@@ -603,6 +607,8 @@
+ 
+ assign O_FINAL_READY = 1'b0;
+ assign O_FINAL_MAP_DONE_VALID = 1'b0;
++assign O_SEMANTIC_INTRA_VALID = 1'b0;
++assign O_SEMANTIC_INTRA_DATA = '0;
+ assign O_FINAL_SYNTAX_DONE_VALID = 1'b0;
+ assign O_FINAL_ACK_EPOCH = '0;
+ assign O_FINAL_ACK_CTU_ID = '0;
+--- a/rtl/prediction/VVC_PREDICTION_MODE_TOP.sv
++++ b/rtl/prediction/VVC_PREDICTION_MODE_TOP.sv
+@@ -287,7 +287,9 @@
+   output logic                 O_CJOB_CU_ACTIVE,
+   output logic                 O_CJOB_CU_RETIRED,
+   output logic        [3:0]    O_CJOB_ERROR_CODE,
+-  output logic                 O_BRIDGE_BUSY
++  output logic                 O_BRIDGE_BUSY,
++  output logic O_SEMANTIC_INTRA_VALID,
++  output logic [44:0] O_SEMANTIC_INTRA_DATA
+ );
+   // Shared native-ready/valid metadata and output buses.
+   logic w_cjob_valid;
+@@ -618,6 +620,8 @@
+     .PARA_FINAL_COMMIT_ENABLE      (1),
+     .PARA_TRIAL_OWNER_CHECK_ENABLE (1)
+   ) u_intra_prediction (
++    .O_SEMANTIC_INTRA_VALID(O_SEMANTIC_INTRA_VALID),
++    .O_SEMANTIC_INTRA_DATA(O_SEMANTIC_INTRA_DATA),
+     .I_CLK                            (I_CLK),
+     .I_RESETN                         (I_RESETN),
+     .I_CTU_START                      (w_ctu_start_fire),
+--- a/rtl/syntax/VVC_PARTITION_SYNTAX_TOP.sv
++++ b/rtl/syntax/VVC_PARTITION_SYNTAX_TOP.sv
+@@ -283,7 +283,36 @@
+   output logic                   O_PARTITION_INTERPRETER_ERROR,
+   output logic                   O_PARTITION_BUSY,
+   output logic                   O_PARTITION_DONE,
+-  output logic                   O_PARTITION_ERROR
++  output logic                   O_PARTITION_ERROR,
++  input I_CABAC_SLICE_START_VALID,
++  input [15:0] I_CABAC_SLICE_ID,
++  input I_CABAC_SLICE_IS_I,
++  input I_CABAC_INIT_SEL,
++  input I_CABAC_PROFILE_VERIFIED,
++  input [2:0] I_CABAC_NODE_MODE,
++  input [9:0] I_CABAC_CU_PROFILE,
++  input I_CABAC_BYTE_READY,
++  output logic O_CABAC_SLICE_START_READY,
++  output logic O_CABAC_SLICE_FINISHED,
++  output logic O_CABAC_SLICE_INVALID,
++  output logic [15:0] O_CABAC_SLICE_INVALID_ID,
++  output logic O_CABAC_RESET_REQUIRED,
++  output logic [15:0] O_CABAC_ERROR_CODE,
++  output logic O_CABAC_BYTE_VALID,
++  output logic [7:0] O_CABAC_BYTE_DATA,
++  output logic O_CABAC_BYTE_LAST,
++  output logic [15:0] O_CABAC_BYTE_SLICE_ID,
++  output logic O_RECORD_IS_EVENT,
++  output logic O_CABAC_NODE_QUERY_VALID,
++  output logic [63:0] O_CABAC_NODE_QUERY_TOKEN,
++  output logic [15:0] O_CABAC_NODE_QUERY_CTU_ID,
++  output logic O_CABAC_CU_QUERY_VALID,
++  output logic [255:0] O_CABAC_CU_QUERY_HEADER,
++  output logic [127:0] O_CABAC_CU_QUERY_TRANSFORM,
++  output logic O_CABAC_TRACE_BIN_ACCEPT,
++  output logic O_CABAC_TRACE_BIN_VALUE,
++  output logic [1:0] O_CABAC_TRACE_BIN_MODE,
++  output logic [8:0] O_CABAC_TRACE_BIN_CTX
+ );
+   logic  w_part_leaf_valid;
+   logic w_part_leaf_ready;
+@@ -313,11 +342,13 @@
+   logic [1:0] w_part_part_token_part_idx;
+   logic [2:0] w_part_part_token_split_type;
+   logic  w_part_part_token_is_leaf;
++  logic [5:0] w_part_token_normative_mask;
+   logic w_part_start_ready, w_system_error, w_system_reset;
+   assign O_ERROR = w_system_error || O_PARTITION_ERROR || O_PARTITION_INTERPRETER_ERROR;
+   assign O_RESET_REQUIRED = w_system_reset || O_PARTITION_ERROR || O_PARTITION_INTERPRETER_ERROR;
+   assign O_PARTITION_START_READY = w_part_start_ready && O_SYNTAX_ADMISSION_READY;
+   PARTITION_ENGINE u_partition (
++    .O_PART_TOKEN_NORMATIVE_MASK(w_part_token_normative_mask),
+     .I_CLK                      (I_CLK),
+     .I_RESETN                   (I_RESETN),
+     .I_START                    (I_PARTITION_START && O_SYNTAX_ADMISSION_READY),
+@@ -407,6 +438,36 @@
+     .PARA_QP_CB_PRIME       (PARA_QP_CB_PRIME),
+     .PARA_QP_CR_PRIME       (PARA_QP_CR_PRIME)
+   ) u_system (
++    .I_CABAC_SLICE_START_VALID(I_CABAC_SLICE_START_VALID),
++    .I_CABAC_SLICE_ID(I_CABAC_SLICE_ID),
++    .I_CABAC_SLICE_IS_I(I_CABAC_SLICE_IS_I),
++    .I_CABAC_INIT_SEL(I_CABAC_INIT_SEL),
++    .I_CABAC_PROFILE_VERIFIED(I_CABAC_PROFILE_VERIFIED),
++    .I_CABAC_NODE_MODE(I_CABAC_NODE_MODE),
++    .I_CABAC_CU_PROFILE(I_CABAC_CU_PROFILE),
++    .I_CABAC_BYTE_READY(I_CABAC_BYTE_READY),
++    .O_CABAC_SLICE_START_READY(O_CABAC_SLICE_START_READY),
++    .O_CABAC_SLICE_FINISHED(O_CABAC_SLICE_FINISHED),
++    .O_CABAC_SLICE_INVALID(O_CABAC_SLICE_INVALID),
++    .O_CABAC_SLICE_INVALID_ID(O_CABAC_SLICE_INVALID_ID),
++    .O_CABAC_RESET_REQUIRED(O_CABAC_RESET_REQUIRED),
++    .O_CABAC_ERROR_CODE(O_CABAC_ERROR_CODE),
++    .O_CABAC_BYTE_VALID(O_CABAC_BYTE_VALID),
++    .O_CABAC_BYTE_DATA(O_CABAC_BYTE_DATA),
++    .O_CABAC_BYTE_LAST(O_CABAC_BYTE_LAST),
++    .O_CABAC_BYTE_SLICE_ID(O_CABAC_BYTE_SLICE_ID),
++    .O_RECORD_IS_EVENT(O_RECORD_IS_EVENT),
++    .O_CABAC_NODE_QUERY_VALID(O_CABAC_NODE_QUERY_VALID),
++    .O_CABAC_NODE_QUERY_TOKEN(O_CABAC_NODE_QUERY_TOKEN),
++    .O_CABAC_NODE_QUERY_CTU_ID(O_CABAC_NODE_QUERY_CTU_ID),
++    .O_CABAC_CU_QUERY_VALID(O_CABAC_CU_QUERY_VALID),
++    .O_CABAC_CU_QUERY_HEADER(O_CABAC_CU_QUERY_HEADER),
++    .O_CABAC_CU_QUERY_TRANSFORM(O_CABAC_CU_QUERY_TRANSFORM),
++    .O_CABAC_TRACE_BIN_ACCEPT(O_CABAC_TRACE_BIN_ACCEPT),
++    .O_CABAC_TRACE_BIN_VALUE(O_CABAC_TRACE_BIN_VALUE),
++    .O_CABAC_TRACE_BIN_MODE(O_CABAC_TRACE_BIN_MODE),
++    .O_CABAC_TRACE_BIN_CTX(O_CABAC_TRACE_BIN_CTX),
++    .I_PART_TOKEN_NORMATIVE_MASK(w_part_token_normative_mask),
+     .I_CLK                            (I_CLK),
+     .I_RESETN                         (I_RESETN),
+     .I_FLUSH                          (I_FLUSH),
+--- a/rtl/syntax/VVC_PREDICTION_SYNTAX_TOP.sv
++++ b/rtl/syntax/VVC_PREDICTION_SYNTAX_TOP.sv
+@@ -292,8 +292,45 @@
+   output logic        [119:0]    O_DBF_CU_INFO,
+   output logic        [127:0]    O_RECORD_TRANSFORM,
+   output logic                   O_SYNTAX_ERROR,
+-  output logic                   O_SYNTAX_ADMISSION_READY
++  output logic                   O_SYNTAX_ADMISSION_READY,
++  input [5:0] I_PART_TOKEN_NORMATIVE_MASK,
++  input I_CABAC_SLICE_START_VALID,
++  input [15:0] I_CABAC_SLICE_ID,
++  input I_CABAC_SLICE_IS_I,
++  input I_CABAC_INIT_SEL,
++  input I_CABAC_PROFILE_VERIFIED,
++  input [2:0] I_CABAC_NODE_MODE,
++  input [9:0] I_CABAC_CU_PROFILE,
++  input I_CABAC_BYTE_READY,
++  output logic O_CABAC_SLICE_START_READY,
++  output logic O_CABAC_SLICE_FINISHED,
++  output logic O_CABAC_SLICE_INVALID,
++  output logic [15:0] O_CABAC_SLICE_INVALID_ID,
++  output logic O_CABAC_RESET_REQUIRED,
++  output logic [15:0] O_CABAC_ERROR_CODE,
++  output logic O_CABAC_BYTE_VALID,
++  output logic [7:0] O_CABAC_BYTE_DATA,
++  output logic O_CABAC_BYTE_LAST,
++  output logic [15:0] O_CABAC_BYTE_SLICE_ID,
++  output logic O_RECORD_IS_EVENT,
++  output logic O_CABAC_NODE_QUERY_VALID,
++  output logic [63:0] O_CABAC_NODE_QUERY_TOKEN,
++  output logic [15:0] O_CABAC_NODE_QUERY_CTU_ID,
++  output logic O_CABAC_CU_QUERY_VALID,
++  output logic [255:0] O_CABAC_CU_QUERY_HEADER,
++  output logic [127:0] O_CABAC_CU_QUERY_TRANSFORM,
++  output logic O_CABAC_TRACE_BIN_ACCEPT,
++  output logic O_CABAC_TRACE_BIN_VALUE,
++  output logic [1:0] O_CABAC_TRACE_BIN_MODE,
++  output logic [8:0] O_CABAC_TRACE_BIN_CTX
+ );
++  logic w_semantic_intra_valid;
++  logic [44:0] w_semantic_intra_data;
++  logic [7:0] w_semantic_intra_epoch;
++  logic [8:0] w_semantic_intra_ctu_id;
++  logic [7:0] w_semantic_intra_cu_id;
++  logic [15:0] w_semantic_intra_tu_id;
++
+   logic w_dp_leaf_ready, w_dp_error, w_dp_reset_required;
+   logic  w_cu_retire_ready;
+   logic  w_inter_motion_ready;
+@@ -310,6 +347,12 @@
+   assign O_RESET_REQUIRED = w_dp_reset_required || O_SYNTAX_ERROR;
+   assign O_LEAF_READY = w_dp_leaf_ready && O_SYNTAX_ADMISSION_READY;
+   VVC_PREDICTION_RECON_TOP u_prediction_recon (
++    .O_SEMANTIC_INTRA_VALID(w_semantic_intra_valid),
++    .O_SEMANTIC_INTRA_DATA(w_semantic_intra_data),
++    .O_SEMANTIC_INTRA_EPOCH(w_semantic_intra_epoch),
++    .O_SEMANTIC_INTRA_CTU_ID(w_semantic_intra_ctu_id),
++    .O_SEMANTIC_INTRA_CU_ID(w_semantic_intra_cu_id),
++    .O_SEMANTIC_INTRA_TU_ID(w_semantic_intra_tu_id),
+     .I_CLK                            (I_CLK),
+     .I_RESETN                         (I_RESETN),
+     .I_FLUSH                          (I_FLUSH),
+@@ -571,6 +614,42 @@
+     .PARA_QP_CB_PRIME       (PARA_QP_CB_PRIME),
+     .PARA_QP_CR_PRIME       (PARA_QP_CR_PRIME)
+   ) u_syntax (
++    .I_CABAC_SLICE_START_VALID(I_CABAC_SLICE_START_VALID),
++    .I_CABAC_SLICE_ID(I_CABAC_SLICE_ID),
++    .I_CABAC_SLICE_IS_I(I_CABAC_SLICE_IS_I),
++    .I_CABAC_INIT_SEL(I_CABAC_INIT_SEL),
++    .I_CABAC_PROFILE_VERIFIED(I_CABAC_PROFILE_VERIFIED),
++    .I_CABAC_NODE_MODE(I_CABAC_NODE_MODE),
++    .I_CABAC_CU_PROFILE(I_CABAC_CU_PROFILE),
++    .I_CABAC_BYTE_READY(I_CABAC_BYTE_READY),
++    .O_CABAC_SLICE_START_READY(O_CABAC_SLICE_START_READY),
++    .O_CABAC_SLICE_FINISHED(O_CABAC_SLICE_FINISHED),
++    .O_CABAC_SLICE_INVALID(O_CABAC_SLICE_INVALID),
++    .O_CABAC_SLICE_INVALID_ID(O_CABAC_SLICE_INVALID_ID),
++    .O_CABAC_RESET_REQUIRED(O_CABAC_RESET_REQUIRED),
++    .O_CABAC_ERROR_CODE(O_CABAC_ERROR_CODE),
++    .O_CABAC_BYTE_VALID(O_CABAC_BYTE_VALID),
++    .O_CABAC_BYTE_DATA(O_CABAC_BYTE_DATA),
++    .O_CABAC_BYTE_LAST(O_CABAC_BYTE_LAST),
++    .O_CABAC_BYTE_SLICE_ID(O_CABAC_BYTE_SLICE_ID),
++    .O_RECORD_IS_EVENT(O_RECORD_IS_EVENT),
++    .O_CABAC_NODE_QUERY_VALID(O_CABAC_NODE_QUERY_VALID),
++    .O_CABAC_NODE_QUERY_TOKEN(O_CABAC_NODE_QUERY_TOKEN),
++    .O_CABAC_NODE_QUERY_CTU_ID(O_CABAC_NODE_QUERY_CTU_ID),
++    .O_CABAC_CU_QUERY_VALID(O_CABAC_CU_QUERY_VALID),
++    .O_CABAC_CU_QUERY_HEADER(O_CABAC_CU_QUERY_HEADER),
++    .O_CABAC_CU_QUERY_TRANSFORM(O_CABAC_CU_QUERY_TRANSFORM),
++    .O_CABAC_TRACE_BIN_ACCEPT(O_CABAC_TRACE_BIN_ACCEPT),
++    .O_CABAC_TRACE_BIN_VALUE(O_CABAC_TRACE_BIN_VALUE),
++    .O_CABAC_TRACE_BIN_MODE(O_CABAC_TRACE_BIN_MODE),
++    .O_CABAC_TRACE_BIN_CTX(O_CABAC_TRACE_BIN_CTX),
++    .I_PART_TOKEN_NORMATIVE_MASK(I_PART_TOKEN_NORMATIVE_MASK),
++    .I_SEMANTIC_INTRA_VALID(w_semantic_intra_valid),
++    .I_SEMANTIC_INTRA_DATA(w_semantic_intra_data),
++    .I_SEMANTIC_INTRA_EPOCH(w_semantic_intra_epoch),
++    .I_SEMANTIC_INTRA_CTU_ID(w_semantic_intra_ctu_id),
++    .I_SEMANTIC_INTRA_CU_ID(w_semantic_intra_cu_id),
++    .I_SEMANTIC_INTRA_TU_ID(w_semantic_intra_tu_id),
+     .O_CU_RETIRE_READY              (w_cu_retire_ready),
+     .I_CU_RETIRE_VALID              (O_CU_RETIRE_VALID),
+     .I_FINAL_IS_INTER               (O_FINAL_IS_INTER),
+--- a/rtl/syntax/VVC_SYNTAX_PREPARATION_TOP.sv
++++ b/rtl/syntax/VVC_SYNTAX_PREPARATION_TOP.sv
+@@ -124,7 +124,43 @@
+   input                          I_PART_TOKEN_IS_LEAF,
+   output logic                   O_DBF_CU_VALID,
+   output logic        [119:0]    O_DBF_CU_INFO,
+-  output logic        [127:0]    O_RECORD_TRANSFORM
++  output logic        [127:0]    O_RECORD_TRANSFORM,
++  input I_CABAC_SLICE_START_VALID,
++  input [15:0] I_CABAC_SLICE_ID,
++  input I_CABAC_SLICE_IS_I,
++  input I_CABAC_INIT_SEL,
++  input I_CABAC_PROFILE_VERIFIED,
++  input [2:0] I_CABAC_NODE_MODE,
++  input [9:0] I_CABAC_CU_PROFILE,
++  input I_CABAC_BYTE_READY,
++  output logic O_CABAC_SLICE_START_READY,
++  output logic O_CABAC_SLICE_FINISHED,
++  output logic O_CABAC_SLICE_INVALID,
++  output logic [15:0] O_CABAC_SLICE_INVALID_ID,
++  output logic O_CABAC_RESET_REQUIRED,
++  output logic [15:0] O_CABAC_ERROR_CODE,
++  output logic O_CABAC_BYTE_VALID,
++  output logic [7:0] O_CABAC_BYTE_DATA,
++  output logic O_CABAC_BYTE_LAST,
++  output logic [15:0] O_CABAC_BYTE_SLICE_ID,
++  output logic O_RECORD_IS_EVENT,
++  output logic O_CABAC_NODE_QUERY_VALID,
++  output logic [63:0] O_CABAC_NODE_QUERY_TOKEN,
++  output logic [15:0] O_CABAC_NODE_QUERY_CTU_ID,
++  output logic O_CABAC_CU_QUERY_VALID,
++  output logic [255:0] O_CABAC_CU_QUERY_HEADER,
++  output logic [127:0] O_CABAC_CU_QUERY_TRANSFORM,
++  output logic O_CABAC_TRACE_BIN_ACCEPT,
++  output logic O_CABAC_TRACE_BIN_VALUE,
++  output logic [1:0] O_CABAC_TRACE_BIN_MODE,
++  output logic [8:0] O_CABAC_TRACE_BIN_CTX,
++  input I_SEMANTIC_INTRA_VALID,
++  input [44:0] I_SEMANTIC_INTRA_DATA,
++  input [7:0] I_SEMANTIC_INTRA_EPOCH,
++  input [8:0] I_SEMANTIC_INTRA_CTU_ID,
++  input [7:0] I_SEMANTIC_INTRA_CU_ID,
++  input [15:0] I_SEMANTIC_INTRA_TU_ID,
++  input [5:0] I_PART_TOKEN_NORMATIVE_MASK
+ );
+ 
+   localparam logic [31:0] PARA_SYNTAX_LAYOUT_REVISION = 32'h42324601;
+@@ -167,69 +203,6 @@
+   logic  w_join_desc_zero_out_ok;
+   logic  w_join_data_valid;
+   logic  w_join_data_ready;
+-  logic w_scan_start_ready, w_scan_error;
+-  logic  w_scan_store_tu_load_valid;
+-  logic  w_scan_store_tu_load_ready;
+-  logic [11-1:0] w_scan_store_tu_desc_index;
+-  logic  w_scan_store_tu_context_valid;
+-  logic [160-1:0] w_scan_store_tu_descriptor;
+-  logic [15:0] w_scan_store_tu_id;
+-  logic [8:0] w_scan_store_tu_beat_count;
+-  logic  w_scan_store_coeff_req_valid;
+-  logic  w_scan_store_coeff_req_ready;
+-  logic [8:0] w_scan_store_coeff_beat_offset;
+-  logic  w_scan_store_coeff_rsp_valid;
+-  logic  w_scan_store_coeff_rsp_ready;
+-  logic [4*16-1:0] w_scan_store_coeff_rsp_data;
+-  logic [15:0] w_scan_store_coeff_rsp_tu_id;
+-  logic [8:0] w_scan_store_coeff_rsp_beat_offset;
+-  logic w_res_done, w_res_error;
+-  logic  w_scan_res_tu_info_valid;
+-  logic  w_scan_res_tu_info_ready;
+-  logic [160-1:0] w_scan_res_tu_descriptor;
+-  logic  w_scan_res_tu_cbf;
+-  logic [4:0] w_scan_res_last_x;
+-  logic [4:0] w_scan_res_last_y;
+-  logic [5:0] w_scan_res_last_cg_scan_index;
+-  logic  w_scan_res_cg_info_valid;
+-  logic  w_scan_res_cg_info_ready;
+-  logic [5:0] w_scan_res_cg_scan_index;
+-  logic [2:0] w_scan_res_cg_x;
+-  logic [2:0] w_scan_res_cg_y;
+-  logic  w_scan_res_cg_has_nonzero;
+-  logic  w_scan_res_cg_is_last_sig;
+-  logic  w_scan_res_cg_is_dc;
+-  logic [3:0] w_scan_res_cg_start_scan_pos;
+-  logic  w_scan_res_coeff_req_valid;
+-  logic  w_scan_res_coeff_req_ready;
+-  logic [3:0] w_scan_res_coeff_scan_index;
+-  logic  w_scan_res_coeff_valid;
+-  logic  w_scan_res_coeff_ready;
+-  logic [15:0] w_scan_res_coeff_level;
+-  logic [4:0] w_scan_res_coeff_x;
+-  logic [4:0] w_scan_res_coeff_y;
+-  logic [3:0] w_scan_res_coeff_scan_index;
+-  logic  w_scan_res_cg_done_valid;
+-  logic  w_scan_res_cg_done_ready;
+-  logic  w_scan_res_tu_done_valid;
+-  logic  w_scan_res_tu_done_ready;
+-  logic  w_res_se_valid;
+-  logic [5:0] w_res_se_type;
+-  logic [15:0] w_res_se_value;
+-  logic [2:0] w_res_se_ctx_family;
+-  logic [5:0] w_res_se_ctx_inc;
+-  logic [1:0] w_res_se_rice_param;
+-  logic [15:0] w_res_se_tu_id;
+-  logic [1:0] w_res_se_component;
+-  logic [2:0] w_res_se_tu_log2_w;
+-  logic [2:0] w_res_se_tu_log2_h;
+-  logic [2:0] w_res_se_zo_log2_w;
+-  logic [2:0] w_res_se_zo_log2_h;
+-  logic [4:0] w_res_se_last_x;
+-  logic [4:0] w_res_se_last_y;
+-  typedef enum logic [3:0] {ST_READ_IDLE, ST_NODE, ST_HEADER, ST_INTRA, ST_TU_START, ST_TU_WAIT, ST_RETIRE, ST_CU_PRE, ST_CU_CBF, ST_CU_MTS} read_state_t;
+-  read_state_t r_current_state;
+-  read_state_t w_next_state;
+   logic r_error, r_open_pending, r_write_active, r_bank, r_cu_active;
+   logic r_order_seen;
+   logic [7:0] r_last_epoch;
+@@ -258,51 +231,53 @@
+   logic [63:0] r_token_mem [0:1][0:2554];
+   logic [255:0] r_cu_mem [0:1][0:255];
+   logic [127:0] r_transform_mem [0:1][0:255];
+-  logic [15:0] r_intra_mem [0:1][0:255][0:4];
+-  logic [2:0] r_intra_size [0:1][0:255];
+-  logic [10:0] r_desc_mem [0:1][0:255];
+   logic [255:0] r_cu_valid [0:1], r_leaf_seen [0:1];
+-  logic r_read_bank;
+-  logic [15:0] r_read_ctu;
+-  logic [11:0] r_read_pos;
+-  logic [7:0] r_read_cu;
+-  logic [1:0] r_read_component;
+-  logic [2:0] r_read_intra;
+-  logic [10:0] r_read_desc;
+   logic [63:0] w_token;
+-  logic w_part_fire,w_node_fire,w_safe,w_retire,w_commit_metadata;
++  logic w_part_fire,w_node_fire,w_safe,w_retire,w_commit_metadata,w_commit_candidate;
+   logic [255:0] w_header;
+-  logic [63:0] w_read_token;
++  logic r_semantic_valid;
++  logic [44:0] r_semantic_data;
++  logic [44:0] r_semantic_mem [0:1][0:255];
++  logic [9:0] r_profile_mem [0:1][0:255];
++  logic [255:0] r_semantic_map [0:1];
++  logic w_bridge_error,w_store_flush,w_metadata_bank;
++  logic [11:0] w_token_index;
++  logic [7:0] w_cu_index;
+   logic w_read_retire_valid;
+-  logic w_scan_start_valid;
+-  logic w_res_se_ready;
+-  logic w_res_done_ready;
+-  logic [4:0]  r_syntax_step;
+-  logic        w_cu_syntax_profile_ok;
+-  logic        w_cu_syntax_present;
+-  logic [7:0]  w_cu_syntax_se_id;
+-  logic [31:0] w_cu_syntax_se_value;
+-  logic [1:0]  w_cu_syntax_axis;
+-  logic [2:0]  w_cu_syntax_cbf;
+-  logic        w_cu_syntax_inter;
+-  logic        w_cu_syntax_advance;
+-  logic [4:0]  w_cu_syntax_step;
++  logic w_store_tu_load_valid,w_store_tu_load_ready,w_store_tu_context_valid;
++  logic [10:0] w_store_tu_desc_index;
++  logic [159:0] w_store_tu_descriptor;
++  logic [15:0] w_store_tu_id;
++  logic [12:0] w_store_tu_base_addr;
++  logic [8:0] w_store_tu_beat_count;
++  logic w_store_coeff_req_valid,w_store_coeff_req_ready,w_store_coeff_rsp_valid,w_store_coeff_rsp_ready;
++  logic [8:0] w_store_coeff_beat_offset,w_store_coeff_rsp_beat_offset;
++  logic [63:0] w_store_coeff_rsp_data;
++  logic [15:0] w_store_coeff_rsp_tu_id;
++  logic w_store_coeff_rsp_bank_id,w_store_read_bank_valid,w_store_read_bank_id,w_store_busy;
+ 
+-  assign w_cu_syntax_step = (r_current_state == ST_CU_MTS) ? 5'd16 : r_syntax_step;
+-  assign w_cu_syntax_advance = !w_cu_syntax_present || (O_RECORD_VALID && I_RECORD_READY);
+-
+-  assign O_ERROR = r_error || w_join_error || w_store_error || w_scan_error || w_res_error || I_ABORT;
++  assign O_ERROR = r_error || w_join_error || w_store_error || w_bridge_error || I_ABORT;
+   assign O_OPEN_READY = w_open_ready && !r_open_pending && !r_write_active && !O_ERROR;
+   assign O_ADMISSION_READY = r_write_active && !r_cu_active && !O_ERROR && r_admitted<9'd256;
+   assign O_PART_SE_READY = r_write_active && r_token_count[r_bank]<12'd2555 && !O_ERROR;
+-  assign O_PART_NODE_DONE_READY = O_PART_SE_READY && !I_PART_SE_VALID;
++  assign O_CABAC_NODE_QUERY_VALID = I_PART_NODE_DONE_VALID && O_PART_SE_READY && !I_PART_SE_VALID;
++  assign O_PART_NODE_DONE_READY = O_PART_SE_READY && !I_PART_SE_VALID && I_CABAC_NODE_MODE[0];
++  assign O_CABAC_NODE_QUERY_CTU_ID = {7'd0,I_PART_TOKEN_CTU_ID};
++  assign O_CABAC_NODE_QUERY_TOKEN = {15'd0,1'b1,I_PART_TOKEN_NORMATIVE_MASK,1'b1,
++    I_PART_TOKEN_IS_LEAF,I_PART_TOKEN_CU_ID,I_PART_TOKEN_X_UNIT,I_PART_TOKEN_Y_UNIT,
++    I_PART_TOKEN_WIDTH_CODE,I_PART_TOKEN_HEIGHT_CODE,I_PART_TOKEN_QT_DEPTH,
++    I_PART_TOKEN_MTT_DEPTH,I_PART_TOKEN_PART_IDX,I_PART_TOKEN_SPLIT_TYPE,5'd0};
+   assign w_part_fire = I_PART_SE_VALID && O_PART_SE_READY;
+   assign w_node_fire = I_PART_NODE_DONE_VALID && O_PART_NODE_DONE_READY;
+   assign O_INTER_MOTION_READY = r_cu_active && !r_motion_seen && !O_ERROR;
+   assign O_INTRA_INTRA_SE_READY = r_cu_active && !r_intra_done && r_intra_count<5 && !O_ERROR;
+   assign O_INTRA_INTRA_CU_SE_DONE_READY = r_cu_active && !r_intra_done && !I_INTRA_INTRA_SE_VALID && !O_ERROR;
+-  assign w_commit_metadata = r_cu_active && r_mode_seen && r_component==3 && r_recon_seen &&
++  assign w_commit_candidate = r_cu_active && r_mode_seen && r_component==3 && r_recon_seen &&
+     (r_inter?r_motion_seen:r_intra_done) && (r_is_i || r_motion_seen) && !r_metadata_committed && !O_ERROR;
++  assign O_CABAC_CU_QUERY_VALID = w_commit_candidate && (r_inter || r_semantic_valid);
++  assign O_CABAC_CU_QUERY_HEADER = w_header;
++  assign O_CABAC_CU_QUERY_TRANSFORM = {11'd0,r_transform[2],r_transform[1],r_transform[0]};
++  assign w_commit_metadata = O_CABAC_CU_QUERY_VALID && I_CABAC_CU_PROFILE[0];
+   // Durable CU metadata tap: one pulse, no dependency on entropy replay.
+   assign O_DBF_CU_VALID = w_commit_metadata;
+   assign O_DBF_CU_INFO = {r_ctu,r_cu,r_x,r_y,r_width,r_height,r_valid_w,r_valid_h,
+@@ -319,20 +294,20 @@
+     r_admitted!=0 && r_admitted==r_retired && r_admitted==r_leaf_tokens &&
+     r_sequence==({2'd0,r_admitted}*11'd3) && r_cu_valid[r_bank]==r_leaf_seen[r_bank] && !O_ERROR;
+   assign O_CLOSE_READY = w_close_ready && w_close_ok;
+-  assign w_read_ready = r_current_state==ST_READ_IDLE && w_store_read_ctu_valid &&
+-    r_bank_sealed[w_store_read_ctu_bank_id] &&
+-    {7'd0,r_bank_ctu[w_store_read_ctu_bank_id]}==w_store_read_ctu_id &&
+-    r_bank_order[w_store_read_ctu_bank_id]==w_store_read_ctu_order && !O_ERROR;
+-  // Token layout documented in README. Upper bits reserved.
+-  assign w_token = {22'd0,w_node_fire,I_PART_TOKEN_IS_LEAF,I_PART_TOKEN_CU_ID,I_PART_TOKEN_X_UNIT,
++  // Existing 64-bit bank layout extended in its reserved bits. Mask is the
++  // interpreter's registered token mask, not the encoder search mask.
++  assign w_token = w_node_fire ? {12'd0,I_CABAC_NODE_MODE,1'b1,I_PART_TOKEN_NORMATIVE_MASK,
++    1'b1,I_PART_TOKEN_IS_LEAF,I_PART_TOKEN_CU_ID,I_PART_TOKEN_X_UNIT,
+     I_PART_TOKEN_Y_UNIT,I_PART_TOKEN_WIDTH_CODE,I_PART_TOKEN_HEIGHT_CODE,I_PART_TOKEN_QT_DEPTH,
+-    I_PART_TOKEN_MTT_DEPTH,I_PART_TOKEN_PART_IDX,I_PART_TOKEN_SPLIT_TYPE,(w_node_fire?2'd0:I_PART_SE_ID),(w_node_fire?1'b0:I_PART_SE_VALUE),(w_node_fire?2'd0:I_PART_SE_CTX_FAMILY)};
++    I_PART_TOKEN_MTT_DEPTH,I_PART_TOKEN_PART_IDX,I_PART_TOKEN_SPLIT_TYPE,5'd0} : 64'd0;
+   // Semantic CU header, NOT CABAC syntax. Geometry/owner + final motion and CBF.
+   assign w_header = {r_node_data,r_motion,r_base,r_first_desc,r_epoch,r_ctu,r_cu,r_x,r_y,
+     r_width,r_height,r_valid_w,r_valid_h,r_is_i,r_inter,r_cbf,r_intra_count,19'd0};
+   always_ff @(posedge I_CLK or negedge I_RESETN) begin
+     if (!I_RESETN) begin
+       r_error              <= '0;
++      r_semantic_valid <= 0;
++      r_semantic_data <= 0;
+       r_order_seen         <= '0;
+       r_last_epoch         <= '0;
+       r_last_order         <= '0;
+@@ -374,6 +349,7 @@
+       for (integer b=0;b<2;b=b+1) begin
+         r_token_count[b] <= '0;
+         r_cu_valid[b]    <= '0;
++        r_semantic_map[b] <= '0;
+         r_leaf_seen[b]   <= '0;
+         r_bank_ctu[b]    <= '0;
+         r_bank_epoch[b]  <= '0;
+@@ -381,7 +357,10 @@
+       end
+       for(integer c=0;c<3;c=c+1) r_transform[c]<='0;
+     end
+-    else if (I_ABORT) begin
++    else if (I_ABORT || w_store_flush) begin
++      r_semantic_valid <= 0;
++      r_semantic_map[0] <= '0;
++      r_semantic_map[1] <= '0;
+       r_error       <= 1'b1;
+       r_bank_valid  <= '0;
+       r_bank_sealed <= '0;
+@@ -411,13 +390,14 @@
+         r_bank_order[w_store_write_bank_id]  <= r_order;
+         r_token_count[w_store_write_bank_id] <= '0;
+         r_cu_valid[w_store_write_bank_id]    <= '0;
++        r_semantic_map[w_store_write_bank_id] <= '0;
+         r_leaf_seen[w_store_write_bank_id]   <= '0;
+         r_admitted                           <= '0;
+         r_retired                            <= '0;
+         r_leaf_tokens                        <= '0;
+         r_sequence                           <= '0;
+       end
+-      if (w_part_fire || w_node_fire) begin
++      if (w_node_fire) begin
+         if (I_PART_TOKEN_CTU_ID!=r_ctu) r_error <= 1'b1;
+         r_token_count[r_bank] <= r_token_count[r_bank]+1'b1;
+         if (w_node_fire && I_PART_TOKEN_IS_LEAF) begin
+@@ -429,6 +409,7 @@
+       if (I_CU_ADMIT_VALID) begin
+         if (!O_ADMISSION_READY || I_CU_ADMIT_CTU_ID!=r_ctu || I_CU_ADMIT_EPOCH!=r_epoch || r_cu_valid[r_bank][I_CU_ADMIT_CU_ID]) r_error <= 1'b1;
+         r_cu_active          <= 1'b1;
++        r_semantic_valid <= 1'b0;
+         r_cu                 <= I_CU_ADMIT_CU_ID;
+         r_base               <= I_CU_ADMIT_TU_BASE;
+         r_x                  <= I_CU_ADMIT_X;
+@@ -482,7 +463,18 @@
+           r_sequence  <= r_sequence+1'b1;
+         end
+       end
++      if (I_SEMANTIC_INTRA_VALID) begin
++        if (!r_cu_active || r_semantic_valid || r_inter ||
++            I_SEMANTIC_INTRA_EPOCH != r_epoch || I_SEMANTIC_INTRA_CTU_ID != r_ctu ||
++            I_SEMANTIC_INTRA_CU_ID != r_cu || I_SEMANTIC_INTRA_TU_ID != r_base)
++          r_error <= 1'b1;
++        else begin
++          r_semantic_valid <= 1'b1;
++          r_semantic_data <= I_SEMANTIC_INTRA_DATA;
++        end
++      end
+       if (w_commit_metadata) begin
++        r_semantic_map[r_bank][r_cu] <= !r_inter && r_semantic_valid;
+         r_metadata_committed     <= 1'b1;
+         r_cu_valid[r_bank][r_cu] <= 1'b1;
+       end
+@@ -502,268 +494,24 @@
+         r_bank_valid[w_store_ctu_retired_bank_id]  <= '0;
+         r_bank_sealed[w_store_ctu_retired_bank_id] <= '0;
+       end
+-      if (w_store_read_ctu_valid && r_current_state==ST_READ_IDLE && !w_read_ready) r_error <= 1'b1;
+-      // Invalid restricted-profile metadata stops replay before CU syntax.
+-      if (PARA_NORMATIVE_RECORDS && r_current_state == ST_HEADER && !w_cu_syntax_profile_ok)
+-        r_error <= 1'b1;
++
+     end
+   end
+   // The large memories retain their contents across reset. Valid maps and counts
+   // are reset in the control process and prevent stale entries from being replayed.
+   always_ff @(posedge I_CLK) begin
+     if (I_RESETN && !I_ABORT && !O_ERROR) begin
+-      if (w_part_fire || w_node_fire)
++      if (w_node_fire)
+         r_token_mem[r_bank][r_token_count[r_bank]] <= w_token;
+-
+-      if (I_INTRA_INTRA_SE_VALID && O_INTRA_INTRA_SE_READY)
+-        r_intra_mem[r_bank][r_cu][r_intra_count] <= {2'd0, I_INTRA_INTRA_SE_ID,
+-          I_INTRA_INTRA_SE_VALUE, I_INTRA_INTRA_SE_CTX_FAMILY, I_INTRA_INTRA_SE_CODING_CLASS};
+ 
+       if (w_commit_metadata) begin
+         r_cu_mem[r_bank][r_cu]        <= w_header;
+         r_transform_mem[r_bank][r_cu] <= {11'd0, r_transform[2], r_transform[1], r_transform[0]};
+-        r_desc_mem[r_bank][r_cu]      <= r_first_desc;
+-        r_intra_size[r_bank][r_cu]    <= r_intra_count;
++        r_semantic_mem[r_bank][r_cu] <= r_semantic_data;
++        r_profile_mem[r_bank][r_cu] <= I_CABAC_CU_PROFILE;
+       end
+     end
+   end
+-
+-  // Legacy diagnostic replay is preserved. The optional normative CU syntax path emits CU
+-  // syntax elements in restricted-profile order; NODE_DONE stays internal.
+-  assign w_read_token = r_token_mem[r_read_bank][r_read_pos];
+-  // Process 1: Store the replay state independently of read-side metadata.
+-  always_ff @(posedge I_CLK or negedge I_RESETN) begin
+-    if (!I_RESETN)
+-      r_current_state <= ST_READ_IDLE;
+-    else
+-      r_current_state <= w_next_state;
+-  end
+-  // Process 2: Advance the replay sequence using the original transfer events.
+-  always_comb begin
+-    w_next_state = r_current_state;
+-    if (I_ABORT)
+-      w_next_state = ST_READ_IDLE;
+-    else if (!O_ERROR) begin
+-      unique casez (r_current_state)
+-        ST_READ_IDLE: begin
+-          if (w_store_read_ctu_valid && w_read_ready)
+-            w_next_state = ST_NODE;
+-        end
+-        ST_NODE: begin
+-          if (r_read_pos == r_token_count[r_read_bank])
+-            w_next_state = ST_RETIRE;
+-          else if (w_read_token[41] && w_read_token[40])
+-            w_next_state = ST_HEADER;
+-        end
+-        ST_HEADER: begin
+-          if (PARA_NORMATIVE_RECORDS) begin
+-            if (w_cu_syntax_profile_ok)
+-              w_next_state = ST_CU_PRE;
+-          end
+-          else if (O_RECORD_VALID && I_RECORD_READY)
+-            w_next_state = r_intra_size[r_read_bank][r_read_cu] != 0 ? ST_INTRA : ST_TU_START;
+-        end
+-        ST_CU_PRE: begin
+-          if (w_cu_syntax_advance && r_syntax_step == 5'd11)
+-            w_next_state = w_cu_syntax_inter ? ST_CU_CBF : ST_INTRA;
+-        end
+-        ST_CU_CBF: begin
+-          if (w_cu_syntax_advance && r_syntax_step == 5'd15)
+-            w_next_state = (|w_cu_syntax_cbf) ? ST_TU_START : ST_CU_MTS;
+-        end
+-        ST_CU_MTS: begin
+-          if (w_cu_syntax_advance)
+-            w_next_state = ST_NODE;
+-        end
+-        ST_INTRA: begin
+-          if (O_RECORD_VALID && I_RECORD_READY &&
+-              r_read_intra + 1'b1 == r_intra_size[r_read_bank][r_read_cu])
+-            w_next_state = PARA_NORMATIVE_RECORDS ? ST_CU_CBF : ST_TU_START;
+-        end
+-        ST_TU_START: begin
+-          if (PARA_NORMATIVE_RECORDS && !w_cu_syntax_cbf[r_read_component]) begin
+-            if (r_read_component == 2'd2)
+-              w_next_state = ST_CU_MTS;
+-          end
+-          else if (w_scan_start_ready)
+-            w_next_state = ST_TU_WAIT;
+-        end
+-        ST_TU_WAIT: begin
+-          if (w_res_done) begin
+-            if (r_read_component == 2)
+-              w_next_state = PARA_NORMATIVE_RECORDS ? ST_CU_MTS : ST_NODE;
+-            else
+-              w_next_state = ST_TU_START;
+-          end
+-        end
+-        ST_RETIRE: begin
+-          if (w_store_read_retire_ready)
+-            w_next_state = ST_READ_IDLE;
+-        end
+-        default: w_next_state = ST_READ_IDLE;
+-      endcase
+-    end
+-  end
+-  // Process 3: Decode record outputs and read-side command enables.
+-  always_comb begin
+-    O_RECORD_VALID      = 1'b0;
+-    O_RECORD_CLASS      = 2'd0;
+-    O_RECORD_DATA       = '0;
+-    O_RECORD_CTU_ID     = r_read_ctu;
+-    O_RECORD_CU_ID      = r_read_cu;
+-    w_read_retire_valid = 1'b0;
+-    w_scan_start_valid  = 1'b0;
+-    w_res_se_ready      = 1'b0;
+-    w_res_done_ready    = 1'b0;
+-
+-    if (!O_ERROR) begin
+-      unique casez (r_current_state)
+-        ST_READ_IDLE: begin end
+-        ST_NODE: begin
+-          if (r_read_pos < r_token_count[r_read_bank] && !w_read_token[41]) begin
+-            O_RECORD_VALID      = 1'b1;
+-            O_RECORD_CLASS      = 2'd0;
+-            O_RECORD_DATA[63:0] = w_read_token;
+-            O_RECORD_CU_ID      = w_read_token[39:32];
+-          end
+-        end
+-        ST_HEADER: begin
+-          if (!PARA_NORMATIVE_RECORDS) begin
+-            O_RECORD_VALID = 1'b1;
+-            O_RECORD_CLASS = 2'd1;
+-            O_RECORD_DATA  = r_cu_mem[r_read_bank][r_read_cu];
+-          end
+-        end
+-        ST_CU_PRE, ST_CU_CBF, ST_CU_MTS: begin
+-          O_RECORD_VALID       = w_cu_syntax_present;
+-          O_RECORD_CLASS       = 2'd1;
+-          O_RECORD_DATA[7:0]   = w_cu_syntax_se_id;
+-          O_RECORD_DATA[39:8]  = w_cu_syntax_se_value;
+-          O_RECORD_DATA[41:40] = w_cu_syntax_axis;
+-        end
+-        ST_INTRA: begin
+-          O_RECORD_VALID      = 1'b1;
+-          O_RECORD_CLASS      = 2'd2;
+-          O_RECORD_DATA[15:0] = r_intra_mem[r_read_bank][r_read_cu][r_read_intra];
+-        end
+-        ST_TU_START: w_scan_start_valid = !PARA_NORMATIVE_RECORDS || w_cu_syntax_cbf[r_read_component];
+-        ST_TU_WAIT: begin
+-          w_res_se_ready   = I_RECORD_READY;
+-          w_res_done_ready = 1'b1;
+-          O_RECORD_VALID   = w_res_se_valid;
+-          O_RECORD_CLASS   = 2'd3;
+-          O_RECORD_DATA[63:0] = {1'd0, w_res_se_type, w_res_se_value,
+-                                  w_res_se_ctx_family, w_res_se_ctx_inc,
+-                                  w_res_se_rice_param, w_res_se_tu_id,
+-                                  w_res_se_component, w_res_se_tu_log2_w,
+-                                  w_res_se_tu_log2_h, w_res_se_zo_log2_w,
+-                                  w_res_se_zo_log2_h};
+-          O_RECORD_DATA[73:64] = {w_res_se_last_x, w_res_se_last_y};
+-        end
+-        ST_RETIRE: w_read_retire_valid = 1'b1;
+-        default: begin end
+-      endcase
+-    end
+-    // Common CU context for downstream context-index derivation. Preserve
+-    // the existing class-specific payload in the low 128 bits.
+-    if (PARA_NORMATIVE_RECORDS && O_RECORD_VALID && O_RECORD_CLASS != 2'd0)
+-      O_RECORD_DATA[248:128] = r_cu_mem[r_read_bank][r_read_cu][120:0];
+-  end
+-
+-  // Store the replay position and descriptor owner without changing the state.
+-  always_ff @(posedge I_CLK or negedge I_RESETN) begin
+-    if (!I_RESETN) begin
+-      r_read_bank      <= '0;
+-      r_read_ctu       <= '0;
+-      r_read_pos       <= '0;
+-      r_read_cu        <= '0;
+-      r_read_component <= '0;
+-      r_read_intra     <= '0;
+-      r_read_desc      <= '0;
+-      r_syntax_step    <= '0;
+-    end
+-    else if (!I_ABORT && !O_ERROR) begin
+-      unique casez (r_current_state)
+-        ST_READ_IDLE: begin
+-          if (w_store_read_ctu_valid && w_read_ready) begin
+-            r_read_bank <= w_store_read_ctu_bank_id;
+-            r_read_ctu  <= w_store_read_ctu_id;
+-            r_read_pos  <= '0;
+-          end
+-        end
+-        ST_NODE: begin
+-          if (r_read_pos == r_token_count[r_read_bank]) begin end
+-          else begin
+-            if (w_read_token[41]) begin
+-              r_read_pos <= r_read_pos + 1'b1;
+-              if (w_read_token[40])
+-                r_read_cu <= w_read_token[39:32];
+-            end
+-            else if (O_RECORD_VALID && I_RECORD_READY)
+-              r_read_pos <= r_read_pos + 1'b1;
+-          end
+-        end
+-        ST_HEADER: begin
+-          if ((PARA_NORMATIVE_RECORDS && w_cu_syntax_profile_ok) ||
+-              (O_RECORD_VALID && I_RECORD_READY)) begin
+-            r_read_component <= '0;
+-            r_read_intra     <= '0;
+-            r_read_desc      <= r_desc_mem[r_read_bank][r_read_cu];
+-            r_syntax_step    <= '0;
+-          end
+-        end
+-        ST_CU_PRE: begin
+-          if (w_cu_syntax_advance)
+-            r_syntax_step <= r_syntax_step + 5'd1;
+-        end
+-        ST_CU_CBF: begin
+-          if (w_cu_syntax_advance && r_syntax_step != 5'd15)
+-            r_syntax_step <= r_syntax_step + 5'd1;
+-        end
+-        ST_CU_MTS: begin end
+-        ST_INTRA: begin
+-          if (O_RECORD_VALID && I_RECORD_READY) begin
+-            if (r_read_intra + 1'b1 == r_intra_size[r_read_bank][r_read_cu]) begin end
+-            else
+-              r_read_intra <= r_read_intra + 1'b1;
+-          end
+-        end
+-        ST_TU_START: begin
+-          if (PARA_NORMATIVE_RECORDS && !w_cu_syntax_cbf[r_read_component] && r_read_component != 2'd2)
+-            r_read_component <= r_read_component + 2'd1;
+-        end
+-        ST_TU_WAIT: begin
+-          if (w_res_done) begin
+-            if (r_read_component == 2) begin end
+-            else
+-              r_read_component <= r_read_component + 1'b1;
+-          end
+-        end
+-        ST_RETIRE: begin end
+-        default: begin end
+-      endcase
+-    end
+-  end
+-  assign O_RECORD_TRANSFORM = ((!PARA_NORMATIVE_RECORDS && r_current_state == ST_HEADER) ||
+-    (PARA_NORMATIVE_RECORDS && O_RECORD_VALID && O_RECORD_CLASS != 2'd0)) ?
+-    r_transform_mem[r_read_bank][r_read_cu] : 128'd0;
+-
+-  CU_SYNTAX_GENERATOR #(
+-    .PARA_QP_Y_PRIME  (PARA_QP_Y_PRIME),
+-    .PARA_QP_CB_PRIME (PARA_QP_CB_PRIME),
+-    .PARA_QP_CR_PRIME (PARA_QP_CR_PRIME)
+-  ) u_cu_syntax (
+-    .I_CU_METADATA        (r_cu_mem[r_read_bank][r_read_cu]),
+-    .I_TRANSFORM_METADATA (r_transform_mem[r_read_bank][r_read_cu]),
+-    .I_STEP               (w_cu_syntax_step),
+-    .O_PROFILE_OK         (w_cu_syntax_profile_ok),
+-    .O_PRESENT            (w_cu_syntax_present),
+-    .O_SE_ID              (w_cu_syntax_se_id),
+-    .O_SE_VALUE           (w_cu_syntax_se_value),
+-    .O_AXIS               (w_cu_syntax_axis),
+-    .O_CBF                (w_cu_syntax_cbf),
+-    .O_IS_INTER           (w_cu_syntax_inter)
+-  );
+ 
+   TU_DESCRIPTOR_JOIN u_join (
+     .I_DECISION_VALID              (I_DECISION_VALID),
+@@ -797,7 +545,7 @@
+     .I_STORE_CLIPPED_ANY           (I_STORE_CLIPPED_ANY),
+     .I_CLK                         (I_CLK),
+     .I_RESETN                      (I_RESETN),
+-    .I_ABORT                       (I_ABORT),
++    .I_ABORT                       (I_ABORT || w_store_flush),
+     .I_OWNER_VALID                 (r_cu_active),
+     .I_OWNER_CTU                   (r_ctu),
+     .I_OWNER_CU                    (r_cu),
+@@ -839,7 +587,7 @@
+   TQ_COEFFICIENT_STORE u_store (
+     .I_CLK                     (I_CLK),
+     .I_RESETN                  (I_RESETN),
+-    .I_GLOBAL_FLUSH            (I_ABORT),
++    .I_GLOBAL_FLUSH            (I_ABORT || w_store_flush),
+     .I_CTU_ABORT_VALID         (1'b0),
+     .O_CTU_ABORT_READY         (),
+     .I_CTU_ABORT_ID            (16'd0),
+@@ -903,143 +651,120 @@
+     .O_CTU_RETIRED             (O_CTU_RETIRED),
+     .O_CTU_RETIRED_BANK_ID     (w_store_ctu_retired_bank_id),
+     .O_CTU_RETIRED_ID          (O_CTU_RETIRED_ID),
+-    .I_TU_LOAD_VALID           (w_scan_store_tu_load_valid),
+-    .O_TU_LOAD_READY           (w_scan_store_tu_load_ready),
+-    .I_TU_DESC_INDEX           (w_scan_store_tu_desc_index),
+-    .O_TU_CONTEXT_VALID        (w_scan_store_tu_context_valid),
+-    .O_TU_DESCRIPTOR           (w_scan_store_tu_descriptor),
+-    .O_TU_ID                   (w_scan_store_tu_id),
+-    .O_TU_BASE_ADDR            (),
+-    .O_TU_BEAT_COUNT           (w_scan_store_tu_beat_count),
+-    .I_COEFF_REQ_VALID         (w_scan_store_coeff_req_valid),
+-    .O_COEFF_REQ_READY         (w_scan_store_coeff_req_ready),
+-    .I_COEFF_BEAT_OFFSET       (w_scan_store_coeff_beat_offset),
+-    .O_COEFF_RSP_VALID         (w_scan_store_coeff_rsp_valid),
+-    .I_COEFF_RSP_READY         (w_scan_store_coeff_rsp_ready),
+-    .O_COEFF_RSP_DATA          (w_scan_store_coeff_rsp_data),
+-    .O_COEFF_RSP_TU_ID         (w_scan_store_coeff_rsp_tu_id),
+-    .O_COEFF_RSP_BEAT_OFFSET   (w_scan_store_coeff_rsp_beat_offset),
+-    .O_COEFF_RSP_BANK_ID       (),
++    .I_TU_LOAD_VALID           (w_store_tu_load_valid),
++    .O_TU_LOAD_READY           (w_store_tu_load_ready),
++    .I_TU_DESC_INDEX           (w_store_tu_desc_index),
++    .O_TU_CONTEXT_VALID        (w_store_tu_context_valid),
++    .O_TU_DESCRIPTOR           (w_store_tu_descriptor),
++    .O_TU_ID                   (w_store_tu_id),
++    .O_TU_BASE_ADDR            (w_store_tu_base_addr),
++    .O_TU_BEAT_COUNT           (w_store_tu_beat_count),
++    .I_COEFF_REQ_VALID         (w_store_coeff_req_valid),
++    .O_COEFF_REQ_READY         (w_store_coeff_req_ready),
++    .I_COEFF_BEAT_OFFSET       (w_store_coeff_beat_offset),
++    .O_COEFF_RSP_VALID         (w_store_coeff_rsp_valid),
++    .I_COEFF_RSP_READY         (w_store_coeff_rsp_ready),
++    .O_COEFF_RSP_DATA          (w_store_coeff_rsp_data),
++    .O_COEFF_RSP_TU_ID         (w_store_coeff_rsp_tu_id),
++    .O_COEFF_RSP_BEAT_OFFSET   (w_store_coeff_rsp_beat_offset),
++    .O_COEFF_RSP_BANK_ID       (w_store_coeff_rsp_bank_id),
+     .O_BANK0_STATE             (O_BANK0_STATE),
+     .O_BANK1_STATE             (O_BANK1_STATE),
+     .O_WRITE_BANK_VALID        (w_store_write_bank_valid),
+     .O_WRITE_BANK_ID           (w_store_write_bank_id),
+-    .O_READ_BANK_VALID         (),
+-    .O_READ_BANK_ID            (),
++    .O_READ_BANK_VALID         (w_store_read_bank_valid),
++    .O_READ_BANK_ID            (w_store_read_bank_id),
+     .O_READ_PATH_DRAINED       (w_store_read_path_drained),
+     .O_BANK0_COMMITTED_COUNT   (),
+     .O_BANK1_COMMITTED_COUNT   (),
+-    .O_BUSY                    (),
++    .O_BUSY                    (w_store_busy),
+     .O_ERROR                   (w_store_error),
+     .O_ERROR_SOURCE            (),
+     .O_ERROR_CODE              ()
+   );
+-  TQ_COEFF_SCAN_ENGINE u_scan (
+-    .I_CLK                         (I_CLK),
+-    .I_RESETN                      (I_RESETN),
+-    .I_SCAN_ABORT                  (I_ABORT),
+-    .I_TU_START_VALID              (w_scan_start_valid),
+-    .O_TU_START_READY              (w_scan_start_ready),
+-    .I_TU_DESC_INDEX               (r_read_desc + {9'd0,r_read_component}),
+-    .O_STORE_TU_LOAD_VALID         (w_scan_store_tu_load_valid),
+-    .I_STORE_TU_LOAD_READY         (w_scan_store_tu_load_ready),
+-    .O_STORE_TU_DESC_INDEX         (w_scan_store_tu_desc_index),
+-    .I_STORE_TU_CONTEXT_VALID      (w_scan_store_tu_context_valid),
+-    .I_STORE_TU_DESCRIPTOR         (w_scan_store_tu_descriptor),
+-    .I_STORE_TU_ID                 (w_scan_store_tu_id),
+-    .I_STORE_TU_BEAT_COUNT         (w_scan_store_tu_beat_count),
+-    .O_STORE_COEFF_REQ_VALID       (w_scan_store_coeff_req_valid),
+-    .I_STORE_COEFF_REQ_READY       (w_scan_store_coeff_req_ready),
+-    .O_STORE_COEFF_BEAT_OFFSET     (w_scan_store_coeff_beat_offset),
+-    .I_STORE_COEFF_RSP_VALID       (w_scan_store_coeff_rsp_valid),
+-    .O_STORE_COEFF_RSP_READY       (w_scan_store_coeff_rsp_ready),
+-    .I_STORE_COEFF_RSP_DATA        (w_scan_store_coeff_rsp_data),
+-    .I_STORE_COEFF_RSP_TU_ID       (w_scan_store_coeff_rsp_tu_id),
+-    .I_STORE_COEFF_RSP_BEAT_OFFSET (w_scan_store_coeff_rsp_beat_offset),
+-    .O_TU_INFO_VALID               (w_scan_res_tu_info_valid),
+-    .I_TU_INFO_READY               (w_scan_res_tu_info_ready),
+-    .O_TU_DESCRIPTOR               (w_scan_res_tu_descriptor),
+-    .O_TU_CBF                      (w_scan_res_tu_cbf),
+-    .O_LAST_X                      (w_scan_res_last_x),
+-    .O_LAST_Y                      (w_scan_res_last_y),
+-    .O_LAST_CG_SCAN_INDEX          (w_scan_res_last_cg_scan_index),
+-    .O_CG_INFO_VALID               (w_scan_res_cg_info_valid),
+-    .I_CG_INFO_READY               (w_scan_res_cg_info_ready),
+-    .O_CG_SCAN_INDEX               (w_scan_res_cg_scan_index),
+-    .O_CG_X                        (w_scan_res_cg_x),
+-    .O_CG_Y                        (w_scan_res_cg_y),
+-    .O_CG_HAS_NONZERO              (w_scan_res_cg_has_nonzero),
+-    .O_CG_IS_LAST_SIG              (w_scan_res_cg_is_last_sig),
+-    .O_CG_IS_DC                    (w_scan_res_cg_is_dc),
+-    .O_CG_START_SCAN_POS           (w_scan_res_cg_start_scan_pos),
+-    .I_COEFF_REQ_VALID             (w_scan_res_coeff_req_valid),
+-    .O_COEFF_REQ_READY             (w_scan_res_coeff_req_ready),
+-    .I_COEFF_SCAN_INDEX            (w_scan_res_coeff_scan_index),
+-    .O_COEFF_VALID                 (w_scan_res_coeff_valid),
+-    .I_COEFF_READY                 (w_scan_res_coeff_ready),
+-    .O_COEFF_LEVEL                 (w_scan_res_coeff_level),
+-    .O_COEFF_X                     (w_scan_res_coeff_x),
+-    .O_COEFF_Y                     (w_scan_res_coeff_y),
+-    .O_COEFF_SCAN_INDEX            (w_scan_res_coeff_scan_index),
+-    .I_CG_DONE_VALID               (w_scan_res_cg_done_valid),
+-    .O_CG_DONE_READY               (w_scan_res_cg_done_ready),
+-    .O_TU_DONE_VALID               (w_scan_res_tu_done_valid),
+-    .I_TU_DONE_READY               (w_scan_res_tu_done_ready),
+-    .O_BUSY                        (),
+-    .O_ERROR                       (w_scan_error)
+-  );
+-  TQ_RESIDUAL_SYNTAX_TOP u_residual_syntax (
+-    .I_CLK                     (I_CLK),
+-    .I_RESETN                  (I_RESETN),
+-    .I_ABORT                   (I_ABORT),
+-    .I_SCAN_TU_INFO_VALID      (w_scan_res_tu_info_valid),
+-    .O_SCAN_TU_INFO_READY      (w_scan_res_tu_info_ready),
+-    .I_SCAN_TU_DESCRIPTOR      (w_scan_res_tu_descriptor),
+-    .I_SCAN_TU_CBF             (w_scan_res_tu_cbf),
+-    .I_SCAN_LAST_X             (w_scan_res_last_x),
+-    .I_SCAN_LAST_Y             (w_scan_res_last_y),
+-    .I_SCAN_LAST_CG_SCAN_INDEX (w_scan_res_last_cg_scan_index),
+-    .I_SCAN_CG_INFO_VALID      (w_scan_res_cg_info_valid),
+-    .O_SCAN_CG_INFO_READY      (w_scan_res_cg_info_ready),
+-    .I_SCAN_CG_SCAN_INDEX      (w_scan_res_cg_scan_index),
+-    .I_SCAN_CG_X               (w_scan_res_cg_x),
+-    .I_SCAN_CG_Y               (w_scan_res_cg_y),
+-    .I_SCAN_CG_HAS_NONZERO     (w_scan_res_cg_has_nonzero),
+-    .I_SCAN_CG_IS_LAST_SIG     (w_scan_res_cg_is_last_sig),
+-    .I_SCAN_CG_IS_DC           (w_scan_res_cg_is_dc),
+-    .I_SCAN_CG_START_SCAN_POS  (w_scan_res_cg_start_scan_pos),
+-    .O_SCAN_COEFF_REQ_VALID    (w_scan_res_coeff_req_valid),
+-    .I_SCAN_COEFF_REQ_READY    (w_scan_res_coeff_req_ready),
+-    .O_SCAN_COEFF_SCAN_INDEX   (w_scan_res_coeff_scan_index),
+-    .I_SCAN_COEFF_VALID        (w_scan_res_coeff_valid),
+-    .O_SCAN_COEFF_READY        (w_scan_res_coeff_ready),
+-    .I_SCAN_COEFF_LEVEL        (w_scan_res_coeff_level),
+-    .I_SCAN_COEFF_X            (w_scan_res_coeff_x),
+-    .I_SCAN_COEFF_Y            (w_scan_res_coeff_y),
+-    .I_SCAN_COEFF_SCAN_INDEX   (w_scan_res_coeff_scan_index),
+-    .O_SCAN_CG_DONE_VALID      (w_scan_res_cg_done_valid),
+-    .I_SCAN_CG_DONE_READY      (w_scan_res_cg_done_ready),
+-    .I_SCAN_TU_DONE_VALID      (w_scan_res_tu_done_valid),
+-    .O_SCAN_TU_DONE_READY      (w_scan_res_tu_done_ready),
+-    .I_SCAN_ERROR              (w_scan_error),
+-    .O_SE_VALID                (w_res_se_valid),
+-    .I_SE_READY                (w_res_se_ready),
+-    .O_SE_TYPE                 (w_res_se_type),
+-    .O_SE_VALUE                (w_res_se_value),
+-    .O_SE_CTX_FAMILY           (w_res_se_ctx_family),
+-    .O_SE_CTX_INC              (w_res_se_ctx_inc),
+-    .O_SE_RICE_PARAM           (w_res_se_rice_param),
+-    .O_SE_TU_ID                (w_res_se_tu_id),
+-    .O_SE_COMPONENT            (w_res_se_component),
+-    .O_SE_TU_LOG2_W            (w_res_se_tu_log2_w),
+-    .O_SE_TU_LOG2_H            (w_res_se_tu_log2_h),
+-    .O_SE_ZO_LOG2_W            (w_res_se_zo_log2_w),
+-    .O_SE_ZO_LOG2_H            (w_res_se_zo_log2_h),
+-    .O_SE_LAST_X               (w_res_se_last_x),
+-    .O_SE_LAST_Y               (w_res_se_last_y),
+-    .O_TU_DONE_VALID           (w_res_done),
+-    .I_TU_DONE_READY           (w_res_done_ready),
+-    .O_BUSY                    (),
+-    .O_ERROR                   (w_res_error)
++  CABAC_ENCODER_BRIDGE #(
++    .PARA_QP_Y_PRIME(PARA_QP_Y_PRIME),
++    .PARA_QP_CB_PRIME(PARA_QP_CB_PRIME),
++    .PARA_QP_CR_PRIME(PARA_QP_CR_PRIME)
++  ) U_CABAC_BRIDGE (
++    .I_CLK(I_CLK),
++    .I_RESETN(I_RESETN),
++    .I_ABORT(I_ABORT || r_error || w_join_error),
++    .I_SLICE_START_VALID(I_CABAC_SLICE_START_VALID),
++    .I_SLICE_IS_I(I_CABAC_SLICE_IS_I),
++    .I_CABAC_INIT_SEL(I_CABAC_INIT_SEL),
++    .I_PROFILE_VERIFIED(I_CABAC_PROFILE_VERIFIED),
++    .I_BYTE_READY(I_CABAC_BYTE_READY),
++    .I_METADATA_READY(r_bank_sealed[w_metadata_bank]),
++    .I_CU_VALID(r_cu_valid[w_metadata_bank][w_cu_index]),
++    .I_CU_INTRA_VALID(r_semantic_map[w_metadata_bank][w_cu_index]),
++    .I_SLICE_ID(I_CABAC_SLICE_ID),
++    .I_METADATA_CTU_ID({7'd0,r_bank_ctu[w_metadata_bank]}),
++    .I_METADATA_CTU_ORDER(r_bank_order[w_metadata_bank]),
++    .I_TOKEN_COUNT(r_token_count[w_metadata_bank]),
++    .I_TOKEN_DATA(w_token_index < 2555 ? r_token_mem[w_metadata_bank][w_token_index] : 64'd0),
++    .I_CU_HEADER(r_cu_mem[w_metadata_bank][w_cu_index]),
++    .I_CU_TRANSFORM(r_transform_mem[w_metadata_bank][w_cu_index]),
++    .I_CU_INTRA_DATA(r_semantic_mem[w_metadata_bank][w_cu_index]),
++    .I_CU_PROFILE(r_profile_mem[w_metadata_bank][w_cu_index]),
++    .O_SLICE_START_READY(O_CABAC_SLICE_START_READY),
++    .O_SLICE_FINISHED(O_CABAC_SLICE_FINISHED),
++    .O_SLICE_INVALID(O_CABAC_SLICE_INVALID),
++    .O_SLICE_INVALID_ID(O_CABAC_SLICE_INVALID_ID),
++    .O_RESET_REQUIRED(O_CABAC_RESET_REQUIRED),
++    .O_ERROR(w_bridge_error),
++    .O_ERROR_CODE(O_CABAC_ERROR_CODE),
++    .O_STORE_FLUSH(w_store_flush),
++    .O_BYTE_VALID(O_CABAC_BYTE_VALID),
++    .O_BYTE_DATA(O_CABAC_BYTE_DATA),
++    .O_BYTE_LAST(O_CABAC_BYTE_LAST),
++    .O_BYTE_SLICE_ID(O_CABAC_BYTE_SLICE_ID),
++    .O_METADATA_BANK(w_metadata_bank),
++    .O_TOKEN_INDEX(w_token_index),
++    .O_CU_INDEX(w_cu_index),
++    .O_RECORD_VALID(O_RECORD_VALID),
++    .O_RECORD_IS_EVENT(O_RECORD_IS_EVENT),
++    .O_RECORD_CLASS(O_RECORD_CLASS),
++    .O_RECORD_DATA(O_RECORD_DATA),
++    .O_RECORD_CTU_ID(O_RECORD_CTU_ID),
++    .O_RECORD_CU_ID(O_RECORD_CU_ID),
++    .O_RECORD_TRANSFORM(O_RECORD_TRANSFORM),
++    .O_TRACE_BIN_ACCEPT(O_CABAC_TRACE_BIN_ACCEPT),
++    .O_TRACE_BIN_VALUE(O_CABAC_TRACE_BIN_VALUE),
++    .O_TRACE_BIN_MODE(O_CABAC_TRACE_BIN_MODE),
++    .O_TRACE_BIN_CTX(O_CABAC_TRACE_BIN_CTX),
++    .O_NEXT_ORDINAL(),
++    .O_TU_LOAD_VALID(w_store_tu_load_valid),
++    .I_TU_LOAD_READY(w_store_tu_load_ready),
++    .O_TU_DESC_INDEX(w_store_tu_desc_index),
++    .I_TU_CONTEXT_VALID(w_store_tu_context_valid),
++    .I_TU_DESCRIPTOR(w_store_tu_descriptor),
++    .I_TU_ID(w_store_tu_id),
++    .I_TU_BASE_ADDR(w_store_tu_base_addr),
++    .I_TU_BEAT_COUNT(w_store_tu_beat_count),
++    .O_COEFF_REQ_VALID(w_store_coeff_req_valid),
++    .I_COEFF_REQ_READY(w_store_coeff_req_ready),
++    .O_COEFF_BEAT_OFFSET(w_store_coeff_beat_offset),
++    .I_COEFF_RSP_VALID(w_store_coeff_rsp_valid),
++    .O_COEFF_RSP_READY(w_store_coeff_rsp_ready),
++    .I_COEFF_RSP_DATA(w_store_coeff_rsp_data),
++    .I_COEFF_RSP_TU_ID(w_store_coeff_rsp_tu_id),
++    .I_COEFF_RSP_BEAT_OFFSET(w_store_coeff_rsp_beat_offset),
++    .I_COEFF_RSP_BANK_ID(w_store_coeff_rsp_bank_id),
++    .I_STORE_ERROR(w_store_error),
++    .I_STORE_READ_CTU_VALID(w_store_read_ctu_valid),
++    .I_STORE_READ_CTU_BANK_ID(w_store_read_ctu_bank_id),
++    .I_STORE_READ_CTU_ID(w_store_read_ctu_id),
++    .I_STORE_READ_CTU_ORDER(w_store_read_ctu_order),
++    .O_STORE_READ_CTU_READY(w_read_ready),
++    .I_STORE_READ_BANK_VALID(w_store_read_bank_valid),
++    .I_STORE_READ_BANK_ID(w_store_read_bank_id),
++    .I_STORE_READ_PATH_DRAINED(w_store_read_path_drained),
++    .O_STORE_READ_RETIRE_VALID(w_read_retire_valid),
++    .I_STORE_READ_RETIRE_READY(w_store_read_retire_ready),
++    .I_STORE_CTU_RETIRED(O_CTU_RETIRED),
++    .I_STORE_CTU_RETIRED_BANK_ID(w_store_ctu_retired_bank_id),
++    .I_STORE_CTU_RETIRED_ID(O_CTU_RETIRED_ID),
++    .I_STORE_BUSY(w_store_busy)
+   );
+ endmodule: VVC_SYNTAX_PREPARATION_TOP
+--- a/rtl/system/VVC_CTU_INPUT_INTEGRATION_TOP.sv
++++ b/rtl/system/VVC_CTU_INPUT_INTEGRATION_TOP.sv
+@@ -287,7 +287,36 @@
+   input         [1:0]             I_ORIGINAL_AXI_RRESP,
+   input                           I_ORIGINAL_AXI_RLAST,
+   input                           I_ORIGINAL_AXI_RVALID,
+-  output logic                    O_ORIGINAL_AXI_RREADY
++  output logic                    O_ORIGINAL_AXI_RREADY,
++  input I_CABAC_SLICE_START_VALID,
++  input [15:0] I_CABAC_SLICE_ID,
++  input I_CABAC_SLICE_IS_I,
++  input I_CABAC_INIT_SEL,
++  input I_CABAC_PROFILE_VERIFIED,
++  input [2:0] I_CABAC_NODE_MODE,
++  input [9:0] I_CABAC_CU_PROFILE,
++  input I_CABAC_BYTE_READY,
++  output logic O_CABAC_SLICE_START_READY,
++  output logic O_CABAC_SLICE_FINISHED,
++  output logic O_CABAC_SLICE_INVALID,
++  output logic [15:0] O_CABAC_SLICE_INVALID_ID,
++  output logic O_CABAC_RESET_REQUIRED,
++  output logic [15:0] O_CABAC_ERROR_CODE,
++  output logic O_CABAC_BYTE_VALID,
++  output logic [7:0] O_CABAC_BYTE_DATA,
++  output logic O_CABAC_BYTE_LAST,
++  output logic [15:0] O_CABAC_BYTE_SLICE_ID,
++  output logic O_RECORD_IS_EVENT,
++  output logic O_CABAC_NODE_QUERY_VALID,
++  output logic [63:0] O_CABAC_NODE_QUERY_TOKEN,
++  output logic [15:0] O_CABAC_NODE_QUERY_CTU_ID,
++  output logic O_CABAC_CU_QUERY_VALID,
++  output logic [255:0] O_CABAC_CU_QUERY_HEADER,
++  output logic [127:0] O_CABAC_CU_QUERY_TRANSFORM,
++  output logic O_CABAC_TRACE_BIN_ACCEPT,
++  output logic O_CABAC_TRACE_BIN_VALUE,
++  output logic [1:0] O_CABAC_TRACE_BIN_MODE,
++  output logic [8:0] O_CABAC_TRACE_BIN_CTX
+ );
+ 
+   logic                   w_cu_valid;
+@@ -439,6 +468,35 @@
+     .PARA_BASE0                     (PARA_BASE0),
+     .PARA_BASE1                     (PARA_BASE1)
+   ) u_datapath (
++    .I_CABAC_SLICE_START_VALID(I_CABAC_SLICE_START_VALID),
++    .I_CABAC_SLICE_ID(I_CABAC_SLICE_ID),
++    .I_CABAC_SLICE_IS_I(I_CABAC_SLICE_IS_I),
++    .I_CABAC_INIT_SEL(I_CABAC_INIT_SEL),
++    .I_CABAC_PROFILE_VERIFIED(I_CABAC_PROFILE_VERIFIED),
++    .I_CABAC_NODE_MODE(I_CABAC_NODE_MODE),
++    .I_CABAC_CU_PROFILE(I_CABAC_CU_PROFILE),
++    .I_CABAC_BYTE_READY(I_CABAC_BYTE_READY),
++    .O_CABAC_SLICE_START_READY(O_CABAC_SLICE_START_READY),
++    .O_CABAC_SLICE_FINISHED(O_CABAC_SLICE_FINISHED),
++    .O_CABAC_SLICE_INVALID(O_CABAC_SLICE_INVALID),
++    .O_CABAC_SLICE_INVALID_ID(O_CABAC_SLICE_INVALID_ID),
++    .O_CABAC_RESET_REQUIRED(O_CABAC_RESET_REQUIRED),
++    .O_CABAC_ERROR_CODE(O_CABAC_ERROR_CODE),
++    .O_CABAC_BYTE_VALID(O_CABAC_BYTE_VALID),
++    .O_CABAC_BYTE_DATA(O_CABAC_BYTE_DATA),
++    .O_CABAC_BYTE_LAST(O_CABAC_BYTE_LAST),
++    .O_CABAC_BYTE_SLICE_ID(O_CABAC_BYTE_SLICE_ID),
++    .O_RECORD_IS_EVENT(O_RECORD_IS_EVENT),
++    .O_CABAC_NODE_QUERY_VALID(O_CABAC_NODE_QUERY_VALID),
++    .O_CABAC_NODE_QUERY_TOKEN(O_CABAC_NODE_QUERY_TOKEN),
++    .O_CABAC_NODE_QUERY_CTU_ID(O_CABAC_NODE_QUERY_CTU_ID),
++    .O_CABAC_CU_QUERY_VALID(O_CABAC_CU_QUERY_VALID),
++    .O_CABAC_CU_QUERY_HEADER(O_CABAC_CU_QUERY_HEADER),
++    .O_CABAC_CU_QUERY_TRANSFORM(O_CABAC_CU_QUERY_TRANSFORM),
++    .O_CABAC_TRACE_BIN_ACCEPT(O_CABAC_TRACE_BIN_ACCEPT),
++    .O_CABAC_TRACE_BIN_VALUE(O_CABAC_TRACE_BIN_VALUE),
++    .O_CABAC_TRACE_BIN_MODE(O_CABAC_TRACE_BIN_MODE),
++    .O_CABAC_TRACE_BIN_CTX(O_CABAC_TRACE_BIN_CTX),
+     .I_CLK                            (I_CLK),
+     .I_RESETN                         (I_RESETN),
+     .I_FLUSH                          (I_FLUSH),
+--- a/rtl/system/VVC_ENCODER_TOP.sv
++++ b/rtl/system/VVC_ENCODER_TOP.sv
+@@ -106,7 +106,34 @@
+   output logic  [2:0]     O_ORIGINAL_AXI_ARSIZE,
+   output logic  [1:0]     O_ORIGINAL_AXI_ARBURST,
+   output logic            O_ORIGINAL_AXI_ARVALID,
+-  output logic            O_ORIGINAL_AXI_RREADY
++  output logic            O_ORIGINAL_AXI_RREADY,
++  input I_CABAC_INIT_SEL,
++  input I_CABAC_PROFILE_VERIFIED,
++  input [2:0] I_CABAC_NODE_MODE,
++  input [9:0] I_CABAC_CU_PROFILE,
++  input I_CABAC_BYTE_READY,
++  output logic O_CABAC_SLICE_START_READY,
++  output logic O_CABAC_SLICE_FINISHED,
++  output logic O_CABAC_SLICE_INVALID,
++  output logic [15:0] O_CABAC_SLICE_INVALID_ID,
++  output logic O_CABAC_RESET_REQUIRED,
++  output logic [15:0] O_CABAC_ERROR_CODE,
++  output logic O_CABAC_BYTE_VALID,
++  output logic [7:0] O_CABAC_BYTE_DATA,
++  output logic O_CABAC_BYTE_LAST,
++  output logic [15:0] O_CABAC_BYTE_SLICE_ID,
++  output logic O_RECORD_IS_EVENT,
++  output logic O_CABAC_NODE_QUERY_VALID,
++  output logic [63:0] O_CABAC_NODE_QUERY_TOKEN,
++  output logic [15:0] O_CABAC_NODE_QUERY_CTU_ID,
++  output logic O_CABAC_CU_QUERY_VALID,
++  output logic [255:0] O_CABAC_CU_QUERY_HEADER,
++  output logic [127:0] O_CABAC_CU_QUERY_TRANSFORM,
++  output logic O_CABAC_TRACE_BIN_ACCEPT,
++  output logic O_CABAC_TRACE_BIN_VALUE,
++  output logic [1:0] O_CABAC_TRACE_BIN_MODE,
++  output logic [8:0] O_CABAC_TRACE_BIN_CTX,
++  input I_CABAC_ABORT
+ );
+ 
+   logic [15:0]    w_active_picture_id;
+@@ -162,7 +189,21 @@
+   logic           w_syntax_admission_ready;
+   logic           w_subsystem_error;
+ 
+-  assign w_subsystem_error = w_datapath_error ||
++  logic w_main_start_ready,w_picture_fire,w_main_filter_done_ready;
++  logic r_picture_failed;
++  // A single accepted picture starts both the reconstruction and entropy paths.
++  assign O_PICTURE_START_READY = w_main_start_ready && O_CABAC_SLICE_START_READY && !r_picture_failed && !I_CABAC_ABORT;
++  assign w_picture_fire = I_PICTURE_START_VALID && O_PICTURE_START_READY;
++  // The DPB manager commits on this handshake. Never commit a picture whose
++  // CABAC slice has not terminated or whose byte stream is invalid.
++  assign w_filter_picture_done_ready = w_main_filter_done_ready && O_CABAC_SLICE_FINISHED &&
++    !O_CABAC_SLICE_INVALID && !r_picture_failed && !I_CABAC_ABORT;
++  always_ff @(posedge I_CLK or negedge I_RESETN) begin
++    if (!I_RESETN) r_picture_failed <= 1'b0;
++    else if (I_CABAC_ABORT || O_ERROR || O_CABAC_RESET_REQUIRED) r_picture_failed <= 1'b1;
++  end
++
++  assign w_subsystem_error = r_picture_failed || I_CABAC_ABORT || O_CABAC_RESET_REQUIRED || w_datapath_error ||
+                              w_native_error ||
+                              w_reset_required ||
+                              w_controller_error ||
+@@ -181,7 +222,7 @@
+   ENCODER_MAIN_CONTROLLER u_main_controller (
+     .I_CLK                              (I_CLK),
+     .I_RESETN                           (I_RESETN),
+-    .I_PICTURE_START_VALID              (I_PICTURE_START_VALID),
++    .I_PICTURE_START_VALID              (w_picture_fire),
+     .I_PICTURE_ID                       (I_PICTURE_ID),
+     .I_PICTURE_IS_I                     (I_PICTURE_IS_I),
+     .I_PICTURE_DONE_READY               (I_PICTURE_DONE_READY),
+@@ -216,9 +257,9 @@
+     .I_NEXT_FILTER_CTU_ID               (w_next_filter_ctu_id),
+     .I_INPUT_FRAME_ISSUE_DONE           (w_input_frame_issue_done),
+     .I_INPUT_FRAME_IDLE                 (w_input_frame_idle),
+-    .I_FILTER_PICTURE_DONE_VALID        (w_filter_picture_done_valid),
++    .I_FILTER_PICTURE_DONE_VALID        (w_filter_picture_done_valid && O_CABAC_SLICE_FINISHED && !O_CABAC_SLICE_INVALID && !r_picture_failed && !I_CABAC_ABORT),
+     .I_FILTERED_BLOCK_COUNT             (O_FILTERED_BLOCK_COUNT),
+-    .O_PICTURE_START_READY              (O_PICTURE_START_READY),
++    .O_PICTURE_START_READY              (w_main_start_ready),
+     .O_PICTURE_DONE_VALID               (O_PICTURE_DONE_VALID),
+     .O_PICTURE_DONE_ID                  (O_PICTURE_DONE_ID),
+     .O_BUSY                             (O_BUSY),
+@@ -241,7 +282,7 @@
+     .O_CTU_END_VALID                    (w_ctu_end_valid),
+     .O_CTU_DONE_READY                   (w_ctu_done_ready),
+     .O_INPUT_CTU_RELEASE_VALID          (w_input_ctu_release_valid),
+-    .O_FILTER_PICTURE_DONE_READY        (w_filter_picture_done_ready),
++    .O_FILTER_PICTURE_DONE_READY        (w_main_filter_done_ready),
+     .O_COMPLETED_CTUS                   (O_COMPLETED_CTUS),
+     .O_PICTURE_CYCLES                   (O_PICTURE_CYCLES),
+     .O_CONTROL_STATE                    (O_CONTROL_STATE)
+@@ -256,10 +297,39 @@
+     .PARA_BASE1                         (PARA_BASE1),
+     .PARA_ORIGINAL_BASE                 (PARA_ORIGINAL_BASE)
+   ) u_datapath (
++    .I_CABAC_INIT_SEL(I_CABAC_INIT_SEL),
++    .I_CABAC_PROFILE_VERIFIED(I_CABAC_PROFILE_VERIFIED),
++    .I_CABAC_NODE_MODE(I_CABAC_NODE_MODE),
++    .I_CABAC_CU_PROFILE(I_CABAC_CU_PROFILE),
++    .I_CABAC_BYTE_READY(I_CABAC_BYTE_READY),
++    .O_CABAC_SLICE_START_READY(O_CABAC_SLICE_START_READY),
++    .O_CABAC_SLICE_FINISHED(O_CABAC_SLICE_FINISHED),
++    .O_CABAC_SLICE_INVALID(O_CABAC_SLICE_INVALID),
++    .O_CABAC_SLICE_INVALID_ID(O_CABAC_SLICE_INVALID_ID),
++    .O_CABAC_RESET_REQUIRED(O_CABAC_RESET_REQUIRED),
++    .O_CABAC_ERROR_CODE(O_CABAC_ERROR_CODE),
++    .O_CABAC_BYTE_VALID(O_CABAC_BYTE_VALID),
++    .O_CABAC_BYTE_DATA(O_CABAC_BYTE_DATA),
++    .O_CABAC_BYTE_LAST(O_CABAC_BYTE_LAST),
++    .O_CABAC_BYTE_SLICE_ID(O_CABAC_BYTE_SLICE_ID),
++    .O_RECORD_IS_EVENT(O_RECORD_IS_EVENT),
++    .O_CABAC_NODE_QUERY_VALID(O_CABAC_NODE_QUERY_VALID),
++    .O_CABAC_NODE_QUERY_TOKEN(O_CABAC_NODE_QUERY_TOKEN),
++    .O_CABAC_NODE_QUERY_CTU_ID(O_CABAC_NODE_QUERY_CTU_ID),
++    .O_CABAC_CU_QUERY_VALID(O_CABAC_CU_QUERY_VALID),
++    .O_CABAC_CU_QUERY_HEADER(O_CABAC_CU_QUERY_HEADER),
++    .O_CABAC_CU_QUERY_TRANSFORM(O_CABAC_CU_QUERY_TRANSFORM),
++    .O_CABAC_TRACE_BIN_ACCEPT(O_CABAC_TRACE_BIN_ACCEPT),
++    .O_CABAC_TRACE_BIN_VALUE(O_CABAC_TRACE_BIN_VALUE),
++    .O_CABAC_TRACE_BIN_MODE(O_CABAC_TRACE_BIN_MODE),
++    .O_CABAC_TRACE_BIN_CTX(O_CABAC_TRACE_BIN_CTX),
++    .I_CABAC_SLICE_START_VALID(w_picture_fire),
++    .I_CABAC_SLICE_ID(I_PICTURE_ID),
++    .I_CABAC_SLICE_IS_I(I_PICTURE_IS_I),
+     .I_CLK                              (I_CLK),
+     .I_RESETN                           (I_RESETN),
+-    .I_FLUSH                            (1'b0),
+-    .I_FATAL                            (1'b0),
++    .I_FLUSH                            (r_picture_failed || I_CABAC_ABORT),
++    .I_FATAL                            (r_picture_failed || I_CABAC_ABORT),
+     .I_CTU_START_VALID                  (w_ctu_start_valid),
+     .O_CTU_START_READY                  (w_ctu_start_ready),
+     .O_CU_RETIRE_VALID                  (),

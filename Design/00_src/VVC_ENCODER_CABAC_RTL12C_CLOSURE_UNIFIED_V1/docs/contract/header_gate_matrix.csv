@@ -1,0 +1,16 @@
+area,required_condition,reason,status
+SPS/PPS/PH/SH,1920x1080 10-bit YUV420 CTU128,Geometry and bit-depth policy,OPEN_HEADER_TRACE
+SPS/PPS/PH/SH,I/P only single active L0 and no L1 in P,InterDir and reference syntax inference,OPEN_HEADER_TRACE
+SPS/PPS/PH/SH,one slice one tile WPP off no subpicture crossing,Spatial context ownership,OPEN_HEADER_TRACE
+Partition,decoder-derived QT BT TT legality and supported leaf geometry; local tree and mode constraints audited,Search constraints do not define bitstream mask,OPEN_DP05_VTM
+Transform,max transform size permits TU=CU; no ISP or SBT,Prevent internal TU syntax and unsupported CBF branches,OPEN_HEADER_TRACE
+Intra,MRL and ISP disabled; BDPCM disabled,Unsupported regular families 13 29 65,OPEN_HEADER_TRACE
+Intra,MIP CCLM and joint CbCr scope confirm; proposed disabled if no hardware,Do not omit mandatory zero flags when enabled,OPEN_SCOPE_HEADER
+Intra,IBC and palette disabled; ACT disabled,Prevent extra prediction and colour syntax,OPEN_HEADER_TRACE
+Inter,AMVR IMV affine affine AMVR TMVP SbTMVP MMVD GEO CIIP off,No unsupported mode paths; preserve mandatory merge/skip flags,OPEN_HEADER_TRACE
+Inter,SMVD BCW DMVR BDOF and bi-pred excluded,Scope; actual syntax conditional on P and headers,OPEN_HEADER_TRACE
+QP,delta QP disabled and chroma QP adjustment disabled; normative SliceQp not QpPrime,Unsupported context families 20 70 71,OPEN_HEADER_TRACE
+Transform,transform skip disabled; explicit MTS enable intra/inter and implicit MTS policy audited; LFNST off,No transform skip or LFNST bins; MTS presence and zero-out guards,OPEN_HEADER_TRACE
+Residual,dependent quantization and sign hiding disabled; Rice extension and persistent adaptation disabled,Still requires regular budget Rice derivation zero-position and signs,OPEN_HEADER_TRACE
+Filters,DBF retained SAO ALF CCALF LMCS disabled,No corresponding CTU syntax; DBF controls in headers,OPEN_HEADER_TRACE
+Slice,CABAC init selector and table type consistent; one slice termination only,Core initialization and finishing,OPEN_HEADER_TRACE

@@ -1,0 +1,4 @@
+77/77 RTL byte equality against E4 ZIP and SHA-256 manifest PASS
+104/104 top named ports PASS
+Single tick task; no negedge or hierarchical access; no external vectors
+No HDL compiler/simulator run; compile and runtime pending XSIM

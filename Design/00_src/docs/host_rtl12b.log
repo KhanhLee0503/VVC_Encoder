@@ -1,0 +1,11 @@
+RTL12B HOST VERIFICATION -- not HDL simulation
+HOST_COEFFICIENT12B_PASS ctus=9 cus=18 words_written=2352 components=54 requests=1176 prescan=588 words_read=7836 max_words=12 lanes=18816 coding=588 metadata_lanes=9408 sum_clamped=3612
+HOST_METADATA_FIXTURE_PASS cases=4474
+HOST_SERIALIZED_12B_PASS ctus=9 cus=18 words_written=2352 components=54 requests=1176 prescan=588 words_read=7836 max_words=12 lanes=18816 coding=588 metadata_lanes=9408 sum_clamped=3612
+HOST_RTL10F_RESIDUAL_ROUNDTRIP_PASS components=54 nonzero=4804 bins=62782 budget_exhausted=32
+HOST_METADATA_COMPARE_PASS cases=4474
+BASELINE_RTL12A_V3_HASH_PASS files=226
+ORIGINAL_STORE_SOURCE_HASH_PASS files=6
+STATIC_RTL12B_PASS previous_design_sources=50 new_rtl=4 tb=2 named_instances=8
+ORIGINAL_ENCODER_BYTE_COMPARE_PASS files=327 copied_store_sources=6
+XSIM_PENDING no HDL simulator available in this environment

@@ -1,0 +1,203 @@
+# NOTE: FROZEN HARDWARE SCOPE ONLY; NEW VTM v3 VALIDATION PENDING. NOT A VTM .cfg.
+document:
+  title: H.266/VVC FPGA Encoder - Master Hardware Specification v3 (DBF Only)
+  version: '3.0'
+  date: '2026-12-06'
+  status: HARDWARE_FUNCTIONAL_SCOPE_FROZEN__SOFTWARE_REGRESSION_PENDING
+  supersedes: Master Configuration Freeze v2 for target hardware scope
+  source_reference: VTM-24.0
+  important: This YAML is an architectural specification, not a directly runnable VTM .cfg.
+target:
+  codec: H.266/VVC
+  width: 1920
+  height: 1080
+  fps: 30
+  color_format: YUV420
+  bit_depth: 10
+  ctu_width: 128
+  ctu_height: 128
+  ctus_per_frame: 135
+  fclk_mhz_candidate: 200
+  ctu_throughput_budget_cycles_at_200MHz_approx: 49383
+  picture_type_policy: I, P, P, ... (Low-Delay P)
+coding_structure:
+  single_tree: true
+  qt: true
+  bt_h: true
+  bt_v: true
+  tt_h: true
+  tt_v: true
+  max_mtt_depth: 3
+  hardware_leaf_cu_dimensions_luma_pixels:
+  - 8
+  - 16
+  - 32
+  hardware_cu_shapes: square and legal rectangular QT/MTT leaves within supported dimensions
+  hardware_max_cu_dimension_pixels: 32
+  hardware_min_cu_dimension_pixels: 8
+  sps_min_cb_luma_previous_baseline: 4
+  software_hardware_partition_alignment: 'PENDING: v2 VTM config was not restricted to exactly hardware leaf dimensions'
+  tu_policy_hardware: TU=CU in supported core; ensure all generated VTM syntax is compatible
+intra_prediction:
+  supported: Planar, DC, Angular with normative reference handling in supported cases
+  pdpc: verify applicability and exact syntax
+  advanced_intra_tools: not automatically claimed supported; run tool-by-tool hardware versus VTM audit
+inter_prediction:
+  picture_type: P
+  prediction: translational_uni_L0
+  active_l0_pictures: 1
+  reference_selection: previous fully reconstructed and DBF-filtered picture
+  b_slices: false
+  l1: false
+  bi_prediction: false
+  ime:
+    search: full
+    range_integer_pixels_plusminus: 16
+    nominal_integer_candidates_per_block: 1089
+    sizes_luma:
+    - 8
+    - 16
+    - 32
+    implementation: 9 dedicated fixed-geometry systolic arrays; scheduling one CU job at a time
+  reference_boundary:
+    padded_reference_search: true
+    edge_sample_policy: coordinate clamping / border replication in reference sample fetching
+    nominal_search_window_33x33_even_at_picture_edges: true
+    constraint: MV representability and normative sampling limits still apply
+  fme:
+    algorithm: SAD-only quadratic surface from center and eight neighboring SADs
+    refinement: quarter-pel
+    rate_term: false
+    satd_term: false
+  amvp:
+    enabled: true
+    semantics: normative candidate derivation and selection for MVP/MVD syntax
+    selection_policy: minimum absolute MVD with MVP[0] tie-break (hardware algorithm choice)
+    motion_vector_unit: 1/16 luma sample
+  mc:
+    normative_interpolation: true
+    luma_filter_taps: 8
+    chroma_filter_taps: 4
+    luma_phase_precision: 1/16
+    chroma_phase_precision: 1/32
+    input_motion_vector: final IME/FME MV; MVD not required to compute prediction
+  regular_merge: false
+  regular_skip: false
+  advanced_tools_disabled:
+  - Affine
+  - MMVD
+  - TMVP
+  - SbTMVP
+  - GEO/GPM
+  - CIIP
+  - DMVR
+  - BDOF/BIO
+  - BCW
+  - SMVD
+  - SBT
+  - AMVR/IMV
+  - IBC
+  - PROF
+  syntax_constraint: AMVP-only coding decision. Preserve or infer any normative skip/merge syntax elements as
+    required; never delete mandatory grammar.
+  vtm_note: Original v2 bitstream contained actual Merge/Skip. VTM encoder decision-path modification or equivalent
+    tested policy is required to prove no Merge/Skip use.
+transform_quantization:
+  mts: true
+  mts_explicit_intra: true
+  mts_explicit_inter: true
+  kernel_set:
+  - DCT-II
+  - DST-VII
+  - DCT-VIII
+  lfnst: false
+  implicit_mts: false
+  transform_skip: false
+  max_transform_width: 32
+  max_transform_height: 32
+  tq_and_inverse_tq: true
+reconstruction:
+  local_reconstruction: true
+  unfiltered_samples_for_intra_neighbor_prediction: true
+  filtered_reference_used_by_later_pictures: true
+  no_early_ref_swap: true
+in_loop:
+  single_enabled_filter: DBF
+  dbf: true
+  sao: false
+  alf: false
+  cc_alf: false
+  lmcs: false
+  pipeline:
+  - Reconstruction
+  - DBF
+  - Final reference picture memory
+  dbf_redesign:
+    from_scratch_system_architecture: true
+    rtl_reuse_policy: only bit-exact-proven arithmetic modules may be reused
+    modes:
+    - Intra
+    - Inter AMVP
+    cross_ctu_boundaries: true
+    picture_edge_rules: normative
+    vertical_then_horizontal: true
+    normative_bs: true
+    normative_filter_lengths: true
+    normative_beta_tc: true
+    metadata:
+    - CU/TU boundaries
+    - QP
+    - CBF
+    - prediction type
+    - reference information
+    - MV
+    - boundary availability
+    scheduler: dependency-aware with persistent boundary retention and safe writeback
+  reference_frame_commit: after DBF completion across picture and pending reads are safe
+cabac_hls:
+  cabac: true
+  normative_i_p_headers_required: true
+  non_skip_non_merge_inter_syntax_required: true
+  arithmetic_encoder_required: true
+  current_status: not yet system end-to-end bitstream verified
+memory_and_schedule:
+  ctu_scan: raster
+  cu_job_issue: one active CU job at system interface (internal subsystem overlap allowed)
+  frame_surfaces: 2 DDR4 full-picture surfaces ping-pong
+  intra_neighbor_version: pre-DBF
+  inter_reference_version: post-DBF previous picture
+  dbf_stage_can_lag_reconstruction: true
+vtm_config_delta_candidate:
+  LoopFilterDisable: 0
+  SAO: 0
+  ALF: 0
+  CCALF: 0
+  LMCSEnable: 0
+  additional_requirement: disable Merge/Skip via verified encoder selection policy; not assumed to have a single
+    SPS disable flag
+  note: Delta values only; validate against the exact VTM-24.0 CLI/config source and existing frozen file.
+expected_bitstream_audit:
+  sps_sao_enabled_flag: 0
+  sps_alf_enabled_flag: 0
+  sps_lmcs_enable_flag: 0
+  sps_ccalf_enabled_flag: 0 or not signaled, conditional on SPS ALF enable
+  dbf: ensure not disabled through PPS/PH/SH controls
+  all_selected_inter_cus: non-Skip and non-Merge AMVP
+  L0_only: all actual inter PUs; POC/DPB verified
+evidence:
+  historical_v2_regression: PASS_SCOPED_LMCS_OFF
+  historical_v2_luma_filter_SPS: 1
+  historical_v2_sao_SPS: 1
+  historical_v2_actual_skip_1: 1963
+  historical_v2_actual_merge_1: 1501
+  v3_vtm_regression: NOT_RUN
+  v3_complete_bitstream_conformance: NOT_VERIFIED
+  v3_1080p30_throughput: NOT_VERIFIED
+verification_backlog:
+- Run single integrated VTM-24.0 regression with DBF only
+- Audit actual merge=0 skip=0 selection including inferred syntax and no B/L1/bi
+- Align VTM partition generation with hardware leaf-CU constraints
+- Reconstruction encoder vs decoder SHA match under NEW v3 config
+- Verify normative DBF including cross-CTU, picture edges, Inter bS, pass ordering via VTM oracle
+- Verify syntax/CABAC/HLS end-to-end and POC/DPB lifetime
+- Verify 1080p30 throughput and Level 4 constraints

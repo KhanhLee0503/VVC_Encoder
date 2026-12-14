@@ -1,0 +1,48 @@
+field,lsb,msb,source_or_extension,status
+SPLIT_MASK,0,5,extended token[47:42],pending source routing and VTM audit
+MASK_VALID,6,6,extended token[48],explicit source valid
+SELECTED_SPLIT,7,9,token[7:5],actual
+MODE_CONS_VALID,10,10,node event[67],resolved external
+MODE_CONS_SIGNAL,11,11,node event[68],resolved external
+MODE_CONS_INTRA,12,12,node event[69],resolved external
+NODE_X,13,16,token[31:28] or header[68:65],4-pixel unit /2 or pixel /8; checked
+NODE_Y,17,20,token[26:23] or header[61:58],4-pixel unit /2 or pixel /8; checked
+LOG2_W,21,23,token[21:19]+2 or node_data[42:40]+2,actual
+LOG2_H,24,26,token[18:16]+2 or node_data[39:37]+2,actual
+QT_DEPTH,27,29,token[15:13] or node_data[20:18],actual
+MT_DEPTH,30,31,token[12:10] or node_data[17:15],checked <=3 before narrowing
+PROFILE_VALID,32,32,CU event[3],external verified profile
+MODE_TYPE,33,34,CU event[5:4],resolved tree mode
+IS_INTRA,35,35,!header[25],actual
+SKIP_SELECTED,36,36,0,fixed excluded tool or single-L0 ref index under verified profile
+MIP_PRESENT,37,37,CU event[6],resolved header presence
+MIP_SELECTED,38,38,0,fixed excluded tool or single-L0 ref index under verified profile
+CCLM_PRESENT,39,39,CU event[7],resolved header presence
+CCLM_SELECTED,40,40,0,fixed excluded tool or single-L0 ref index under verified profile
+MPM_VALID,41,41,tagged class2 record cache,pending source routing
+LUMA_MODE,42,48,class2[6:0],actual tap
+MPM_LIST,49,90,"{class2[41:7],7d0}",actual tap + Planar
+CHROMA_VALID,91,91,tagged class2 record cache,pending source routing
+CHROMA_IDX,92,94,class2[44:42],actual tap
+MERGE_SELECTED,95,95,0,fixed excluded tool or single-L0 ref index under verified profile
+L0_ONLY,96,96,CU event[11] for inter,verified profile
+SINGLE_L0,97,97,CU event[12] for inter,verified profile
+REF_IDX,98,101,0,fixed excluded tool or single-L0 ref index under verified profile
+AMVR_ENABLED,102,102,0,fixed excluded tool or single-L0 ref index under verified profile
+AFFINE_ENABLED,103,103,0,fixed excluded tool or single-L0 ref index under verified profile
+MVD_VALID,104,104,full inter header,actual
+MVD_INTERNAL,105,105,0,Q2 already
+MVD_X,106,125,signextend header[190:174],actual
+MVD_Y,126,145,signextend header[173:157],actual
+MVP_IDX,146,147,zeroextend header[191],actual
+TU_EQ_CU,148,148,CU event[10],verified contract
+CBF_VALID,149,149,full header + transform checked,actual
+ROOT_CBF,150,150,OR header[24:22],actual
+CBF_Y,151,151,header[22],actual
+CBF_CB,152,152,header[23],actual
+CBF_CR,153,153,header[24],actual
+JOINT_ENABLED,154,154,CU event[8],resolved header presence
+JOINT_SELECTED,155,155,0,fixed excluded tool or single-L0 ref index under verified profile
+MTS_ALLOWED,156,156,CU event[9],resolved header eligibility
+MTS_IDX,157,159,transform[18:16],actual
+RESERVED,160,255,0,reserved

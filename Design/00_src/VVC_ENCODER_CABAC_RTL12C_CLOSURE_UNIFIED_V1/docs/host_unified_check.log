@@ -1,0 +1,11 @@
+UNIFIED_HASH_PASS 437
+UNIFIED_FILELIST_PASS sources=382 cabac=55 encoder=327 prep=63 definitions=382 duplicate=0
+HOST_SERIALIZED_TREE_PASS pictures=2 ctus=270 cus=4200 nodes=5730 cells=64800
+HOST_SERIALIZED_BINS_PASS bins=27334 I=12616 P=14718
+PREFLIGHT12C_PASS (no HDL simulation)
+UNIFIED_IMPORT_COMPLETE: 382 design sources; 3 current testbenches.
+Run Reference -> Syntax Preparation -> Full Encoder Smoke.
+TCL_MOCK_PATH_FLOW_PASS (not Vivado)
+RTL/TB/vector byte comparison against original archive: PASS 437/437
+Removed 6 identical duplicate Store sources
+Host fixture regeneration: exact hash match
