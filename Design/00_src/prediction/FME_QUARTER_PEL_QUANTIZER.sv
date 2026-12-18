@@ -21,41 +21,42 @@
 module FME_QUARTER_PEL_QUANTIZER #(
   parameter int PARA_JOB_ID_WD = 16
 )(
-  input                       I_CLK,
-  input                       I_RESETN,
+  input                                    I_CLK,
+  input                                    I_RESETN,
 
-  input                       I_SOLVE_VALID,
-  output logic                       O_SOLVE_READY,
-  input  [PARA_JOB_ID_WD-1:0] I_SOLVE_JOB_ID,
-  input  signed [5:0]         I_SOLVE_BEST_MV_X,
-  input  signed [5:0]         I_SOLVE_BEST_MV_Y,
-  input  [10:0]               I_SOLVE_BEST_ADDR,
-  input  signed [63:0]        I_SOLVE_DET,
-  input  signed [63:0]        I_SOLVE_NX,
-  input  signed [63:0]        I_SOLVE_NY,
-  input                       I_SOLVE_CAN_QUANTIZE,
-  input                       I_SOLVE_FALLBACK,
-  input                       I_SOLVE_INPUT_ERROR,
-  input                       I_SOLVE_MISSING_NEIGHBOR,
-  input  [2:0]                I_SOLVE_STATUS,
+  input                                    I_SOLVE_VALID,
+  output logic                             O_SOLVE_READY,
+  input               [PARA_JOB_ID_WD-1:0] I_SOLVE_JOB_ID,
+  input        signed [5:0]                I_SOLVE_BEST_MV_X,
+  input        signed [5:0]                I_SOLVE_BEST_MV_Y,
+  input               [10:0]               I_SOLVE_BEST_ADDR,
+  input        signed [63:0]               I_SOLVE_DET,
+  input        signed [63:0]               I_SOLVE_NX,
+  input        signed [63:0]               I_SOLVE_NY,
+  input                                    I_SOLVE_CAN_QUANTIZE,
+  input                                    I_SOLVE_FALLBACK,
+  input                                    I_SOLVE_INPUT_ERROR,
+  input                                    I_SOLVE_MISSING_NEIGHBOR,
+  input               [2:0]                I_SOLVE_STATUS,
 
-  output logic                      O_RESULT_VALID,
-  input                       I_RESULT_READY,
-  output logic [PARA_JOB_ID_WD-1:0] O_RESULT_JOB_ID,
-  output logic signed [5:0]         O_RESULT_BEST_MV_X,
-  output logic signed [5:0]         O_RESULT_BEST_MV_Y,
-  output logic [10:0]               O_RESULT_BEST_ADDR,
-  output logic signed [15:0]        O_FINAL_MV_X_Q4,
-  output logic signed [15:0]        O_FINAL_MV_Y_Q4,
-  output logic signed [15:0]        O_OFFSET_X_Q4,
-  output logic signed [15:0]        O_OFFSET_Y_Q4,
-  output logic                      O_FALLBACK,
-  output logic [2:0]                O_STATUS,
-  output logic                      O_INPUT_ERROR,
-  output logic                      O_MISSING_NEIGHBOR,
-  output logic                      O_QUANT_CONTRACT_ERROR,
-  output logic                       O_BUSY
+  output logic                             O_RESULT_VALID,
+  input                                    I_RESULT_READY,
+  output logic        [PARA_JOB_ID_WD-1:0] O_RESULT_JOB_ID,
+  output logic signed [5:0]                O_RESULT_BEST_MV_X,
+  output logic signed [5:0]                O_RESULT_BEST_MV_Y,
+  output logic        [10:0]               O_RESULT_BEST_ADDR,
+  output logic signed [15:0]               O_FINAL_MV_X_Q4,
+  output logic signed [15:0]               O_FINAL_MV_Y_Q4,
+  output logic signed [15:0]               O_OFFSET_X_Q4,
+  output logic signed [15:0]               O_OFFSET_Y_Q4,
+  output logic                             O_FALLBACK,
+  output logic        [2:0]                O_STATUS,
+  output logic                             O_INPUT_ERROR,
+  output logic                             O_MISSING_NEIGHBOR,
+  output logic                             O_QUANT_CONTRACT_ERROR,
+  output logic                             O_BUSY
 );
+
   localparam logic [2:0] PARA_STATUS_OK               = 3'd0;
   localparam logic [2:0] PARA_STATUS_INPUT_ERROR      = 3'd1;
   localparam logic [2:0] PARA_STATUS_MISSING_NEIGHBOR = 3'd2;
@@ -66,36 +67,36 @@ module FME_QUARTER_PEL_QUANTIZER #(
   // Conservative 67-bit unsigned comparisons also protect standalone tests
   // against arbitrary full-width 64-bit inputs. No shifted signed 64-bit
   // comparator and no abs(-2^63) signed overflow.
-  logic [63:0] w_abs_nx;
-  logic [63:0] w_abs_ny;
-  logic [66:0] w_det_u;
-  logic [66:0] w_mag_x8;
-  logic [66:0] w_mag_y8;
-  logic [66:0] w_t1;
-  logic [66:0] w_t3;
-  logic [66:0] w_t5;
-  logic [66:0] w_t7;
-  logic [2:0] w_qx, w_qy;
+  logic        [63:0] w_abs_nx;
+  logic        [63:0] w_abs_ny;
+  logic        [66:0] w_det_u;
+  logic        [66:0] w_mag_x8;
+  logic        [66:0] w_mag_y8;
+  logic        [66:0] w_t1;
+  logic        [66:0] w_t3;
+  logic        [66:0] w_t5;
+  logic        [66:0] w_t7;
+  logic        [2:0]  w_qx, w_qy;
   logic signed [5:0]  w_step_x, w_step_y;
   logic signed [15:0] w_offset_x, w_offset_y;
   logic signed [15:0] w_base_x, w_base_y;
-  logic w_solve_good;
-  logic w_status_known;
-  logic w_status_inconsistent;
-  logic w_det_domain_bad;
-  logic [2:0] w_effective_status;
+  logic               w_solve_good;
+  logic               w_status_known;
+  logic               w_status_inconsistent;
+  logic               w_det_domain_bad;
+  logic        [2:0]  w_effective_status;
 
   assign w_abs_nx = I_SOLVE_NX[63]                          ? (~$unsigned(I_SOLVE_NX) + 64'd1)
              :  $unsigned(I_SOLVE_NX);
   assign w_abs_ny = I_SOLVE_NY[63]                          ? (~$unsigned(I_SOLVE_NY) + 64'd1)
              :  $unsigned(I_SOLVE_NY);
-  assign w_det_u = {3'b000, $unsigned(I_SOLVE_DET)};
+  assign w_det_u  = {3'b000, $unsigned(I_SOLVE_DET)};
   assign w_mag_x8 = {w_abs_nx,3'b000};
   assign w_mag_y8 = {w_abs_ny,3'b000};
-  assign w_t1 = w_det_u;
-  assign w_t3 = (w_det_u << 1) + w_det_u;
-  assign w_t5 = (w_det_u << 2) + w_det_u;
-  assign w_t7 = (w_det_u << 3) - w_det_u;
+  assign w_t1     = w_det_u;
+  assign w_t3     = (w_det_u << 1) + w_det_u;
+  assign w_t5     = (w_det_u << 2) + w_det_u;
+  assign w_t7     = (w_det_u << 3) - w_det_u;
 
   // Unsigned [2:0] number of quarter-pel steps, 0..4.
   always_comb begin
@@ -117,7 +118,7 @@ module FME_QUARTER_PEL_QUANTIZER #(
   assign w_det_domain_bad = (I_SOLVE_DET <= 64'sd0) ||
                (w_abs_nx > $unsigned(I_SOLVE_DET)) ||
                (w_abs_ny > $unsigned(I_SOLVE_DET));
-  assign w_status_known = (I_SOLVE_STATUS <= PARA_STATUS_OUT_OF_DOMAIN);
+  assign w_status_known   = (I_SOLVE_STATUS <= PARA_STATUS_OUT_OF_DOMAIN);
   assign w_status_inconsistent =
     !w_status_known ||
     ((I_SOLVE_STATUS == PARA_STATUS_OK) &&
@@ -132,7 +133,7 @@ module FME_QUARTER_PEL_QUANTIZER #(
      I_SOLVE_STATUS == PARA_STATUS_OUT_OF_DOMAIN) &&
       (I_SOLVE_INPUT_ERROR || I_SOLVE_MISSING_NEIGHBOR));
 
-  assign w_solve_good = (I_SOLVE_STATUS == PARA_STATUS_OK) &&
+  assign w_solve_good       = (I_SOLVE_STATUS == PARA_STATUS_OK) &&
              !w_status_inconsistent && !w_det_domain_bad;
   assign w_effective_status = w_status_inconsistent ||
       ((I_SOLVE_STATUS == PARA_STATUS_OK) && w_det_domain_bad)
@@ -146,8 +147,8 @@ module FME_QUARTER_PEL_QUANTIZER #(
     // Exact signed-extend before shifting; range [-16,+16] fits.
     w_offset_x = $signed({{10{w_step_x[5]}},w_step_x}) <<< 2;
     w_offset_y = $signed({{10{w_step_y[5]}},w_step_y}) <<< 2;
-    w_base_x = $signed({{10{I_SOLVE_BEST_MV_X[5]}},I_SOLVE_BEST_MV_X}) <<< 4;
-    w_base_y = $signed({{10{I_SOLVE_BEST_MV_Y[5]}},I_SOLVE_BEST_MV_Y}) <<< 4;
+    w_base_x   = $signed({{10{I_SOLVE_BEST_MV_X[5]}},I_SOLVE_BEST_MV_X}) <<< 4;
+    w_base_y   = $signed({{10{I_SOLVE_BEST_MV_Y[5]}},I_SOLVE_BEST_MV_Y}) <<< 4;
   end
 
   assign O_SOLVE_READY = !O_RESULT_VALID;
@@ -155,13 +156,13 @@ module FME_QUARTER_PEL_QUANTIZER #(
 
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
     if (!I_RESETN) begin
-      O_RESULT_VALID          <= 1'b0;
-      O_RESULT_JOB_ID         <= '0;
-      O_RESULT_BEST_MV_X      <= '0;
-      O_RESULT_BEST_MV_Y      <= '0;
-      O_RESULT_BEST_ADDR      <= '0;
-      O_FINAL_MV_X_Q4         <= '0;
-      O_FINAL_MV_Y_Q4         <= '0;
+      O_RESULT_VALID         <= 1'b0;
+      O_RESULT_JOB_ID        <= '0;
+      O_RESULT_BEST_MV_X     <= '0;
+      O_RESULT_BEST_MV_Y     <= '0;
+      O_RESULT_BEST_ADDR     <= '0;
+      O_FINAL_MV_X_Q4        <= '0;
+      O_FINAL_MV_Y_Q4        <= '0;
       O_OFFSET_X_Q4          <= '0;
       O_OFFSET_Y_Q4          <= '0;
       O_FALLBACK             <= 1'b0;
@@ -171,11 +172,11 @@ module FME_QUARTER_PEL_QUANTIZER #(
       O_QUANT_CONTRACT_ERROR <= 1'b0;
     end else if (!O_RESULT_VALID) begin
       if (I_SOLVE_VALID && O_SOLVE_READY) begin
-        O_RESULT_VALID          <= 1'b1;
-        O_RESULT_JOB_ID         <= I_SOLVE_JOB_ID;
-        O_RESULT_BEST_MV_X      <= I_SOLVE_BEST_MV_X;
-        O_RESULT_BEST_MV_Y      <= I_SOLVE_BEST_MV_Y;
-        O_RESULT_BEST_ADDR      <= I_SOLVE_BEST_ADDR;
+        O_RESULT_VALID         <= 1'b1;
+        O_RESULT_JOB_ID        <= I_SOLVE_JOB_ID;
+        O_RESULT_BEST_MV_X     <= I_SOLVE_BEST_MV_X;
+        O_RESULT_BEST_MV_Y     <= I_SOLVE_BEST_MV_Y;
+        O_RESULT_BEST_ADDR     <= I_SOLVE_BEST_ADDR;
         O_INPUT_ERROR          <= I_SOLVE_INPUT_ERROR;
         O_MISSING_NEIGHBOR     <= I_SOLVE_MISSING_NEIGHBOR;
         O_QUANT_CONTRACT_ERROR <= (w_effective_status == PARA_STATUS_QUANT_CONTRACT);

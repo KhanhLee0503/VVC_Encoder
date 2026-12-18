@@ -11,19 +11,19 @@ module CABAC_CONTEXT_INITIALIZER
   parameter PARA_ALLOW_TEST_DATA = 1'b0
 )
 (
-  input                                    I_SLICE_IS_I,
-  input                                    I_CABAC_INIT_SEL,
-  input signed [PARA_SLICE_QP_WD-1:0]      I_SLICE_QP,
-  input        [PARA_CTX_IDX_WD-1:0]       I_CTX_IDX,
-  output logic [PARA_CONTEXT_STATE_WD-1:0] O_CONTEXT_STATE,
-  output logic                             O_VALID
+  input                                           I_SLICE_IS_I,
+  input                                           I_CABAC_INIT_SEL,
+  input        signed [PARA_SLICE_QP_WD-1:0]      I_SLICE_QP,
+  input               [PARA_CTX_IDX_WD-1:0]       I_CTX_IDX,
+  output logic        [PARA_CONTEXT_STATE_WD-1:0] O_CONTEXT_STATE,
+  output logic                                    O_VALID
 );
 
-  logic [1:0]                     w_init_type;
-  logic                           w_type_valid;
-  logic [PARA_INIT_VALUE_WD-1:0]   w_init_value;
-  logic [PARA_WINDOW_WD-1:0]       w_window;
-  logic                           w_rom_valid;
+  logic [1:0]                    w_init_type;
+  logic                          w_type_valid;
+  logic [PARA_INIT_VALUE_WD-1:0] w_init_value;
+  logic [PARA_WINDOW_WD-1:0]     w_window;
+  logic                          w_rom_valid;
 
   CABAC_INIT_TYPE_SELECTOR u_init_type_selector (
     .I_SLICE_IS_I     (I_SLICE_IS_I),

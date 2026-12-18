@@ -19,35 +19,36 @@ module FME_QUADRATIC_COEFF_GEN #(
   parameter int PARA_JOB_ID_WD = 16,
   parameter int PARA_COST_WD   = 32
 )(
-  input                             I_CLK,
-  input                             I_RESETN,
+  input                                    I_CLK,
+  input                                    I_RESETN,
   // Input from the neighborhood formatter
-  input                             I_FMT_VALID,
+  input                                    I_FMT_VALID,
   output logic                             O_FMT_READY,
-  input  [PARA_JOB_ID_WD-1:0]       I_FMT_JOB_ID,
-  input  signed [5:0]               I_FMT_BEST_MV_X,
-  input  signed [5:0]               I_FMT_BEST_MV_Y,
-  input  [10:0]                     I_FMT_BEST_ADDR,
-  input  [9*PARA_COST_WD-1:0]       I_FMT_C_SAD,
-  input  [8:0]                      I_FMT_C_VALID,
-  input                             I_FMT_ALL_NEIGHBORS_VALID,
-  input                             I_FMT_INPUT_ERROR,
+  input               [PARA_JOB_ID_WD-1:0] I_FMT_JOB_ID,
+  input        signed [5:0]                I_FMT_BEST_MV_X,
+  input        signed [5:0]                I_FMT_BEST_MV_Y,
+  input               [10:0]               I_FMT_BEST_ADDR,
+  input               [9*PARA_COST_WD-1:0] I_FMT_C_SAD,
+  input               [8:0]                I_FMT_C_VALID,
+  input                                    I_FMT_ALL_NEIGHBORS_VALID,
+  input                                    I_FMT_INPUT_ERROR,
   // Registered output for the Stationary Point Solver (FME-RTL-03)
-  output logic                            O_COEFF_VALID,
-  input                             I_COEFF_READY,
-  output logic [PARA_JOB_ID_WD-1:0]       O_COEFF_JOB_ID,
-  output logic signed [5:0]               O_COEFF_BEST_MV_X,
-  output logic signed [5:0]               O_COEFF_BEST_MV_Y,
-  output logic [10:0]                     O_COEFF_BEST_ADDR,
-  output logic signed [24:0]              O_COEFF_A,
-  output logic signed [24:0]              O_COEFF_B,
-  output logic signed [24:0]              O_COEFF_C,
-  output logic signed [24:0]              O_COEFF_D,
-  output logic signed [24:0]              O_COEFF_E,
-  output logic                            O_COEFF_CAN_SOLVE,
-  output logic                            O_COEFF_INPUT_ERROR,
-  output logic                            O_COEFF_MISSING_NEIGHBOR
+  output logic                             O_COEFF_VALID,
+  input                                    I_COEFF_READY,
+  output logic        [PARA_JOB_ID_WD-1:0] O_COEFF_JOB_ID,
+  output logic signed [5:0]                O_COEFF_BEST_MV_X,
+  output logic signed [5:0]                O_COEFF_BEST_MV_Y,
+  output logic        [10:0]               O_COEFF_BEST_ADDR,
+  output logic signed [24:0]               O_COEFF_A,
+  output logic signed [24:0]               O_COEFF_B,
+  output logic signed [24:0]               O_COEFF_C,
+  output logic signed [24:0]               O_COEFF_D,
+  output logic signed [24:0]               O_COEFF_E,
+  output logic                             O_COEFF_CAN_SOLVE,
+  output logic                             O_COEFF_INPUT_ERROR,
+  output logic                             O_COEFF_MISSING_NEIGHBOR
 );
+
   localparam logic [PARA_COST_WD-1:0] PARA_MAX_SAD =
     PARA_COST_WD'(1047552);
 
@@ -69,9 +70,9 @@ module FME_QUADRATIC_COEFF_GEN #(
   logic signed [24:0] w_c;
   logic signed [24:0] w_d;
   logic signed [24:0] w_e;
-  logic w_local_input_error;
-  logic w_missing;
-  logic w_can_solve;
+  logic               w_local_input_error;
+  logic               w_missing;
+  logic               w_can_solve;
 
   for (genvar gen_idx = 0; gen_idx < 9; gen_idx++) begin : GEN_UNPACK
     assign w_cost[gen_idx] = $signed({5'b00000,

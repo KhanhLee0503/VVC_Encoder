@@ -11,12 +11,12 @@ module FIFO_SYNC
     parameter int PARA_FIFO_DEPTH = 16,
     parameter int PARA_DATA_WIDTH = 8)
   (
-    input I_CLK,
-    input I_RESET_N,
+    input                                I_CLK,
+    input                                I_RESET_N,
 
-    input                         I_WR_EN,
-    input                         I_RD_EN,
-    input [PARA_DATA_WIDTH - 1:0] I_FIFO_WDATA,
+    input                                I_WR_EN,
+    input                                I_RD_EN,
+    input        [PARA_DATA_WIDTH - 1:0] I_FIFO_WDATA,
 
     output logic [PARA_DATA_WIDTH - 1:0] O_FIFO_RDATA,
     output logic                         O_FIFO_FULL,

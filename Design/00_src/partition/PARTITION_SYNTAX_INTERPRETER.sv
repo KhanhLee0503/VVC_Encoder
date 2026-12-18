@@ -18,62 +18,62 @@ module PARTITION_SYNTAX_INTERPRETER
   parameter PARA_CU_ID_WD  = 8
 )
 (
-  input                              I_CLK,
-  input                              I_RESETN,
-  input                              I_CLEAR,
-  input                              I_CLEAR_ERROR,
+  input                             I_CLK,
+  input                             I_RESETN,
+  input                             I_CLEAR,
+  input                             I_CLEAR_ERROR,
 
   // The upstream source is PARTITION_ENGINE's semantic syntax FIFO.
-  input                              I_EVENT_VALID,
-  output logic                       O_EVENT_READY,
-  input      [PARA_CTU_ID_WD-1:0]    I_CTU_ID,
-  input      [PARA_CU_ID_WD-1:0]     I_CU_ID,
-  input      [4:0]                   I_X_UNIT,
-  input      [4:0]                   I_Y_UNIT,
-  input      [2:0]                   I_WIDTH_CODE,
-  input      [2:0]                   I_HEIGHT_CODE,
-  input      [7:0]                   I_NODE_VALID_WIDTH,
-  input      [7:0]                   I_NODE_VALID_HEIGHT,
-  input      [2:0]                   I_QT_DEPTH,
-  input      [2:0]                   I_MTT_DEPTH,
-  input      [1:0]                   I_PART_IDX,
-  input      [5:0]                   I_ENCODER_LEGAL_MASK,
-  input      [5:0]                   I_NORMATIVE_MASK,
-  input      [2:0]                   I_SPLIT_TYPE,
-  input                              I_IS_LEAF,
+  input                             I_EVENT_VALID,
+  output logic                      O_EVENT_READY,
+  input        [PARA_CTU_ID_WD-1:0] I_CTU_ID,
+  input        [PARA_CU_ID_WD-1:0]  I_CU_ID,
+  input        [4:0]                I_X_UNIT,
+  input        [4:0]                I_Y_UNIT,
+  input        [2:0]                I_WIDTH_CODE,
+  input        [2:0]                I_HEIGHT_CODE,
+  input        [7:0]                I_NODE_VALID_WIDTH,
+  input        [7:0]                I_NODE_VALID_HEIGHT,
+  input        [2:0]                I_QT_DEPTH,
+  input        [2:0]                I_MTT_DEPTH,
+  input        [1:0]                I_PART_IDX,
+  input        [5:0]                I_ENCODER_LEGAL_MASK,
+  input        [5:0]                I_NORMATIVE_MASK,
+  input        [2:0]                I_SPLIT_TYPE,
+  input                             I_IS_LEAF,
 
   // One token per cycle when the downstream consumer is ready.
-  output logic                       O_OUTPUT_VALID,
-  input                              I_OUTPUT_READY,
-  output logic [1:0]                 O_TOKEN_TYPE,
-  output logic [1:0]                 O_SYNTAX_ID,
-  output logic                       O_SYNTAX_VALUE,
-  output logic [PARA_CTU_ID_WD-1:0]  O_CTU_ID,
-  output logic [PARA_CU_ID_WD-1:0]   O_CU_ID,
-  output logic [4:0]                 O_X_UNIT,
-  output logic [4:0]                 O_Y_UNIT,
-  output logic [2:0]                 O_WIDTH_CODE,
-  output logic [2:0]                 O_HEIGHT_CODE,
-  output logic [2:0]                 O_QT_DEPTH,
-  output logic [2:0]                 O_MTT_DEPTH,
-  output logic [1:0]                 O_PART_IDX,
-  output logic [2:0]                 O_SPLIT_TYPE,
-  output logic                       O_NODE_IS_LEAF,
-  output logic [5:0]                 O_TOKEN_NORMATIVE_MASK,
-  output logic                       O_BUSY,
-  output logic                       O_ERROR,
-  output logic [3:0]                 O_ERROR_CODE
+  output logic                      O_OUTPUT_VALID,
+  input                             I_OUTPUT_READY,
+  output logic [1:0]                O_TOKEN_TYPE,
+  output logic [1:0]                O_SYNTAX_ID,
+  output logic                      O_SYNTAX_VALUE,
+  output logic [PARA_CTU_ID_WD-1:0] O_CTU_ID,
+  output logic [PARA_CU_ID_WD-1:0]  O_CU_ID,
+  output logic [4:0]                O_X_UNIT,
+  output logic [4:0]                O_Y_UNIT,
+  output logic [2:0]                O_WIDTH_CODE,
+  output logic [2:0]                O_HEIGHT_CODE,
+  output logic [2:0]                O_QT_DEPTH,
+  output logic [2:0]                O_MTT_DEPTH,
+  output logic [1:0]                O_PART_IDX,
+  output logic [2:0]                O_SPLIT_TYPE,
+  output logic                      O_NODE_IS_LEAF,
+  output logic [5:0]                O_TOKEN_NORMATIVE_MASK,
+  output logic                      O_BUSY,
+  output logic                      O_ERROR,
+  output logic [3:0]                O_ERROR_CODE
 );
 
-localparam logic [1:0] PARA_TOKEN_SYNTAX    = 2'd0;
-localparam logic [1:0] PARA_TOKEN_NODE_DONE = 2'd1;
+localparam logic [1:0] PARA_TOKEN_SYNTAX        = 2'd0;
+localparam logic [1:0] PARA_TOKEN_NODE_DONE     = 2'd1;
 
-localparam logic [2:0] PARA_SPLIT_NONE = 3'd0;
-localparam logic [2:0] PARA_SPLIT_QT   = 3'd1;
-localparam logic [2:0] PARA_SPLIT_HBT  = 3'd2;
-localparam logic [2:0] PARA_SPLIT_VBT  = 3'd3;
-localparam logic [2:0] PARA_SPLIT_HTT  = 3'd4;
-localparam logic [2:0] PARA_SPLIT_VTT  = 3'd5;
+localparam logic [2:0] PARA_SPLIT_NONE          = 3'd0;
+localparam logic [2:0] PARA_SPLIT_QT            = 3'd1;
+localparam logic [2:0] PARA_SPLIT_HBT           = 3'd2;
+localparam logic [2:0] PARA_SPLIT_VBT           = 3'd3;
+localparam logic [2:0] PARA_SPLIT_HTT           = 3'd4;
+localparam logic [2:0] PARA_SPLIT_VTT           = 3'd5;
 
 localparam logic [3:0] PARA_ERROR_NONE          = 4'd0;
 localparam logic [3:0] PARA_ERROR_GEOMETRY      = 4'd1;
@@ -96,51 +96,51 @@ state_t w_next_state;
 
 logic [PARA_CTU_ID_WD-1:0] r_ctu_id;
 logic [PARA_CU_ID_WD-1:0]  r_cu_id;
-logic [4:0]               r_x_unit;
-logic [4:0]               r_y_unit;
-logic [2:0]               r_width_code;
-logic [2:0]               r_height_code;
-logic [7:0]               r_node_valid_width;
-logic [7:0]               r_node_valid_height;
-logic [2:0]               r_qt_depth;
-logic [2:0]               r_mtt_depth;
-logic [1:0]               r_part_idx;
-logic [5:0]               r_encoder_legal_mask;
-logic [5:0]               r_normative_mask;
-logic [2:0]               r_split_type;
-logic                     r_is_leaf;
+logic [4:0]                r_x_unit;
+logic [4:0]                r_y_unit;
+logic [2:0]                r_width_code;
+logic [2:0]                r_height_code;
+logic [7:0]                r_node_valid_width;
+logic [7:0]                r_node_valid_height;
+logic [2:0]                r_qt_depth;
+logic [2:0]                r_mtt_depth;
+logic [1:0]                r_part_idx;
+logic [5:0]                r_encoder_legal_mask;
+logic [5:0]                r_normative_mask;
+logic [2:0]                r_split_type;
+logic                      r_is_leaf;
 
-logic [3:0] r_pending_mask;
-logic [3:0] r_syntax_values;
-logic [3:0] r_error_code;
+logic [3:0]                r_pending_mask;
+logic [3:0]                r_syntax_values;
+logic [3:0]                r_error_code;
 
-logic [8:0] w_width_samples;
-logic [8:0] w_height_samples;
-logic [9:0] w_end_x_samples;
-logic [9:0] w_end_y_samples;
-logic       w_geometry_valid;
-logic       w_outside_picture;
-logic       w_allow_qt;
-logic       w_allow_hor;
-logic       w_allow_ver;
-logic       w_allow_any_mtt;
-logic       w_allow_any_split;
-logic       w_is_mtt;
-logic       w_is_vertical;
-logic       w_is_binary;
-logic [5:0] w_chosen_mask;
-logic [3:0] w_syntax_present;
-logic [3:0] w_syntax_values;
-logic [3:0] w_decode_error;
-logic       w_inferred_qt;
-logic       w_inferred_vertical;
-logic       w_inferred_binary;
-logic       w_decode_match;
-logic [1:0] w_emit_id;
-logic       w_emit_value;
-logic [3:0] w_emit_mask;
-logic       w_emit_fire;
-logic       w_node_done_fire;
+logic [8:0]                w_width_samples;
+logic [8:0]                w_height_samples;
+logic [9:0]                w_end_x_samples;
+logic [9:0]                w_end_y_samples;
+logic                      w_geometry_valid;
+logic                      w_outside_picture;
+logic                      w_allow_qt;
+logic                      w_allow_hor;
+logic                      w_allow_ver;
+logic                      w_allow_any_mtt;
+logic                      w_allow_any_split;
+logic                      w_is_mtt;
+logic                      w_is_vertical;
+logic                      w_is_binary;
+logic [5:0]                w_chosen_mask;
+logic [3:0]                w_syntax_present;
+logic [3:0]                w_syntax_values;
+logic [3:0]                w_decode_error;
+logic                      w_inferred_qt;
+logic                      w_inferred_vertical;
+logic                      w_inferred_binary;
+logic                      w_decode_match;
+logic [1:0]                w_emit_id;
+logic                      w_emit_value;
+logic [3:0]                w_emit_mask;
+logic                      w_emit_fire;
+logic                      w_node_done_fire;
 
 // Each size code is log2(size in luma samples) minus two.
 // The extra width bit represents 128 without truncation.
@@ -169,12 +169,12 @@ assign w_allow_hor       = r_normative_mask[2] || r_normative_mask[4];
 assign w_allow_ver       = r_normative_mask[3] || r_normative_mask[5];
 assign w_allow_any_mtt   = w_allow_hor || w_allow_ver;
 assign w_allow_any_split = w_allow_qt || w_allow_any_mtt;
-assign w_is_mtt = (r_split_type >= PARA_SPLIT_HBT) &&
+assign w_is_mtt          = (r_split_type >= PARA_SPLIT_HBT) &&
                   (r_split_type <= PARA_SPLIT_VTT);
-assign w_is_vertical = (r_split_type == PARA_SPLIT_VBT) ||
-                       (r_split_type == PARA_SPLIT_VTT);
-assign w_is_binary   = (r_split_type == PARA_SPLIT_HBT) ||
-                       (r_split_type == PARA_SPLIT_VBT);
+assign w_is_vertical     = (r_split_type == PARA_SPLIT_VBT) ||
+                           (r_split_type == PARA_SPLIT_VTT);
+assign w_is_binary       = (r_split_type == PARA_SPLIT_HBT) ||
+                             (r_split_type == PARA_SPLIT_VBT);
 
 always_comb begin
   w_chosen_mask = '0;
@@ -283,8 +283,8 @@ end
 
 // Output one flagged syntax element at a time in normative order.
 always_comb begin
-  w_emit_id    = 2'd0;
-  w_emit_mask  = 4'b0001;
+  w_emit_id   = 2'd0;
+  w_emit_mask = 4'b0001;
 
   if (r_pending_mask[0]) begin
     w_emit_id   = 2'd0;
@@ -304,9 +304,9 @@ always_comb begin
   end
 end
 
-assign w_emit_value = r_syntax_values[w_emit_id];
-assign w_emit_fire  = (r_current_state == ST_EMIT) &&
-                      !I_CLEAR && I_RESETN && I_OUTPUT_READY;
+assign w_emit_value     = r_syntax_values[w_emit_id];
+assign w_emit_fire      = (r_current_state == ST_EMIT) &&
+                          !I_CLEAR && I_RESETN && I_OUTPUT_READY;
 assign w_node_done_fire = (r_current_state == ST_NODE_DONE) &&
                           !I_CLEAR && I_RESETN && I_OUTPUT_READY;
 
@@ -362,14 +362,14 @@ end
 
 // Process 3: Combinational output token decode.
 always_comb begin
-  O_EVENT_READY   = 1'b0;
-  O_OUTPUT_VALID  = 1'b0;
-  O_TOKEN_TYPE    = PARA_TOKEN_SYNTAX;
-  O_SYNTAX_ID     = 2'd0;
-  O_SYNTAX_VALUE  = 1'b0;
-  O_BUSY          = 1'b1;
-  O_ERROR         = 1'b0;
-  O_ERROR_CODE    = r_error_code;
+  O_EVENT_READY  = 1'b0;
+  O_OUTPUT_VALID = 1'b0;
+  O_TOKEN_TYPE   = PARA_TOKEN_SYNTAX;
+  O_SYNTAX_ID    = 2'd0;
+  O_SYNTAX_VALUE = 1'b0;
+  O_BUSY         = 1'b1;
+  O_ERROR        = 1'b0;
+  O_ERROR_CODE   = r_error_code;
 
   unique casez (r_current_state)
     ST_IDLE: begin
@@ -406,21 +406,21 @@ end
 // No new descriptor is accepted before node completion is consumed.
 always_ff @ (posedge I_CLK) begin
   if (O_EVENT_READY && I_EVENT_VALID) begin
-    r_ctu_id           <= I_CTU_ID;
-    r_cu_id            <= I_CU_ID;
-    r_x_unit           <= I_X_UNIT;
-    r_y_unit           <= I_Y_UNIT;
-    r_width_code       <= I_WIDTH_CODE;
-    r_height_code      <= I_HEIGHT_CODE;
-    r_node_valid_width <= I_NODE_VALID_WIDTH;
-    r_node_valid_height <= I_NODE_VALID_HEIGHT;
-    r_qt_depth         <= I_QT_DEPTH;
-    r_mtt_depth        <= I_MTT_DEPTH;
-    r_part_idx         <= I_PART_IDX;
+    r_ctu_id             <= I_CTU_ID;
+    r_cu_id              <= I_CU_ID;
+    r_x_unit             <= I_X_UNIT;
+    r_y_unit             <= I_Y_UNIT;
+    r_width_code         <= I_WIDTH_CODE;
+    r_height_code        <= I_HEIGHT_CODE;
+    r_node_valid_width   <= I_NODE_VALID_WIDTH;
+    r_node_valid_height  <= I_NODE_VALID_HEIGHT;
+    r_qt_depth           <= I_QT_DEPTH;
+    r_mtt_depth          <= I_MTT_DEPTH;
+    r_part_idx           <= I_PART_IDX;
     r_encoder_legal_mask <= I_ENCODER_LEGAL_MASK;
-    r_normative_mask   <= I_NORMATIVE_MASK;
-    r_split_type       <= I_SPLIT_TYPE;
-    r_is_leaf          <= I_IS_LEAF;
+    r_normative_mask     <= I_NORMATIVE_MASK;
+    r_split_type         <= I_SPLIT_TYPE;
+    r_is_leaf            <= I_IS_LEAF;
   end
 end
 
@@ -453,17 +453,17 @@ always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   end
 end
 
-assign O_CTU_ID      = r_ctu_id;
-assign O_CU_ID       = r_cu_id;
-assign O_X_UNIT      = r_x_unit;
-assign O_Y_UNIT      = r_y_unit;
-assign O_WIDTH_CODE  = r_width_code;
-assign O_HEIGHT_CODE = r_height_code;
-assign O_QT_DEPTH    = r_qt_depth;
-assign O_MTT_DEPTH   = r_mtt_depth;
-assign O_PART_IDX    = r_part_idx;
-assign O_SPLIT_TYPE  = r_split_type;
-assign O_NODE_IS_LEAF = r_is_leaf;
+assign O_CTU_ID               = r_ctu_id;
+assign O_CU_ID                = r_cu_id;
+assign O_X_UNIT               = r_x_unit;
+assign O_Y_UNIT               = r_y_unit;
+assign O_WIDTH_CODE           = r_width_code;
+assign O_HEIGHT_CODE          = r_height_code;
+assign O_QT_DEPTH             = r_qt_depth;
+assign O_MTT_DEPTH            = r_mtt_depth;
+assign O_PART_IDX             = r_part_idx;
+assign O_SPLIT_TYPE           = r_split_type;
+assign O_NODE_IS_LEAF         = r_is_leaf;
 assign O_TOKEN_NORMATIVE_MASK = r_normative_mask;
 
 endmodule: PARTITION_SYNTAX_INTERPRETER

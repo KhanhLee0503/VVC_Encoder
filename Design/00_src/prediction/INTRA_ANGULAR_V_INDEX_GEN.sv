@@ -21,12 +21,12 @@ module INTRA_ANGULAR_V_INDEX_GEN #(
   input                                   I_RESETN,
 
   input                                   I_VALID,
-  input [PARA_COORD_WD-1:0]               I_Y,
-  input signed [PARA_ANGLE_WD-1:0]        I_INTRA_PRED_ANGLE,
+  input               [PARA_COORD_WD-1:0] I_Y,
+  input        signed [PARA_ANGLE_WD-1:0] I_INTRA_PRED_ANGLE,
 
   output logic                            O_VALID,
   output logic signed [PARA_IIDX_WD-1:0]  O_IIDX,
-  output logic [4:0]                      O_IFACT
+  output logic        [4:0]               O_IFACT
 );
 
 localparam integer PARA_FACTOR_WD =
@@ -39,9 +39,9 @@ logic signed [PARA_FACTOR_WD-1:0]  w_y_base_ext;
 logic signed [PARA_FACTOR_WD-1:0]  w_y_factor;
 logic signed [PARA_PRODUCT_WD-1:0] w_product;
 
-logic                                r_valid;
-logic signed [PARA_IIDX_WD-1:0]      r_iidx;
-logic [4:0]                          r_ifact;
+logic                              r_valid;
+logic signed [PARA_IIDX_WD-1:0]    r_iidx;
+logic        [4:0]                 r_ifact;
 
 assign w_y_base_ext =
   {{2{1'b0}}, I_Y};
@@ -61,7 +61,7 @@ end
 
 always_ff @ (posedge I_CLK) begin
   if (I_VALID) begin
-    r_iidx <= w_product >>> 5;
+    r_iidx  <= w_product >>> 5;
     r_ifact <= w_product[4:0];
   end
 end

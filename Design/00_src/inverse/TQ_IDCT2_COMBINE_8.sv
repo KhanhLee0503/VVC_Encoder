@@ -7,37 +7,39 @@
 // No rounding, clipping, coefficient ROM or DSP is used.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_IDCT2_COMBINE_8 #(
   parameter PARA_RESULT_WD = 28
 )(
-  input                                I_CLK,
-  input                                I_RESETN,
-  input                                I_EVEN_VALID,
-  output logic                         O_EVEN_READY,
-  input        [4*PARA_RESULT_WD-1:0]  I_EVEN_DATA,
-  input                                I_ODD_VALID,
-  output logic                         O_ODD_READY,
-  input        [4*PARA_RESULT_WD-1:0]  I_ODD_DATA,
-  output logic                         O_DATA_VALID,
-  input                                I_DATA_READY,
-  output logic [8*PARA_RESULT_WD-1:0]  O_DATA
+  input                               I_CLK,
+  input                               I_RESETN,
+  input                               I_EVEN_VALID,
+  output logic                        O_EVEN_READY,
+  input        [4*PARA_RESULT_WD-1:0] I_EVEN_DATA,
+  input                               I_ODD_VALID,
+  output logic                        O_ODD_READY,
+  input        [4*PARA_RESULT_WD-1:0] I_ODD_DATA,
+  output logic                        O_DATA_VALID,
+  input                               I_DATA_READY,
+  output logic [8*PARA_RESULT_WD-1:0] O_DATA
 );
-  logic                                r_even_valid;
-  logic                                r_odd_valid;
-  logic                                r_output_valid;
-  logic                                w_output_ready;
-  logic                                w_combine_enable;
-  logic signed [PARA_RESULT_WD-1:0]    r_even [0:3];
-  logic signed [PARA_RESULT_WD-1:0]    r_odd [0:3];
-  logic signed [PARA_RESULT_WD-1:0]    r_output [0:7];
+
+  logic                             r_even_valid;
+  logic                             r_odd_valid;
+  logic                             r_output_valid;
+  logic                             w_output_ready;
+  logic                             w_combine_enable;
+  logic signed [PARA_RESULT_WD-1:0] r_even [0:3];
+  logic signed [PARA_RESULT_WD-1:0] r_odd [0:3];
+  logic signed [PARA_RESULT_WD-1:0] r_output [0:7];
 
   // One holding slot per input stream; pair corresponding
   // vectors in FIFO order even when their latencies differ.
-  assign w_output_ready = !r_output_valid || I_DATA_READY;
+  assign w_output_ready   = !r_output_valid || I_DATA_READY;
   assign w_combine_enable = r_even_valid && r_odd_valid && w_output_ready;
-  assign O_EVEN_READY = !r_even_valid || w_combine_enable;
-  assign O_ODD_READY = !r_odd_valid || w_combine_enable;
-  assign O_DATA_VALID = r_output_valid;
+  assign O_EVEN_READY     = !r_even_valid || w_combine_enable;
+  assign O_ODD_READY      = !r_odd_valid || w_combine_enable;
+  assign O_DATA_VALID     = r_output_valid;
 
   // Lane zero occupies the least-significant output bits.
   for (genvar lane_idx = 0; lane_idx < 8; lane_idx++) begin: gen_output_lanes
@@ -47,8 +49,8 @@ module TQ_IDCT2_COMBINE_8 #(
   // Only the payload-valid state requires reset.
   always_ff @(posedge I_CLK, negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_even_valid <= 1'b0;
-      r_odd_valid <= 1'b0;
+      r_even_valid   <= 1'b0;
+      r_odd_valid    <= 1'b0;
       r_output_valid <= 1'b0;
     end
     else begin
@@ -79,7 +81,7 @@ module TQ_IDCT2_COMBINE_8 #(
   for (genvar lane_idx = 0; lane_idx < 4; lane_idx++) begin: gen_combine_lanes
     always_ff @(posedge I_CLK) begin
       if (w_combine_enable) begin
-        r_output[lane_idx] <= r_even[lane_idx] + r_odd[lane_idx];
+        r_output[lane_idx]   <= r_even[lane_idx] + r_odd[lane_idx];
         r_output[7-lane_idx] <= r_even[lane_idx] - r_odd[lane_idx];
       end
     end

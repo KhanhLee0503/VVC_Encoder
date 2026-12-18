@@ -1,104 +1,189 @@
 //-----------------------------------------------------------
-// Description: This bank instantiates nine fixed-geometry
-// systolic SAD engines using one parameterized RTL source.
-// Only one engine receives load and shift enables per CU.
-// Each engine has its own extra column and SAD tree. Small
-// engine results are delayed to the common 11-edge latency
-// before selecting a single 20-bit SAD stream. The shared
-// search controller supplies one common sequence of commands.
+// Description: One reconfigurable physical 32x32 systolic
+// array, arranged as sixteen 8x8 reduction tiles. The
+// original width-major one-hot geometry and 11-edge SAD
+// latency are preserved. Geometry remains stable for a job.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
 
 module IME_SYSTOLIC_ARRAY_BANK #(
   parameter int unsigned PARA_PIXEL_WD = 10
 )(
-  input                                  I_CLK,
-  input                                  I_RESETN,
-  input        [8:0]                     I_ENGINE_SELECT,
-  input                                  I_LOAD_ROW,
-  input        [4:0]                     I_ROW_INDEX,
-  input        [32*PARA_PIXEL_WD-1:0]    I_CURRENT_ROW_DATA,
-  input        [33*PARA_PIXEL_WD-1:0]    I_INITIAL_REFERENCE_ROW_DATA,
-  input                                  I_SHIFT_UP,
-  input                                  I_SHIFT_DOWN,
-  input                                  I_SHIFT_LEFT,
-  input        [33*PARA_PIXEL_WD-1:0]    I_NEW_REFERENCE_ROW_DATA,
-  input                                  I_AD_ENABLE,
-  output logic                           O_SAD_VALID,
-  output logic [19:0]                    O_SAD
+  input                               I_CLK,
+  input                               I_RESETN,
+  input        [8:0]                  I_ENGINE_SELECT,
+  input                               I_LOAD_ROW,
+  input        [4:0]                  I_ROW_INDEX,
+  input        [32*PARA_PIXEL_WD-1:0] I_CURRENT_ROW_DATA,
+  input        [33*PARA_PIXEL_WD-1:0] I_INITIAL_REFERENCE_ROW_DATA,
+  input                               I_SHIFT_UP,
+  input                               I_SHIFT_DOWN,
+  input                               I_SHIFT_LEFT,
+  input        [33*PARA_PIXEL_WD-1:0] I_NEW_REFERENCE_ROW_DATA,
+  input                               I_AD_ENABLE,
+  output logic                        O_SAD_VALID,
+  output logic [19:0]                 O_SAD
 );
 
-logic [8:0]      w_result_valid;
-logic [9*20-1:0] w_result_sad;
+  localparam int unsigned PARA_TILE_SAD_WD = PARA_PIXEL_WD + 6;
+  logic [3:0] w_active_rows;
+  logic [3:0] w_active_cols;
+  logic w_geometry_valid;
+  logic [PARA_PIXEL_WD-1:0] w_initial_extra;
+  logic [PARA_PIXEL_WD-1:0] w_new_extra;
+  logic [32*PARA_PIXEL_WD-1:0] w_extra_pixels;
+  logic [1024*PARA_PIXEL_WD-1:0] w_ad_pixels;
+  logic [15:0] w_tile_active;
+  logic [PARA_TILE_SAD_WD-1:0] w_tile_sad [0:15];
+  logic [PARA_TILE_SAD_WD-1:0] w_masked_sad [0:15];
+  logic [10:0] r_valid;
+  logic [PARA_TILE_SAD_WD:0]   r_sum1 [0:7];
+  logic [PARA_TILE_SAD_WD+1:0] r_sum2 [0:3];
+  logic [PARA_TILE_SAD_WD+2:0] r_sum3 [0:1];
+  logic [PARA_TILE_SAD_WD+3:0] r_sum4;
 
-// Index mapping is width-major: 8x8, 8x16, 8x32,
-// 16x8, 16x16, 16x32, 32x8, 32x16, and 32x32.
-generate
-  for (genvar width_code = 0; width_code < 3; width_code++) begin : GEN_WIDTH
-    for (genvar height_code = 0; height_code < 3; height_code++) begin : GEN_HEIGHT
-      localparam int unsigned PARA_W = (8 << width_code);
-      localparam int unsigned PARA_H = (8 << height_code);
-      localparam int unsigned PARA_INDEX = 3*width_code + height_code;
-      localparam int unsigned PARA_SAD_WD = PARA_PIXEL_WD + $clog2(PARA_W*PARA_H);
-      localparam int unsigned PARA_EXTRA_DELAY = 10-$clog2(PARA_W*PARA_H);
-      localparam int unsigned PARA_ROW_INDEX_WD = $clog2(PARA_H);
+  // Exactly one geometry must be selected during a job.
+  // Zero (reset/idle) or malformed selection activates no PE.
+  always_comb begin
+    w_active_rows = '0;
+    w_active_cols = '0;
+    unique case (I_ENGINE_SELECT)
+      9'b000000001: begin w_active_cols = 4'b0001; w_active_rows = 4'b0001; end
+      9'b000000010: begin w_active_cols = 4'b0001; w_active_rows = 4'b0011; end
+      9'b000000100: begin w_active_cols = 4'b0001; w_active_rows = 4'b1111; end
+      9'b000001000: begin w_active_cols = 4'b0011; w_active_rows = 4'b0001; end
+      9'b000010000: begin w_active_cols = 4'b0011; w_active_rows = 4'b0011; end
+      9'b000100000: begin w_active_cols = 4'b0011; w_active_rows = 4'b1111; end
+      9'b001000000: begin w_active_cols = 4'b1111; w_active_rows = 4'b0001; end
+      9'b010000000: begin w_active_cols = 4'b1111; w_active_rows = 4'b0011; end
+      9'b100000000: begin w_active_cols = 4'b1111; w_active_rows = 4'b1111; end
+      default: begin w_active_cols = '0; w_active_rows = '0; end
+    endcase
+  end
+  assign w_geometry_valid = w_active_cols[0] && w_active_rows[0];
 
-      logic w_engine_enable;
-      logic w_engine_sad_valid;
-      logic [PARA_SAD_WD-1:0] w_engine_sad;
+  // Global lane-W selection; no per-row dynamic indexing.
+  always_comb begin
+    w_initial_extra = '0;
+    w_new_extra = '0;
+    unique case (w_active_cols)
+      4'b0001: begin
+        w_initial_extra = I_INITIAL_REFERENCE_ROW_DATA[8*PARA_PIXEL_WD +: PARA_PIXEL_WD];
+        w_new_extra = I_NEW_REFERENCE_ROW_DATA[8*PARA_PIXEL_WD +: PARA_PIXEL_WD];
+      end
+      4'b0011: begin
+        w_initial_extra = I_INITIAL_REFERENCE_ROW_DATA[16*PARA_PIXEL_WD +: PARA_PIXEL_WD];
+        w_new_extra = I_NEW_REFERENCE_ROW_DATA[16*PARA_PIXEL_WD +: PARA_PIXEL_WD];
+      end
+      4'b1111: begin
+        w_initial_extra = I_INITIAL_REFERENCE_ROW_DATA[32*PARA_PIXEL_WD +: PARA_PIXEL_WD];
+        w_new_extra = I_NEW_REFERENCE_ROW_DATA[32*PARA_PIXEL_WD +: PARA_PIXEL_WD];
+      end
+      default: begin w_initial_extra = '0; w_new_extra = '0; end
+    endcase
+  end
 
-      assign w_engine_enable = I_ENGINE_SELECT[PARA_INDEX];
+  IME_UNIFIED_EXTRA_COLUMN #(
+    .PARA_PIXEL_WD (PARA_PIXEL_WD)
+  ) u_extra_column (
+    .I_CLK                 (I_CLK),
+    .I_RESETN              (I_RESETN),
+    .I_ACTIVE_ROWS         (w_active_rows),
+    .I_LOAD_ROW            (I_LOAD_ROW),
+    .I_ROW_INDEX           (I_ROW_INDEX),
+    .I_INITIAL_PIXEL       (w_initial_extra),
+    .I_SHIFT_UP            (I_SHIFT_UP),
+    .I_SHIFT_DOWN          (I_SHIFT_DOWN),
+    .I_NEW_PIXEL           (w_new_extra),
+    .O_EXTRA_COLUMN_DATA   (w_extra_pixels)
+  );
 
-      IME_SYSTOLIC_SAD_ENGINE #(
+  IME_UNIFIED_PE_ARRAY #(
+    .PARA_PIXEL_WD (PARA_PIXEL_WD)
+  ) u_pe_array (
+    .I_CLK                     (I_CLK),
+    .I_RESETN                  (I_RESETN),
+    .I_ACTIVE_ROWS             (w_active_rows),
+    .I_ACTIVE_COLS             (w_active_cols),
+    .I_LOAD_ROW                (I_LOAD_ROW),
+    .I_ROW_INDEX               (I_ROW_INDEX),
+    .I_CURRENT_ROW_DATA        (I_CURRENT_ROW_DATA),
+    .I_REFERENCE_ROW_DATA      (I_INITIAL_REFERENCE_ROW_DATA[0 +: 32*PARA_PIXEL_WD]),
+    .I_SHIFT_UP                (I_SHIFT_UP),
+    .I_SHIFT_DOWN              (I_SHIFT_DOWN),
+    .I_SHIFT_LEFT              (I_SHIFT_LEFT),
+    .I_NEW_REFERENCE_ROW_DATA  (I_NEW_REFERENCE_ROW_DATA[0 +: 32*PARA_PIXEL_WD]),
+    .I_EXTRA_COLUMN_DATA       (w_extra_pixels),
+    .I_AD_ENABLE               (I_AD_ENABLE),
+    .O_AD_PIXELS               (w_ad_pixels)
+  );
+
+  // E0 AD + E1..E6 tile tree + E7..E10 global sum.
+  // Valid advances on every edge, including bubbles.
+  always_ff @(posedge I_CLK or negedge I_RESETN) begin
+    if (!I_RESETN)
+      r_valid <= '0;
+    else
+      r_valid <= {r_valid[9:0], (I_AD_ENABLE && w_geometry_valid)};
+  end
+
+  for (genvar tr = 0; tr < 4; tr++) begin : GEN_TILE_ROWS
+    for (genvar tc = 0; tc < 4; tc++) begin : GEN_TILE_COLS
+      localparam int unsigned PARA_TILE_ID = tr*4+tc;
+      logic [64*PARA_PIXEL_WD-1:0] w_tile_ad;
+      assign w_tile_active[PARA_TILE_ID] = w_active_rows[tr] && w_active_cols[tc];
+
+      for (genvar r = 0; r < 8; r++) begin : GEN_AD_ROWS
+        for (genvar c = 0; c < 8; c++) begin : GEN_AD_COLS
+          assign w_tile_ad[(r*8+c)*PARA_PIXEL_WD +: PARA_PIXEL_WD] =
+            w_ad_pixels[((tr*8+r)*32+tc*8+c)*PARA_PIXEL_WD +: PARA_PIXEL_WD];
+        end
+      end
+
+      IME_SAD_TREE #(
         .PARA_PIXEL_WD (PARA_PIXEL_WD),
-        .PARA_CU_W     (PARA_W),
-        .PARA_CU_H     (PARA_H)
-      ) u_engine (
-        .I_CLK                        (I_CLK),
-        .I_RESETN                     (I_RESETN),
-        .I_LOAD_ROW                   (I_LOAD_ROW && w_engine_enable),
-        .I_ROW_INDEX                  (I_ROW_INDEX[PARA_ROW_INDEX_WD-1:0]),
-        .I_CURRENT_ROW_DATA           (I_CURRENT_ROW_DATA[0 +: PARA_W*PARA_PIXEL_WD]),
-        .I_INITIAL_REFERENCE_ROW_DATA (I_INITIAL_REFERENCE_ROW_DATA[0 +: (PARA_W+1)*PARA_PIXEL_WD]),
-        .I_SHIFT_UP                   (I_SHIFT_UP && w_engine_enable),
-        .I_SHIFT_DOWN                 (I_SHIFT_DOWN && w_engine_enable),
-        .I_SHIFT_LEFT                 (I_SHIFT_LEFT && w_engine_enable),
-        .I_NEW_REFERENCE_ROW_DATA     (I_NEW_REFERENCE_ROW_DATA[0 +: (PARA_W+1)*PARA_PIXEL_WD]),
-        .I_AD_ENABLE                  (I_AD_ENABLE && w_engine_enable),
-        .O_CURRENT_PIXELS             (),
-        .O_REFERENCE_PIXELS           (),
-        .O_EXTRA_COLUMN_PIXELS        (),
-        .O_AD_PIXELS                  (),
-        .O_AD_VALID                   (),
-        .O_SAD                        (w_engine_sad),
-        .O_SAD_VALID                  (w_engine_sad_valid)
+        .PARA_CU_W     (8),
+        .PARA_CU_H     (8)
+      ) u_tile_tree (
+        .I_CLK       (I_CLK),
+        .I_RESETN    (I_RESETN),
+        .I_AD_PIXELS (w_tile_ad),
+        .I_AD_VALID  (r_valid[0] && w_tile_active[PARA_TILE_ID]),
+        .O_SAD       (w_tile_sad[PARA_TILE_ID]),
+        .O_SAD_VALID ()
       );
 
-      IME_SAD_ALIGN #(
-        .PARA_SAD_WD (PARA_SAD_WD),
-        .PARA_OUT_WD (20),
-        .PARA_DELAY  (PARA_EXTRA_DELAY)
-      ) u_sad_align (
-        .I_CLK    (I_CLK),
-        .I_RESETN (I_RESETN),
-        .I_VALID  (w_engine_sad_valid),
-        .I_SAD    (w_engine_sad),
-        .O_VALID (w_result_valid[PARA_INDEX]),
-        .O_SAD   (w_result_sad[PARA_INDEX*20 +: 20])
-      );
+      // Inactive tile storage can hold stale or unknown payload.
+      assign w_masked_sad[PARA_TILE_ID] = w_tile_active[PARA_TILE_ID]
+        ? w_tile_sad[PARA_TILE_ID] : '0;
     end
   end
-endgenerate
 
-always_comb begin
-  O_SAD_VALID = 1'b0;
-  O_SAD       = '0;
-  for (int engine = 0; engine < 9; engine++) begin
-    if (I_ENGINE_SELECT[engine]) begin
-      O_SAD_VALID = w_result_valid[engine];
-      O_SAD       = w_result_sad[engine*20 +: 20];
+  // Explicit widening matches the ten-level unsigned carry tree.
+  // Pipeline enables are per-stage, so bubbles cannot overwrite payload.
+  for (genvar i = 0; i < 8; i++) begin : GEN_SUM1
+    always_ff @(posedge I_CLK) begin
+      if (I_RESETN && r_valid[6])
+        r_sum1[i] <= {1'b0,w_masked_sad[2*i]} + {1'b0,w_masked_sad[2*i+1]};
     end
   end
-end
+  for (genvar i = 0; i < 4; i++) begin : GEN_SUM2
+    always_ff @(posedge I_CLK) begin
+      if (I_RESETN && r_valid[7])
+        r_sum2[i] <= {1'b0,r_sum1[2*i]} + {1'b0,r_sum1[2*i+1]};
+    end
+  end
+  for (genvar i = 0; i < 2; i++) begin : GEN_SUM3
+    always_ff @(posedge I_CLK) begin
+      if (I_RESETN && r_valid[8])
+        r_sum3[i] <= {1'b0,r_sum2[2*i]} + {1'b0,r_sum2[2*i+1]};
+    end
+  end
+  always_ff @(posedge I_CLK) begin
+    if (I_RESETN && r_valid[9])
+      r_sum4 <= {1'b0,r_sum3[0]} + {1'b0,r_sum3[1]};
+  end
 
+  assign O_SAD_VALID = r_valid[10] && w_geometry_valid;
+  assign O_SAD       = w_geometry_valid ? 20'(r_sum4) : 20'd0;
 endmodule: IME_SYSTOLIC_ARRAY_BANK

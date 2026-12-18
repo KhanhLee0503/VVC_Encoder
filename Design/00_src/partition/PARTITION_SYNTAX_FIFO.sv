@@ -27,55 +27,55 @@ module PARTITION_SYNTAX_FIFO
     (PARA_DEPTH < 1) ? 1 : $clog2(PARA_DEPTH + 1)
 )
 (
-  input                              I_CLK,
-  input                              I_RESETN,
-  input                              I_CLEAR,
+  input                             I_CLK,
+  input                             I_RESETN,
+  input                             I_CLEAR,
 
-  input                              I_WR_VALID,
-  output logic                       O_WR_READY,
+  input                             I_WR_VALID,
+  output logic                      O_WR_READY,
 
-  input      [PARA_CTU_ID_WD-1:0]    I_CTU_ID,
-  input      [4:0]                   I_X_UNIT,
-  input      [4:0]                   I_Y_UNIT,
-  input      [2:0]                   I_WIDTH_CODE,
-  input      [2:0]                   I_HEIGHT_CODE,
-  input      [7:0]                   I_NODE_VALID_WIDTH,
-  input      [7:0]                   I_NODE_VALID_HEIGHT,
-  input      [2:0]                   I_QT_DEPTH,
-  input      [2:0]                   I_MTT_DEPTH,
-  input      [1:0]                   I_PART_IDX,
-  input      [5:0]                   I_LEGAL_MASK,
-  input      [5:0]                   I_NORMATIVE_MASK,
-  input      [2:0]                   I_SPLIT_TYPE,
-  input                              I_IS_LEAF,
-  input      [PARA_CU_ID_WD-1:0]     I_CU_ID,
+  input        [PARA_CTU_ID_WD-1:0] I_CTU_ID,
+  input        [4:0]                I_X_UNIT,
+  input        [4:0]                I_Y_UNIT,
+  input        [2:0]                I_WIDTH_CODE,
+  input        [2:0]                I_HEIGHT_CODE,
+  input        [7:0]                I_NODE_VALID_WIDTH,
+  input        [7:0]                I_NODE_VALID_HEIGHT,
+  input        [2:0]                I_QT_DEPTH,
+  input        [2:0]                I_MTT_DEPTH,
+  input        [1:0]                I_PART_IDX,
+  input        [5:0]                I_LEGAL_MASK,
+  input        [5:0]                I_NORMATIVE_MASK,
+  input        [2:0]                I_SPLIT_TYPE,
+  input                             I_IS_LEAF,
+  input        [PARA_CU_ID_WD-1:0]  I_CU_ID,
 
-  output logic                       O_RD_VALID,
-  input                              I_RD_READY,
+  output logic                      O_RD_VALID,
+  input                             I_RD_READY,
 
-  output logic [PARA_CTU_ID_WD-1:0]  O_CTU_ID,
-  output logic [4:0]                 O_X_UNIT,
-  output logic [4:0]                 O_Y_UNIT,
-  output logic [2:0]                 O_WIDTH_CODE,
-  output logic [2:0]                 O_HEIGHT_CODE,
-  output logic [7:0]                 O_NODE_VALID_WIDTH,
-  output logic [7:0]                 O_NODE_VALID_HEIGHT,
-  output logic [2:0]                 O_QT_DEPTH,
-  output logic [2:0]                 O_MTT_DEPTH,
-  output logic [1:0]                 O_PART_IDX,
-  output logic [5:0]                 O_LEGAL_MASK,
-  output logic [5:0]                 O_NORMATIVE_MASK,
-  output logic [2:0]                 O_SPLIT_TYPE,
-  output logic                       O_IS_LEAF,
-  output logic [PARA_CU_ID_WD-1:0]   O_CU_ID,
+  output logic [PARA_CTU_ID_WD-1:0] O_CTU_ID,
+  output logic [4:0]                O_X_UNIT,
+  output logic [4:0]                O_Y_UNIT,
+  output logic [2:0]                O_WIDTH_CODE,
+  output logic [2:0]                O_HEIGHT_CODE,
+  output logic [7:0]                O_NODE_VALID_WIDTH,
+  output logic [7:0]                O_NODE_VALID_HEIGHT,
+  output logic [2:0]                O_QT_DEPTH,
+  output logic [2:0]                O_MTT_DEPTH,
+  output logic [1:0]                O_PART_IDX,
+  output logic [5:0]                O_LEGAL_MASK,
+  output logic [5:0]                O_NORMATIVE_MASK,
+  output logic [2:0]                O_SPLIT_TYPE,
+  output logic                      O_IS_LEAF,
+  output logic [PARA_CU_ID_WD-1:0]  O_CU_ID,
 
-  output logic                       O_EMPTY,
-  output logic                       O_FULL,
-  output logic [PARA_COUNT_WD-1:0]   O_COUNT
+  output logic                      O_EMPTY,
+  output logic                      O_FULL,
+  output logic [PARA_COUNT_WD-1:0]  O_COUNT
 );
 
 (* ram_style = "block" *)
-logic [PARA_DATA_WD-1:0] r_memory [0:PARA_DEPTH-1];
+logic [PARA_DATA_WD-1:0]  r_memory [0:PARA_DEPTH-1];
 
 logic [PARA_ADDR_WD-1:0]  r_write_pointer;
 logic [PARA_ADDR_WD-1:0]  r_read_pointer;
@@ -280,7 +280,7 @@ end
 assign O_RD_VALID = r_output_valid;
 
 // Output unpacking mirrors the write-side concatenation.
-localparam PARA_CU_ID_LSB      = 0;
+localparam PARA_CU_ID_LSB = 0;
 localparam PARA_CU_ID_MSB      =
   PARA_CU_ID_LSB + PARA_CU_ID_WD - 1;
 

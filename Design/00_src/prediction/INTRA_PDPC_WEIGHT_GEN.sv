@@ -9,10 +9,10 @@ module INTRA_PDPC_WEIGHT_GEN #(
   parameter PARA_COORD_WD = 5
 )
 (
-  input [2:0]                      I_PDPC_MODE,
-  input [1:0]                      I_N_SCALE,
-  input [PARA_COORD_WD-1:0]        I_X_BASE,
-  input [PARA_COORD_WD-1:0]        I_Y,
+  input        [2:0]               I_PDPC_MODE,
+  input        [1:0]               I_N_SCALE,
+  input        [PARA_COORD_WD-1:0] I_X_BASE,
+  input        [PARA_COORD_WD-1:0] I_Y,
   output logic [23:0]              O_WEIGHT_L,
   output logic [23:0]              O_WEIGHT_T
 );
@@ -28,9 +28,9 @@ logic [7:0] w_y_shift;
 logic [5:0] w_top_weight;
 logic [7:0] w_active_limit;
 
-assign w_y_twice = {2'b00, I_Y, 1'b0};
-assign w_y_shift = w_y_twice >> I_N_SCALE;
-assign w_top_weight = (w_y_shift >= 8'd6) ? 6'd0 : (6'd32 >> w_y_shift);
+assign w_y_twice      = {2'b00, I_Y, 1'b0};
+assign w_y_shift      = w_y_twice >> I_N_SCALE;
+assign w_top_weight   = (w_y_shift >= 8'd6) ? 6'd0 : (6'd32 >> w_y_shift);
 assign w_active_limit = 8'd3 << I_N_SCALE;
 
 genvar gen_lane;
@@ -38,14 +38,14 @@ genvar gen_lane;
 generate
   for (gen_lane = 0; gen_lane < 4; gen_lane = gen_lane + 1) begin: GEN_WEIGHT_LANE
     logic [PARA_COORD_WD:0] w_lane_x;
-    logic [7:0] w_x_shift;
-    logic [5:0] w_left_weight;
-    logic [5:0] w_selected_weight_l;
-    logic [5:0] w_selected_weight_t;
+    logic [7:0]             w_x_shift;
+    logic [5:0]             w_left_weight;
+    logic [5:0]             w_selected_weight_l;
+    logic [5:0]             w_selected_weight_t;
 
-    assign w_lane_x = {1'b0, I_X_BASE} + (PARA_COORD_WD+1)'(gen_lane);
-    assign w_x_shift = ({2'b00, w_lane_x} << 1) >> I_N_SCALE;
-    assign w_left_weight = (w_x_shift >= 8'd6) ? 6'd0 : (6'd32 >> w_x_shift);
+    assign w_lane_x                      = {1'b0, I_X_BASE} + (PARA_COORD_WD+1)'(gen_lane);
+    assign w_x_shift                     = ({2'b00, w_lane_x} << 1) >> I_N_SCALE;
+    assign w_left_weight                 = (w_x_shift >= 8'd6) ? 6'd0 : (6'd32 >> w_x_shift);
 
     assign O_WEIGHT_L[(gen_lane*6) +: 6] = w_selected_weight_l;
     assign O_WEIGHT_T[(gen_lane*6) +: 6] = w_selected_weight_t;

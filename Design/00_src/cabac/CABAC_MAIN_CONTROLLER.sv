@@ -7,93 +7,93 @@ module CABAC_MAIN_CONTROLLER
   import CABAC_PKG::*;
   import CABAC_CONTEXT_DATA_PKG::*;
 (
-  input                     I_CLK,
-  input                     I_RESETN,
-  input                     I_ABORT,
-  input                     I_SLICE_START_VALID,
-  output logic              O_SLICE_START_READY,
-  input                     I_SLICE_IS_I,
-  input                     I_CABAC_INIT_SEL,
-  input        signed [7:0] I_SLICE_QP,
-  output logic              O_INIT_DONE,
-  input                     I_BIN_VALID,
-  output logic              O_BIN_READY,
-  input                     I_BIN_VALUE,
-  input        [1:0]        I_BIN_MODE,
-  input        [8:0]        I_BIN_CTX_IDX,
-  output logic              O_BIN_DONE,
-  input                     I_SLICE_END_VALID,
-  output logic              O_SLICE_END_READY,
-  output logic              O_SLICE_DONE,
-  output logic              O_BUSY,
-  output logic              O_ERROR,
-  output logic [3:0]        O_ERROR_CODE,
-  output logic [4:0]        O_CONTROL_STATE,
-  output logic              O_SUB_ABORT,
-  output logic              O_INIT_VALID,
-  input                     I_CTX_INIT_READY,
-  output logic              O_SLICE_IS_I,
-  output logic              O_CABAC_INIT_SEL,
-  output logic signed [7:0] O_SLICE_QP,
-  input                     I_CTX_INIT_DONE,
-  output logic              O_CTX_REQ_VALID,
-  input                     I_CTX_REQ_READY,
-  output logic              O_CTX_REQ_WRITE,
-  output logic [8:0]        O_CTX_REQ_IDX,
-  output logic [31:0]       O_CTX_REQ_STATE,
-  input                     I_CTX_RSP_VALID,
-  output logic              O_CTX_RSP_READY,
-  input                     I_CTX_RSP_WRITE,
-  input        [8:0]        I_CTX_RSP_IDX,
-  input        [31:0]       I_CTX_RSP_STATE,
-  input                     I_CTX_RSP_ERROR,
-  input                     I_CTX_ERROR,
-  output logic              O_PROB_REQ_VALID,
-  input                     I_PROB_REQ_READY,
-  output logic [31:0]       O_PROB_REQ_STATE,
-  output logic              O_ARITH_REQ_BIN,
-  input                     I_PROB_RSP_VALID,
-  output logic              O_PROB_RSP_READY,
-  input                     I_PROB_RSP_MPS,
-  input        [7:0]        I_PROB_RSP_RANGE_LPS,
-  input        [31:0]       I_PROB_RSP_STATE,
-  input                     I_PROB_RSP_ERROR,
-  input                     I_ARITH_INIT_READY,
-  input                     I_ARITH_INITIALIZED,
-  output logic              O_ARITH_REQ_VALID,
-  input                     I_ARITH_REQ_READY,
-  output logic [1:0]        O_ARITH_REQ_MODE,
-  output logic              O_ARITH_REQ_MPS,
-  output logic [7:0]        O_ARITH_REQ_RANGE_LPS,
-  output logic              O_COMMIT_VALID,
-  input                     I_COMMIT_READY,
-  output logic [8:0]        O_COMMIT_RANGE,
-  output logic [31:0]       O_COMMIT_LOW,
-  output logic [4:0]        O_COMMIT_BITS_LEFT,
-  input                     I_COMMIT_ERROR,
-  input                     I_TERMINATED,
-  output logic              O_NORM_READY,
-  input                     I_NORM_VALID,
-  input        [8:0]        I_NORM_RANGE,
-  input        [31:0]       I_NORM_LOW,
-  input        [4:0]        I_NORM_BITS_LEFT,
-  input        [1:0]        I_NORM_MODE,
-  input                     I_NORM_TERMINAL,
-  input                     I_NORM_WRITEOUT,
-  input                     I_NORM_ERROR,
-  input                     I_BYTE_INIT_READY,
-  output logic              O_BYTE_REQ_VALID,
-  input                     I_BYTE_REQ_READY,
-  output logic [1:0]        O_BYTE_REQ_CMD,
-  output logic [31:0]       O_BYTE_REQ_LOW,
-  output logic [4:0]        O_BYTE_REQ_BITS_LEFT,
-  input                     I_BYTE_RSP_VALID,
-  output logic              O_BYTE_RSP_READY,
-  input        [31:0]       I_BYTE_RSP_LOW,
-  input        [4:0]        I_BYTE_RSP_BITS_LEFT,
-  input                     I_BYTE_RSP_ERROR,
-  input        [31:0]       I_STATE_LOW,
-  input        [4:0]        I_STATE_BITS_LEFT
+  input                      I_CLK,
+  input                      I_RESETN,
+  input                      I_ABORT,
+  input                      I_SLICE_START_VALID,
+  output logic               O_SLICE_START_READY,
+  input                      I_SLICE_IS_I,
+  input                      I_CABAC_INIT_SEL,
+  input        signed [7:0]  I_SLICE_QP,
+  output logic               O_INIT_DONE,
+  input                      I_BIN_VALID,
+  output logic               O_BIN_READY,
+  input                      I_BIN_VALUE,
+  input               [1:0]  I_BIN_MODE,
+  input               [8:0]  I_BIN_CTX_IDX,
+  output logic               O_BIN_DONE,
+  input                      I_SLICE_END_VALID,
+  output logic               O_SLICE_END_READY,
+  output logic               O_SLICE_DONE,
+  output logic               O_BUSY,
+  output logic               O_ERROR,
+  output logic        [3:0]  O_ERROR_CODE,
+  output logic        [4:0]  O_CONTROL_STATE,
+  output logic               O_SUB_ABORT,
+  output logic               O_INIT_VALID,
+  input                      I_CTX_INIT_READY,
+  output logic               O_SLICE_IS_I,
+  output logic               O_CABAC_INIT_SEL,
+  output logic signed [7:0]  O_SLICE_QP,
+  input                      I_CTX_INIT_DONE,
+  output logic               O_CTX_REQ_VALID,
+  input                      I_CTX_REQ_READY,
+  output logic               O_CTX_REQ_WRITE,
+  output logic        [8:0]  O_CTX_REQ_IDX,
+  output logic        [31:0] O_CTX_REQ_STATE,
+  input                      I_CTX_RSP_VALID,
+  output logic               O_CTX_RSP_READY,
+  input                      I_CTX_RSP_WRITE,
+  input               [8:0]  I_CTX_RSP_IDX,
+  input               [31:0] I_CTX_RSP_STATE,
+  input                      I_CTX_RSP_ERROR,
+  input                      I_CTX_ERROR,
+  output logic               O_PROB_REQ_VALID,
+  input                      I_PROB_REQ_READY,
+  output logic        [31:0] O_PROB_REQ_STATE,
+  output logic               O_ARITH_REQ_BIN,
+  input                      I_PROB_RSP_VALID,
+  output logic               O_PROB_RSP_READY,
+  input                      I_PROB_RSP_MPS,
+  input               [7:0]  I_PROB_RSP_RANGE_LPS,
+  input               [31:0] I_PROB_RSP_STATE,
+  input                      I_PROB_RSP_ERROR,
+  input                      I_ARITH_INIT_READY,
+  input                      I_ARITH_INITIALIZED,
+  output logic               O_ARITH_REQ_VALID,
+  input                      I_ARITH_REQ_READY,
+  output logic        [1:0]  O_ARITH_REQ_MODE,
+  output logic               O_ARITH_REQ_MPS,
+  output logic        [7:0]  O_ARITH_REQ_RANGE_LPS,
+  output logic               O_COMMIT_VALID,
+  input                      I_COMMIT_READY,
+  output logic        [8:0]  O_COMMIT_RANGE,
+  output logic        [31:0] O_COMMIT_LOW,
+  output logic        [4:0]  O_COMMIT_BITS_LEFT,
+  input                      I_COMMIT_ERROR,
+  input                      I_TERMINATED,
+  output logic               O_NORM_READY,
+  input                      I_NORM_VALID,
+  input               [8:0]  I_NORM_RANGE,
+  input               [31:0] I_NORM_LOW,
+  input               [4:0]  I_NORM_BITS_LEFT,
+  input               [1:0]  I_NORM_MODE,
+  input                      I_NORM_TERMINAL,
+  input                      I_NORM_WRITEOUT,
+  input                      I_NORM_ERROR,
+  input                      I_BYTE_INIT_READY,
+  output logic               O_BYTE_REQ_VALID,
+  input                      I_BYTE_REQ_READY,
+  output logic        [1:0]  O_BYTE_REQ_CMD,
+  output logic        [31:0] O_BYTE_REQ_LOW,
+  output logic        [4:0]  O_BYTE_REQ_BITS_LEFT,
+  input                      I_BYTE_RSP_VALID,
+  output logic               O_BYTE_RSP_READY,
+  input               [31:0] I_BYTE_RSP_LOW,
+  input               [4:0]  I_BYTE_RSP_BITS_LEFT,
+  input                      I_BYTE_RSP_ERROR,
+  input               [31:0] I_STATE_LOW,
+  input               [4:0]  I_STATE_BITS_LEFT
 );
 
   localparam logic [3:0] PARA_ERR_CONFIG  = 4'd1;
@@ -132,50 +132,50 @@ module CABAC_MAIN_CONTROLLER
 
   state_t            r_current_state;
   state_t            w_next_state;
-  logic              r_slice_is_i;
-  logic              r_cabac_init_sel;
-  logic signed [7:0] r_slice_qp;
-  logic [1:0]        r_mode;
-  logic              r_bin;
-  logic [8:0]        r_ctx_idx;
-  logic              r_final_bin;
-  logic [31:0]       r_old_context;
-  logic [31:0]       r_new_context;
-  logic              r_mps;
-  logic [7:0]        r_range_lps;
-  logic [8:0]        r_range;
-  logic [31:0]       r_low;
-  logic [4:0]        r_bits_left;
-  logic [3:0]        r_error_code;
-  logic [3:0]        w_fault;
-  logic              w_start_accept;
-  logic              w_bin_accept;
-  logic              w_end_accept;
-  logic              w_init_all_ready;
-  logic              w_commit_all_ready;
-  logic              w_commit_payload_valid;
-  logic              w_config_valid;
-  logic              w_bin_valid;
-  logic              w_context_rsp_ok;
-  logic              w_norm_rsp_ok;
+  logic               r_slice_is_i;
+  logic               r_cabac_init_sel;
+  logic signed [7:0]  r_slice_qp;
+  logic        [1:0]  r_mode;
+  logic               r_bin;
+  logic        [8:0]  r_ctx_idx;
+  logic               r_final_bin;
+  logic        [31:0] r_old_context;
+  logic        [31:0] r_new_context;
+  logic               r_mps;
+  logic        [7:0]  r_range_lps;
+  logic        [8:0]  r_range;
+  logic        [31:0] r_low;
+  logic        [4:0]  r_bits_left;
+  logic        [3:0]  r_error_code;
+  logic        [3:0]  w_fault;
+  logic               w_start_accept;
+  logic               w_bin_accept;
+  logic               w_end_accept;
+  logic               w_init_all_ready;
+  logic               w_commit_all_ready;
+  logic               w_commit_payload_valid;
+  logic               w_config_valid;
+  logic               w_bin_valid;
+  logic               w_context_rsp_ok;
+  logic               w_norm_rsp_ok;
 
-  assign w_start_accept     = I_SLICE_START_VALID && O_SLICE_START_READY;
-  assign w_bin_accept       = I_BIN_VALID && O_BIN_READY;
-  assign w_end_accept       = I_SLICE_END_VALID && O_SLICE_END_READY;
-  assign w_init_all_ready   = I_CTX_INIT_READY && I_ARITH_INIT_READY && I_BYTE_INIT_READY;
-  assign w_commit_all_ready = I_COMMIT_READY && ((r_mode != MODE_REGULAR) || I_CTX_REQ_READY);
+  assign w_start_accept         = I_SLICE_START_VALID && O_SLICE_START_READY;
+  assign w_bin_accept           = I_BIN_VALID && O_BIN_READY;
+  assign w_end_accept           = I_SLICE_END_VALID && O_SLICE_END_READY;
+  assign w_init_all_ready       = I_CTX_INIT_READY && I_ARITH_INIT_READY && I_BYTE_INIT_READY;
+  assign w_commit_all_ready     = I_COMMIT_READY && ((r_mode != MODE_REGULAR) || I_CTX_REQ_READY);
   assign w_commit_payload_valid = r_range[8] && (r_bits_left >= 5'd12)
                                 && (r_bits_left <= 5'd23)
                                 && (!r_final_bin || (r_range == 9'd256));
-  assign w_config_valid = !(I_SLICE_IS_I && I_CABAC_INIT_SEL)
+  assign w_config_valid         = !(I_SLICE_IS_I && I_CABAC_INIT_SEL)
                         && ($signed(I_SLICE_QP) >= -8'sd12)
                         && ($signed(I_SLICE_QP) <= 8'sd63);
   // The core owns the only final termination bin. TRM=0 is permitted.
-  assign w_bin_valid = ((I_BIN_MODE == MODE_REGULAR) && (I_BIN_CTX_IDX < PARA_CONTEXT_COUNT))
+  assign w_bin_valid            = ((I_BIN_MODE == MODE_REGULAR) && (I_BIN_CTX_IDX < PARA_CONTEXT_COUNT))
                      || (I_BIN_MODE == MODE_BYPASS)
                      || ((I_BIN_MODE == MODE_TERMINATION) && !I_BIN_VALUE);
-  assign w_context_rsp_ok = !I_CTX_RSP_ERROR && (I_CTX_RSP_IDX == r_ctx_idx);
-  assign w_norm_rsp_ok = !I_NORM_ERROR && (I_NORM_MODE == r_mode)
+  assign w_context_rsp_ok       = !I_CTX_RSP_ERROR && (I_CTX_RSP_IDX == r_ctx_idx);
+  assign w_norm_rsp_ok          = !I_NORM_ERROR && (I_NORM_MODE == r_mode)
                       && (I_NORM_TERMINAL == r_final_bin) && I_NORM_RANGE[8]
                       && (I_NORM_BITS_LEFT >= 5'd5) && (I_NORM_BITS_LEFT <= 5'd23)
                       && (I_NORM_WRITEOUT == (I_NORM_BITS_LEFT < 5'd12));

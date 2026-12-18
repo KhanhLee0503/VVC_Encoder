@@ -6,32 +6,32 @@
 `timescale 1ns/1ps
 
 module ORIGINAL_SAMPLE_READ_MUX (
-  input                  I_CLK,
-  input                  I_RESETN,
-  input                  I_ACTIVE,
-  input        [1:0]     I_BUFFER_ID,
-  input                  I_PART_REQ,
-  input        [10:0]    I_PART_ADDR,
-  output logic           O_PART_VALID,
-  output logic [127:0]   O_PART_DATA,
-  input                  I_NATIVE_REQ,
-  input        [1:0]     I_NATIVE_BUFFER_ID,
-  input        [1:0]     I_NATIVE_PLANE,
-  input        [15:0]    I_NATIVE_ADDR,
-  output logic           O_NATIVE_VALID,
-  output logic [127:0]   O_NATIVE_DATA,
-  input                  I_FEED_REQ,
-  input        [15:0]    I_FEED_ADDR,
-  output logic           O_FEED_VALID,
-  output logic [127:0]   O_FEED_DATA,
-  output logic           O_RAM_REQ,
-  output logic [1:0]     O_RAM_BUFFER_ID,
-  output logic [1:0]     O_RAM_PLANE,
-  output logic [15:0]    O_RAM_ADDR,
-  input                  I_RAM_VALID,
-  input        [127:0]   I_RAM_DATA,
-  output logic           O_IDLE,
-  output logic           O_ERROR
+  input                I_CLK,
+  input                I_RESETN,
+  input                I_ACTIVE,
+  input        [1:0]   I_BUFFER_ID,
+  input                I_PART_REQ,
+  input        [10:0]  I_PART_ADDR,
+  output logic         O_PART_VALID,
+  output logic [127:0] O_PART_DATA,
+  input                I_NATIVE_REQ,
+  input        [1:0]   I_NATIVE_BUFFER_ID,
+  input        [1:0]   I_NATIVE_PLANE,
+  input        [15:0]  I_NATIVE_ADDR,
+  output logic         O_NATIVE_VALID,
+  output logic [127:0] O_NATIVE_DATA,
+  input                I_FEED_REQ,
+  input        [15:0]  I_FEED_ADDR,
+  output logic         O_FEED_VALID,
+  output logic [127:0] O_FEED_DATA,
+  output logic         O_RAM_REQ,
+  output logic [1:0]   O_RAM_BUFFER_ID,
+  output logic [1:0]   O_RAM_PLANE,
+  output logic [15:0]  O_RAM_ADDR,
+  input                I_RAM_VALID,
+  input        [127:0] I_RAM_DATA,
+  output logic         O_IDLE,
+  output logic         O_ERROR
 );
 
   localparam logic [1:0] PARA_OWNER_NONE   = 2'd0;
@@ -45,7 +45,7 @@ module ORIGINAL_SAMPLE_READ_MUX (
   logic       w_request_error;
   logic       w_any_req;
 
-  assign w_any_req = I_PART_REQ || I_NATIVE_REQ || I_FEED_REQ;
+  assign w_any_req       = I_PART_REQ || I_NATIVE_REQ || I_FEED_REQ;
   assign w_request_error = (!I_ACTIVE && w_any_req) ||
                            (I_PART_REQ && I_NATIVE_REQ) ||
                            (I_PART_REQ && I_FEED_REQ) ||

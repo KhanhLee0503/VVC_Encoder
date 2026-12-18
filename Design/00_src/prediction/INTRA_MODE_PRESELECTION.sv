@@ -12,12 +12,12 @@ module INTRA_MODE_PRESELECTION #(
 
   input                           I_VALID,
   output logic                    O_READY,
-  input [1:0]                     I_COMPONENT_ID,
-  input [1:0]                     I_ACTIVITY,
+  input        [1:0]              I_COMPONENT_ID,
+  input        [1:0]              I_ACTIVITY,
   input                           I_DOMINANT,
   input                           I_STRONG_DOMINANT,
-  input [2:0]                     I_DIRECTION,
-  input [2:0]                     I_SECOND_DIRECTION,
+  input        [2:0]              I_DIRECTION,
+  input        [2:0]              I_SECOND_DIRECTION,
 
   output logic                    O_VALID,
   input                           I_READY,
@@ -27,35 +27,35 @@ module INTRA_MODE_PRESELECTION #(
   output logic [PARA_MODE_WD-1:0] O_CANDIDATE_MODE_3
 );
 
-localparam [1:0] PARA_COMPONENT_Y  = 2'd0;
-localparam [1:0] PARA_ACTIVITY_LOW = 2'd0;
-localparam [1:0] PARA_ACTIVITY_MED = 2'd1;
-localparam [1:0] PARA_ACTIVITY_HIGH = 2'd2;
+localparam [1:0]              PARA_COMPONENT_Y    = 2'd0;
+localparam [1:0]              PARA_ACTIVITY_LOW   = 2'd0;
+localparam [1:0]              PARA_ACTIVITY_MED   = 2'd1;
+localparam [1:0]              PARA_ACTIVITY_HIGH  = 2'd2;
 
-localparam [2:0] PARA_DIRECTION_NONE = 3'd0;
-localparam [2:0] PARA_DIRECTION_H    = 3'd1;
-localparam [2:0] PARA_DIRECTION_V    = 3'd2;
-localparam [2:0] PARA_DIRECTION_DL   = 3'd3;
-localparam [2:0] PARA_DIRECTION_DR   = 3'd4;
+localparam [2:0]              PARA_DIRECTION_NONE = 3'd0;
+localparam [2:0]              PARA_DIRECTION_H    = 3'd1;
+localparam [2:0]              PARA_DIRECTION_V    = 3'd2;
+localparam [2:0]              PARA_DIRECTION_DL   = 3'd3;
+localparam [2:0]              PARA_DIRECTION_DR   = 3'd4;
 
-localparam [PARA_MODE_WD-1:0] PARA_MODE_PLANAR = 0;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_DC     = 1;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_2      = 2;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_17     = 17;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_18     = 18;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_19     = 19;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_33     = 33;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_34     = 34;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_35     = 35;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_49     = 49;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_50     = 50;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_51     = 51;
-localparam [PARA_MODE_WD-1:0] PARA_MODE_66     = 66;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_PLANAR    = 0;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_DC        = 1;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_2         = 2;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_17        = 17;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_18        = 18;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_19        = 19;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_33        = 33;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_34        = 34;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_35        = 35;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_49        = 49;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_50        = 50;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_51        = 51;
+localparam [PARA_MODE_WD-1:0] PARA_MODE_66        = 66;
 
-logic w_output_ready;
-logic w_primary_direction_valid;
-logic w_second_direction_valid;
-logic w_activity_valid;
+logic                    w_output_ready;
+logic                    w_primary_direction_valid;
+logic                    w_second_direction_valid;
+logic                    w_activity_valid;
 logic [PARA_MODE_WD-1:0] w_primary_anchor_mode;
 logic [PARA_MODE_WD-1:0] w_second_anchor_mode;
 logic [PARA_MODE_WD-1:0] w_candidate_mode_0;
@@ -63,18 +63,18 @@ logic [PARA_MODE_WD-1:0] w_candidate_mode_1;
 logic [PARA_MODE_WD-1:0] w_candidate_mode_2;
 logic [PARA_MODE_WD-1:0] w_candidate_mode_3;
 
-logic r_valid;
+logic                    r_valid;
 logic [PARA_MODE_WD-1:0] r_candidate_mode_0;
 logic [PARA_MODE_WD-1:0] r_candidate_mode_1;
 logic [PARA_MODE_WD-1:0] r_candidate_mode_2;
 logic [PARA_MODE_WD-1:0] r_candidate_mode_3;
 
 assign w_output_ready = !r_valid || I_READY;
-assign O_READY = w_output_ready;
+assign O_READY        = w_output_ready;
 
 always_comb begin
   w_primary_direction_valid = 1'b1;
-  w_primary_anchor_mode = PARA_MODE_PLANAR;
+  w_primary_anchor_mode     = PARA_MODE_PLANAR;
 
   unique casez (I_DIRECTION)
     PARA_DIRECTION_H:  w_primary_anchor_mode = PARA_MODE_18;
@@ -83,14 +83,14 @@ always_comb begin
     PARA_DIRECTION_DR: w_primary_anchor_mode = PARA_MODE_34;
     default: begin
       w_primary_direction_valid = 1'b0;
-      w_primary_anchor_mode = PARA_MODE_PLANAR;
+      w_primary_anchor_mode     = PARA_MODE_PLANAR;
     end
   endcase
 end
 
 always_comb begin
   w_second_direction_valid = 1'b1;
-  w_second_anchor_mode = PARA_MODE_PLANAR;
+  w_second_anchor_mode     = PARA_MODE_PLANAR;
 
   unique casez (I_SECOND_DIRECTION)
     PARA_DIRECTION_H:  w_second_anchor_mode = PARA_MODE_18;
@@ -99,7 +99,7 @@ always_comb begin
     PARA_DIRECTION_DR: w_second_anchor_mode = PARA_MODE_34;
     default: begin
       w_second_direction_valid = 1'b0;
-      w_second_anchor_mode = PARA_MODE_PLANAR;
+      w_second_anchor_mode     = PARA_MODE_PLANAR;
     end
   endcase
 end
@@ -184,7 +184,7 @@ always_ff @ (posedge I_CLK) begin
   end
 end
 
-assign O_VALID = r_valid;
+assign O_VALID            = r_valid;
 assign O_CANDIDATE_MODE_0 = r_candidate_mode_0;
 assign O_CANDIDATE_MODE_1 = r_candidate_mode_1;
 assign O_CANDIDATE_MODE_2 = r_candidate_mode_2;

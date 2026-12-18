@@ -1,7 +1,0 @@
-picture 0 {'clears': 9, 'ctus': 135, 'writes': 32400, 'jobs': 11448, 'left': 1890, 'line': 1920, 'corner': 112, 'swaps': 8, 'capture': 3698}
-picture 1 {'clears': 9, 'ctus': 135, 'trials': 11448, 'lists': 11448, 'sp': 38689, 'hmvp': 3148, 'pads': 9, 'ties': 109, 'wins1': 5399, 'fme_first': 3816, 'writes': 32400, 'inter': 9204, 'jobs': 11448, 'simultaneous': 3816, 'list_first': 3816, 'rejected': 2244, 'left': 1890, 'line': 1920, 'corner': 112, 'swaps': 8, 'capture': 3698}
-picture 2 {'clears': 9, 'ctus': 135, 'trials': 11448, 'lists': 11448, 'sp': 38684, 'hmvp': 3177, 'pads': 9, 'ties': 203, 'wins1': 5453, 'fme_first': 3816, 'writes': 32400, 'inter': 9145, 'jobs': 11448, 'simultaneous': 3816, 'list_first': 3816, 'rejected': 2303, 'left': 1890, 'line': 1920, 'corner': 112, 'swaps': 8, 'capture': 3698}
-TOTAL {'clears': 27, 'ctus': 405, 'writes': 97200, 'jobs': 34344, 'left': 5670, 'line': 5760, 'corner': 336, 'swaps': 24, 'capture': 11094, 'trials': 22896, 'lists': 22896, 'sp': 77373, 'hmvp': 6325, 'pads': 18, 'ties': 312, 'wins1': 10852, 'fme_first': 7632, 'inter': 18349, 'simultaneous': 7632, 'list_first': 7632, 'rejected': 4547}
-sizes {(32, 32): 594, (32, 16): 1782, (32, 8): 1188, (8, 32): 1188, (16, 32): 1782, (16, 16): 3330, (16, 8): 5940, (8, 16): 5940, (8, 8): 12600}
-routes {'NONE': 6053, 'LOCAL': 65843, 'LEFT': 2744, 'LINE': 2733}
-AMVP_RTL14_OFFLINE_MODEL_PASS

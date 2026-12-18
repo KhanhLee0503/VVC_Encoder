@@ -24,9 +24,9 @@ module INTRA_ANGULAR_EXT_REF_BANK #(
   input                                                             I_LOAD_VALID,
   input                                                             I_USE_NEG_REF,
 
-  input [(PARA_NEG_NUM*PARA_PIXEL_WD)-1:0]                          I_NEG_REF,
-  input [(PARA_MAIN_NUM*PARA_PIXEL_WD)-1:0]                         I_MAIN_REF,
-  input [PARA_PIXEL_WD-1:0]                                         I_TL_REF,
+  input        [(PARA_NEG_NUM*PARA_PIXEL_WD)-1:0]                   I_NEG_REF,
+  input        [(PARA_MAIN_NUM*PARA_PIXEL_WD)-1:0]                  I_MAIN_REF,
+  input        [PARA_PIXEL_WD-1:0]                                  I_TL_REF,
 
   output logic                                                      O_VALID,
   output logic [((PARA_NEG_NUM+1+PARA_MAIN_NUM)*PARA_PIXEL_WD)-1:0] O_EXT_REF

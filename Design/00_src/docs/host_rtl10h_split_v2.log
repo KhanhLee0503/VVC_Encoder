@@ -1,6 +1,0 @@
-STREAM_EXACT_COMPARE_PASS [160213, 202826, 46691, 8734]
-BASELINE_10G_FULL_HASH_PASS files=153
-ORIGINAL_10G_FULL_BYTE_COMPARE_PASS files=153
-STATIC_10H_PASS design_sources=45 new_rtl=0 new_tb=3 named_instances=3
-SERIALIZED_FIXTURE_PASS {'pictures': 3, 'descriptors': 160213, 'bin_count': 202826, 'commands': 46691, 'reads': 8734}
-NOTE: No HDL compiler or simulator invoked by preflight.

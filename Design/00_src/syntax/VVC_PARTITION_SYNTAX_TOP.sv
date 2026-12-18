@@ -2,11 +2,12 @@
 // Description: This module integrates the partition engine with native prediction, reconstruction and syntax preparation.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module VVC_PARTITION_SYNTAX_TOP #(
-  parameter integer     PARA_NORMATIVE_RECORDS = 0,
-  parameter logic [6:0] PARA_QP_Y_PRIME        = 7'd127,
-  parameter logic [6:0] PARA_QP_CB_PRIME       = 7'd127,
-  parameter logic [6:0] PARA_QP_CR_PRIME       = 7'd127
+  parameter integer       PARA_NORMATIVE_RECORDS = 0,
+  parameter logic   [6:0] PARA_QP_Y_PRIME        = 7'd127,
+  parameter logic   [6:0] PARA_QP_CB_PRIME       = 7'd127,
+  parameter logic   [6:0] PARA_QP_CR_PRIME       = 7'd127
 )(
   input                          I_CLK,
   input                          I_RESETN,
@@ -284,153 +285,154 @@ module VVC_PARTITION_SYNTAX_TOP #(
   output logic                   O_PARTITION_BUSY,
   output logic                   O_PARTITION_DONE,
   output logic                   O_PARTITION_ERROR,
-  input I_CABAC_SLICE_START_VALID,
-  input [15:0] I_CABAC_SLICE_ID,
-  input I_CABAC_SLICE_IS_I,
-  input I_CABAC_INIT_SEL,
-  input I_CABAC_PROFILE_VERIFIED,
-  input [2:0] I_CABAC_NODE_MODE,
-  input [9:0] I_CABAC_CU_PROFILE,
-  input I_CABAC_BYTE_READY,
-  output logic O_CABAC_SLICE_START_READY,
-  output logic O_CABAC_SLICE_FINISHED,
-  output logic O_CABAC_SLICE_INVALID,
-  output logic [15:0] O_CABAC_SLICE_INVALID_ID,
-  output logic O_CABAC_RESET_REQUIRED,
-  output logic [15:0] O_CABAC_ERROR_CODE,
-  output logic O_CABAC_BYTE_VALID,
-  output logic [7:0] O_CABAC_BYTE_DATA,
-  output logic O_CABAC_BYTE_LAST,
-  output logic [15:0] O_CABAC_BYTE_SLICE_ID,
-  output logic O_RECORD_IS_EVENT,
-  output logic O_CABAC_NODE_QUERY_VALID,
-  output logic [63:0] O_CABAC_NODE_QUERY_TOKEN,
-  output logic [15:0] O_CABAC_NODE_QUERY_CTU_ID,
-  output logic O_CABAC_CU_QUERY_VALID,
-  output logic [255:0] O_CABAC_CU_QUERY_HEADER,
-  output logic [127:0] O_CABAC_CU_QUERY_TRANSFORM,
-  output logic O_CABAC_TRACE_BIN_ACCEPT,
-  output logic O_CABAC_TRACE_BIN_VALUE,
-  output logic [1:0] O_CABAC_TRACE_BIN_MODE,
-  output logic [8:0] O_CABAC_TRACE_BIN_CTX
+  input                          I_CABAC_SLICE_START_VALID,
+  input               [15:0]     I_CABAC_SLICE_ID,
+  input                          I_CABAC_SLICE_IS_I,
+  input                          I_CABAC_INIT_SEL,
+  input                          I_CABAC_PROFILE_VERIFIED,
+  input               [2:0]      I_CABAC_NODE_MODE,
+  input               [9:0]      I_CABAC_CU_PROFILE,
+  input                          I_CABAC_BYTE_READY,
+  output logic                   O_CABAC_SLICE_START_READY,
+  output logic                   O_CABAC_SLICE_FINISHED,
+  output logic                   O_CABAC_SLICE_INVALID,
+  output logic        [15:0]     O_CABAC_SLICE_INVALID_ID,
+  output logic                   O_CABAC_RESET_REQUIRED,
+  output logic        [15:0]     O_CABAC_ERROR_CODE,
+  output logic                   O_CABAC_BYTE_VALID,
+  output logic        [7:0]      O_CABAC_BYTE_DATA,
+  output logic                   O_CABAC_BYTE_LAST,
+  output logic        [15:0]     O_CABAC_BYTE_SLICE_ID,
+  output logic                   O_RECORD_IS_EVENT,
+  output logic                   O_CABAC_NODE_QUERY_VALID,
+  output logic        [63:0]     O_CABAC_NODE_QUERY_TOKEN,
+  output logic        [15:0]     O_CABAC_NODE_QUERY_CTU_ID,
+  output logic                   O_CABAC_CU_QUERY_VALID,
+  output logic        [255:0]    O_CABAC_CU_QUERY_HEADER,
+  output logic        [127:0]    O_CABAC_CU_QUERY_TRANSFORM,
+  output logic                   O_CABAC_TRACE_BIN_ACCEPT,
+  output logic                   O_CABAC_TRACE_BIN_VALUE,
+  output logic        [1:0]      O_CABAC_TRACE_BIN_MODE,
+  output logic        [8:0]      O_CABAC_TRACE_BIN_CTX
 );
-  logic  w_part_leaf_valid;
-  logic w_part_leaf_ready;
-  logic [9-1:0] w_part_leaf_ctu_id;
-  logic [8-1:0] w_part_leaf_cu_id;
+
+  logic          w_part_leaf_valid;
+  logic          w_part_leaf_ready;
+  logic [9-1:0]  w_part_leaf_ctu_id;
+  logic [8-1:0]  w_part_leaf_cu_id;
   logic [64-1:0] w_part_leaf_node_data;
-  logic [1:0] w_part_leaf_activity;
-  logic  w_part_leaf_dominant;
-  logic  w_part_leaf_strong_dominant;
-  logic [2:0] w_part_leaf_direction;
-  logic [2:0] w_part_leaf_second_direction;
-  logic  w_part_part_se_valid;
-  logic  w_part_part_se_ready;
-  logic [1:0] w_part_part_se_id;
-  logic  w_part_part_se_value;
-  logic [1:0] w_part_part_se_ctx_family;
-  logic  w_part_part_node_done_valid;
-  logic  w_part_part_node_done_ready;
-  logic [9-1:0] w_part_part_token_ctu_id;
-  logic [8-1:0] w_part_part_token_cu_id;
-  logic [4:0] w_part_part_token_x_unit;
-  logic [4:0] w_part_part_token_y_unit;
-  logic [2:0] w_part_part_token_width_code;
-  logic [2:0] w_part_part_token_height_code;
-  logic [2:0] w_part_part_token_qt_depth;
-  logic [2:0] w_part_part_token_mtt_depth;
-  logic [1:0] w_part_part_token_part_idx;
-  logic [2:0] w_part_part_token_split_type;
-  logic  w_part_part_token_is_leaf;
-  logic [5:0] w_part_token_normative_mask;
-  logic w_part_start_ready, w_system_error, w_system_reset;
-  assign O_ERROR = w_system_error || O_PARTITION_ERROR || O_PARTITION_INTERPRETER_ERROR;
-  assign O_RESET_REQUIRED = w_system_reset || O_PARTITION_ERROR || O_PARTITION_INTERPRETER_ERROR;
+  logic [1:0]    w_part_leaf_activity;
+  logic          w_part_leaf_dominant;
+  logic          w_part_leaf_strong_dominant;
+  logic [2:0]    w_part_leaf_direction;
+  logic [2:0]    w_part_leaf_second_direction;
+  logic          w_part_part_se_valid;
+  logic          w_part_part_se_ready;
+  logic [1:0]    w_part_part_se_id;
+  logic          w_part_part_se_value;
+  logic [1:0]    w_part_part_se_ctx_family;
+  logic          w_part_part_node_done_valid;
+  logic          w_part_part_node_done_ready;
+  logic [9-1:0]  w_part_part_token_ctu_id;
+  logic [8-1:0]  w_part_part_token_cu_id;
+  logic [4:0]    w_part_part_token_x_unit;
+  logic [4:0]    w_part_part_token_y_unit;
+  logic [2:0]    w_part_part_token_width_code;
+  logic [2:0]    w_part_part_token_height_code;
+  logic [2:0]    w_part_part_token_qt_depth;
+  logic [2:0]    w_part_part_token_mtt_depth;
+  logic [1:0]    w_part_part_token_part_idx;
+  logic [2:0]    w_part_part_token_split_type;
+  logic          w_part_part_token_is_leaf;
+  logic [5:0]    w_part_token_normative_mask;
+  logic          w_part_start_ready, w_system_error, w_system_reset;
+  assign O_ERROR                 = w_system_error || O_PARTITION_ERROR || O_PARTITION_INTERPRETER_ERROR;
+  assign O_RESET_REQUIRED        = w_system_reset || O_PARTITION_ERROR || O_PARTITION_INTERPRETER_ERROR;
   assign O_PARTITION_START_READY = w_part_start_ready && O_SYNTAX_ADMISSION_READY;
   PARTITION_ENGINE u_partition (
-    .O_PART_TOKEN_NORMATIVE_MASK(w_part_token_normative_mask),
-    .I_CLK                      (I_CLK),
-    .I_RESETN                   (I_RESETN),
-    .I_START                    (I_PARTITION_START && O_SYNTAX_ADMISSION_READY),
-    .I_INTRA_SLICE              (I_PARTITION_INTRA_SLICE),
-    .O_START_READY              (w_part_start_ready),
-    .I_DONE_ACK                 (I_PARTITION_DONE_ACK),
-    .I_CLEAR_ERROR              (I_PARTITION_CLEAR_ERROR),
-    .I_CTU_ID                   (I_PARTITION_CTU_ID),
-    .I_CTU_X                    (I_PARTITION_CTU_X),
-    .I_CTU_Y                    (I_PARTITION_CTU_Y),
-    .I_VALID_WIDTH              (I_PARTITION_VALID_WIDTH),
-    .I_VALID_HEIGHT             (I_PARTITION_VALID_HEIGHT),
-    .I_QP                       (I_PARTITION_QP),
-    .I_BOUNDARY_FLAGS           (I_PARTITION_BOUNDARY_FLAGS),
-    .O_CTU_RD_REQ               (O_PARTITION_CTU_RD_REQ),
-    .O_CTU_RD_ADDR              (O_PARTITION_CTU_RD_ADDR),
-    .I_CTU_RD_VALID             (I_PARTITION_CTU_RD_VALID),
-    .I_CTU_RD_DATA              (I_PARTITION_CTU_RD_DATA),
-    .O_LEAF_VALID               (w_part_leaf_valid),
-    .I_LEAF_READY               (w_part_leaf_ready),
-    .O_LEAF_CTU_ID              (w_part_leaf_ctu_id),
-    .O_LEAF_CU_ID               (w_part_leaf_cu_id),
-    .O_LEAF_NODE_DATA           (w_part_leaf_node_data),
-    .O_LEAF_X_UNIT              (),
-    .O_LEAF_Y_UNIT              (),
-    .O_LEAF_WIDTH_CODE          (),
-    .O_LEAF_HEIGHT_CODE         (),
-    .O_LEAF_ACTIVITY            (w_part_leaf_activity),
-    .O_LEAF_DOMINANT            (w_part_leaf_dominant),
-    .O_LEAF_STRONG_DOMINANT     (w_part_leaf_strong_dominant),
-    .O_LEAF_DIRECTION           (w_part_leaf_direction),
-    .O_LEAF_SECOND_DIRECTION    (w_part_leaf_second_direction),
-    .O_SYNTAX_VALID             (),
-    .I_SYNTAX_READY             (1'b0),
-    .O_SYNTAX_CTU_ID            (),
-    .O_SYNTAX_X_UNIT            (),
-    .O_SYNTAX_Y_UNIT            (),
-    .O_SYNTAX_WIDTH_CODE        (),
-    .O_SYNTAX_HEIGHT_CODE       (),
-    .O_SYNTAX_NODE_VALID_WIDTH  (),
-    .O_SYNTAX_NODE_VALID_HEIGHT (),
-    .O_SYNTAX_QT_DEPTH          (),
-    .O_SYNTAX_MTT_DEPTH         (),
-    .O_SYNTAX_PART_IDX          (),
-    .O_SYNTAX_LEGAL_MASK        (),
-    .O_SYNTAX_NORMATIVE_MASK    (),
-    .O_SYNTAX_SPLIT_TYPE        (),
-    .O_SYNTAX_IS_LEAF           (),
-    .O_SYNTAX_CU_ID             (),
-    .O_PART_SE_VALID            (w_part_part_se_valid),
-    .I_PART_SE_READY            (w_part_part_se_ready),
-    .O_PART_SE_ID               (w_part_part_se_id),
-    .O_PART_SE_VALUE            (w_part_part_se_value),
-    .O_PART_SE_CTX_FAMILY       (w_part_part_se_ctx_family),
-    .O_PART_NODE_DONE_VALID     (w_part_part_node_done_valid),
-    .I_PART_NODE_DONE_READY     (w_part_part_node_done_ready),
-    .O_PART_TOKEN_CTU_ID        (w_part_part_token_ctu_id),
-    .O_PART_TOKEN_CU_ID         (w_part_part_token_cu_id),
-    .O_PART_TOKEN_X_UNIT        (w_part_part_token_x_unit),
-    .O_PART_TOKEN_Y_UNIT        (w_part_part_token_y_unit),
-    .O_PART_TOKEN_WIDTH_CODE    (w_part_part_token_width_code),
-    .O_PART_TOKEN_HEIGHT_CODE   (w_part_part_token_height_code),
-    .O_PART_TOKEN_QT_DEPTH      (w_part_part_token_qt_depth),
-    .O_PART_TOKEN_MTT_DEPTH     (w_part_part_token_mtt_depth),
-    .O_PART_TOKEN_PART_IDX      (w_part_part_token_part_idx),
-    .O_PART_TOKEN_SPLIT_TYPE    (w_part_part_token_split_type),
-    .O_PART_TOKEN_IS_LEAF       (w_part_part_token_is_leaf),
-    .O_INTERPRETER_BUSY         (),
-    .O_INTERPRETER_ERROR        (O_PARTITION_INTERPRETER_ERROR),
-    .O_INTERPRETER_ERROR_CODE   (),
-    .O_BUSY                     (O_PARTITION_BUSY),
-    .O_DONE                     (O_PARTITION_DONE),
-    .O_ERROR                    (O_PARTITION_ERROR),
-    .O_FEATURE_READY            (),
-    .O_CURRENT_LEGAL_MASK       (),
-    .O_CURRENT_SPLIT_TYPE       (),
-    .O_CURRENT_IDTV             (),
-    .O_LEAF_COUNT               (),
-    .O_NEXT_NODE_ID             (),
-    .O_STACK_COUNT              (),
-    .O_LEAF_FIFO_COUNT          (),
-    .O_SYNTAX_FIFO_COUNT        ()
+    .O_PART_TOKEN_NORMATIVE_MASK (w_part_token_normative_mask),
+    .I_CLK                       (I_CLK),
+    .I_RESETN                    (I_RESETN),
+    .I_START                     (I_PARTITION_START && O_SYNTAX_ADMISSION_READY),
+    .I_INTRA_SLICE               (I_PARTITION_INTRA_SLICE),
+    .O_START_READY               (w_part_start_ready),
+    .I_DONE_ACK                  (I_PARTITION_DONE_ACK),
+    .I_CLEAR_ERROR               (I_PARTITION_CLEAR_ERROR),
+    .I_CTU_ID                    (I_PARTITION_CTU_ID),
+    .I_CTU_X                     (I_PARTITION_CTU_X),
+    .I_CTU_Y                     (I_PARTITION_CTU_Y),
+    .I_VALID_WIDTH               (I_PARTITION_VALID_WIDTH),
+    .I_VALID_HEIGHT              (I_PARTITION_VALID_HEIGHT),
+    .I_QP                        (I_PARTITION_QP),
+    .I_BOUNDARY_FLAGS            (I_PARTITION_BOUNDARY_FLAGS),
+    .O_CTU_RD_REQ                (O_PARTITION_CTU_RD_REQ),
+    .O_CTU_RD_ADDR               (O_PARTITION_CTU_RD_ADDR),
+    .I_CTU_RD_VALID              (I_PARTITION_CTU_RD_VALID),
+    .I_CTU_RD_DATA               (I_PARTITION_CTU_RD_DATA),
+    .O_LEAF_VALID                (w_part_leaf_valid),
+    .I_LEAF_READY                (w_part_leaf_ready),
+    .O_LEAF_CTU_ID               (w_part_leaf_ctu_id),
+    .O_LEAF_CU_ID                (w_part_leaf_cu_id),
+    .O_LEAF_NODE_DATA            (w_part_leaf_node_data),
+    .O_LEAF_X_UNIT               (),
+    .O_LEAF_Y_UNIT               (),
+    .O_LEAF_WIDTH_CODE           (),
+    .O_LEAF_HEIGHT_CODE          (),
+    .O_LEAF_ACTIVITY             (w_part_leaf_activity),
+    .O_LEAF_DOMINANT             (w_part_leaf_dominant),
+    .O_LEAF_STRONG_DOMINANT      (w_part_leaf_strong_dominant),
+    .O_LEAF_DIRECTION            (w_part_leaf_direction),
+    .O_LEAF_SECOND_DIRECTION     (w_part_leaf_second_direction),
+    .O_SYNTAX_VALID              (),
+    .I_SYNTAX_READY              (1'b0),
+    .O_SYNTAX_CTU_ID             (),
+    .O_SYNTAX_X_UNIT             (),
+    .O_SYNTAX_Y_UNIT             (),
+    .O_SYNTAX_WIDTH_CODE         (),
+    .O_SYNTAX_HEIGHT_CODE        (),
+    .O_SYNTAX_NODE_VALID_WIDTH   (),
+    .O_SYNTAX_NODE_VALID_HEIGHT  (),
+    .O_SYNTAX_QT_DEPTH           (),
+    .O_SYNTAX_MTT_DEPTH          (),
+    .O_SYNTAX_PART_IDX           (),
+    .O_SYNTAX_LEGAL_MASK         (),
+    .O_SYNTAX_NORMATIVE_MASK     (),
+    .O_SYNTAX_SPLIT_TYPE         (),
+    .O_SYNTAX_IS_LEAF            (),
+    .O_SYNTAX_CU_ID              (),
+    .O_PART_SE_VALID             (w_part_part_se_valid),
+    .I_PART_SE_READY             (w_part_part_se_ready),
+    .O_PART_SE_ID                (w_part_part_se_id),
+    .O_PART_SE_VALUE             (w_part_part_se_value),
+    .O_PART_SE_CTX_FAMILY        (w_part_part_se_ctx_family),
+    .O_PART_NODE_DONE_VALID      (w_part_part_node_done_valid),
+    .I_PART_NODE_DONE_READY      (w_part_part_node_done_ready),
+    .O_PART_TOKEN_CTU_ID         (w_part_part_token_ctu_id),
+    .O_PART_TOKEN_CU_ID          (w_part_part_token_cu_id),
+    .O_PART_TOKEN_X_UNIT         (w_part_part_token_x_unit),
+    .O_PART_TOKEN_Y_UNIT         (w_part_part_token_y_unit),
+    .O_PART_TOKEN_WIDTH_CODE     (w_part_part_token_width_code),
+    .O_PART_TOKEN_HEIGHT_CODE    (w_part_part_token_height_code),
+    .O_PART_TOKEN_QT_DEPTH       (w_part_part_token_qt_depth),
+    .O_PART_TOKEN_MTT_DEPTH      (w_part_part_token_mtt_depth),
+    .O_PART_TOKEN_PART_IDX       (w_part_part_token_part_idx),
+    .O_PART_TOKEN_SPLIT_TYPE     (w_part_part_token_split_type),
+    .O_PART_TOKEN_IS_LEAF        (w_part_part_token_is_leaf),
+    .O_INTERPRETER_BUSY          (),
+    .O_INTERPRETER_ERROR         (O_PARTITION_INTERPRETER_ERROR),
+    .O_INTERPRETER_ERROR_CODE    (),
+    .O_BUSY                      (O_PARTITION_BUSY),
+    .O_DONE                      (O_PARTITION_DONE),
+    .O_ERROR                     (O_PARTITION_ERROR),
+    .O_FEATURE_READY             (),
+    .O_CURRENT_LEGAL_MASK        (),
+    .O_CURRENT_SPLIT_TYPE        (),
+    .O_CURRENT_IDTV              (),
+    .O_LEAF_COUNT                (),
+    .O_NEXT_NODE_ID              (),
+    .O_STACK_COUNT               (),
+    .O_LEAF_FIFO_COUNT           (),
+    .O_SYNTAX_FIFO_COUNT         ()
   );
   VVC_PREDICTION_SYNTAX_TOP #(
     .PARA_NORMATIVE_RECORDS (PARA_NORMATIVE_RECORDS),
@@ -438,36 +440,36 @@ module VVC_PARTITION_SYNTAX_TOP #(
     .PARA_QP_CB_PRIME       (PARA_QP_CB_PRIME),
     .PARA_QP_CR_PRIME       (PARA_QP_CR_PRIME)
   ) u_system (
-    .I_CABAC_SLICE_START_VALID(I_CABAC_SLICE_START_VALID),
-    .I_CABAC_SLICE_ID(I_CABAC_SLICE_ID),
-    .I_CABAC_SLICE_IS_I(I_CABAC_SLICE_IS_I),
-    .I_CABAC_INIT_SEL(I_CABAC_INIT_SEL),
-    .I_CABAC_PROFILE_VERIFIED(I_CABAC_PROFILE_VERIFIED),
-    .I_CABAC_NODE_MODE(I_CABAC_NODE_MODE),
-    .I_CABAC_CU_PROFILE(I_CABAC_CU_PROFILE),
-    .I_CABAC_BYTE_READY(I_CABAC_BYTE_READY),
-    .O_CABAC_SLICE_START_READY(O_CABAC_SLICE_START_READY),
-    .O_CABAC_SLICE_FINISHED(O_CABAC_SLICE_FINISHED),
-    .O_CABAC_SLICE_INVALID(O_CABAC_SLICE_INVALID),
-    .O_CABAC_SLICE_INVALID_ID(O_CABAC_SLICE_INVALID_ID),
-    .O_CABAC_RESET_REQUIRED(O_CABAC_RESET_REQUIRED),
-    .O_CABAC_ERROR_CODE(O_CABAC_ERROR_CODE),
-    .O_CABAC_BYTE_VALID(O_CABAC_BYTE_VALID),
-    .O_CABAC_BYTE_DATA(O_CABAC_BYTE_DATA),
-    .O_CABAC_BYTE_LAST(O_CABAC_BYTE_LAST),
-    .O_CABAC_BYTE_SLICE_ID(O_CABAC_BYTE_SLICE_ID),
-    .O_RECORD_IS_EVENT(O_RECORD_IS_EVENT),
-    .O_CABAC_NODE_QUERY_VALID(O_CABAC_NODE_QUERY_VALID),
-    .O_CABAC_NODE_QUERY_TOKEN(O_CABAC_NODE_QUERY_TOKEN),
-    .O_CABAC_NODE_QUERY_CTU_ID(O_CABAC_NODE_QUERY_CTU_ID),
-    .O_CABAC_CU_QUERY_VALID(O_CABAC_CU_QUERY_VALID),
-    .O_CABAC_CU_QUERY_HEADER(O_CABAC_CU_QUERY_HEADER),
-    .O_CABAC_CU_QUERY_TRANSFORM(O_CABAC_CU_QUERY_TRANSFORM),
-    .O_CABAC_TRACE_BIN_ACCEPT(O_CABAC_TRACE_BIN_ACCEPT),
-    .O_CABAC_TRACE_BIN_VALUE(O_CABAC_TRACE_BIN_VALUE),
-    .O_CABAC_TRACE_BIN_MODE(O_CABAC_TRACE_BIN_MODE),
-    .O_CABAC_TRACE_BIN_CTX(O_CABAC_TRACE_BIN_CTX),
-    .I_PART_TOKEN_NORMATIVE_MASK(w_part_token_normative_mask),
+    .I_CABAC_SLICE_START_VALID        (I_CABAC_SLICE_START_VALID),
+    .I_CABAC_SLICE_ID                 (I_CABAC_SLICE_ID),
+    .I_CABAC_SLICE_IS_I               (I_CABAC_SLICE_IS_I),
+    .I_CABAC_INIT_SEL                 (I_CABAC_INIT_SEL),
+    .I_CABAC_PROFILE_VERIFIED         (I_CABAC_PROFILE_VERIFIED),
+    .I_CABAC_NODE_MODE                (I_CABAC_NODE_MODE),
+    .I_CABAC_CU_PROFILE               (I_CABAC_CU_PROFILE),
+    .I_CABAC_BYTE_READY               (I_CABAC_BYTE_READY),
+    .O_CABAC_SLICE_START_READY        (O_CABAC_SLICE_START_READY),
+    .O_CABAC_SLICE_FINISHED           (O_CABAC_SLICE_FINISHED),
+    .O_CABAC_SLICE_INVALID            (O_CABAC_SLICE_INVALID),
+    .O_CABAC_SLICE_INVALID_ID         (O_CABAC_SLICE_INVALID_ID),
+    .O_CABAC_RESET_REQUIRED           (O_CABAC_RESET_REQUIRED),
+    .O_CABAC_ERROR_CODE               (O_CABAC_ERROR_CODE),
+    .O_CABAC_BYTE_VALID               (O_CABAC_BYTE_VALID),
+    .O_CABAC_BYTE_DATA                (O_CABAC_BYTE_DATA),
+    .O_CABAC_BYTE_LAST                (O_CABAC_BYTE_LAST),
+    .O_CABAC_BYTE_SLICE_ID            (O_CABAC_BYTE_SLICE_ID),
+    .O_RECORD_IS_EVENT                (O_RECORD_IS_EVENT),
+    .O_CABAC_NODE_QUERY_VALID         (O_CABAC_NODE_QUERY_VALID),
+    .O_CABAC_NODE_QUERY_TOKEN         (O_CABAC_NODE_QUERY_TOKEN),
+    .O_CABAC_NODE_QUERY_CTU_ID        (O_CABAC_NODE_QUERY_CTU_ID),
+    .O_CABAC_CU_QUERY_VALID           (O_CABAC_CU_QUERY_VALID),
+    .O_CABAC_CU_QUERY_HEADER          (O_CABAC_CU_QUERY_HEADER),
+    .O_CABAC_CU_QUERY_TRANSFORM       (O_CABAC_CU_QUERY_TRANSFORM),
+    .O_CABAC_TRACE_BIN_ACCEPT         (O_CABAC_TRACE_BIN_ACCEPT),
+    .O_CABAC_TRACE_BIN_VALUE          (O_CABAC_TRACE_BIN_VALUE),
+    .O_CABAC_TRACE_BIN_MODE           (O_CABAC_TRACE_BIN_MODE),
+    .O_CABAC_TRACE_BIN_CTX            (O_CABAC_TRACE_BIN_CTX),
+    .I_PART_TOKEN_NORMATIVE_MASK      (w_part_token_normative_mask),
     .I_CLK                            (I_CLK),
     .I_RESETN                         (I_RESETN),
     .I_FLUSH                          (I_FLUSH),
@@ -748,8 +750,8 @@ module VVC_PARTITION_SYNTAX_TOP #(
     .I_PART_TOKEN_PART_IDX            (w_part_part_token_part_idx),
     .I_PART_TOKEN_SPLIT_TYPE          (w_part_part_token_split_type),
     .I_PART_TOKEN_IS_LEAF             (w_part_part_token_is_leaf),
-    .O_DBF_CU_VALID                 (O_DBF_CU_VALID),
-    .O_DBF_CU_INFO                  (O_DBF_CU_INFO),
+    .O_DBF_CU_VALID                   (O_DBF_CU_VALID),
+    .O_DBF_CU_INFO                    (O_DBF_CU_INFO),
     .O_RECORD_TRANSFORM               (O_RECORD_TRANSFORM),
     .O_SYNTAX_ERROR                   (O_SYNTAX_ERROR),
     .O_SYNTAX_ADMISSION_READY         (O_SYNTAX_ADMISSION_READY)

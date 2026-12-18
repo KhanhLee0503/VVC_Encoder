@@ -24,23 +24,23 @@ module INTRA_ANGULAR_NEG_REF_EXTENSION #(
   input                                           I_RESETN,
 
   input                                           I_VALID,
-  input [14:0]                                    I_INV_ANGLE_ABS,
-  input [5:0]                                     I_EXT_SIZE,
-  input [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0]        I_SIDE_REF,
+  input        [14:0]                             I_INV_ANGLE_ABS,
+  input        [5:0]                              I_EXT_SIZE,
+  input        [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0] I_SIDE_REF,
 
   output logic                                    O_VALID,
   output logic [(PARA_NEG_NUM*PARA_PIXEL_WD)-1:0] O_NEG_REF,
   output logic [PARA_NEG_NUM-1:0]                 O_ACTIVE_MASK
 );
 
-logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0]        r_side_ref;
+logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0] r_side_ref;
 
-logic                                           r_valid_stage1;
-logic                                           r_valid_stage2;
-logic                                           r_valid_stage3;
+logic                                    r_valid_stage1;
+logic                                    r_valid_stage2;
+logic                                    r_valid_stage3;
 
-logic [PARA_PIXEL_WD-1:0]                       w_unit_neg_ref [0:PARA_NEG_NUM-1];
-logic                                           w_unit_active [0:PARA_NEG_NUM-1];
+logic [PARA_PIXEL_WD-1:0]                w_unit_neg_ref [0:PARA_NEG_NUM-1];
+logic                                    w_unit_active [0:PARA_NEG_NUM-1];
 
 genvar gen_neg_ref;
 
@@ -70,21 +70,21 @@ generate
   ) begin: GEN_NEG_REF_UNIT
 
     INTRA_ANGULAR_NEG_REF_EXT_UNIT #(
-      .PARA_PIXEL_WD(PARA_PIXEL_WD),
-      .PARA_REF_NUM(PARA_REF_NUM),
-      .PARA_DISTANCE(gen_neg_ref + 1)
+      .PARA_PIXEL_WD (PARA_PIXEL_WD),
+      .PARA_REF_NUM  (PARA_REF_NUM),
+      .PARA_DISTANCE (gen_neg_ref + 1)
     )
     u_intra_angular_neg_ref_ext_unit (
-      .I_CLK           (I_CLK),
-      .I_RESETN        (I_RESETN),
-      .I_VALID         (I_VALID),
-      .I_INV_ANGLE_ABS (I_INV_ANGLE_ABS),
-      .I_EXT_SIZE      (I_EXT_SIZE),
-      .I_SIDE_REF      (r_side_ref),
-      .O_VALID         (),
-      .O_ACTIVE        (w_unit_active[gen_neg_ref]),
-      .O_SIDE_INDEX    (),
-      .O_NEG_REF_SAMPLE(w_unit_neg_ref[gen_neg_ref])
+      .I_CLK            (I_CLK),
+      .I_RESETN         (I_RESETN),
+      .I_VALID          (I_VALID),
+      .I_INV_ANGLE_ABS  (I_INV_ANGLE_ABS),
+      .I_EXT_SIZE       (I_EXT_SIZE),
+      .I_SIDE_REF       (r_side_ref),
+      .O_VALID          (),
+      .O_ACTIVE         (w_unit_active[gen_neg_ref]),
+      .O_SIDE_INDEX     (),
+      .O_NEG_REF_SAMPLE (w_unit_neg_ref[gen_neg_ref])
     );
 
     assign O_NEG_REF[

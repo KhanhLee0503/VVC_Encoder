@@ -10,8 +10,8 @@
 
 module INTRA_ANGULAR_COEFF_LUT
 (
-  input [4:0]              I_IFACT,
-  input                    I_INTERP_FILTER_FLAG,
+  input               [4:0] I_IFACT,
+  input                     I_INTERP_FILTER_FLAG,
 
   output logic signed [7:0] O_COEFF_0,
   output logic signed [7:0] O_COEFF_1,

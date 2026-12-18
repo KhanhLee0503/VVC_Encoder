@@ -24,42 +24,42 @@ module CTU_FETCH_ENGINE
     parameter int PARA_SAMPLE_BITS     = 10,
     parameter int PARA_SAMPLE_STORE_WD = 16)
   (
-    input I_CLK,
-    input I_RST_N,
+    input                                   I_CLK,
+    input                                   I_RST_N,
 
-    input [15:0] I_FRAME_WIDTH,
-    input [15:0] I_FRAME_HEIGHT,
+    input        [15:0]                     I_FRAME_WIDTH,
+    input        [15:0]                     I_FRAME_HEIGHT,
 
-    input [31:0] I_BASE_Y,
-    input [31:0] I_BASE_U,
-    input [31:0] I_BASE_V,
+    input        [31:0]                     I_BASE_Y,
+    input        [31:0]                     I_BASE_U,
+    input        [31:0]                     I_BASE_V,
 
     // Strides are expressed in BYTES.
-    input [15:0] I_STRIDE_Y,
-    input [15:0] I_STRIDE_U,
-    input [15:0] I_STRIDE_V,
+    input        [15:0]                     I_STRIDE_Y,
+    input        [15:0]                     I_STRIDE_U,
+    input        [15:0]                     I_STRIDE_V,
 
-    input                          I_FETCH_TASK_VALID,
-    output logic                   O_FETCH_TASK_READY,
-    input [PARA_CTU_TASK_WD - 1:0] I_FETCH_TASK_PAYLOAD,
-    input [PARA_BUF_ID_W - 1:0]    I_FETCH_TASK_BUFFER_ID,
+    input                                   I_FETCH_TASK_VALID,
+    output logic                            O_FETCH_TASK_READY,
+    input        [PARA_CTU_TASK_WD - 1:0]   I_FETCH_TASK_PAYLOAD,
+    input        [PARA_BUF_ID_W - 1:0]      I_FETCH_TASK_BUFFER_ID,
 
     // ============================================================
     // Read command interface to CTU_AXI_READ_MASTER
     // ============================================================
-    output logic        O_RD_CMD_VALID,
-    input               I_RD_CMD_READY,
-    output logic [31:0] O_RD_CMD_ADDR,
-    output logic [7:0]  O_RD_CMD_BEATS,
+    output logic                            O_RD_CMD_VALID,
+    input                                   I_RD_CMD_READY,
+    output logic [31:0]                     O_RD_CMD_ADDR,
+    output logic [7:0]                      O_RD_CMD_BEATS,
 
     // ============================================================
     // Read data interface from CTU_AXI_READ_MASTER
     // ============================================================
-    input                      I_RD_DATA_VALID,
-    output logic               O_RD_DATA_READY,
-    input [PARA_DATA_WD - 1:0] I_RD_DATA,
-    input                      I_RD_DATA_LAST,
-    input                      I_RD_DATA_ERROR,
+    input                                   I_RD_DATA_VALID,
+    output logic                            O_RD_DATA_READY,
+    input        [PARA_DATA_WD - 1:0]       I_RD_DATA,
+    input                                   I_RD_DATA_LAST,
+    input                                   I_RD_DATA_ERROR,
 
     // ============================================================
     // Write interface to CTU_BUFFER_POOL
@@ -71,39 +71,39 @@ module CTU_FETCH_ENGINE
     output logic [PARA_DATA_WD - 1:0]       O_BUFF_WR_DATA,
     output logic [(PARA_DATA_WD / 8) - 1:0] O_BUFF_WR_STRB,
 
-    output logic                          O_FETCH_DONE_VALID,
-    output logic [PARA_BUF_ID_W - 1:0]    O_FETCH_DONE_BUFF_ID,
-    output logic [PARA_CTU_TASK_WD - 1:0] O_FETCH_DONE_TASK,
+    output logic                            O_FETCH_DONE_VALID,
+    output logic [PARA_BUF_ID_W - 1:0]      O_FETCH_DONE_BUFF_ID,
+    output logic [PARA_CTU_TASK_WD - 1:0]   O_FETCH_DONE_TASK,
 
     // Asserted for one cycle when the current CTU fetch is aborted because
     // CTU_AXI_READ_MASTER reported an AXI protocol/response error.
-    output logic                          O_FETCH_ERROR_VALID,
-    output logic [PARA_BUF_ID_W - 1:0]    O_FETCH_ERROR_BUFF_ID,
-    output logic [PARA_CTU_TASK_WD - 1:0] O_FETCH_ERROR_TASK,
+    output logic                            O_FETCH_ERROR_VALID,
+    output logic [PARA_BUF_ID_W - 1:0]      O_FETCH_ERROR_BUFF_ID,
+    output logic [PARA_CTU_TASK_WD - 1:0]   O_FETCH_ERROR_TASK,
 
-    output logic O_FETCH_BUSY
+    output logic                            O_FETCH_BUSY
   );
 
-  localparam int BUS_BYTES        = PARA_DATA_WD / 8;
-  localparam int BYTES_PER_SAMPLE = PARA_SAMPLE_STORE_WD / 8;
-  localparam int SAMPLES_PER_WORD = PARA_DATA_WD / PARA_SAMPLE_STORE_WD;
-  localparam int CTU_SIZE_C       = PARA_CTU_SIZE / 2;
-  localparam int Y_WORDS_PER_ROW  = PARA_CTU_SIZE / SAMPLES_PER_WORD;
-  localparam int C_WORDS_PER_ROW  = CTU_SIZE_C / SAMPLES_PER_WORD;
-  localparam int PART_CNT_W       = $clog2(SAMPLES_PER_WORD + 1);
+  localparam int         BUS_BYTES               = PARA_DATA_WD / 8;
+  localparam int         BYTES_PER_SAMPLE        = PARA_SAMPLE_STORE_WD / 8;
+  localparam int         SAMPLES_PER_WORD        = PARA_DATA_WD / PARA_SAMPLE_STORE_WD;
+  localparam int         CTU_SIZE_C              = PARA_CTU_SIZE / 2;
+  localparam int         Y_WORDS_PER_ROW         = PARA_CTU_SIZE / SAMPLES_PER_WORD;
+  localparam int         C_WORDS_PER_ROW         = CTU_SIZE_C / SAMPLES_PER_WORD;
+  localparam int         PART_CNT_W              = $clog2(SAMPLES_PER_WORD + 1);
 
-  localparam logic [1:0] PLANE_Y = 2'd0;
-  localparam logic [1:0] PLANE_U = 2'd1;
-  localparam logic [1:0] PLANE_V = 2'd2;
+  localparam logic [1:0] PLANE_Y                 = 2'd0;
+  localparam logic [1:0] PLANE_U                 = 2'd1;
+  localparam logic [1:0] PLANE_V                 = 2'd2;
 
-  localparam int TASK_ORIGIN_X_LSB       = 64;
-  localparam int TASK_ORIGIN_X_MSB       = 79;
-  localparam int TASK_ORIGIN_Y_LSB       = 80;
-  localparam int TASK_ORIGIN_Y_MSB       = 95;
-  localparam int TASK_VALID_WIDTH_Y_LSB  = 96;
-  localparam int TASK_VALID_WIDTH_Y_MSB  = 111;
-  localparam int TASK_VALID_HEIGHT_Y_LSB = 112;
-  localparam int TASK_VALID_HEIGHT_Y_MSB = 127;
+  localparam int         TASK_ORIGIN_X_LSB       = 64;
+  localparam int         TASK_ORIGIN_X_MSB       = 79;
+  localparam int         TASK_ORIGIN_Y_LSB       = 80;
+  localparam int         TASK_ORIGIN_Y_MSB       = 95;
+  localparam int         TASK_VALID_WIDTH_Y_LSB  = 96;
+  localparam int         TASK_VALID_WIDTH_Y_MSB  = 111;
+  localparam int         TASK_VALID_HEIGHT_Y_LSB = 112;
+  localparam int         TASK_VALID_HEIGHT_Y_MSB = 127;
 
   typedef enum logic [3:0] {
     ST_IDLE         = 4'd0,
@@ -122,65 +122,65 @@ module CTU_FETCH_ENGINE
   state_t r_current_state;
   state_t w_next_state;
 
-  logic [PARA_CTU_TASK_WD - 1:0] r_current_task;
-  logic [PARA_BUF_ID_W - 1:0]    r_current_buffer_id;
-  logic [1:0]                    r_current_plane;
+  logic [PARA_CTU_TASK_WD - 1:0]     r_current_task;
+  logic [PARA_BUF_ID_W - 1:0]        r_current_buffer_id;
+  logic [1:0]                        r_current_plane;
 
-  logic [15:0] r_row_idx;
-  logic [15:0] r_beat_cnt;
-  logic [15:0] r_pad_word_idx;
-  logic [15:0] r_axi_burst_beats;
+  logic [15:0]                       r_row_idx;
+  logic [15:0]                       r_beat_cnt;
+  logic [15:0]                       r_pad_word_idx;
+  logic [15:0]                       r_axi_burst_beats;
 
-  logic [15:0] r_origin_x_c;
-  logic [15:0] r_origin_y_c;
-  logic [15:0] r_valid_width_c;
-  logic [15:0] r_valid_height_c;
+  logic [15:0]                       r_origin_x_c;
+  logic [15:0]                       r_origin_y_c;
+  logic [15:0]                       r_valid_width_c;
+  logic [15:0]                       r_valid_height_c;
 
   logic [PARA_SAMPLE_STORE_WD - 1:0] r_last_sample_in_row;
   logic [PARA_DATA_WD - 1:0]         r_edge_row_word[0:Y_WORDS_PER_ROW - 1];
 
-  logic r_fetch_error_seen;
+  logic                              r_fetch_error_seen;
 
-  logic [15:0] w_task_origin_x;
-  logic [15:0] w_task_origin_y;
-  logic [15:0] w_task_valid_width_y;
-  logic [15:0] w_task_valid_height_y;
+  logic [15:0]                       w_task_origin_x;
+  logic [15:0]                       w_task_origin_y;
+  logic [15:0]                       w_task_valid_width_y;
+  logic [15:0]                       w_task_valid_height_y;
 
-  logic [15:0] w_current_valid_width;
-  logic [15:0] w_current_valid_height;
-  logic [15:0] w_current_full_height;
-  logic [15:0] w_current_full_words_per_row;
-  logic [15:0] w_axi_burst_beats;
+  logic [15:0]                       w_current_valid_width;
+  logic [15:0]                       w_current_valid_height;
+  logic [15:0]                       w_current_full_height;
+  logic [15:0]                       w_current_full_words_per_row;
+  logic [15:0]                       w_axi_burst_beats;
 
-  logic [PART_CNT_W - 1:0] w_partial_valid_sample_cnt;
+  logic [PART_CNT_W - 1:0]           w_partial_valid_sample_cnt;
 
-  logic w_fetch_task_fire;
-  logic w_rd_cmd_fire;
-  logic w_rd_data_fire;
-  logic w_rd_data_error_fire;
-  logic w_axi_burst_done;
+  logic                              w_fetch_task_fire;
+  logic                              w_rd_cmd_fire;
+  logic                              w_rd_data_fire;
+  logic                              w_rd_data_error_fire;
+  logic                              w_axi_burst_done;
 
-  logic w_row_is_valid;
-  logic w_last_valid_row_in_plane;
-  logic w_last_full_row_in_plane;
-  logic w_expected_last_beat;
-  logic w_partial_word;
-  logic w_need_right_pad;
-  logic w_right_pad_done;
-  logic w_bottom_pad_done;
+  logic                              w_row_is_valid;
+  logic                              w_last_valid_row_in_plane;
+  logic                              w_last_full_row_in_plane;
+  logic                              w_expected_last_beat;
+  logic                              w_partial_word;
+  logic                              w_need_right_pad;
+  logic                              w_right_pad_done;
+  logic                              w_bottom_pad_done;
 
-  logic [31:0] w_row_base_addr;
-  logic [15:0] w_row_local_base_addr;
-  logic [15:0] w_buff_wr_addr_axi;
-  logic [15:0] w_buff_wr_addr_pad;
+  logic [31:0]                       w_row_base_addr;
+  logic [15:0]                       w_row_local_base_addr;
+  logic [15:0]                       w_buff_wr_addr_axi;
+  logic [15:0]                       w_buff_wr_addr_pad;
 
   logic [PARA_SAMPLE_STORE_WD - 1:0] w_right_edge_sample;
   logic [PARA_DATA_WD - 1:0]         w_mem_write_data_final;
   logic [PARA_DATA_WD - 1:0]         w_right_pad_word;
 
-  logic                      w_edge_row_wr_valid;
-  logic [15:0]               w_edge_row_wr_addr;
-  logic [PARA_DATA_WD - 1:0] w_edge_row_wr_data;
+  logic                              w_edge_row_wr_valid;
+  logic [15:0]                       w_edge_row_wr_addr;
+  logic [PARA_DATA_WD - 1:0]         w_edge_row_wr_data;
 
   // ============================================================
   // Task field decode
@@ -197,8 +197,8 @@ module CTU_FETCH_ENGINE
   assign w_task_valid_height_y =
            r_current_task[TASK_VALID_HEIGHT_Y_MSB:TASK_VALID_HEIGHT_Y_LSB];
 
-  assign O_FETCH_TASK_READY = (r_current_state == ST_IDLE);
-  assign O_FETCH_BUSY       = (r_current_state != ST_IDLE);
+  assign O_FETCH_TASK_READY   = (r_current_state == ST_IDLE);
+  assign O_FETCH_BUSY         = (r_current_state != ST_IDLE);
 
   assign w_fetch_task_fire    = I_FETCH_TASK_VALID & O_FETCH_TASK_READY;
   assign w_rd_cmd_fire        = O_RD_CMD_VALID & I_RD_CMD_READY;

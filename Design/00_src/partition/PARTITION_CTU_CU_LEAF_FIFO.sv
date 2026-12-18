@@ -29,25 +29,25 @@ module PARTITION_CTU_CU_LEAF_FIFO
     (PARA_DEPTH < 1) ? 1 : $clog2(PARA_DEPTH + 1)
 )
 (
-  input                              I_CLK,
-  input                              I_RESETN,
-  input                              I_CLEAR,
+  input                                      I_CLK,
+  input                                      I_RESETN,
+  input                                      I_CLEAR,
 
-  input                              I_WR_VALID,
-  output logic                       O_WR_READY,
-  input      [PARA_CU_ID_WD-1:0]     I_CU_ID,
-  input      [PARA_NODE_WD-1:0]      I_NODE_DATA,
-  input      [PARA_FEATURE_SUMMARY_WD-1:0] I_FEATURE_SUMMARY,
+  input                                      I_WR_VALID,
+  output logic                               O_WR_READY,
+  input        [PARA_CU_ID_WD-1:0]           I_CU_ID,
+  input        [PARA_NODE_WD-1:0]            I_NODE_DATA,
+  input        [PARA_FEATURE_SUMMARY_WD-1:0] I_FEATURE_SUMMARY,
 
-  output logic                       O_RD_VALID,
-  input                              I_RD_READY,
-  output logic [PARA_CU_ID_WD-1:0]   O_CU_ID,
-  output logic [PARA_NODE_WD-1:0]    O_NODE_DATA,
+  output logic                               O_RD_VALID,
+  input                                      I_RD_READY,
+  output logic [PARA_CU_ID_WD-1:0]           O_CU_ID,
+  output logic [PARA_NODE_WD-1:0]            O_NODE_DATA,
   output logic [PARA_FEATURE_SUMMARY_WD-1:0] O_FEATURE_SUMMARY,
 
-  output logic                       O_EMPTY,
-  output logic                       O_FULL,
-  output logic [PARA_COUNT_WD-1:0]   O_COUNT
+  output logic                               O_EMPTY,
+  output logic                               O_FULL,
+  output logic [PARA_COUNT_WD-1:0]           O_COUNT
 );
 
 (* ram_style = "block" *)
@@ -56,26 +56,26 @@ logic [PARA_DATA_WD-1:0] r_memory [0:PARA_DEPTH-1];
 (* ram_style = "distributed" *)
 logic [PARA_FEATURE_SUMMARY_WD-1:0] r_feature_memory [0:PARA_DEPTH-1];
 
-logic [PARA_ADDR_WD-1:0]  r_write_pointer;
-logic [PARA_ADDR_WD-1:0]  r_read_pointer;
-logic [PARA_COUNT_WD-1:0] r_total_count;
+logic [PARA_ADDR_WD-1:0]            r_write_pointer;
+logic [PARA_ADDR_WD-1:0]            r_read_pointer;
+logic [PARA_COUNT_WD-1:0]           r_total_count;
 
-logic [PARA_DATA_WD-1:0]  r_output_data;
+logic [PARA_DATA_WD-1:0]            r_output_data;
 logic [PARA_FEATURE_SUMMARY_WD-1:0] r_output_feature_summary;
-logic                     r_output_valid;
+logic                               r_output_valid;
 
-logic [PARA_DATA_WD-1:0]  w_input_data;
+logic [PARA_DATA_WD-1:0]            w_input_data;
 
-logic                     w_write_accept;
-logic                     w_read_accept;
-logic                     w_output_slot_available;
+logic                               w_write_accept;
+logic                               w_read_accept;
+logic                               w_output_slot_available;
 
-logic [PARA_COUNT_WD-1:0] w_memory_item_count;
-logic                     w_memory_has_data;
+logic [PARA_COUNT_WD-1:0]           w_memory_item_count;
+logic                               w_memory_has_data;
 
-logic                     w_bypass_write;
-logic                     w_memory_write;
-logic                     w_memory_read;
+logic                               w_bypass_write;
+logic                               w_memory_write;
+logic                               w_memory_read;
 
 assign w_input_data = {
   I_CU_ID,
@@ -141,7 +141,7 @@ assign w_memory_write =
 // reset because pointer/count state defines which entries are valid.
 always_ff @ (posedge I_CLK) begin
   if (w_memory_write) begin
-    r_memory[r_write_pointer] <= w_input_data;
+    r_memory[r_write_pointer]         <= w_input_data;
     r_feature_memory[r_write_pointer] <= I_FEATURE_SUMMARY;
   end
 end
@@ -151,11 +151,11 @@ end
 // because it always represents an older leaf in FIFO order.
 always_ff @ (posedge I_CLK) begin
   if (w_memory_read) begin
-    r_output_data <= r_memory[r_read_pointer];
+    r_output_data            <= r_memory[r_read_pointer];
     r_output_feature_summary <= r_feature_memory[r_read_pointer];
   end
   else if (w_bypass_write) begin
-    r_output_data <= w_input_data;
+    r_output_data            <= w_input_data;
     r_output_feature_summary <= I_FEATURE_SUMMARY;
   end
 end

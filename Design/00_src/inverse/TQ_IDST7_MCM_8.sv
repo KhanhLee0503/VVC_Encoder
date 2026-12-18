@@ -7,20 +7,22 @@
 // Coefficients: VTM RomTr.cpp, g_trCoreDST7P8, 6-bit matrix.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_IDST7_MCM_8 #(
-  parameter PARA_DATA_WD = 16,
+  parameter PARA_DATA_WD   = 16,
   parameter PARA_RESULT_WD = 28
 )(
-  input                                I_CLK,
-  input                                I_RESETN,
-  input                                I_DATA_VALID,
-  output logic                         O_DATA_READY,
-  input        [4*PARA_DATA_WD-1:0]    I_DATA,
-  output logic                         O_DATA_VALID,
-  input                                I_DATA_READY,
-  output logic [4*PARA_RESULT_WD-1:0]  O_DATA,
-  output logic                         O_DATA_LAST
+  input                               I_CLK,
+  input                               I_RESETN,
+  input                               I_DATA_VALID,
+  output logic                        O_DATA_READY,
+  input        [4*PARA_DATA_WD-1:0]   I_DATA,
+  output logic                        O_DATA_VALID,
+  input                               I_DATA_READY,
+  output logic [4*PARA_RESULT_WD-1:0] O_DATA,
+  output logic                        O_DATA_LAST
 );
+
   typedef enum logic [2:0] {
     ST_IDLE,
     ST_CAPTURE1,
@@ -49,10 +51,10 @@ module TQ_IDST7_MCM_8 #(
 
   // Each generated MCM block computes the same eight fixed constants.
   for (genvar sample_idx = 0; sample_idx < 8; sample_idx++) begin: gen_constant_products
-    assign w_input_ext[sample_idx] = {{(PARA_RESULT_WD-PARA_DATA_WD){r_input[sample_idx][PARA_DATA_WD-1]}}, r_input[sample_idx]};
-    assign w_mul_3[sample_idx] = (w_input_ext[sample_idx] <<< 1) + w_input_ext[sample_idx];
-    assign w_mul_5[sample_idx] = (w_input_ext[sample_idx] <<< 2) + w_input_ext[sample_idx];
-    assign w_mul_7[sample_idx] = (w_input_ext[sample_idx] <<< 3) - w_input_ext[sample_idx];
+    assign w_input_ext[sample_idx]  = {{(PARA_RESULT_WD-PARA_DATA_WD){r_input[sample_idx][PARA_DATA_WD-1]}}, r_input[sample_idx]};
+    assign w_mul_3[sample_idx]      = (w_input_ext[sample_idx] <<< 1) + w_input_ext[sample_idx];
+    assign w_mul_5[sample_idx]      = (w_input_ext[sample_idx] <<< 2) + w_input_ext[sample_idx];
+    assign w_mul_7[sample_idx]      = (w_input_ext[sample_idx] <<< 3) - w_input_ext[sample_idx];
     assign w_product[sample_idx][0] = (w_input_ext[sample_idx] <<< 4) + w_input_ext[sample_idx];
     assign w_product[sample_idx][1] = w_input_ext[sample_idx] <<< 5;
     assign w_product[sample_idx][2] = (w_mul_3[sample_idx] <<< 4) - (w_input_ext[sample_idx] <<< 1);

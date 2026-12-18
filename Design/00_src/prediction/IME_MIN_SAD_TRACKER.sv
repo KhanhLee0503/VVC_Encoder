@@ -12,54 +12,54 @@
 module IME_MIN_SAD_TRACKER #(
   parameter int unsigned PARA_SAD_WD = 32
 )(
-  input                           I_CLK,
-  input                           I_RESETN,
-  input                           I_CLEAR,
-  input                           I_RESULT_VALID,
-  input        [PARA_SAD_WD-1:0]  I_RESULT_SAD,
-  input signed [5:0]              I_RESULT_MV_X,
-  input signed [5:0]              I_RESULT_MV_Y,
-  input        [10:0]             I_RESULT_ADDR,
-  input                           I_RESULT_LAST,
-  output logic                    O_BEST_VALID,
-  output logic [PARA_SAD_WD-1:0]  O_BEST_SAD,
-  output logic signed [5:0]       O_BEST_MV_X,
-  output logic signed [5:0]       O_BEST_MV_Y,
-  output logic [10:0]             O_BEST_ADDR,
-  output logic [10:0]             O_ACCEPTED_COUNT,
-  output logic                    O_SEARCH_DONE,
-  output logic                    O_PROTOCOL_ERROR
+  input                                 I_CLK,
+  input                                 I_RESETN,
+  input                                 I_CLEAR,
+  input                                 I_RESULT_VALID,
+  input               [PARA_SAD_WD-1:0] I_RESULT_SAD,
+  input        signed [5:0]             I_RESULT_MV_X,
+  input        signed [5:0]             I_RESULT_MV_Y,
+  input               [10:0]            I_RESULT_ADDR,
+  input                                 I_RESULT_LAST,
+  output logic                          O_BEST_VALID,
+  output logic        [PARA_SAD_WD-1:0] O_BEST_SAD,
+  output logic signed [5:0]             O_BEST_MV_X,
+  output logic signed [5:0]             O_BEST_MV_Y,
+  output logic        [10:0]            O_BEST_ADDR,
+  output logic        [10:0]            O_ACCEPTED_COUNT,
+  output logic                          O_SEARCH_DONE,
+  output logic                          O_PROTOCOL_ERROR
 );
 
-logic                        r_best_valid;
-logic [PARA_SAD_WD-1:0]      r_best_sad;
-logic signed [5:0]           r_best_mv_x;
-logic signed [5:0]           r_best_mv_y;
-logic [10:0]                 r_best_addr;
-logic [10:0]                 r_accepted_count;
-logic                        r_search_done;
-logic                        r_protocol_error;
+logic                          r_best_valid;
+logic        [PARA_SAD_WD-1:0] r_best_sad;
+logic signed [5:0]             r_best_mv_x;
+logic signed [5:0]             r_best_mv_y;
+logic        [10:0]            r_best_addr;
+logic        [10:0]            r_accepted_count;
+logic                          r_search_done;
+logic                          r_protocol_error;
 
 always_ff @(posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
-    r_best_valid      <= 1'b0;
-    r_best_sad        <= '0;
-    r_best_mv_x       <= '0;
-    r_best_mv_y       <= '0;
-    r_best_addr       <= '0;
-    r_accepted_count  <= '0;
-    r_search_done     <= 1'b0;
-    r_protocol_error  <= 1'b0;
+    r_best_valid     <= 1'b0;
+    r_best_sad       <= '0;
+    r_best_mv_x      <= '0;
+    r_best_mv_y      <= '0;
+    r_best_addr      <= '0;
+    r_accepted_count <= '0;
+    r_search_done    <= 1'b0;
+    r_protocol_error <= 1'b0;
   end
   else if (I_CLEAR) begin
-    r_best_valid      <= 1'b0;
-    r_best_sad        <= '0;
-    r_best_mv_x       <= '0;
-    r_best_mv_y       <= '0;
-    r_best_addr       <= '0;
-    r_accepted_count  <= '0;
-    r_search_done     <= 1'b0;
-    r_protocol_error  <= 1'b0;
+    r_best_valid     <= 1'b0;
+    r_best_sad       <= '0;
+    r_best_mv_x      <= '0;
+    r_best_mv_y      <= '0;
+    r_best_addr      <= '0;
+    r_accepted_count <= '0;
+    r_search_done    <= 1'b0;
+    r_protocol_error <= 1'b0;
   end
   else begin
     r_search_done <= 1'b0;

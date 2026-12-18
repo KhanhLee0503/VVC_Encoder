@@ -6,16 +6,16 @@
 module INTRA_REF_FILTER_UNIT #(
     parameter PARA_PIXEL_WD = 10
 )(
-    input  I_CLK,
-    input  I_RST_N,
+    input                            I_CLK,
+    input                            I_RST_N,
 
-    input  I_VALID,
+    input                            I_VALID,
 
-    input  [PARA_PIXEL_WD-1:0] I_REF_A,
-    input  [PARA_PIXEL_WD-1:0] I_REF_B,
-    input  [PARA_PIXEL_WD-1:0] I_REF_C,
+    input        [PARA_PIXEL_WD-1:0] I_REF_A,
+    input        [PARA_PIXEL_WD-1:0] I_REF_B,
+    input        [PARA_PIXEL_WD-1:0] I_REF_C,
 
-    output logic                   O_VALID,
+    output logic                     O_VALID,
     output logic [PARA_PIXEL_WD-1:0] O_FILTERED_SAMPLE
 );
 
@@ -31,13 +31,13 @@ module INTRA_REF_FILTER_UNIT #(
     //   REF_B_X2              : 11 bits
     // ============================================================
 
-    logic [PARA_PIXEL_WD:0] w_sum_ac;
-    logic [PARA_PIXEL_WD:0] w_ref_b_x2;
+    logic [PARA_PIXEL_WD:0]   w_sum_ac;
+    logic [PARA_PIXEL_WD:0]   w_ref_b_x2;
 
-    logic [PARA_PIXEL_WD:0] r_sum_ac;
-    logic [PARA_PIXEL_WD:0] r_ref_b_x2;
+    logic [PARA_PIXEL_WD:0]   r_sum_ac;
+    logic [PARA_PIXEL_WD:0]   r_ref_b_x2;
 
-    logic                 r_stage1_valid;
+    logic                     r_stage1_valid;
 
     // ============================================================
     // Stage 2
@@ -86,12 +86,12 @@ module INTRA_REF_FILTER_UNIT #(
 
     always_ff @(posedge I_CLK or negedge I_RST_N) begin
         if (!I_RST_N) begin
-            r_sum_ac           <= '0;
-            r_ref_b_x2         <= '0;
-            r_stage1_valid     <= 1'b0;
+            r_sum_ac       <= '0;
+            r_ref_b_x2     <= '0;
+            r_stage1_valid <= 1'b0;
 
-            O_FILTERED_SAMPLE  <= '0;
-            O_VALID            <= 1'b0;
+            O_FILTERED_SAMPLE <= '0;
+            O_VALID           <= 1'b0;
         end
         else begin
 

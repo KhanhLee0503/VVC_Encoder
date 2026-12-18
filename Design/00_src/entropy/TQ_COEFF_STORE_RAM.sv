@@ -11,35 +11,37 @@
 // CTU ownership and TU bounds remain external responsibilities.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_COEFF_STORE_RAM #(
-  parameter PARA_COEFF_WD = 16,
+  parameter PARA_COEFF_WD  = 16,
   parameter PARA_RAM_DEPTH = 6144,
-  parameter PARA_ADDR_WD = 13
+  parameter PARA_ADDR_WD   = 13
 )(
-  input                                  I_CLK,
-  input                                  I_RESETN,
-  input                                  I_GLOBAL_FLUSH,
+  input                              I_CLK,
+  input                              I_RESETN,
+  input                              I_GLOBAL_FLUSH,
 
   // One logical full-word write port.
-  input                                  I_WR_EN,
-  input                                  I_WR_BANK_ID,
-  input        [PARA_ADDR_WD-1:0]        I_WR_ADDR,
-  input        [4*PARA_COEFF_WD-1:0]     I_WR_DATA,
-  output logic                           O_WR_ACCEPT,
-  output logic                           O_WR_ADDR_ERROR,
+  input                              I_WR_EN,
+  input                              I_WR_BANK_ID,
+  input        [PARA_ADDR_WD-1:0]    I_WR_ADDR,
+  input        [4*PARA_COEFF_WD-1:0] I_WR_DATA,
+  output logic                       O_WR_ACCEPT,
+  output logic                       O_WR_ADDR_ERROR,
 
   // One logical synchronous read port, no downstream READY.
   // The external Read Controller must reserve response space
   // before it issues a request to prevent lost responses.
-  input                                  I_RD_EN,
-  input                                  I_RD_BANK_ID,
-  input        [PARA_ADDR_WD-1:0]        I_RD_ADDR,
-  output logic [4*PARA_COEFF_WD-1:0]     O_RD_DATA,
-  output logic                           O_RD_DATA_VALID,
-  output logic                           O_RD_BANK_ID,
-  output logic                           O_RD_ADDR_ERROR,
-  output logic                           O_RD_COLLISION_ERROR
+  input                              I_RD_EN,
+  input                              I_RD_BANK_ID,
+  input        [PARA_ADDR_WD-1:0]    I_RD_ADDR,
+  output logic [4*PARA_COEFF_WD-1:0] O_RD_DATA,
+  output logic                       O_RD_DATA_VALID,
+  output logic                       O_RD_BANK_ID,
+  output logic                       O_RD_ADDR_ERROR,
+  output logic                       O_RD_COLLISION_ERROR
 );
+
   localparam PARA_WORD_WD = 4 * PARA_COEFF_WD;
   localparam logic [PARA_ADDR_WD:0] PARA_DEPTH_BOUND =
       (PARA_ADDR_WD+1)'(PARA_RAM_DEPTH);
@@ -55,9 +57,9 @@ module TQ_COEFF_STORE_RAM #(
 
   // The full-width comparison is essential: a 13-bit address
   // can represent 8192 locations, but only 6144 are allocated.
-  assign w_wr_addr_valid = ({1'b0, I_WR_ADDR} < PARA_DEPTH_BOUND);
-  assign w_rd_addr_valid = ({1'b0, I_RD_ADDR} < PARA_DEPTH_BOUND);
-  assign w_ctrl_active   = I_RESETN && !I_GLOBAL_FLUSH;
+  assign w_wr_addr_valid       = ({1'b0, I_WR_ADDR} < PARA_DEPTH_BOUND);
+  assign w_rd_addr_valid       = ({1'b0, I_RD_ADDR} < PARA_DEPTH_BOUND);
+  assign w_ctrl_active         = I_RESETN && !I_GLOBAL_FLUSH;
 
   // A same-bank collision is rejected on the read port. This
   // removes undefined FPGA BRAM read-during-write semantics.
@@ -66,9 +68,9 @@ module TQ_COEFF_STORE_RAM #(
   assign w_same_bank_collision = I_WR_EN && I_RD_EN &&
                                   (I_WR_BANK_ID == I_RD_BANK_ID) &&
                                   w_wr_addr_valid && w_rd_addr_valid;
-  assign w_wr_fire = w_ctrl_active && I_WR_EN && w_wr_addr_valid;
-  assign w_rd_fire = w_ctrl_active && I_RD_EN && w_rd_addr_valid &&
-                     !w_same_bank_collision;
+  assign w_wr_fire             = w_ctrl_active && I_WR_EN && w_wr_addr_valid;
+  assign w_rd_fire             = w_ctrl_active && I_RD_EN && w_rd_addr_valid &&
+                                 !w_same_bank_collision;
 
   // Synthesis: separate arrays prevent unintended extra bank
   // ports. Each bank has exactly one synchronous full-word
@@ -94,18 +96,18 @@ module TQ_COEFF_STORE_RAM #(
   // live I_RD_BANK_ID (which may change on the next request).
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_read_bank_id     <= 1'b0;
-      O_RD_DATA_VALID    <= 1'b0;
-      O_WR_ACCEPT        <= 1'b0;
-      O_WR_ADDR_ERROR    <= 1'b0;
-      O_RD_ADDR_ERROR    <= 1'b0;
+      r_read_bank_id       <= 1'b0;
+      O_RD_DATA_VALID      <= 1'b0;
+      O_WR_ACCEPT          <= 1'b0;
+      O_WR_ADDR_ERROR      <= 1'b0;
+      O_RD_ADDR_ERROR      <= 1'b0;
       O_RD_COLLISION_ERROR <= 1'b0;
     end else if (I_GLOBAL_FLUSH) begin
-      r_read_bank_id     <= 1'b0;
-      O_RD_DATA_VALID    <= 1'b0;
-      O_WR_ACCEPT        <= 1'b0;
-      O_WR_ADDR_ERROR    <= 1'b0;
-      O_RD_ADDR_ERROR    <= 1'b0;
+      r_read_bank_id       <= 1'b0;
+      O_RD_DATA_VALID      <= 1'b0;
+      O_WR_ACCEPT          <= 1'b0;
+      O_WR_ADDR_ERROR      <= 1'b0;
+      O_RD_ADDR_ERROR      <= 1'b0;
       O_RD_COLLISION_ERROR <= 1'b0;
     end else begin
       O_WR_ACCEPT          <= w_wr_fire;
@@ -119,7 +121,7 @@ module TQ_COEFF_STORE_RAM #(
   end
 
   always_comb begin
-    O_RD_DATA = r_read_word[r_read_bank_id];
+    O_RD_DATA    = r_read_word[r_read_bank_id];
     O_RD_BANK_ID = r_read_bank_id;
   end
 endmodule: TQ_COEFF_STORE_RAM

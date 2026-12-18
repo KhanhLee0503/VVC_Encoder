@@ -2,11 +2,12 @@
 // Description: This module connects native prediction and reconstruction to the syntax preparation subsystem.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module VVC_PREDICTION_SYNTAX_TOP #(
-  parameter integer     PARA_NORMATIVE_RECORDS = 0,
-  parameter logic [6:0] PARA_QP_Y_PRIME        = 7'd127,
-  parameter logic [6:0] PARA_QP_CB_PRIME       = 7'd127,
-  parameter logic [6:0] PARA_QP_CR_PRIME       = 7'd127
+  parameter integer       PARA_NORMATIVE_RECORDS = 0,
+  parameter logic   [6:0] PARA_QP_Y_PRIME        = 7'd127,
+  parameter logic   [6:0] PARA_QP_CB_PRIME       = 7'd127,
+  parameter logic   [6:0] PARA_QP_CR_PRIME       = 7'd127
 )(
   input                          I_CLK,
   input                          I_RESETN,
@@ -293,66 +294,67 @@ module VVC_PREDICTION_SYNTAX_TOP #(
   output logic        [127:0]    O_RECORD_TRANSFORM,
   output logic                   O_SYNTAX_ERROR,
   output logic                   O_SYNTAX_ADMISSION_READY,
-  input [5:0] I_PART_TOKEN_NORMATIVE_MASK,
-  input I_CABAC_SLICE_START_VALID,
-  input [15:0] I_CABAC_SLICE_ID,
-  input I_CABAC_SLICE_IS_I,
-  input I_CABAC_INIT_SEL,
-  input I_CABAC_PROFILE_VERIFIED,
-  input [2:0] I_CABAC_NODE_MODE,
-  input [9:0] I_CABAC_CU_PROFILE,
-  input I_CABAC_BYTE_READY,
-  output logic O_CABAC_SLICE_START_READY,
-  output logic O_CABAC_SLICE_FINISHED,
-  output logic O_CABAC_SLICE_INVALID,
-  output logic [15:0] O_CABAC_SLICE_INVALID_ID,
-  output logic O_CABAC_RESET_REQUIRED,
-  output logic [15:0] O_CABAC_ERROR_CODE,
-  output logic O_CABAC_BYTE_VALID,
-  output logic [7:0] O_CABAC_BYTE_DATA,
-  output logic O_CABAC_BYTE_LAST,
-  output logic [15:0] O_CABAC_BYTE_SLICE_ID,
-  output logic O_RECORD_IS_EVENT,
-  output logic O_CABAC_NODE_QUERY_VALID,
-  output logic [63:0] O_CABAC_NODE_QUERY_TOKEN,
-  output logic [15:0] O_CABAC_NODE_QUERY_CTU_ID,
-  output logic O_CABAC_CU_QUERY_VALID,
-  output logic [255:0] O_CABAC_CU_QUERY_HEADER,
-  output logic [127:0] O_CABAC_CU_QUERY_TRANSFORM,
-  output logic O_CABAC_TRACE_BIN_ACCEPT,
-  output logic O_CABAC_TRACE_BIN_VALUE,
-  output logic [1:0] O_CABAC_TRACE_BIN_MODE,
-  output logic [8:0] O_CABAC_TRACE_BIN_CTX
+  input               [5:0]      I_PART_TOKEN_NORMATIVE_MASK,
+  input                          I_CABAC_SLICE_START_VALID,
+  input               [15:0]     I_CABAC_SLICE_ID,
+  input                          I_CABAC_SLICE_IS_I,
+  input                          I_CABAC_INIT_SEL,
+  input                          I_CABAC_PROFILE_VERIFIED,
+  input               [2:0]      I_CABAC_NODE_MODE,
+  input               [9:0]      I_CABAC_CU_PROFILE,
+  input                          I_CABAC_BYTE_READY,
+  output logic                   O_CABAC_SLICE_START_READY,
+  output logic                   O_CABAC_SLICE_FINISHED,
+  output logic                   O_CABAC_SLICE_INVALID,
+  output logic        [15:0]     O_CABAC_SLICE_INVALID_ID,
+  output logic                   O_CABAC_RESET_REQUIRED,
+  output logic        [15:0]     O_CABAC_ERROR_CODE,
+  output logic                   O_CABAC_BYTE_VALID,
+  output logic        [7:0]      O_CABAC_BYTE_DATA,
+  output logic                   O_CABAC_BYTE_LAST,
+  output logic        [15:0]     O_CABAC_BYTE_SLICE_ID,
+  output logic                   O_RECORD_IS_EVENT,
+  output logic                   O_CABAC_NODE_QUERY_VALID,
+  output logic        [63:0]     O_CABAC_NODE_QUERY_TOKEN,
+  output logic        [15:0]     O_CABAC_NODE_QUERY_CTU_ID,
+  output logic                   O_CABAC_CU_QUERY_VALID,
+  output logic        [255:0]    O_CABAC_CU_QUERY_HEADER,
+  output logic        [127:0]    O_CABAC_CU_QUERY_TRANSFORM,
+  output logic                   O_CABAC_TRACE_BIN_ACCEPT,
+  output logic                   O_CABAC_TRACE_BIN_VALUE,
+  output logic        [1:0]      O_CABAC_TRACE_BIN_MODE,
+  output logic        [8:0]      O_CABAC_TRACE_BIN_CTX
 );
-  logic w_semantic_intra_valid;
+
+  logic        w_semantic_intra_valid;
   logic [44:0] w_semantic_intra_data;
-  logic [7:0] w_semantic_intra_epoch;
-  logic [8:0] w_semantic_intra_ctu_id;
-  logic [7:0] w_semantic_intra_cu_id;
+  logic [7:0]  w_semantic_intra_epoch;
+  logic [8:0]  w_semantic_intra_ctu_id;
+  logic [7:0]  w_semantic_intra_cu_id;
   logic [15:0] w_semantic_intra_tu_id;
 
-  logic w_dp_leaf_ready, w_dp_error, w_dp_reset_required;
-  logic  w_cu_retire_ready;
-  logic  w_inter_motion_ready;
-  logic  w_intra_intra_se_ready;
-  logic  w_intra_intra_cu_se_done_ready;
-  logic  w_decision_ready;
-  logic  w_store_data_ready;
-  logic  w_syntax_safe_valid;
-  logic [7:0] w_syntax_safe_epoch;
-  logic [8:0] w_syntax_safe_ctu_id;
-  logic [7:0] w_syntax_safe_cu_id;
+  logic        w_dp_leaf_ready, w_dp_error, w_dp_reset_required;
+  logic        w_cu_retire_ready;
+  logic        w_inter_motion_ready;
+  logic        w_intra_intra_se_ready;
+  logic        w_intra_intra_cu_se_done_ready;
+  logic        w_decision_ready;
+  logic        w_store_data_ready;
+  logic        w_syntax_safe_valid;
+  logic [7:0]  w_syntax_safe_epoch;
+  logic [8:0]  w_syntax_safe_ctu_id;
+  logic [7:0]  w_syntax_safe_cu_id;
   logic [15:0] w_syntax_safe_tu_id;
-  assign O_ERROR = w_dp_error || O_SYNTAX_ERROR;
+  assign O_ERROR          = w_dp_error || O_SYNTAX_ERROR;
   assign O_RESET_REQUIRED = w_dp_reset_required || O_SYNTAX_ERROR;
-  assign O_LEAF_READY = w_dp_leaf_ready && O_SYNTAX_ADMISSION_READY;
+  assign O_LEAF_READY     = w_dp_leaf_ready && O_SYNTAX_ADMISSION_READY;
   VVC_PREDICTION_RECON_TOP u_prediction_recon (
-    .O_SEMANTIC_INTRA_VALID(w_semantic_intra_valid),
-    .O_SEMANTIC_INTRA_DATA(w_semantic_intra_data),
-    .O_SEMANTIC_INTRA_EPOCH(w_semantic_intra_epoch),
-    .O_SEMANTIC_INTRA_CTU_ID(w_semantic_intra_ctu_id),
-    .O_SEMANTIC_INTRA_CU_ID(w_semantic_intra_cu_id),
-    .O_SEMANTIC_INTRA_TU_ID(w_semantic_intra_tu_id),
+    .O_SEMANTIC_INTRA_VALID           (w_semantic_intra_valid),
+    .O_SEMANTIC_INTRA_DATA            (w_semantic_intra_data),
+    .O_SEMANTIC_INTRA_EPOCH           (w_semantic_intra_epoch),
+    .O_SEMANTIC_INTRA_CTU_ID          (w_semantic_intra_ctu_id),
+    .O_SEMANTIC_INTRA_CU_ID           (w_semantic_intra_cu_id),
+    .O_SEMANTIC_INTRA_TU_ID           (w_semantic_intra_tu_id),
     .I_CLK                            (I_CLK),
     .I_RESETN                         (I_RESETN),
     .I_FLUSH                          (I_FLUSH),
@@ -614,42 +616,42 @@ module VVC_PREDICTION_SYNTAX_TOP #(
     .PARA_QP_CB_PRIME       (PARA_QP_CB_PRIME),
     .PARA_QP_CR_PRIME       (PARA_QP_CR_PRIME)
   ) u_syntax (
-    .I_CABAC_SLICE_START_VALID(I_CABAC_SLICE_START_VALID),
-    .I_CABAC_SLICE_ID(I_CABAC_SLICE_ID),
-    .I_CABAC_SLICE_IS_I(I_CABAC_SLICE_IS_I),
-    .I_CABAC_INIT_SEL(I_CABAC_INIT_SEL),
-    .I_CABAC_PROFILE_VERIFIED(I_CABAC_PROFILE_VERIFIED),
-    .I_CABAC_NODE_MODE(I_CABAC_NODE_MODE),
-    .I_CABAC_CU_PROFILE(I_CABAC_CU_PROFILE),
-    .I_CABAC_BYTE_READY(I_CABAC_BYTE_READY),
-    .O_CABAC_SLICE_START_READY(O_CABAC_SLICE_START_READY),
-    .O_CABAC_SLICE_FINISHED(O_CABAC_SLICE_FINISHED),
-    .O_CABAC_SLICE_INVALID(O_CABAC_SLICE_INVALID),
-    .O_CABAC_SLICE_INVALID_ID(O_CABAC_SLICE_INVALID_ID),
-    .O_CABAC_RESET_REQUIRED(O_CABAC_RESET_REQUIRED),
-    .O_CABAC_ERROR_CODE(O_CABAC_ERROR_CODE),
-    .O_CABAC_BYTE_VALID(O_CABAC_BYTE_VALID),
-    .O_CABAC_BYTE_DATA(O_CABAC_BYTE_DATA),
-    .O_CABAC_BYTE_LAST(O_CABAC_BYTE_LAST),
-    .O_CABAC_BYTE_SLICE_ID(O_CABAC_BYTE_SLICE_ID),
-    .O_RECORD_IS_EVENT(O_RECORD_IS_EVENT),
-    .O_CABAC_NODE_QUERY_VALID(O_CABAC_NODE_QUERY_VALID),
-    .O_CABAC_NODE_QUERY_TOKEN(O_CABAC_NODE_QUERY_TOKEN),
-    .O_CABAC_NODE_QUERY_CTU_ID(O_CABAC_NODE_QUERY_CTU_ID),
-    .O_CABAC_CU_QUERY_VALID(O_CABAC_CU_QUERY_VALID),
-    .O_CABAC_CU_QUERY_HEADER(O_CABAC_CU_QUERY_HEADER),
-    .O_CABAC_CU_QUERY_TRANSFORM(O_CABAC_CU_QUERY_TRANSFORM),
-    .O_CABAC_TRACE_BIN_ACCEPT(O_CABAC_TRACE_BIN_ACCEPT),
-    .O_CABAC_TRACE_BIN_VALUE(O_CABAC_TRACE_BIN_VALUE),
-    .O_CABAC_TRACE_BIN_MODE(O_CABAC_TRACE_BIN_MODE),
-    .O_CABAC_TRACE_BIN_CTX(O_CABAC_TRACE_BIN_CTX),
-    .I_PART_TOKEN_NORMATIVE_MASK(I_PART_TOKEN_NORMATIVE_MASK),
-    .I_SEMANTIC_INTRA_VALID(w_semantic_intra_valid),
-    .I_SEMANTIC_INTRA_DATA(w_semantic_intra_data),
-    .I_SEMANTIC_INTRA_EPOCH(w_semantic_intra_epoch),
-    .I_SEMANTIC_INTRA_CTU_ID(w_semantic_intra_ctu_id),
-    .I_SEMANTIC_INTRA_CU_ID(w_semantic_intra_cu_id),
-    .I_SEMANTIC_INTRA_TU_ID(w_semantic_intra_tu_id),
+    .I_CABAC_SLICE_START_VALID      (I_CABAC_SLICE_START_VALID),
+    .I_CABAC_SLICE_ID               (I_CABAC_SLICE_ID),
+    .I_CABAC_SLICE_IS_I             (I_CABAC_SLICE_IS_I),
+    .I_CABAC_INIT_SEL               (I_CABAC_INIT_SEL),
+    .I_CABAC_PROFILE_VERIFIED       (I_CABAC_PROFILE_VERIFIED),
+    .I_CABAC_NODE_MODE              (I_CABAC_NODE_MODE),
+    .I_CABAC_CU_PROFILE             (I_CABAC_CU_PROFILE),
+    .I_CABAC_BYTE_READY             (I_CABAC_BYTE_READY),
+    .O_CABAC_SLICE_START_READY      (O_CABAC_SLICE_START_READY),
+    .O_CABAC_SLICE_FINISHED         (O_CABAC_SLICE_FINISHED),
+    .O_CABAC_SLICE_INVALID          (O_CABAC_SLICE_INVALID),
+    .O_CABAC_SLICE_INVALID_ID       (O_CABAC_SLICE_INVALID_ID),
+    .O_CABAC_RESET_REQUIRED         (O_CABAC_RESET_REQUIRED),
+    .O_CABAC_ERROR_CODE             (O_CABAC_ERROR_CODE),
+    .O_CABAC_BYTE_VALID             (O_CABAC_BYTE_VALID),
+    .O_CABAC_BYTE_DATA              (O_CABAC_BYTE_DATA),
+    .O_CABAC_BYTE_LAST              (O_CABAC_BYTE_LAST),
+    .O_CABAC_BYTE_SLICE_ID          (O_CABAC_BYTE_SLICE_ID),
+    .O_RECORD_IS_EVENT              (O_RECORD_IS_EVENT),
+    .O_CABAC_NODE_QUERY_VALID       (O_CABAC_NODE_QUERY_VALID),
+    .O_CABAC_NODE_QUERY_TOKEN       (O_CABAC_NODE_QUERY_TOKEN),
+    .O_CABAC_NODE_QUERY_CTU_ID      (O_CABAC_NODE_QUERY_CTU_ID),
+    .O_CABAC_CU_QUERY_VALID         (O_CABAC_CU_QUERY_VALID),
+    .O_CABAC_CU_QUERY_HEADER        (O_CABAC_CU_QUERY_HEADER),
+    .O_CABAC_CU_QUERY_TRANSFORM     (O_CABAC_CU_QUERY_TRANSFORM),
+    .O_CABAC_TRACE_BIN_ACCEPT       (O_CABAC_TRACE_BIN_ACCEPT),
+    .O_CABAC_TRACE_BIN_VALUE        (O_CABAC_TRACE_BIN_VALUE),
+    .O_CABAC_TRACE_BIN_MODE         (O_CABAC_TRACE_BIN_MODE),
+    .O_CABAC_TRACE_BIN_CTX          (O_CABAC_TRACE_BIN_CTX),
+    .I_PART_TOKEN_NORMATIVE_MASK    (I_PART_TOKEN_NORMATIVE_MASK),
+    .I_SEMANTIC_INTRA_VALID         (w_semantic_intra_valid),
+    .I_SEMANTIC_INTRA_DATA          (w_semantic_intra_data),
+    .I_SEMANTIC_INTRA_EPOCH         (w_semantic_intra_epoch),
+    .I_SEMANTIC_INTRA_CTU_ID        (w_semantic_intra_ctu_id),
+    .I_SEMANTIC_INTRA_CU_ID         (w_semantic_intra_cu_id),
+    .I_SEMANTIC_INTRA_TU_ID         (w_semantic_intra_tu_id),
     .O_CU_RETIRE_READY              (w_cu_retire_ready),
     .I_CU_RETIRE_VALID              (O_CU_RETIRE_VALID),
     .I_FINAL_IS_INTER               (O_FINAL_IS_INTER),

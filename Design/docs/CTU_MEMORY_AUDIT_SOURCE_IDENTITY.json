@@ -1,0 +1,29 @@
+{
+  "scope": "Audited local OPT-02B source and user-supplied synth report; no proof the external synthesis used exactly these source hashes",
+  "source": {
+    "00_src/ctu_input/CTU_AXI_READ_MASTER.sv": "7b0eaeadefdb98a31096e3aeb42f3a5c5136b31a29c1212d6b94beeb3e310092",
+    "00_src/ctu_input/CTU_BUFFER_MANAGER.sv": "5c5cb2f67ccf5fe83dce698e3d6af5ec1702cdb533a852a4b431b600c4296b18",
+    "00_src/ctu_input/CTU_BUFFER_POOL.sv": "a799c0090f968bad36353ee0b1ae20fc16e2c4c56e2541e09114808d9ecba6f2",
+    "00_src/ctu_input/CTU_FETCH_ENGINE.sv": "586ef273ec55dc348d6dc527f00dd8d7a88bad981f53b4194448b1ad8df9444f",
+    "00_src/ctu_input/CTU_INPUT_ENGINE.sv": "a852941b093859515669a2714b18d13cfe11e3716b8737a014f6f01e7c0a0d24",
+    "00_src/ctu_input/CTU_ORIGINAL_READ_MUX.sv": "602828ead2c93296f0aa1627863af01d26a9e925b2562f064e8b3b88ba0b33e1",
+    "00_src/ctu_input/CTU_OUTPUT_CONTROLLER.sv": "7d81607a0e63ed9551a8e5de719ae0a1febbd18aaea22925f92f124cda304879",
+    "00_src/ctu_input/CTU_TASK_ISSUE_CONTROLLER.sv": "cde40476d95c2a0cad299a744ccef80669bf8c9dee5b0f9426a1938bb3b853e7",
+    "00_src/ctu_input/CTU_TASK_SCHEDULER.sv": "fc71573294f5ff9a338904813761884d3076ca75da4f063ea3acf085aba01dce",
+    "00_src/ctu_input/FIFO_SYNC.sv": "9f143cca30552f7fc9833958ce3b713063599fa760f261db8bf1385b9ef58558",
+    "00_src/system/CTU_ORIGINAL_SOURCE.sv": "c3fdeb6eb1e6c025b771701b886d0d70f6cb274af4b023483b5e7b2f53da416d",
+    "00_src/system/ORIGINAL_SAMPLE_READ_MUX.sv": "d3cb49cf82590bc44aaf781a8664ed1075922327644994103bdffe867dee0c9c",
+    "00_src/system/ORIGINAL_SAMPLE_FEEDER.sv": "07c164cc998530f3793e033fd687d5babd5c796d0f56ac5823f8bcb6ebdea200",
+    "00_src/system/VVC_CTU_INPUT_INTEGRATION_TOP.sv": "4d209fdd0bdc36cc2237b667fa867fd65327c88a59732c21b9b3e766ecfd9e3e",
+    "00_src/prediction/INTRA_ORIGINAL_SAMPLE_READER.sv": "96e93e960dc05ee6b8acc9a9ca1dc2b19772eea706238a4f4ff2899b79c39712",
+    "00_src/prediction/CU_PREDICTION_FABRIC.sv": "0a52d45bf10a79e188c05aba81efb99158a1905935e4ff2e5e7a47846abf274e",
+    "00_src/encoder.f": "6888e93ee29624140b6bbd0166ea75fa975a34308883a4dda14e3e275b0c5d3c",
+    "import_vivado.tcl": "f1e990c1ca23a2074bdd2e2e7633707717ff40a3107cbeb63570d743580552f0",
+    "01_tb/TB_VVC_ENCODER_SYSTEM.sv": "c596190acaf0468523a1541984d049d2d9e35ccd5c6f80e8081786fde79d3522",
+    "docs/SOURCE_SHA256.json": "36283e15a207708ea6fb7f73f821f843e793521c365472b4b563aa9074e0e3bd"
+  },
+  "synthesis_report": "utilization_filterless_hierarchical(2).rpt",
+  "synthesis_report_sha256": "f50dc39b2d4040321567a7c1241ae8bc16f9d5044c47277e0d542f498bcf2917",
+  "parent_archive": "UNIFIED_IME_ENCODER.zip",
+  "parent_archive_sha256": "7adab72a8867f90e2bd893d9aad1b2ee3a900fcd56453ffa0f3b9bec64e00ff1"
+}

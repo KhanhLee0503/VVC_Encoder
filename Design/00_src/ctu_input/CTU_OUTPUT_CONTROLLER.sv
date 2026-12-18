@@ -22,28 +22,28 @@ module CTU_OUTPUT_CONTROLLER
     parameter int PARA_BUF_ID_W    = 2,
     parameter int PARA_CTU_TASK_WD = 136)
   (
-    input I_CLK,
-    input I_RST_N,
+    input                                 I_CLK,
+    input                                 I_RST_N,
 
-    input                          I_READY_BUFFER_VALID,
-    input [PARA_BUF_ID_W - 1:0]    I_READY_BUFFER_ID,
-    input [PARA_CTU_TASK_WD - 1:0] I_READY_BUFFER_META,
+    input                                 I_READY_BUFFER_VALID,
+    input        [PARA_BUF_ID_W - 1:0]    I_READY_BUFFER_ID,
+    input        [PARA_CTU_TASK_WD - 1:0] I_READY_BUFFER_META,
 
-    output logic                       O_READY_TAKE_VALID,
-    output logic [PARA_BUF_ID_W - 1:0] O_READY_TAKE_BUFFER_ID,
+    output logic                          O_READY_TAKE_VALID,
+    output logic [PARA_BUF_ID_W - 1:0]    O_READY_TAKE_BUFFER_ID,
 
     output logic                          O_CTU_OUT_VALID,
     input                                 I_CTU_OUT_READY,
     output logic [PARA_BUF_ID_W - 1:0]    O_CTU_OUT_BUFFER_ID,
     output logic [PARA_CTU_TASK_WD - 1:0] O_CTU_OUT_META,
 
-    output logic                       O_CTU_OUT_FIRE,
-    output logic [PARA_BUF_ID_W - 1:0] O_CTU_OUT_FIRE_BUFFER_ID,
+    output logic                          O_CTU_OUT_FIRE,
+    output logic [PARA_BUF_ID_W - 1:0]    O_CTU_OUT_FIRE_BUFFER_ID,
 
     output logic O_OUTPUT_CTRL_BUSY);
 
-  logic w_ready_take;
-  logic w_out_fire;
+  logic                          w_ready_take;
+  logic                          w_out_fire;
 
   logic                          r_pending_valid;
   logic [PARA_BUF_ID_W - 1:0]    r_pending_buffer_id;
@@ -52,29 +52,29 @@ module CTU_OUTPUT_CONTROLLER
   // ---------------------------------------------------------
   // Handshake decode
   // ---------------------------------------------------------
-  assign w_out_fire = O_CTU_OUT_VALID & I_CTU_OUT_READY;
+  assign w_out_fire               = O_CTU_OUT_VALID & I_CTU_OUT_READY;
 
   // Capture a READY descriptor only when there is no pending
   // descriptor inside this controller.
-  assign w_ready_take = (~r_pending_valid) & I_READY_BUFFER_VALID;
+  assign w_ready_take             = (~r_pending_valid) & I_READY_BUFFER_VALID;
 
   // ---------------------------------------------------------
   // READY_TAKE output
   // ---------------------------------------------------------
-  assign O_READY_TAKE_VALID     = w_ready_take;
-  assign O_READY_TAKE_BUFFER_ID = I_READY_BUFFER_ID;
+  assign O_READY_TAKE_VALID       = w_ready_take;
+  assign O_READY_TAKE_BUFFER_ID   = I_READY_BUFFER_ID;
 
   // ---------------------------------------------------------
   // CTU output assignment
   // ---------------------------------------------------------
-  assign O_CTU_OUT_VALID     = r_pending_valid;
-  assign O_CTU_OUT_BUFFER_ID = r_pending_buffer_id;
-  assign O_CTU_OUT_META      = r_pending_meta;
+  assign O_CTU_OUT_VALID          = r_pending_valid;
+  assign O_CTU_OUT_BUFFER_ID      = r_pending_buffer_id;
+  assign O_CTU_OUT_META           = r_pending_meta;
 
   assign O_CTU_OUT_FIRE           = w_out_fire;
   assign O_CTU_OUT_FIRE_BUFFER_ID = r_pending_buffer_id;
 
-  assign O_OUTPUT_CTRL_BUSY = r_pending_valid;
+  assign O_OUTPUT_CTRL_BUSY       = r_pending_valid;
 
   // ---------------------------------------------------------
   // Pending descriptor register

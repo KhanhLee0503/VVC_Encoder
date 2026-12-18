@@ -12,31 +12,31 @@
 `timescale 1ns/1ps
 
 module INTRA_ANGULAR_REF_SELECT #(
-  parameter integer PARA_PIXEL_WD         = 10,
-  parameter integer PARA_CONTAINER_WD     = 16,
-  parameter integer PARA_REF_NUM          = 64,
-  parameter integer PARA_VERTICAL_CORE    = 0
+  parameter integer PARA_PIXEL_WD      = 10,
+  parameter integer PARA_CONTAINER_WD  = 16,
+  parameter integer PARA_REF_NUM       = 64,
+  parameter integer PARA_VERTICAL_CORE = 0
 )
 (
-  input [1:0]                                     I_COMPONENT_ID,
-  input [2:0]                                     I_TU_WIDTH_CODE,
-  input [2:0]                                     I_TU_HEIGHT_CODE,
-  input                                           I_REF_FILTER_FLAG,
+  input        [1:0]                                  I_COMPONENT_ID,
+  input        [2:0]                                  I_TU_WIDTH_CODE,
+  input        [2:0]                                  I_TU_HEIGHT_CODE,
+  input                                               I_REF_FILTER_FLAG,
 
-  input [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0]    I_UNFILT_TOP_REF,
-  input [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0]    I_UNFILT_LEFT_REF,
-  input [PARA_CONTAINER_WD-1:0]                   I_UNFILT_TL_REF,
+  input        [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_TOP_REF,
+  input        [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_LEFT_REF,
+  input        [PARA_CONTAINER_WD-1:0]                I_UNFILT_TL_REF,
 
-  input                                           I_FILTERED_VALID,
-  input [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0]    I_FILTERED_TOP_REF,
-  input [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0]    I_FILTERED_LEFT_REF,
-  input [PARA_CONTAINER_WD-1:0]                   I_FILTERED_TL_REF,
+  input                                               I_FILTERED_VALID,
+  input        [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0] I_FILTERED_TOP_REF,
+  input        [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0] I_FILTERED_LEFT_REF,
+  input        [PARA_CONTAINER_WD-1:0]                I_FILTERED_TL_REF,
 
-  output logic                                    O_REF_READY,
-  output logic                                    O_USE_FILTERED,
-  output logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0] O_MAIN_REF,
-  output logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0] O_SIDE_REF,
-  output logic [PARA_PIXEL_WD-1:0]                O_TL_REF
+  output logic                                        O_REF_READY,
+  output logic                                        O_USE_FILTERED,
+  output logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0]     O_MAIN_REF,
+  output logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0]     O_SIDE_REF,
+  output logic [PARA_PIXEL_WD-1:0]                    O_TL_REF
 );
 
 localparam [1:0] PARA_COMPONENT_Y = 2'b00;

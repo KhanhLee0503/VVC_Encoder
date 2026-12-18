@@ -9,58 +9,58 @@
 `timescale 1ns/1ps
 
 module PARTITION_COMPONENT_JOB_GENERATOR #(
-  parameter PARA_CTU_ID_WD = 9,
-  parameter PARA_CU_ID_WD  = 8,
+  parameter PARA_CTU_ID_WD    = 9,
+  parameter PARA_CU_ID_WD     = 8,
   parameter PARA_BUFFER_ID_WD = 2
 )(
-  input                                  I_CLK,
-  input                                  I_RESETN,
+  input                                I_CLK,
+  input                                I_RESETN,
 
   // The original Partition Leaf interface is accepted once per CU.
-  input                                  I_LEAF_VALID,
-  output logic                           O_LEAF_READY,
-  input      [PARA_CTU_ID_WD-1:0]        I_LEAF_CTU_ID,
-  input      [PARA_CU_ID_WD-1:0]         I_LEAF_CU_ID,
-  input      [63:0]                      I_LEAF_NODE_DATA,
-  input      [1:0]                       I_LEAF_ACTIVITY,
-  input                                  I_LEAF_DOMINANT,
-  input                                  I_LEAF_STRONG_DOMINANT,
-  input      [2:0]                       I_LEAF_DIRECTION,
-  input      [2:0]                       I_LEAF_SECOND_DIRECTION,
-  input      [PARA_BUFFER_ID_WD-1:0]     I_CTU_BUFFER_ID,
+  input                                I_LEAF_VALID,
+  output logic                         O_LEAF_READY,
+  input        [PARA_CTU_ID_WD-1:0]    I_LEAF_CTU_ID,
+  input        [PARA_CU_ID_WD-1:0]     I_LEAF_CU_ID,
+  input        [63:0]                  I_LEAF_NODE_DATA,
+  input        [1:0]                   I_LEAF_ACTIVITY,
+  input                                I_LEAF_DOMINANT,
+  input                                I_LEAF_STRONG_DOMINANT,
+  input        [2:0]                   I_LEAF_DIRECTION,
+  input        [2:0]                   I_LEAF_SECOND_DIRECTION,
+  input        [PARA_BUFFER_ID_WD-1:0] I_CTU_BUFFER_ID,
 
   // Job metadata is accepted on a rising-edge VALID/READY handshake.
-  output logic                           O_JOB_VALID,
-  input                                  I_JOB_READY,
-  output logic [PARA_CTU_ID_WD-1:0]      O_JOB_CTU_ID,
-  output logic [PARA_CU_ID_WD-1:0]       O_JOB_CU_ID,
-  output logic [1:0]                     O_JOB_COMPONENT_ID,
-  output logic [6:0]                     O_JOB_X,
-  output logic [6:0]                     O_JOB_Y,
-  output logic [2:0]                     O_JOB_WIDTH_CODE,
-  output logic [2:0]                     O_JOB_HEIGHT_CODE,
-  output logic [5:0]                     O_JOB_VALID_WIDTH,
-  output logic [5:0]                     O_JOB_VALID_HEIGHT,
-  output logic [63:0]                    O_JOB_NODE_DATA,
-  output logic [1:0]                     O_JOB_ACTIVITY,
-  output logic                           O_JOB_DOMINANT,
-  output logic                           O_JOB_STRONG_DOMINANT,
-  output logic [2:0]                     O_JOB_DIRECTION,
-  output logic [2:0]                     O_JOB_SECOND_DIRECTION,
-  output logic [PARA_BUFFER_ID_WD-1:0]   O_JOB_CTU_BUFFER_ID,
-  output logic [15:0]                    O_JOB_TU_ID,
-  output logic                           O_JOB_FIRST,
-  output logic                           O_JOB_LAST,
+  output logic                         O_JOB_VALID,
+  input                                I_JOB_READY,
+  output logic [PARA_CTU_ID_WD-1:0]    O_JOB_CTU_ID,
+  output logic [PARA_CU_ID_WD-1:0]     O_JOB_CU_ID,
+  output logic [1:0]                   O_JOB_COMPONENT_ID,
+  output logic [6:0]                   O_JOB_X,
+  output logic [6:0]                   O_JOB_Y,
+  output logic [2:0]                   O_JOB_WIDTH_CODE,
+  output logic [2:0]                   O_JOB_HEIGHT_CODE,
+  output logic [5:0]                   O_JOB_VALID_WIDTH,
+  output logic [5:0]                   O_JOB_VALID_HEIGHT,
+  output logic [63:0]                  O_JOB_NODE_DATA,
+  output logic [1:0]                   O_JOB_ACTIVITY,
+  output logic                         O_JOB_DOMINANT,
+  output logic                         O_JOB_STRONG_DOMINANT,
+  output logic [2:0]                   O_JOB_DIRECTION,
+  output logic [2:0]                   O_JOB_SECOND_DIRECTION,
+  output logic [PARA_BUFFER_ID_WD-1:0] O_JOB_CTU_BUFFER_ID,
+  output logic [15:0]                  O_JOB_TU_ID,
+  output logic                         O_JOB_FIRST,
+  output logic                         O_JOB_LAST,
 
   // A job completion must follow its descriptor acceptance.
-  input                                  I_JOB_DONE,
-  input      [1:0]                       I_JOB_DONE_COMPONENT_ID,
-  input                                  I_CU_RETIRE_DONE,
+  input                                I_JOB_DONE,
+  input        [1:0]                   I_JOB_DONE_COMPONENT_ID,
+  input                                I_CU_RETIRE_DONE,
 
-  output logic                           O_CU_ACTIVE,
-  output logic                           O_CU_RETIRED,
-  output logic                           O_ERROR,
-  output logic [3:0]                     O_ERROR_CODE
+  output logic                         O_CU_ACTIVE,
+  output logic                         O_CU_RETIRED,
+  output logic                         O_ERROR,
+  output logic [3:0]                   O_ERROR_CODE
 );
 
 // ----------------------------------------------------------
@@ -138,10 +138,10 @@ assign w_leaf_geometry_valid =
   ({2'b00, w_leaf_x} + {2'b00, w_leaf_nominal_width} <= 9'd128) &&
   ({2'b00, w_leaf_y} + {2'b00, w_leaf_nominal_height} <= 9'd128);
 
-assign w_leaf_fire     = I_LEAF_VALID && O_LEAF_READY;
-assign O_CU_RETIRED    = r_cu_retired;
-assign O_ERROR         = r_error;
-assign O_ERROR_CODE    = r_error_code;
+assign w_leaf_fire  = I_LEAF_VALID && O_LEAF_READY;
+assign O_CU_RETIRED = r_cu_retired;
+assign O_ERROR      = r_error;
+assign O_ERROR_CODE = r_error_code;
 
 // ----------------------------------------------------------
 // Process 1: Store the current FSM state only.
@@ -217,14 +217,14 @@ end
 // Process 3: Decode FSM outputs and protocol-error conditions.
 // ----------------------------------------------------------
 always_comb begin
-  O_LEAF_READY        = 1'b0;
-  O_JOB_VALID         = 1'b0;
-  O_CU_ACTIVE         = 1'b0;
-  O_JOB_COMPONENT_ID  = 2'd0;
-  O_JOB_FIRST         = 1'b0;
-  O_JOB_LAST          = 1'b0;
-  w_error_event       = 1'b0;
-  w_error_event_code  = 4'd0;
+  O_LEAF_READY       = 1'b0;
+  O_JOB_VALID        = 1'b0;
+  O_CU_ACTIVE        = 1'b0;
+  O_JOB_COMPONENT_ID = 2'd0;
+  O_JOB_FIRST        = 1'b0;
+  O_JOB_LAST         = 1'b0;
+  w_error_event      = 1'b0;
+  w_error_event_code = 4'd0;
 
   unique casez (r_current_state)
     ST_IDLE: begin
@@ -236,10 +236,10 @@ always_comb begin
     end
 
     ST_SEND_Y: begin
-      O_CU_ACTIVE = 1'b1;
-      O_JOB_VALID = 1'b1;
+      O_CU_ACTIVE        = 1'b1;
+      O_JOB_VALID        = 1'b1;
       O_JOB_COMPONENT_ID = 2'd0;
-      O_JOB_FIRST = 1'b1;
+      O_JOB_FIRST        = 1'b1;
     end
 
     ST_WAIT_Y_DONE: begin
@@ -247,8 +247,8 @@ always_comb begin
     end
 
     ST_SEND_CB: begin
-      O_CU_ACTIVE = 1'b1;
-      O_JOB_VALID = 1'b1;
+      O_CU_ACTIVE        = 1'b1;
+      O_JOB_VALID        = 1'b1;
       O_JOB_COMPONENT_ID = 2'd1;
     end
 
@@ -257,10 +257,10 @@ always_comb begin
     end
 
     ST_SEND_CR: begin
-      O_CU_ACTIVE = 1'b1;
-      O_JOB_VALID = 1'b1;
+      O_CU_ACTIVE        = 1'b1;
+      O_JOB_VALID        = 1'b1;
       O_JOB_COMPONENT_ID = 2'd2;
-      O_JOB_LAST = 1'b1;
+      O_JOB_LAST         = 1'b1;
     end
 
     ST_WAIT_CR_DONE: begin
@@ -307,20 +307,20 @@ end
 // ----------------------------------------------------------
 always_ff @(posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
-    r_ctu_id             <= '0;
-    r_cu_id              <= '0;
-    r_node_data          <= '0;
-    r_activity           <= '0;
-    r_dominant           <= 1'b0;
-    r_strong_dominant    <= 1'b0;
-    r_direction          <= '0;
-    r_second_direction   <= '0;
-    r_ctu_buffer_id      <= '0;
-    r_tu_base_id         <= '0;
-    r_next_tu_base_id    <= '0;
-    r_cu_retired         <= 1'b0;
-    r_error              <= 1'b0;
-    r_error_code         <= '0;
+    r_ctu_id           <= '0;
+    r_cu_id            <= '0;
+    r_node_data        <= '0;
+    r_activity         <= '0;
+    r_dominant         <= 1'b0;
+    r_strong_dominant  <= 1'b0;
+    r_direction        <= '0;
+    r_second_direction <= '0;
+    r_ctu_buffer_id    <= '0;
+    r_tu_base_id       <= '0;
+    r_next_tu_base_id  <= '0;
+    r_cu_retired       <= 1'b0;
+    r_error            <= 1'b0;
+    r_error_code       <= '0;
   end
   else begin
     r_cu_retired <= 1'b0;
@@ -357,31 +357,31 @@ end
 // control; no pixel or syntax datapath is implemented here.
 // ----------------------------------------------------------
 always_comb begin
-  O_JOB_CTU_ID            = r_ctu_id;
-  O_JOB_CU_ID             = r_cu_id;
-  O_JOB_NODE_DATA         = r_node_data;
-  O_JOB_ACTIVITY          = r_activity;
-  O_JOB_DOMINANT          = r_dominant;
-  O_JOB_STRONG_DOMINANT   = r_strong_dominant;
-  O_JOB_DIRECTION         = r_direction;
-  O_JOB_SECOND_DIRECTION  = r_second_direction;
-  O_JOB_CTU_BUFFER_ID     = r_ctu_buffer_id;
-  O_JOB_X                 = {r_node_data[52:48], 2'b00};
-  O_JOB_Y                 = {r_node_data[47:43], 2'b00};
-  O_JOB_WIDTH_CODE        = r_node_data[42:40] + 3'd2;
-  O_JOB_HEIGHT_CODE       = r_node_data[39:37] + 3'd2;
-  O_JOB_VALID_WIDTH       = r_node_data[34:29];
-  O_JOB_VALID_HEIGHT      = r_node_data[26:21];
-  O_JOB_TU_ID             = r_tu_base_id;
+  O_JOB_CTU_ID           = r_ctu_id;
+  O_JOB_CU_ID            = r_cu_id;
+  O_JOB_NODE_DATA        = r_node_data;
+  O_JOB_ACTIVITY         = r_activity;
+  O_JOB_DOMINANT         = r_dominant;
+  O_JOB_STRONG_DOMINANT  = r_strong_dominant;
+  O_JOB_DIRECTION        = r_direction;
+  O_JOB_SECOND_DIRECTION = r_second_direction;
+  O_JOB_CTU_BUFFER_ID    = r_ctu_buffer_id;
+  O_JOB_X                = {r_node_data[52:48], 2'b00};
+  O_JOB_Y                = {r_node_data[47:43], 2'b00};
+  O_JOB_WIDTH_CODE       = r_node_data[42:40] + 3'd2;
+  O_JOB_HEIGHT_CODE      = r_node_data[39:37] + 3'd2;
+  O_JOB_VALID_WIDTH      = r_node_data[34:29];
+  O_JOB_VALID_HEIGHT     = r_node_data[26:21];
+  O_JOB_TU_ID            = r_tu_base_id;
 
   if (O_JOB_COMPONENT_ID != 2'd0) begin
-    O_JOB_X               = {1'b0, r_node_data[52:48], 1'b0};
-    O_JOB_Y               = {1'b0, r_node_data[47:43], 1'b0};
-    O_JOB_WIDTH_CODE      = r_node_data[42:40] + 3'd1;
-    O_JOB_HEIGHT_CODE     = r_node_data[39:37] + 3'd1;
-    O_JOB_VALID_WIDTH     = 6'(({1'b0, r_node_data[36:29]} + 9'd1) >> 1);
-    O_JOB_VALID_HEIGHT    = 6'(({1'b0, r_node_data[28:21]} + 9'd1) >> 1);
-    O_JOB_TU_ID           = r_tu_base_id + {14'd0, O_JOB_COMPONENT_ID};
+    O_JOB_X            = {1'b0, r_node_data[52:48], 1'b0};
+    O_JOB_Y            = {1'b0, r_node_data[47:43], 1'b0};
+    O_JOB_WIDTH_CODE   = r_node_data[42:40] + 3'd1;
+    O_JOB_HEIGHT_CODE  = r_node_data[39:37] + 3'd1;
+    O_JOB_VALID_WIDTH  = 6'(({1'b0, r_node_data[36:29]} + 9'd1) >> 1);
+    O_JOB_VALID_HEIGHT = 6'(({1'b0, r_node_data[28:21]} + 9'd1) >> 1);
+    O_JOB_TU_ID        = r_tu_base_id + {14'd0, O_JOB_COMPONENT_ID};
   end
 end
 endmodule: PARTITION_COMPONENT_JOB_GENERATOR

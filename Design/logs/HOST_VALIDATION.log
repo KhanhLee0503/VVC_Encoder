@@ -1,0 +1,8 @@
+SOURCE_MEMBERSHIP_CHECK_PASS files=357; changed instance port sets match
+GEOMETRY_MODEL_PASS base=0x00000000 ctus=135 rows=777600 blocks=194400 samples=3110400
+GEOMETRY_MODEL_PASS base=0x00800000 ctus=135 rows=777600 blocks=194400 samples=3110400
+PPS_MODEL_CHECK_PASS old=000007810021c8b809510040 filterless=000007810021c8b809510510 bytes=12
+Synthetic SPS/PPS only fixture emitted; NOT a valid encoded frame.
+FILTERLESS_SOURCE_IDENTITY_PASS rtl=357
+RTL simulators checked: xvlog, xsim, vsim, verilator, iverilog, slang (not found); RTL tests NOT_RUN.
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers

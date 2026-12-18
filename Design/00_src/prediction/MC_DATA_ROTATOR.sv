@@ -4,9 +4,9 @@
 `timescale 1ns/1ps
 
 module MC_DATA_ROTATOR #(
-  parameter int  PARA_BANKS   = 16,
-  parameter int  PARA_DATA_WD = 10,
-  parameter bit  PARA_RIGHT   = 1'b0,
+  parameter  int PARA_BANKS   = 16,
+  parameter  int PARA_DATA_WD = 10,
+  parameter  bit PARA_RIGHT   = 1'b0,
   localparam int PARA_SEL_WD  = $clog2(PARA_BANKS)
 ) (
   input        [PARA_SEL_WD-1:0]             I_SHIFT,

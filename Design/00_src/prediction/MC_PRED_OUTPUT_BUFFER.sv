@@ -4,7 +4,7 @@
 `timescale 1ns/1ps
 
 module MC_PRED_OUTPUT_BUFFER #(
-  parameter int  PARA_LANES    = 8,
+  parameter  int PARA_LANES    = 8,
   localparam int PARA_BANK_WD  = $clog2(PARA_LANES),
   localparam int PARA_COORD_WD = PARA_BANK_WD+2,
   localparam int PARA_DEPTH    = 16*PARA_LANES,

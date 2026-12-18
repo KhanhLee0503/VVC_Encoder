@@ -52,52 +52,57 @@ module CABAC_CU_INTRA_SYNTAX_SCHEDULER
 
   state_t r_current_state;
   state_t w_next_state;
-  logic [9:0] w_present, r_pending, w_after_retire;
+  logic [9:0]   w_present, r_pending, w_after_retire;
   logic [223:0] w_template, r_template;
-  logic [3:0] w_count, r_count, w_slot;
-  logic [3:0] w_error_code, r_error_code;
-  logic [31:0] r_ordinal;
-  logic w_accept, w_retire;
-  logic w_mpm_hit, r_mpm_hit, r_intra;
-  logic [2:0] w_mpm_index, r_mpm_index, r_chroma;
-  logic [6:0] w_rank, r_rank;
-  logic [2:0] w_opcode;
-  logic [31:0] w_value, w_limit;
-  logic [5:0] w_param;
-  logic [1:0] w_mode, w_component;
-  logic [6:0] w_family;
-  logic [7:0] w_syntax;
+  logic [3:0]   w_count, r_count, w_slot;
+  logic [3:0]   w_error_code, r_error_code;
+  logic [31:0]  r_ordinal;
+  logic         w_accept, w_retire;
+  logic         w_mpm_hit, r_mpm_hit, r_intra;
+  logic [2:0]   w_mpm_index, r_mpm_index, r_chroma;
+  logic [6:0]   w_rank, r_rank;
+  logic [2:0]   w_opcode;
+  logic [31:0]  w_value, w_limit;
+  logic [5:0]   w_param;
+  logic [1:0]   w_mode, w_component;
+  logic [6:0]   w_family;
+  logic [7:0]   w_syntax;
 
   CABAC_CU_INTRA_SYNTAX_DATAPATH u_datapath (
-    .I_PROFILE_VALID(I_PROFILE_VALID),
-    .I_SLICE_IS_I(I_SLICE_IS_I),
-    .I_MODE_TYPE(I_MODE_TYPE),
-    .I_IS_INTRA(I_IS_INTRA),
-    .I_SKIP_SELECTED(I_SKIP_SELECTED),
-    .I_MIP_PRESENT(I_MIP_PRESENT),
-    .I_MIP_SELECTED(I_MIP_SELECTED),
-    .I_CCLM_PRESENT(I_CCLM_PRESENT),
-    .I_CCLM_SELECTED(I_CCLM_SELECTED),
-    .I_MPM_VALID(I_MPM_VALID),
-    .I_LUMA_MODE(I_LUMA_MODE),
-    .I_MPM_LIST(I_MPM_LIST),
-    .I_CHROMA_VALID(I_CHROMA_VALID),
-    .I_CHROMA_IDX(I_CHROMA_IDX),
-    .I_NODE_X(I_NODE_X),
-    .I_NODE_Y(I_NODE_Y),
-    .I_LOG2_W(I_LOG2_W),
-    .I_LOG2_H(I_LOG2_H),
-    .I_QT_DEPTH(I_QT_DEPTH),
-    .I_MT_DEPTH(I_MT_DEPTH),
-    .I_CTU_ID(I_CTU_ID),
-    .I_CU_ID(I_CU_ID),
-    .I_ORDINAL_BASE(I_ORDINAL_BASE),
-    .O_PRESENT(w_present), .O_TEMPLATE(w_template), .O_MPM_INDEX(w_mpm_index),
-    .O_NON_MPM_RANK(w_rank), .O_MPM_HIT(w_mpm_hit), .O_COUNT(w_count), .O_ERROR_CODE(w_error_code)
+    .I_PROFILE_VALID (I_PROFILE_VALID),
+    .I_SLICE_IS_I    (I_SLICE_IS_I),
+    .I_MODE_TYPE     (I_MODE_TYPE),
+    .I_IS_INTRA      (I_IS_INTRA),
+    .I_SKIP_SELECTED (I_SKIP_SELECTED),
+    .I_MIP_PRESENT   (I_MIP_PRESENT),
+    .I_MIP_SELECTED  (I_MIP_SELECTED),
+    .I_CCLM_PRESENT  (I_CCLM_PRESENT),
+    .I_CCLM_SELECTED (I_CCLM_SELECTED),
+    .I_MPM_VALID     (I_MPM_VALID),
+    .I_LUMA_MODE     (I_LUMA_MODE),
+    .I_MPM_LIST      (I_MPM_LIST),
+    .I_CHROMA_VALID  (I_CHROMA_VALID),
+    .I_CHROMA_IDX    (I_CHROMA_IDX),
+    .I_NODE_X        (I_NODE_X),
+    .I_NODE_Y        (I_NODE_Y),
+    .I_LOG2_W        (I_LOG2_W),
+    .I_LOG2_H        (I_LOG2_H),
+    .I_QT_DEPTH      (I_QT_DEPTH),
+    .I_MT_DEPTH      (I_MT_DEPTH),
+    .I_CTU_ID        (I_CTU_ID),
+    .I_CU_ID         (I_CU_ID),
+    .I_ORDINAL_BASE  (I_ORDINAL_BASE),
+    .O_PRESENT       (w_present),
+    .O_TEMPLATE      (w_template),
+    .O_MPM_INDEX     (w_mpm_index),
+    .O_NON_MPM_RANK  (w_rank),
+    .O_MPM_HIT       (w_mpm_hit),
+    .O_COUNT         (w_count),
+    .O_ERROR_CODE    (w_error_code)
   );
 
-  assign w_accept = I_CU_VALID && O_CU_READY;
-  assign w_retire = (r_current_state == ST_WAIT) && I_DESC_DONE && !I_ABORT && !I_DOWNSTREAM_ERROR;
+  assign w_accept       = I_CU_VALID && O_CU_READY;
+  assign w_retire       = (r_current_state == ST_WAIT) && I_DESC_DONE && !I_ABORT && !I_DOWNSTREAM_ERROR;
   assign w_after_retire = r_pending & ~(10'd1 << w_slot);
 
   always_comb begin
@@ -119,14 +124,14 @@ module CABAC_CU_INTRA_SYNTAX_SCHEDULER
 
   // Only one slot is assembled; no wide per-syntax descriptor array is stored.
   always_comb begin
-    w_opcode = 3'd0;
-    w_value = '0;
-    w_limit = '0;
-    w_param = '0;
-    w_mode = 2'd0;
+    w_opcode    = 3'd0;
+    w_value     = '0;
+    w_limit     = '0;
+    w_param     = '0;
+    w_mode      = 2'd0;
     w_component = 2'd3;
-    w_family = 7'd0;
-    w_syntax = 8'd0;
+    w_family    = 7'd0;
+    w_syntax    = 8'd0;
     unique casez (w_slot)
       4'd0: begin
         w_syntax = PARA_SYNTAX_CU_SKIP_FLAG;
@@ -135,40 +140,40 @@ module CABAC_CU_INTRA_SYNTAX_SCHEDULER
       4'd1: begin
         w_syntax = PARA_SYNTAX_PRED_MODE_FLAG;
         w_family = CABAC_CONTEXT_DATA_PKG::PARA_FAMILY_PREDMODE;
-        w_value = 32'(r_intra);
+        w_value  = 32'(r_intra);
       end
       4'd2: begin
-        w_syntax = PARA_SYNTAX_INTRA_MIP_FLAG;
-        w_family = CABAC_CONTEXT_DATA_PKG::PARA_FAMILY_MIPFLAG;
+        w_syntax    = PARA_SYNTAX_INTRA_MIP_FLAG;
+        w_family    = CABAC_CONTEXT_DATA_PKG::PARA_FAMILY_MIPFLAG;
         w_component = 2'd0;
       end
       4'd3: begin
-        w_syntax = PARA_SYNTAX_INTRA_LUMA_MPM_FLAG;
-        w_family = CABAC_CONTEXT_DATA_PKG::PARA_FAMILY_INTRALUMAMPMFLAG;
-        w_value = 32'(r_mpm_hit);
+        w_syntax    = PARA_SYNTAX_INTRA_LUMA_MPM_FLAG;
+        w_family    = CABAC_CONTEXT_DATA_PKG::PARA_FAMILY_INTRALUMAMPMFLAG;
+        w_value     = 32'(r_mpm_hit);
         w_component = 2'd0;
       end
       4'd4: begin
-        w_syntax = PARA_SYNTAX_INTRA_LUMA_NOT_PLANAR_FLAG;
-        w_family = CABAC_CONTEXT_DATA_PKG::PARA_FAMILY_INTRALUMAPLANARFLAG;
-        w_value = 32'(r_mpm_index != 3'd0);
+        w_syntax    = PARA_SYNTAX_INTRA_LUMA_NOT_PLANAR_FLAG;
+        w_family    = CABAC_CONTEXT_DATA_PKG::PARA_FAMILY_INTRALUMAPLANARFLAG;
+        w_value     = 32'(r_mpm_index != 3'd0);
         w_component = 2'd0;
       end
       4'd5: begin
-        w_syntax = PARA_SYNTAX_INTRA_LUMA_MPM_IDX_TAIL;
-        w_value = 32'(r_mpm_index) - 32'd1;
+        w_syntax    = PARA_SYNTAX_INTRA_LUMA_MPM_IDX_TAIL;
+        w_value     = 32'(r_mpm_index) - 32'd1;
         w_component = 2'd0;
-        w_mode = 2'd1;
-        w_opcode = 3'd2;
-        w_limit = 32'd4;
+        w_mode      = 2'd1;
+        w_opcode    = 3'd2;
+        w_limit     = 32'd4;
       end
       4'd6: begin
-        w_syntax = PARA_SYNTAX_INTRA_LUMA_MPM_REMAINDER;
-        w_value = 32'(r_rank);
+        w_syntax    = PARA_SYNTAX_INTRA_LUMA_MPM_REMAINDER;
+        w_value     = 32'(r_rank);
         w_component = 2'd0;
-        w_mode = 2'd1;
-        w_opcode = 3'd3;
-        w_limit = 32'd61;
+        w_mode      = 2'd1;
+        w_opcode    = 3'd3;
+        w_limit     = 32'd61;
       end
       4'd7: begin
         w_syntax = PARA_SYNTAX_CCLM_MODE_FLAG;
@@ -177,14 +182,14 @@ module CABAC_CU_INTRA_SYNTAX_SCHEDULER
       4'd8: begin
         w_syntax = PARA_SYNTAX_INTRA_CHROMA_PRED_MODE;
         w_family = CABAC_CONTEXT_DATA_PKG::PARA_FAMILY_INTRACHROMAPREDMODE;
-        w_value = 32'(r_chroma != 3'd4);
+        w_value  = 32'(r_chroma != 3'd4);
       end
       4'd9: begin
         w_syntax = PARA_SYNTAX_INTRA_CHROMA_IDX_TAIL;
-        w_value = 32'(r_chroma);
-        w_mode = 2'd1;
+        w_value  = 32'(r_chroma);
+        w_mode   = 2'd1;
         w_opcode = 3'd1;
-        w_param = 6'd2;
+        w_param  = 6'd2;
       end
       default: begin
         w_opcode = 3'd7;
@@ -196,16 +201,16 @@ module CABAC_CU_INTRA_SYNTAX_SCHEDULER
   always_comb begin
     O_DESC = '0;
     if ((r_current_state == ST_ISSUE) || (r_current_state == ST_WAIT)) begin
-      O_DESC = r_template;
-      O_DESC[PARA_DESC_OPCODE_LSB +: PARA_DESC_OPCODE_WD] = w_opcode;
-      O_DESC[PARA_DESC_VALUE_LSB +: PARA_DESC_VALUE_WD] = w_value;
-      O_DESC[PARA_DESC_LIMIT_LSB +: PARA_DESC_LIMIT_WD] = w_limit;
-      O_DESC[PARA_DESC_PARAM_LSB +: PARA_DESC_PARAM_WD] = w_param;
-      O_DESC[PARA_DESC_FIRST_MODE_LSB +: PARA_DESC_FIRST_MODE_WD] = w_mode;
-      O_DESC[PARA_DESC_REST_MODE_LSB +: PARA_DESC_REST_MODE_WD] = w_mode;
-      O_DESC[PARA_DESC_FAMILY_LSB +: PARA_DESC_FAMILY_WD] = w_family;
-      O_DESC[PARA_DESC_SYNTAX_ID_LSB +: PARA_DESC_SYNTAX_ID_WD] = w_syntax;
-      O_DESC[PARA_DESC_COMPONENT_LSB +: PARA_DESC_COMPONENT_WD] = w_component;
+      O_DESC                                                              = r_template;
+      O_DESC[PARA_DESC_OPCODE_LSB +: PARA_DESC_OPCODE_WD]                 = w_opcode;
+      O_DESC[PARA_DESC_VALUE_LSB +: PARA_DESC_VALUE_WD]                   = w_value;
+      O_DESC[PARA_DESC_LIMIT_LSB +: PARA_DESC_LIMIT_WD]                   = w_limit;
+      O_DESC[PARA_DESC_PARAM_LSB +: PARA_DESC_PARAM_WD]                   = w_param;
+      O_DESC[PARA_DESC_FIRST_MODE_LSB +: PARA_DESC_FIRST_MODE_WD]         = w_mode;
+      O_DESC[PARA_DESC_REST_MODE_LSB +: PARA_DESC_REST_MODE_WD]           = w_mode;
+      O_DESC[PARA_DESC_FAMILY_LSB +: PARA_DESC_FAMILY_WD]                 = w_family;
+      O_DESC[PARA_DESC_SYNTAX_ID_LSB +: PARA_DESC_SYNTAX_ID_WD]           = w_syntax;
+      O_DESC[PARA_DESC_COMPONENT_LSB +: PARA_DESC_COMPONENT_WD]           = w_component;
       O_DESC[PARA_DESC_SYNTAX_ORDINAL_LSB +: PARA_DESC_SYNTAX_ORDINAL_WD] = r_ordinal;
     end
   end
@@ -258,9 +263,9 @@ module CABAC_CU_INTRA_SYNTAX_SCHEDULER
 
   // Process 3 decodes the transaction status independently of state storage.
   always_comb begin
-    O_CU_READY = 1'b0;
+    O_CU_READY   = 1'b0;
     O_DESC_VALID = 1'b0;
-    O_CU_DONE  = 1'b0;
+    O_CU_DONE    = 1'b0;
     O_BUSY       = 1'b0;
     O_ERROR      = 1'b0;
     if (I_RESETN && !I_ABORT) begin
@@ -276,7 +281,7 @@ module CABAC_CU_INTRA_SYNTAX_SCHEDULER
           ST_WAIT: O_BUSY = 1'b1;
           ST_DONE: begin
             O_CU_DONE = !I_DESC_DONE;
-            O_BUSY      = 1'b1;
+            O_BUSY    = 1'b1;
           end
           ST_ERROR: O_ERROR = 1'b1;
           default: O_ERROR = 1'b1;
@@ -309,13 +314,13 @@ module CABAC_CU_INTRA_SYNTAX_SCHEDULER
 
   always_ff @ (posedge I_CLK) begin
     if (w_accept && (w_error_code == 0)) begin
-      r_template <= w_template;
+      r_template  <= w_template;
       r_intra     <= I_IS_INTRA;
       r_mpm_hit   <= w_mpm_hit;
       r_mpm_index <= w_mpm_index;
       r_rank      <= w_rank;
       r_chroma    <= I_CHROMA_IDX;
-      r_ordinal  <= I_ORDINAL_BASE;
+      r_ordinal   <= I_ORDINAL_BASE;
     end
     else if (w_retire)
       r_ordinal <= r_ordinal + 32'd1;

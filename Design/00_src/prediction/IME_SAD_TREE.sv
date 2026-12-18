@@ -25,16 +25,16 @@ module IME_SAD_TREE #(
   parameter int unsigned PARA_CU_W     = 8,
   parameter int unsigned PARA_CU_H     = 8
 )(
-  input                                                I_CLK,
-  input                                                I_RESETN,
-  input        [PARA_CU_W*PARA_CU_H*PARA_PIXEL_WD-1:0] I_AD_PIXELS,
-  input                                                I_AD_VALID,
+  input                                                        I_CLK,
+  input                                                        I_RESETN,
+  input        [PARA_CU_W*PARA_CU_H*PARA_PIXEL_WD-1:0]         I_AD_PIXELS,
+  input                                                        I_AD_VALID,
   output logic [PARA_PIXEL_WD+$clog2(PARA_CU_W*PARA_CU_H)-1:0] O_SAD,
-  output logic                                         O_SAD_VALID
+  output logic                                                 O_SAD_VALID
 );
 
-localparam int unsigned PARA_NUM_PE      = PARA_CU_W*PARA_CU_H;
-localparam int unsigned PARA_NUM_LEVELS  = $clog2(PARA_NUM_PE);
+localparam int unsigned PARA_NUM_PE     = PARA_CU_W*PARA_CU_H;
+localparam int unsigned PARA_NUM_LEVELS = $clog2(PARA_NUM_PE);
 
 logic [PARA_NUM_LEVELS-1:0] r_valid_pipeline;
 logic [PARA_NUM_LEVELS-1:0] w_stage_enable;
@@ -69,7 +69,7 @@ end
 generate
   for (stage_idx = 0; stage_idx < PARA_NUM_LEVELS; stage_idx++) begin: GEN_SAD_LEVEL
     localparam int unsigned PARA_STAGE_NODE_WD = PARA_PIXEL_WD + stage_idx + 1;
-    localparam int unsigned PARA_STAGE_NODES = PARA_NUM_PE >> (stage_idx+1);
+    localparam int unsigned PARA_STAGE_NODES   = PARA_NUM_PE >> (stage_idx+1);
 
     for (node_idx = 0; node_idx < PARA_STAGE_NODES; node_idx++) begin: GEN_SAD_NODE
       logic [PARA_STAGE_NODE_WD-1:0] w_partial_sum;
@@ -97,7 +97,7 @@ generate
   end
 endgenerate
 
-assign O_SAD = GEN_SAD_LEVEL[PARA_NUM_LEVELS-1].GEN_SAD_NODE[0].r_partial_sum;
+assign O_SAD       = GEN_SAD_LEVEL[PARA_NUM_LEVELS-1].GEN_SAD_NODE[0].r_partial_sum;
 assign O_SAD_VALID = r_valid_pipeline[PARA_NUM_LEVELS-1];
 
 endmodule: IME_SAD_TREE

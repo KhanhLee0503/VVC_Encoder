@@ -14,20 +14,20 @@ module INTRA_REF_FILTERED_BUFFER #(
   parameter integer PARA_REF_SAMPLES  = 64
 )
 (
-  input                                                    I_CLK,
-  input                                                    I_RESETN,
+  input                                                   I_CLK,
+  input                                                   I_RESETN,
 
-  input                                                    I_CLEAR,
+  input                                                   I_CLEAR,
 
-  input                                                    I_LOAD_VALID,
-  input [(PARA_REF_SAMPLES*PARA_CONTAINER_WD)-1:0]         I_TOP_REF,
-  input [(PARA_REF_SAMPLES*PARA_CONTAINER_WD)-1:0]         I_LEFT_REF,
-  input [PARA_CONTAINER_WD-1:0]                            I_TL_REF,
+  input                                                   I_LOAD_VALID,
+  input        [(PARA_REF_SAMPLES*PARA_CONTAINER_WD)-1:0] I_TOP_REF,
+  input        [(PARA_REF_SAMPLES*PARA_CONTAINER_WD)-1:0] I_LEFT_REF,
+  input        [PARA_CONTAINER_WD-1:0]                    I_TL_REF,
 
-  output logic                                             O_VALID,
-  output logic [(PARA_REF_SAMPLES*PARA_CONTAINER_WD)-1:0]  O_TOP_REF,
-  output logic [(PARA_REF_SAMPLES*PARA_CONTAINER_WD)-1:0]  O_LEFT_REF,
-  output logic [PARA_CONTAINER_WD-1:0]                     O_TL_REF
+  output logic                                            O_VALID,
+  output logic [(PARA_REF_SAMPLES*PARA_CONTAINER_WD)-1:0] O_TOP_REF,
+  output logic [(PARA_REF_SAMPLES*PARA_CONTAINER_WD)-1:0] O_LEFT_REF,
+  output logic [PARA_CONTAINER_WD-1:0]                    O_TL_REF
 );
 
 logic [(PARA_REF_SAMPLES*PARA_CONTAINER_WD)-1:0] r_top_ref;
@@ -54,9 +54,9 @@ end
 
 always_ff @ (posedge I_CLK) begin
   if (I_LOAD_VALID && !I_CLEAR) begin
-    r_top_ref <= I_TOP_REF;
+    r_top_ref  <= I_TOP_REF;
     r_left_ref <= I_LEFT_REF;
-    r_tl_ref <= I_TL_REF;
+    r_tl_ref   <= I_TL_REF;
   end
 end
 

@@ -6,31 +6,31 @@
 
 module CABAC_BINARIZATION_ENGINE
 (
-  input                I_CLK,
-  input                I_RESETN,
-  input                I_ABORT,
-  input                I_DESC_VALID,
-  output logic         O_DESC_READY,
-  input        [2:0]   I_OPCODE,
-  input        [31:0]  I_VALUE,
-  input        [31:0]  I_LIMIT,
-  input        [5:0]   I_PARAM,
-  input        [5:0]   I_CUTOFF,
-  input        [5:0]   I_DYNAMIC_RANGE,
-  input        [1:0]   I_FIRST_MODE,
-  input        [1:0]   I_REST_MODE,
-  output logic         O_DESC_DONE,
-  output logic         O_BIN_VALID,
-  input                I_BIN_READY,
-  output logic         O_BIN_VALUE,
-  output logic [1:0]   O_BIN_MODE,
-  output logic [32:0]  O_BIN_INDEX,
-  output logic         O_BIN_LAST,
-  input                I_BIN_DONE,
-  input                I_CORE_ERROR,
-  output logic         O_BUSY,
-  output logic         O_ERROR,
-  output logic [1:0]   O_ERROR_CODE
+  input               I_CLK,
+  input               I_RESETN,
+  input               I_ABORT,
+  input               I_DESC_VALID,
+  output logic        O_DESC_READY,
+  input        [2:0]  I_OPCODE,
+  input        [31:0] I_VALUE,
+  input        [31:0] I_LIMIT,
+  input        [5:0]  I_PARAM,
+  input        [5:0]  I_CUTOFF,
+  input        [5:0]  I_DYNAMIC_RANGE,
+  input        [1:0]  I_FIRST_MODE,
+  input        [1:0]  I_REST_MODE,
+  output logic        O_DESC_DONE,
+  output logic        O_BIN_VALID,
+  input               I_BIN_READY,
+  output logic        O_BIN_VALUE,
+  output logic [1:0]  O_BIN_MODE,
+  output logic [32:0] O_BIN_INDEX,
+  output logic        O_BIN_LAST,
+  input               I_BIN_DONE,
+  input               I_CORE_ERROR,
+  output logic        O_BUSY,
+  output logic        O_ERROR,
+  output logic [1:0]  O_ERROR_CODE
 );
 
   localparam logic [1:0] PARA_ERROR_DESCRIPTOR = 2'd1;
@@ -83,10 +83,10 @@ module CABAC_BINARIZATION_ENGINE
     .O_ERROR         (w_plan_error)
   );
 
-  assign w_desc_accept = I_DESC_VALID && O_DESC_READY;
-  assign w_bin_accept  = O_BIN_VALID && I_BIN_READY;
+  assign w_desc_accept  = I_DESC_VALID && O_DESC_READY;
+  assign w_bin_accept   = O_BIN_VALID && I_BIN_READY;
   // The RTL-07 core has a distinct retirement pulse, after the accepting edge.
-  assign w_retire = (r_current_state == ST_WAIT) && I_BIN_DONE && !I_ABORT && !I_CORE_ERROR;
+  assign w_retire       = (r_current_state == ST_WAIT) && I_BIN_DONE && !I_ABORT && !I_CORE_ERROR;
   // The 32-bit suffix starts at bit 31 without relying on a wrapped counter.
   assign w_suffix_index = (r_suffix_count == 6'd32) ? 5'd31 :
                           ((r_suffix_count == 6'd0) ? 5'd0 : (r_suffix_count[4:0] - 5'd1));
@@ -167,11 +167,11 @@ module CABAC_BINARIZATION_ENGINE
   end
 
   // The registered fields remain unchanged from issue through retirement.
-  assign O_BIN_INDEX = r_bin_index;
-  assign O_BIN_LAST  = r_remaining == 33'd1;
-  assign O_BIN_MODE  = (r_bin_index == 33'd0) ? r_first_mode : r_rest_mode;
-  assign O_BIN_VALUE = (r_prefix_count != 32'd0) ? 1'b1 :
-                        (r_separator ? 1'b0 : ((r_suffix_count != 6'd0) ? r_suffix[w_suffix_index] : 1'b0));
+  assign O_BIN_INDEX  = r_bin_index;
+  assign O_BIN_LAST   = r_remaining == 33'd1;
+  assign O_BIN_MODE   = (r_bin_index == 33'd0) ? r_first_mode : r_rest_mode;
+  assign O_BIN_VALUE  = (r_prefix_count != 32'd0) ? 1'b1 :
+                         (r_separator ? 1'b0 : ((r_suffix_count != 6'd0) ? r_suffix[w_suffix_index] : 1'b0));
   assign O_ERROR_CODE = O_ERROR ? (I_CORE_ERROR ? PARA_ERROR_CORE : r_error_code) : 2'd0;
 
   always_ff @ (posedge I_CLK or negedge I_RESETN) begin

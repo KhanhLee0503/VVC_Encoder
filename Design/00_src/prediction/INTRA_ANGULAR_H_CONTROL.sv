@@ -15,38 +15,38 @@ module INTRA_ANGULAR_H_CONTROL #(
   parameter PARA_ANGLE_WD = 11
 )
 (
-  input                                      I_CLK,
-  input                                      I_RESETN,
+  input                                   I_CLK,
+  input                                   I_RESETN,
 
-  input                                      I_START,
-  input [2:0]                                I_WIDTH_CODE,
-  input [2:0]                                I_HEIGHT_CODE,
-  input signed [PARA_MODE_WD-1:0]            I_MAPPED_MODE,
-  input signed [PARA_ANGLE_WD-1:0]           I_INTRA_PRED_ANGLE,
-  input                                      I_ANGLE_NEGATIVE,
-  input                                      I_REF_FILTER_FLAG,
+  input                                   I_START,
+  input               [2:0]               I_WIDTH_CODE,
+  input               [2:0]               I_HEIGHT_CODE,
+  input        signed [PARA_MODE_WD-1:0]  I_MAPPED_MODE,
+  input        signed [PARA_ANGLE_WD-1:0] I_INTRA_PRED_ANGLE,
+  input                                   I_ANGLE_NEGATIVE,
+  input                                   I_REF_FILTER_FLAG,
 
-  input                                      I_REF_READY,
-  input                                      I_NEG_EXT_VALID,
+  input                                   I_REF_READY,
+  input                                   I_NEG_EXT_VALID,
 
-  input                                      I_OUTPUT_CAN_ISSUE,
-  input                                      I_LAST_BEAT_ACCEPT,
+  input                                   I_OUTPUT_CAN_ISSUE,
+  input                                   I_LAST_BEAT_ACCEPT,
 
-  output logic                               O_BUSY,
-  output logic                               O_DONE,
+  output logic                            O_BUSY,
+  output logic                            O_DONE,
 
-  output logic                               O_NEG_EXT_START,
-  output logic [PARA_SIZE_WD-1:0]            O_NEG_EXT_SIZE,
-  output logic                               O_EXT_REF_LOAD,
+  output logic                            O_NEG_EXT_START,
+  output logic        [PARA_SIZE_WD-1:0]  O_NEG_EXT_SIZE,
+  output logic                            O_EXT_REF_LOAD,
 
-  output logic                               O_ISSUE_VALID,
-  output logic [PARA_COORD_WD-1:0]           O_X_BASE,
-  output logic [PARA_COORD_WD-1:0]           O_Y,
-  output logic                               O_ROW_LAST,
-  output logic                               O_TU_LAST,
+  output logic                            O_ISSUE_VALID,
+  output logic        [PARA_COORD_WD-1:0] O_X_BASE,
+  output logic        [PARA_COORD_WD-1:0] O_Y,
+  output logic                            O_ROW_LAST,
+  output logic                            O_TU_LAST,
 
-  output logic                               O_INTERP_FILTER_FLAG,
-  output logic signed [PARA_ANGLE_WD-1:0]    O_INTRA_PRED_ANGLE
+  output logic                            O_INTERP_FILTER_FLAG,
+  output logic signed [PARA_ANGLE_WD-1:0] O_INTRA_PRED_ANGLE
 );
 
 typedef enum logic [2:0] {
@@ -62,28 +62,28 @@ typedef enum logic [2:0] {
 state_t r_current_state;
 state_t w_next_state;
 
-logic [PARA_SIZE_WD-1:0] r_width;
-logic [PARA_SIZE_WD-1:0] r_height;
-logic [PARA_COORD_WD-1:0] r_x_base;
-logic [PARA_COORD_WD-1:0] r_y;
+logic        [PARA_SIZE_WD-1:0]  r_width;
+logic        [PARA_SIZE_WD-1:0]  r_height;
+logic        [PARA_COORD_WD-1:0] r_x_base;
+logic        [PARA_COORD_WD-1:0] r_y;
 logic signed [PARA_ANGLE_WD-1:0] r_intra_pred_angle;
-logic r_angle_negative;
-logic r_interp_filter_flag;
+logic                            r_angle_negative;
+logic                            r_interp_filter_flag;
 
-logic [PARA_SIZE_WD-1:0] w_input_width;
-logic [PARA_SIZE_WD-1:0] w_input_height;
-logic [3:0] w_ntbs;
-logic [5:0] w_filter_threshold;
-logic signed [PARA_MODE_WD:0] w_mode_ext;
-logic signed [PARA_MODE_WD:0] w_mode_diff_18;
-logic signed [PARA_MODE_WD:0] w_mode_diff_50;
-logic [PARA_MODE_WD:0] w_mode_dist_18;
-logic [PARA_MODE_WD:0] w_mode_dist_50;
-logic [PARA_MODE_WD:0] w_min_dist;
-logic w_interp_filter_flag_input;
-logic w_issue_accept;
-logic w_row_last;
-logic w_tu_last;
+logic        [PARA_SIZE_WD-1:0]  w_input_width;
+logic        [PARA_SIZE_WD-1:0]  w_input_height;
+logic        [3:0]               w_ntbs;
+logic        [5:0]               w_filter_threshold;
+logic signed [PARA_MODE_WD:0]    w_mode_ext;
+logic signed [PARA_MODE_WD:0]    w_mode_diff_18;
+logic signed [PARA_MODE_WD:0]    w_mode_diff_50;
+logic        [PARA_MODE_WD:0]    w_mode_dist_18;
+logic        [PARA_MODE_WD:0]    w_mode_dist_50;
+logic        [PARA_MODE_WD:0]    w_min_dist;
+logic                            w_interp_filter_flag_input;
+logic                            w_issue_accept;
+logic                            w_row_last;
+logic                            w_tu_last;
 
 always_comb begin
   w_input_width = '0;
@@ -124,7 +124,7 @@ always_comb begin
   endcase
 end
 
-assign w_mode_ext = {I_MAPPED_MODE[PARA_MODE_WD-1], I_MAPPED_MODE};
+assign w_mode_ext     = {I_MAPPED_MODE[PARA_MODE_WD-1], I_MAPPED_MODE};
 assign w_mode_diff_18 = w_mode_ext - (PARA_MODE_WD+1)'(18);
 assign w_mode_diff_50 = w_mode_ext - (PARA_MODE_WD+1)'(50);
 
@@ -154,8 +154,8 @@ always_comb begin
   end
 end
 
-assign w_row_last = ({1'b0, r_x_base} == (r_width - PARA_SIZE_WD'(4)));
-assign w_tu_last = w_row_last && ({1'b0, r_y} == (r_height - PARA_SIZE_WD'(1)));
+assign w_row_last     = ({1'b0, r_x_base} == (r_width - PARA_SIZE_WD'(4)));
+assign w_tu_last      = w_row_last && ({1'b0, r_y} == (r_height - PARA_SIZE_WD'(1)));
 assign w_issue_accept = (r_current_state == ST_RUN) && I_OUTPUT_CAN_ISSUE;
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
@@ -213,11 +213,11 @@ always_comb begin
 end
 
 always_comb begin
-  O_BUSY = 1'b0;
-  O_DONE = 1'b0;
+  O_BUSY          = 1'b0;
+  O_DONE          = 1'b0;
   O_NEG_EXT_START = 1'b0;
-  O_EXT_REF_LOAD = 1'b0;
-  O_ISSUE_VALID = 1'b0;
+  O_EXT_REF_LOAD  = 1'b0;
+  O_ISSUE_VALID   = 1'b0;
 
   unique casez (r_current_state)
     ST_IDLE: begin
@@ -236,12 +236,12 @@ always_comb begin
     end
 
     ST_LOAD_EXT_REF: begin
-      O_BUSY = 1'b1;
+      O_BUSY         = 1'b1;
       O_EXT_REF_LOAD = 1'b1;
     end
 
     ST_RUN: begin
-      O_BUSY = 1'b1;
+      O_BUSY        = 1'b1;
       O_ISSUE_VALID = 1'b1;
     end
 
@@ -254,28 +254,28 @@ always_comb begin
     end
 
     default: begin
-      O_BUSY = 1'b0;
-      O_DONE = 1'b0;
+      O_BUSY          = 1'b0;
+      O_DONE          = 1'b0;
       O_NEG_EXT_START = 1'b0;
-      O_EXT_REF_LOAD = 1'b0;
-      O_ISSUE_VALID = 1'b0;
+      O_EXT_REF_LOAD  = 1'b0;
+      O_ISSUE_VALID   = 1'b0;
     end
   endcase
 end
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
-    r_width <= '0;
-    r_height <= '0;
-    r_intra_pred_angle <= '0;
-    r_angle_negative <= 1'b0;
+    r_width              <= '0;
+    r_height             <= '0;
+    r_intra_pred_angle   <= '0;
+    r_angle_negative     <= 1'b0;
     r_interp_filter_flag <= 1'b0;
   end
   else if ((r_current_state == ST_IDLE) && I_START) begin
-    r_width <= w_input_width;
-    r_height <= w_input_height;
-    r_intra_pred_angle <= I_INTRA_PRED_ANGLE;
-    r_angle_negative <= I_ANGLE_NEGATIVE;
+    r_width              <= w_input_width;
+    r_height             <= w_input_height;
+    r_intra_pred_angle   <= I_INTRA_PRED_ANGLE;
+    r_angle_negative     <= I_ANGLE_NEGATIVE;
     r_interp_filter_flag <= w_interp_filter_flag_input;
   end
 end
@@ -283,11 +283,11 @@ end
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
     r_x_base <= '0;
-    r_y <= '0;
+    r_y      <= '0;
   end
   else if ((r_current_state == ST_IDLE) && I_START) begin
     r_x_base <= '0;
-    r_y <= '0;
+    r_y      <= '0;
   end
   else if (w_issue_accept) begin
     if (w_row_last) begin
@@ -302,12 +302,12 @@ always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   end
 end
 
-assign O_NEG_EXT_SIZE = r_width;
-assign O_X_BASE = r_x_base;
-assign O_Y = r_y;
-assign O_ROW_LAST = w_row_last;
-assign O_TU_LAST = w_tu_last;
+assign O_NEG_EXT_SIZE       = r_width;
+assign O_X_BASE             = r_x_base;
+assign O_Y                  = r_y;
+assign O_ROW_LAST           = w_row_last;
+assign O_TU_LAST            = w_tu_last;
 assign O_INTERP_FILTER_FLAG = r_interp_filter_flag;
-assign O_INTRA_PRED_ANGLE = r_intra_pred_angle;
+assign O_INTRA_PRED_ANGLE   = r_intra_pred_angle;
 
 endmodule: INTRA_ANGULAR_H_CONTROL

@@ -35,25 +35,25 @@ module CABAC_CONTEXT_INCREMENT
   logic [1:0] w_hor, w_ver;
   logic [1:0] w_small, w_deeper;
   logic [2:0] w_dep_above, w_dep_left;
-  logic w_geometry, w_partition, w_spatial;
+  logic       w_geometry, w_partition, w_spatial;
 
   // Mask bit order is no-split, QT, BH, BV, TH, TV, from LSB to MSB.
-  assign w_hor = {1'b0,I_SPLIT_MASK[2]} + {1'b0,I_SPLIT_MASK[4]};
-  assign w_ver = {1'b0,I_SPLIT_MASK[3]} + {1'b0,I_SPLIT_MASK[5]};
+  assign w_hor       = {1'b0,I_SPLIT_MASK[2]} + {1'b0,I_SPLIT_MASK[4]};
+  assign w_ver       = {1'b0,I_SPLIT_MASK[3]} + {1'b0,I_SPLIT_MASK[5]};
   assign w_num_split = {1'b0,I_SPLIT_MASK[1],1'b0} + {1'b0,w_hor} + {1'b0,w_ver};
-  assign w_adjusted = (w_num_split == 3'd0) ? 3'd0 : (w_num_split - 3'd1);
-  assign w_small = {1'b0,(I_LEFT_VALID && I_LEFT_META[10:8] < I_LOG2_H)} +
+  assign w_adjusted  = (w_num_split == 3'd0) ? 3'd0 : (w_num_split - 3'd1);
+  assign w_small     = {1'b0,(I_LEFT_VALID && I_LEFT_META[10:8] < I_LOG2_H)} +
                     {1'b0,(I_ABOVE_VALID && I_ABOVE_META[13:11] < I_LOG2_W)};
-  assign w_deeper = {1'b0,(I_LEFT_VALID && I_LEFT_META[7:5] > I_QT_DEPTH)} +
-                    {1'b0,(I_ABOVE_VALID && I_ABOVE_META[7:5] > I_QT_DEPTH)};
+  assign w_deeper    = {1'b0,(I_LEFT_VALID && I_LEFT_META[7:5] > I_QT_DEPTH)} +
+                       {1'b0,(I_ABOVE_VALID && I_ABOVE_META[7:5] > I_QT_DEPTH)};
   // For power-of-two sizes, integer division is zero if the divisor is larger.
   // Encode zero as 0 and every nonzero quotient as its logarithm plus one.
   assign w_dep_above = (I_LOG2_W < I_ABOVE_META[13:11]) ? 3'd0 :
                         (I_LOG2_W - I_ABOVE_META[13:11] + 3'd1);
-  assign w_dep_left = (I_LOG2_H < I_LEFT_META[10:8]) ? 3'd0 :
-                      (I_LOG2_H - I_LEFT_META[10:8] + 3'd1);
-  assign w_geometry = (I_LOG2_W >= 3'd3) && (I_LOG2_H >= 3'd3);
-  assign w_spatial = I_SPATIAL_VALID && w_geometry;
+  assign w_dep_left  = (I_LOG2_H < I_LEFT_META[10:8]) ? 3'd0 :
+                       (I_LOG2_H - I_LEFT_META[10:8] + 3'd1);
+  assign w_geometry  = (I_LOG2_W >= 3'd3) && (I_LOG2_H >= 3'd3);
+  assign w_spatial   = I_SPATIAL_VALID && w_geometry;
   assign w_partition = w_spatial && I_MASK_VALID;
 
   always_comb begin

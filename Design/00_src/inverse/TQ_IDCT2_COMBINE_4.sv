@@ -7,42 +7,44 @@
 // no rounding, clipping, coefficient ROM or DSP is used.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_IDCT2_COMBINE_4 #(
   parameter PARA_RESULT_WD = 28
 )(
-  input                                I_CLK,
-  input                                I_RESETN,
-  input                                I_EVEN_VALID,
-  output logic                         O_EVEN_READY,
-  input        [2*PARA_RESULT_WD-1:0]  I_EVEN_DATA,
-  input                                I_ODD_VALID,
-  output logic                         O_ODD_READY,
-  input        [2*PARA_RESULT_WD-1:0]  I_ODD_DATA,
-  output logic                         O_DATA_VALID,
-  input                                I_DATA_READY,
-  output logic [4*PARA_RESULT_WD-1:0]  O_DATA
+  input                               I_CLK,
+  input                               I_RESETN,
+  input                               I_EVEN_VALID,
+  output logic                        O_EVEN_READY,
+  input        [2*PARA_RESULT_WD-1:0] I_EVEN_DATA,
+  input                               I_ODD_VALID,
+  output logic                        O_ODD_READY,
+  input        [2*PARA_RESULT_WD-1:0] I_ODD_DATA,
+  output logic                        O_DATA_VALID,
+  input                               I_DATA_READY,
+  output logic [4*PARA_RESULT_WD-1:0] O_DATA
 );
-  logic                                r_even_valid;
-  logic                                r_odd_valid;
-  logic                                r_output_valid;
-  logic                                w_output_ready;
-  logic                                w_combine_enable;
-  logic signed [PARA_RESULT_WD-1:0]    r_even_0;
-  logic signed [PARA_RESULT_WD-1:0]    r_even_1;
-  logic signed [PARA_RESULT_WD-1:0]    r_odd_0;
-  logic signed [PARA_RESULT_WD-1:0]    r_odd_1;
-  logic signed [PARA_RESULT_WD-1:0]    r_output_0;
-  logic signed [PARA_RESULT_WD-1:0]    r_output_1;
-  logic signed [PARA_RESULT_WD-1:0]    r_output_2;
-  logic signed [PARA_RESULT_WD-1:0]    r_output_3;
+
+  logic                             r_even_valid;
+  logic                             r_odd_valid;
+  logic                             r_output_valid;
+  logic                             w_output_ready;
+  logic                             w_combine_enable;
+  logic signed [PARA_RESULT_WD-1:0] r_even_0;
+  logic signed [PARA_RESULT_WD-1:0] r_even_1;
+  logic signed [PARA_RESULT_WD-1:0] r_odd_0;
+  logic signed [PARA_RESULT_WD-1:0] r_odd_1;
+  logic signed [PARA_RESULT_WD-1:0] r_output_0;
+  logic signed [PARA_RESULT_WD-1:0] r_output_1;
+  logic signed [PARA_RESULT_WD-1:0] r_output_2;
+  logic signed [PARA_RESULT_WD-1:0] r_output_3;
 
   // A branch is released only after both halves have been joined.
   // Independent holding slots tolerate unequal branch latencies.
-  assign w_output_ready = !r_output_valid || I_DATA_READY;
-  assign w_combine_enable = r_even_valid && r_odd_valid && w_output_ready;
-  assign O_EVEN_READY = !r_even_valid || w_combine_enable;
-  assign O_ODD_READY = !r_odd_valid || w_combine_enable;
-  assign O_DATA_VALID = r_output_valid;
+  assign w_output_ready                             = !r_output_valid || I_DATA_READY;
+  assign w_combine_enable                           = r_even_valid && r_odd_valid && w_output_ready;
+  assign O_EVEN_READY                               = !r_even_valid || w_combine_enable;
+  assign O_ODD_READY                                = !r_odd_valid || w_combine_enable;
+  assign O_DATA_VALID                               = r_output_valid;
 
   // Packed output order is X0, X1, X2, X3 from least-significant lane.
   assign O_DATA[0*PARA_RESULT_WD +: PARA_RESULT_WD] = r_output_0;
@@ -53,8 +55,8 @@ module TQ_IDCT2_COMBINE_4 #(
   // Reset valid state only; all payload registers are valid-qualified.
   always_ff @(posedge I_CLK, negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_even_valid <= 1'b0;
-      r_odd_valid <= 1'b0;
+      r_even_valid   <= 1'b0;
+      r_odd_valid    <= 1'b0;
       r_output_valid <= 1'b0;
     end
     else begin

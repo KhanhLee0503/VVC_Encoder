@@ -1,0 +1,10 @@
+TRANSFORM_MODEL_PASS TQ_DCT2_ODD_MCM_16 input=18 raw=28 vectors=1038 outputs=8304 accepted=3223 retired=3014 aborted=209 stalls=1647
+TRANSFORM_MODEL_PASS TQ_DCT2_ODD_MCM_32 input=17 raw=28 vectors=1070 outputs=17120 accepted=2696 retired=2475 aborted=220 stalls=1324
+TRANSFORM_MODEL_PASS TQ_IDCT2_ODD_MCM_16 input=16 raw=28 vectors=1038 outputs=8304 accepted=3213 retired=2995 aborted=217 stalls=1713
+TRANSFORM_MODEL_PASS TQ_IDCT2_ODD_MCM_32 input=16 raw=28 vectors=1070 outputs=17120 accepted=2684 retired=2469 aborted=214 stalls=1345
+TRANSFORM_MODEL_PASS TQ_DCT2_ODD_MCM_32 input=17 raw=12 vectors=1070 outputs=17120 accepted=2687 retired=2474 aborted=212 stalls=1316
+TRANSFORM_MODEL_PASS TQ_IDCT2_ODD_MCM_16 input=28 raw=36 vectors=1038 outputs=8304 accepted=3217 retired=3006 aborted=210 stalls=1659
+TRANSFORM_MODEL_PASS TQ_DCT2_ODD_MCM_16 input=27 raw=48 vectors=1038 outputs=8304 accepted=3226 retired=3010 aborted=215 stalls=1624
+TRANSFORM_MODEL_PASS TQ_IDCT2_ODD_MCM_32 input=16 raw=48 vectors=1070 outputs=17120 accepted=2688 retired=2476 aborted=211 stalls=1359
+TRANSFORM_HOST_MODEL_TOTAL cases=8 vectors=8432 outputs=101696 cycle_events=240000
+LIMIT: abstract arithmetic/schedule model; not elaborated or simulated SystemVerilog.

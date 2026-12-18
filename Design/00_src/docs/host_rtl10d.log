@@ -1,7 +1,0 @@
-HOST_MVD_CUTOFF0_EXHAUSTIVE_PASS remainders=131072 eg=65534 fl32=65538
-HOST_INTER10D_PLAN_PASS cases=1286 legal=1259 invalid=27 descriptors=12214 bin_count=71236
-HOST_INTER10D_INTEGRATION nodes=70 commits=3560 regular=406 bypass=3154 max_bins_per_cu=72
-BASELINE_HASH_PASS inherited_files=96 previous_rtl=34 contract_package=1
-ORIGINAL_RTL10C_BYTE_COMPARE_PASS inherited_files=96
-PREFLIGHT10D_PASS previous_rtl=34 new_rtl=2 tb=2 named_instances=6
-NOTE: Static source checks only; no HDL compilation or simulation.

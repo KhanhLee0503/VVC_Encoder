@@ -8,206 +8,206 @@
 `timescale 1ns/1ps
 
 module INTRA_ANGULAR_H_PRED_CORE #(
-  parameter PARA_PIXEL_WD        = 10,
-  parameter PARA_CONTAINER_WD    = 16,
-  parameter PARA_REF_NUM         = 64,
-  parameter PARA_NEG_NUM         = 32,
-  parameter PARA_COORD_WD        = 5,
-  parameter PARA_IIDX_WD         = 11,
-  parameter PARA_FIFO_DEPTH      = 8,
-  parameter PARA_META_LATENCY    = 5
+  parameter PARA_PIXEL_WD     = 10,
+  parameter PARA_CONTAINER_WD = 16,
+  parameter PARA_REF_NUM      = 64,
+  parameter PARA_NEG_NUM      = 32,
+  parameter PARA_COORD_WD     = 5,
+  parameter PARA_IIDX_WD      = 11,
+  parameter PARA_FIFO_DEPTH   = 8,
+  parameter PARA_META_LATENCY = 5
 )
 (
-  input                                                 I_CLK,
-  input                                                 I_RESETN,
+  input                                                      I_CLK,
+  input                                                      I_RESETN,
 
-  input                                                 I_VALID,
-  output logic                                          O_READY,
-  input [2:0]                                           I_TU_WIDTH_CODE,
-  input [2:0]                                           I_TU_HEIGHT_CODE,
-  input [1:0]                                           I_COMPONENT_ID,
-  input signed [7:0]                                    I_MAPPED_MODE,
+  input                                                      I_VALID,
+  output logic                                               O_READY,
+  input               [2:0]                                  I_TU_WIDTH_CODE,
+  input               [2:0]                                  I_TU_HEIGHT_CODE,
+  input               [1:0]                                  I_COMPONENT_ID,
+  input        signed [7:0]                                  I_MAPPED_MODE,
 
-  input [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0]          I_UNFILT_TOP_REF,
-  input [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0]          I_UNFILT_LEFT_REF,
-  input [PARA_CONTAINER_WD-1:0]                         I_UNFILT_TL_REF,
+  input               [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_TOP_REF,
+  input               [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_LEFT_REF,
+  input               [PARA_CONTAINER_WD-1:0]                I_UNFILT_TL_REF,
 
-  input                                                 I_FILTERED_VALID,
-  input [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0]          I_FILTERED_TOP_REF,
-  input [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0]          I_FILTERED_LEFT_REF,
-  input [PARA_CONTAINER_WD-1:0]                         I_FILTERED_TL_REF,
+  input                                                      I_FILTERED_VALID,
+  input               [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0] I_FILTERED_TOP_REF,
+  input               [(PARA_REF_NUM*PARA_CONTAINER_WD)-1:0] I_FILTERED_LEFT_REF,
+  input               [PARA_CONTAINER_WD-1:0]                I_FILTERED_TL_REF,
 
-  output logic                                          O_BUSY,
-  output logic                                          O_DONE,
+  output logic                                               O_BUSY,
+  output logic                                               O_DONE,
 
-  output logic                                          O_VALID,
-  input                                                 I_READY,
-  output logic [(4*PARA_PIXEL_WD)-1:0]                  O_PRED_SAMPLE,
-  output logic [3:0]                                    O_LANE_VALID,
-  output logic [PARA_COORD_WD-1:0]                      O_X_BASE,
-  output logic [PARA_COORD_WD-1:0]                      O_Y,
-  output logic                                          O_ROW_LAST,
-  output logic                                          O_LAST
+  output logic                                               O_VALID,
+  input                                                      I_READY,
+  output logic        [(4*PARA_PIXEL_WD)-1:0]                O_PRED_SAMPLE,
+  output logic        [3:0]                                  O_LANE_VALID,
+  output logic        [PARA_COORD_WD-1:0]                    O_X_BASE,
+  output logic        [PARA_COORD_WD-1:0]                    O_Y,
+  output logic                                               O_ROW_LAST,
+  output logic                                               O_LAST
 );
 
-localparam [1:0] PARA_COMPONENT_Y  = 2'b00;
-localparam [1:0] PARA_COMPONENT_CB = 2'b01;
-localparam [1:0] PARA_COMPONENT_CR = 2'b10;
-localparam integer PARA_SIZE_WD = 6;
+localparam         [1:0] PARA_COMPONENT_Y  = 2'b00;
+localparam         [1:0] PARA_COMPONENT_CB = 2'b01;
+localparam         [1:0] PARA_COMPONENT_CR = 2'b10;
+localparam integer       PARA_SIZE_WD      = 6;
 
-logic w_mode_valid;
-logic signed [10:0] w_intra_pred_angle;
-logic [14:0] w_inv_angle_abs;
-logic w_angle_negative;
-logic w_angle_zero;
-logic w_ref_filter_flag;
-logic w_orientation_valid;
-logic w_size_valid;
+logic                                                            w_mode_valid;
+logic signed [10:0]                                              w_intra_pred_angle;
+logic        [14:0]                                              w_inv_angle_abs;
+logic                                                            w_angle_negative;
+logic                                                            w_angle_zero;
+logic                                                            w_ref_filter_flag;
+logic                                                            w_orientation_valid;
+logic                                                            w_size_valid;
 
-logic w_ref_ready;
-logic w_use_filtered;
-logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0] w_main_ref;
-logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0] w_side_ref;
-logic [PARA_PIXEL_WD-1:0] w_tl_ref;
-logic [6:0] w_main_ref_length;
-logic [PARA_PIXEL_WD-1:0] w_main_ref_endpoint;
-logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0] w_main_ref_padded;
+logic                                                            w_ref_ready;
+logic                                                            w_use_filtered;
+logic        [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0]                  w_main_ref;
+logic        [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0]                  w_side_ref;
+logic        [PARA_PIXEL_WD-1:0]                                 w_tl_ref;
+logic        [6:0]                                               w_main_ref_length;
+logic        [PARA_PIXEL_WD-1:0]                                 w_main_ref_endpoint;
+logic        [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0]                  w_main_ref_padded;
 
-logic w_start;
-logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0] r_main_ref;
-logic [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0] r_side_ref;
-logic [PARA_PIXEL_WD-1:0] r_tl_ref;
-logic [14:0] r_inv_angle_abs;
-logic r_use_neg_ref;
+logic                                                            w_start;
+logic        [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0]                  r_main_ref;
+logic        [(PARA_REF_NUM*PARA_PIXEL_WD)-1:0]                  r_side_ref;
+logic        [PARA_PIXEL_WD-1:0]                                 r_tl_ref;
+logic        [14:0]                                              r_inv_angle_abs;
+logic                                                            r_use_neg_ref;
 
-logic [1:0] r_component_id;
-logic w_component_valid;
-logic w_luma_index_valid;
-logic w_chroma_index_valid;
+logic        [1:0]                                               r_component_id;
+logic                                                            w_component_valid;
+logic                                                            w_luma_index_valid;
+logic                                                            w_chroma_index_valid;
 
 
-logic w_control_busy;
-logic w_control_done;
-logic w_neg_ext_start;
-logic [PARA_SIZE_WD-1:0] w_neg_ext_size;
-logic w_ext_ref_load;
-logic w_control_issue_valid;
-logic [PARA_COORD_WD-1:0] w_control_x_base;
-logic [PARA_COORD_WD-1:0] w_control_y;
-logic w_control_row_last;
-logic w_control_tu_last;
-logic w_interp_filter_flag;
-logic signed [10:0] w_control_angle;
+logic                                                            w_control_busy;
+logic                                                            w_control_done;
+logic                                                            w_neg_ext_start;
+logic        [PARA_SIZE_WD-1:0]                                  w_neg_ext_size;
+logic                                                            w_ext_ref_load;
+logic                                                            w_control_issue_valid;
+logic        [PARA_COORD_WD-1:0]                                 w_control_x_base;
+logic        [PARA_COORD_WD-1:0]                                 w_control_y;
+logic                                                            w_control_row_last;
+logic                                                            w_control_tu_last;
+logic                                                            w_interp_filter_flag;
+logic signed [10:0]                                              w_control_angle;
 
-logic w_neg_ext_valid;
-logic [(PARA_NEG_NUM*PARA_PIXEL_WD)-1:0] w_neg_ref;
-logic [PARA_NEG_NUM-1:0] w_neg_active_mask;
+logic                                                            w_neg_ext_valid;
+logic        [(PARA_NEG_NUM*PARA_PIXEL_WD)-1:0]                  w_neg_ref;
+logic        [PARA_NEG_NUM-1:0]                                  w_neg_active_mask;
 
-logic w_ext_ref_valid;
-logic [((PARA_NEG_NUM+1+PARA_REF_NUM)*PARA_PIXEL_WD)-1:0] w_ext_ref;
+logic                                                            w_ext_ref_valid;
+logic        [((PARA_NEG_NUM+1+PARA_REF_NUM)*PARA_PIXEL_WD)-1:0] w_ext_ref;
 
-logic w_output_can_issue;
-logic w_output_issue_accept;
-logic w_last_beat_accept;
-logic w_issue_fire;
+logic                                                            w_output_can_issue;
+logic                                                            w_output_issue_accept;
+logic                                                            w_last_beat_accept;
+logic                                                            w_issue_fire;
 
-logic w_index_valid;
-logic signed [PARA_IIDX_WD-1:0] w_iidx_0;
-logic signed [PARA_IIDX_WD-1:0] w_iidx_1;
-logic signed [PARA_IIDX_WD-1:0] w_iidx_2;
-logic signed [PARA_IIDX_WD-1:0] w_iidx_3;
-logic [4:0] w_ifact_0;
-logic [4:0] w_ifact_1;
-logic [4:0] w_ifact_2;
-logic [4:0] w_ifact_3;
+logic                                                            w_index_valid;
+logic signed [PARA_IIDX_WD-1:0]                                  w_iidx_0;
+logic signed [PARA_IIDX_WD-1:0]                                  w_iidx_1;
+logic signed [PARA_IIDX_WD-1:0]                                  w_iidx_2;
+logic signed [PARA_IIDX_WD-1:0]                                  w_iidx_3;
+logic        [4:0]                                               w_ifact_0;
+logic        [4:0]                                               w_ifact_1;
+logic        [4:0]                                               w_ifact_2;
+logic        [4:0]                                               w_ifact_3;
 
-logic [PARA_COORD_WD-1:0] r_issue_y_stage1;
-logic signed [PARA_IIDX_WD-1:0] w_y_stage1_ext;
-logic signed [PARA_IIDX_WD-1:0] w_ref_base_0;
-logic signed [PARA_IIDX_WD-1:0] w_ref_base_1;
-logic signed [PARA_IIDX_WD-1:0] w_ref_base_2;
-logic signed [PARA_IIDX_WD-1:0] w_ref_base_3;
+logic        [PARA_COORD_WD-1:0]                                 r_issue_y_stage1;
+logic signed [PARA_IIDX_WD-1:0]                                  w_y_stage1_ext;
+logic signed [PARA_IIDX_WD-1:0]                                  w_ref_base_0;
+logic signed [PARA_IIDX_WD-1:0]                                  w_ref_base_1;
+logic signed [PARA_IIDX_WD-1:0]                                  w_ref_base_2;
+logic signed [PARA_IIDX_WD-1:0]                                  w_ref_base_3;
 
-logic signed [7:0] w_coeff_0_0;
-logic signed [7:0] w_coeff_0_1;
-logic signed [7:0] w_coeff_0_2;
-logic signed [7:0] w_coeff_0_3;
-logic signed [7:0] w_coeff_1_0;
-logic signed [7:0] w_coeff_1_1;
-logic signed [7:0] w_coeff_1_2;
-logic signed [7:0] w_coeff_1_3;
-logic signed [7:0] w_coeff_2_0;
-logic signed [7:0] w_coeff_2_1;
-logic signed [7:0] w_coeff_2_2;
-logic signed [7:0] w_coeff_2_3;
-logic signed [7:0] w_coeff_3_0;
-logic signed [7:0] w_coeff_3_1;
-logic signed [7:0] w_coeff_3_2;
-logic signed [7:0] w_coeff_3_3;
+logic signed [7:0]                                               w_coeff_0_0;
+logic signed [7:0]                                               w_coeff_0_1;
+logic signed [7:0]                                               w_coeff_0_2;
+logic signed [7:0]                                               w_coeff_0_3;
+logic signed [7:0]                                               w_coeff_1_0;
+logic signed [7:0]                                               w_coeff_1_1;
+logic signed [7:0]                                               w_coeff_1_2;
+logic signed [7:0]                                               w_coeff_1_3;
+logic signed [7:0]                                               w_coeff_2_0;
+logic signed [7:0]                                               w_coeff_2_1;
+logic signed [7:0]                                               w_coeff_2_2;
+logic signed [7:0]                                               w_coeff_2_3;
+logic signed [7:0]                                               w_coeff_3_0;
+logic signed [7:0]                                               w_coeff_3_1;
+logic signed [7:0]                                               w_coeff_3_2;
+logic signed [7:0]                                               w_coeff_3_3;
 
-logic w_luma_lane_valid_0;
-logic w_luma_lane_valid_1;
-logic w_luma_lane_valid_2;
-logic w_luma_lane_valid_3;
-logic [PARA_PIXEL_WD-1:0] w_luma_pred_sample_0;
-logic [PARA_PIXEL_WD-1:0] w_luma_pred_sample_1;
-logic [PARA_PIXEL_WD-1:0] w_luma_pred_sample_2;
-logic [PARA_PIXEL_WD-1:0] w_luma_pred_sample_3;
+logic                                                            w_luma_lane_valid_0;
+logic                                                            w_luma_lane_valid_1;
+logic                                                            w_luma_lane_valid_2;
+logic                                                            w_luma_lane_valid_3;
+logic        [PARA_PIXEL_WD-1:0]                                 w_luma_pred_sample_0;
+logic        [PARA_PIXEL_WD-1:0]                                 w_luma_pred_sample_1;
+logic        [PARA_PIXEL_WD-1:0]                                 w_luma_pred_sample_2;
+logic        [PARA_PIXEL_WD-1:0]                                 w_luma_pred_sample_3;
 
-logic w_chroma_lane_valid_0;
-logic w_chroma_lane_valid_1;
-logic w_chroma_lane_valid_2;
-logic w_chroma_lane_valid_3;
-logic [PARA_PIXEL_WD-1:0] w_chroma_pred_sample_0;
-logic [PARA_PIXEL_WD-1:0] w_chroma_pred_sample_1;
-logic [PARA_PIXEL_WD-1:0] w_chroma_pred_sample_2;
-logic [PARA_PIXEL_WD-1:0] w_chroma_pred_sample_3;
+logic                                                            w_chroma_lane_valid_0;
+logic                                                            w_chroma_lane_valid_1;
+logic                                                            w_chroma_lane_valid_2;
+logic                                                            w_chroma_lane_valid_3;
+logic        [PARA_PIXEL_WD-1:0]                                 w_chroma_pred_sample_0;
+logic        [PARA_PIXEL_WD-1:0]                                 w_chroma_pred_sample_1;
+logic        [PARA_PIXEL_WD-1:0]                                 w_chroma_pred_sample_2;
+logic        [PARA_PIXEL_WD-1:0]                                 w_chroma_pred_sample_3;
 
-logic w_lane_valid_0;
-logic w_lane_valid_1;
-logic w_lane_valid_2;
-logic w_lane_valid_3;
-logic [PARA_PIXEL_WD-1:0] w_pred_sample_0;
-logic [PARA_PIXEL_WD-1:0] w_pred_sample_1;
-logic [PARA_PIXEL_WD-1:0] w_pred_sample_2;
-logic [PARA_PIXEL_WD-1:0] w_pred_sample_3;
+logic                                                            w_lane_valid_0;
+logic                                                            w_lane_valid_1;
+logic                                                            w_lane_valid_2;
+logic                                                            w_lane_valid_3;
+logic        [PARA_PIXEL_WD-1:0]                                 w_pred_sample_0;
+logic        [PARA_PIXEL_WD-1:0]                                 w_pred_sample_1;
+logic        [PARA_PIXEL_WD-1:0]                                 w_pred_sample_2;
+logic        [PARA_PIXEL_WD-1:0]                                 w_pred_sample_3;
 
-logic w_output_valid;
-logic [(4*PARA_PIXEL_WD)-1:0] w_output_pred_data;
-logic [PARA_COORD_WD-1:0] w_output_x_base;
-logic [PARA_COORD_WD-1:0] w_output_y;
-logic w_output_row_last;
-logic w_output_tu_last;
+logic                                                            w_output_valid;
+logic        [(4*PARA_PIXEL_WD)-1:0]                             w_output_pred_data;
+logic        [PARA_COORD_WD-1:0]                                 w_output_x_base;
+logic        [PARA_COORD_WD-1:0]                                 w_output_y;
+logic                                                            w_output_row_last;
+logic                                                            w_output_tu_last;
 
 genvar gen_main_ref;
 
 assign w_orientation_valid = I_MAPPED_MODE < 8'sd34;
-assign w_size_valid = (I_TU_WIDTH_CODE >= 3'd2) && (I_TU_WIDTH_CODE <= 3'd5) &&
+assign w_size_valid        = (I_TU_WIDTH_CODE >= 3'd2) && (I_TU_WIDTH_CODE <= 3'd5) &&
                       (I_TU_HEIGHT_CODE >= 3'd2) && (I_TU_HEIGHT_CODE <= 3'd5);
 
 always_comb begin
-  w_main_ref_length = 7'd0;
+  w_main_ref_length   = 7'd0;
   w_main_ref_endpoint = '0;
 
   unique casez (I_TU_HEIGHT_CODE)
     3'd2: begin
-      w_main_ref_length = 7'd8;
+      w_main_ref_length   = 7'd8;
       w_main_ref_endpoint = w_main_ref[(7*PARA_PIXEL_WD) +: PARA_PIXEL_WD];
     end
     3'd3: begin
-      w_main_ref_length = 7'd16;
+      w_main_ref_length   = 7'd16;
       w_main_ref_endpoint = w_main_ref[(15*PARA_PIXEL_WD) +: PARA_PIXEL_WD];
     end
     3'd4: begin
-      w_main_ref_length = 7'd32;
+      w_main_ref_length   = 7'd32;
       w_main_ref_endpoint = w_main_ref[(31*PARA_PIXEL_WD) +: PARA_PIXEL_WD];
     end
     3'd5: begin
-      w_main_ref_length = 7'd64;
+      w_main_ref_length   = 7'd64;
       w_main_ref_endpoint = w_main_ref[(63*PARA_PIXEL_WD) +: PARA_PIXEL_WD];
     end
     default: begin
-      w_main_ref_length = 7'd0;
+      w_main_ref_length   = 7'd0;
       w_main_ref_endpoint = '0;
     end
   endcase
@@ -220,18 +220,18 @@ generate
   end
 endgenerate
 
-assign w_component_valid = (I_COMPONENT_ID == PARA_COMPONENT_Y) || (I_COMPONENT_ID == PARA_COMPONENT_CB) || (I_COMPONENT_ID == PARA_COMPONENT_CR);
-assign O_READY = !w_control_busy && !w_control_done && w_mode_valid && w_orientation_valid && w_size_valid && w_component_valid && w_ref_ready;
-assign w_start = I_VALID && O_READY;
-assign w_issue_fire = w_control_issue_valid && w_output_can_issue;
-assign w_luma_index_valid = w_index_valid && (r_component_id == PARA_COMPONENT_Y);
+assign w_component_valid    = (I_COMPONENT_ID == PARA_COMPONENT_Y) || (I_COMPONENT_ID == PARA_COMPONENT_CB) || (I_COMPONENT_ID == PARA_COMPONENT_CR);
+assign O_READY              = !w_control_busy && !w_control_done && w_mode_valid && w_orientation_valid && w_size_valid && w_component_valid && w_ref_ready;
+assign w_start              = I_VALID && O_READY;
+assign w_issue_fire         = w_control_issue_valid && w_output_can_issue;
+assign w_luma_index_valid   = w_index_valid && (r_component_id == PARA_COMPONENT_Y);
 assign w_chroma_index_valid = w_index_valid && ((r_component_id == PARA_COMPONENT_CB) || (r_component_id == PARA_COMPONENT_CR));
 
 always_ff @ (posedge I_CLK) begin
   if (w_start) begin
-    r_main_ref <= w_main_ref_padded;
-    r_side_ref <= w_side_ref;
-    r_tl_ref <= w_tl_ref;
+    r_main_ref      <= w_main_ref_padded;
+    r_side_ref      <= w_side_ref;
+    r_tl_ref        <= w_tl_ref;
     r_inv_angle_abs <= w_inv_angle_abs;
   end
 end
@@ -256,19 +256,19 @@ always_ff @ (posedge I_CLK) begin
 end
 
 assign w_y_stage1_ext = {{(PARA_IIDX_WD-PARA_COORD_WD){1'b0}}, r_issue_y_stage1};
-assign w_ref_base_0 = w_y_stage1_ext + w_iidx_0;
-assign w_ref_base_1 = w_y_stage1_ext + w_iidx_1;
-assign w_ref_base_2 = w_y_stage1_ext + w_iidx_2;
-assign w_ref_base_3 = w_y_stage1_ext + w_iidx_3;
+assign w_ref_base_0   = w_y_stage1_ext + w_iidx_0;
+assign w_ref_base_1   = w_y_stage1_ext + w_iidx_1;
+assign w_ref_base_2   = w_y_stage1_ext + w_iidx_2;
+assign w_ref_base_3   = w_y_stage1_ext + w_iidx_3;
 
 INTRA_ANGULAR_ANGLE_LUT u_intra_angular_angle_lut (
-  .I_ANGULAR_MODE       (I_MAPPED_MODE),
-  .O_MODE_VALID         (w_mode_valid),
-  .O_INTRA_PRED_ANGLE   (w_intra_pred_angle),
-  .O_INV_ANGLE_ABS      (w_inv_angle_abs),
-  .O_ANGLE_NEGATIVE     (w_angle_negative),
-  .O_ANGLE_ZERO         (w_angle_zero),
-  .O_REF_FILTER_FLAG    (w_ref_filter_flag)
+  .I_ANGULAR_MODE     (I_MAPPED_MODE),
+  .O_MODE_VALID       (w_mode_valid),
+  .O_INTRA_PRED_ANGLE (w_intra_pred_angle),
+  .O_INV_ANGLE_ABS    (w_inv_angle_abs),
+  .O_ANGLE_NEGATIVE   (w_angle_negative),
+  .O_ANGLE_ZERO       (w_angle_zero),
+  .O_REF_FILTER_FLAG  (w_ref_filter_flag)
 );
 
 INTRA_ANGULAR_REF_SELECT #(
@@ -575,10 +575,10 @@ u_intra_angular_chroma_interp_lane_3 (
   .O_PRED_SAMPLE  (w_chroma_pred_sample_3)
 );
 
-assign w_lane_valid_0 = (r_component_id == PARA_COMPONENT_Y) ? w_luma_lane_valid_0 : w_chroma_lane_valid_0;
-assign w_lane_valid_1 = (r_component_id == PARA_COMPONENT_Y) ? w_luma_lane_valid_1 : w_chroma_lane_valid_1;
-assign w_lane_valid_2 = (r_component_id == PARA_COMPONENT_Y) ? w_luma_lane_valid_2 : w_chroma_lane_valid_2;
-assign w_lane_valid_3 = (r_component_id == PARA_COMPONENT_Y) ? w_luma_lane_valid_3 : w_chroma_lane_valid_3;
+assign w_lane_valid_0  = (r_component_id == PARA_COMPONENT_Y) ? w_luma_lane_valid_0 : w_chroma_lane_valid_0;
+assign w_lane_valid_1  = (r_component_id == PARA_COMPONENT_Y) ? w_luma_lane_valid_1 : w_chroma_lane_valid_1;
+assign w_lane_valid_2  = (r_component_id == PARA_COMPONENT_Y) ? w_luma_lane_valid_2 : w_chroma_lane_valid_2;
+assign w_lane_valid_3  = (r_component_id == PARA_COMPONENT_Y) ? w_luma_lane_valid_3 : w_chroma_lane_valid_3;
 
 assign w_pred_sample_0 = (r_component_id == PARA_COMPONENT_Y) ? w_luma_pred_sample_0 : w_chroma_pred_sample_0;
 assign w_pred_sample_1 = (r_component_id == PARA_COMPONENT_Y) ? w_luma_pred_sample_1 : w_chroma_pred_sample_1;

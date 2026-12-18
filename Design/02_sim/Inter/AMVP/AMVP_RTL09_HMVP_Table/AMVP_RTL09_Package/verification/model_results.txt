@@ -1,7 +1,0 @@
-Exhaustive symbolic transitions: 7422 {'append': 1236, 'duplicate': 5466, 'eviction': 720} read checks: 59376
-Protocol model cycles: 200000 plus final drain {'inter': 33249, 'clears': 2491, 'requests': 72473, 'replacements': 31195, 'responses': 72473, 'stalls': 31276, 'intra': 8298} pending: 0
-PICTURE 0 {'clears': 9, 'reads': 114480, 'intra': 11448, 'updates': 11448}
-PICTURE 1 {'clears': 9, 'reads': 114480, 'inter': 9204, 'duplicates': 306, 'evictions': 8853, 'updates': 11448, 'intra': 2244}
-PICTURE 2 {'clears': 9, 'reads': 114480, 'inter': 9145, 'duplicates': 300, 'evictions': 8800, 'updates': 11448, 'intra': 2303}
-FULL-FRAME HMVP MODEL {'clears': 27, 'reads': 343440, 'intra': 15995, 'updates': 34344, 'inter': 18349, 'duplicates': 606, 'evictions': 17653}
-AMVP_RTL09_OFFLINE_MODEL_PASS (not RTL simulation)

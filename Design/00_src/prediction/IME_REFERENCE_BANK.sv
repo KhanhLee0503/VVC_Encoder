@@ -14,12 +14,12 @@ module IME_REFERENCE_BANK #(
   parameter int unsigned PARA_ADDR_WD  =
     (PARA_DEPTH <= 1) ? 1 : $clog2(PARA_DEPTH)
 )(
-  input                               I_CLK,
-  input                               I_WRITE_EN,
-  input        [PARA_ADDR_WD-1:0]     I_WRITE_ADDR,
+  input                              I_CLK,
+  input                              I_WRITE_EN,
+  input        [PARA_ADDR_WD-1:0]    I_WRITE_ADDR,
   input        [8*PARA_PIXEL_WD-1:0] I_WRITE_DATA,
-  input                               I_READ_EN,
-  input        [PARA_ADDR_WD-1:0]     I_READ_ADDR,
+  input                              I_READ_EN,
+  input        [PARA_ADDR_WD-1:0]    I_READ_ADDR,
   output logic [8*PARA_PIXEL_WD-1:0] O_READ_DATA
 );
 

@@ -23,37 +23,37 @@ module CTU_BUFFER_MANAGER
     parameter int PARA_BUF_ID_W    = 2,
     parameter int PARA_CTU_TASK_WD = 136)
   (
-    input                                   I_CLK,
-    input                                   I_RST_N,
+    input                                 I_CLK,
+    input                                 I_RST_N,
 
-    output logic                            O_BUFFER_FREE_VALID,
-    output logic [PARA_BUF_ID_W - 1:0]      O_BUFFER_FREE_ID,
+    output logic                          O_BUFFER_FREE_VALID,
+    output logic [PARA_BUF_ID_W - 1:0]    O_BUFFER_FREE_ID,
 
-    input                                   I_BUFFER_RESERVED_VALID,
-    input [PARA_BUF_ID_W - 1:0]             I_BUFFER_RESERVED_ID,
-    input [PARA_CTU_TASK_WD - 1:0]          I_BUFFER_RESERVED_META,
+    input                                 I_BUFFER_RESERVED_VALID,
+    input        [PARA_BUF_ID_W - 1:0]    I_BUFFER_RESERVED_ID,
+    input        [PARA_CTU_TASK_WD - 1:0] I_BUFFER_RESERVED_META,
 
-    input                                   I_BUFFER_FETCH_START_VALID,
-    input [PARA_BUF_ID_W - 1:0]             I_BUFFER_FETCH_START_ID,
+    input                                 I_BUFFER_FETCH_START_VALID,
+    input        [PARA_BUF_ID_W - 1:0]    I_BUFFER_FETCH_START_ID,
 
-    input                                   I_FETCH_DONE_VALID,
-    input [PARA_BUF_ID_W - 1:0]             I_FETCH_DONE_BUFFER_ID,
-    input [PARA_CTU_TASK_WD - 1:0]          I_FETCH_DONE_TASK,
+    input                                 I_FETCH_DONE_VALID,
+    input        [PARA_BUF_ID_W - 1:0]    I_FETCH_DONE_BUFFER_ID,
+    input        [PARA_CTU_TASK_WD - 1:0] I_FETCH_DONE_TASK,
 
-    input                                   I_FETCH_ERROR_VALID,
-    input [PARA_BUF_ID_W - 1:0]             I_FETCH_ERROR_BUFFER_ID,
+    input                                 I_FETCH_ERROR_VALID,
+    input        [PARA_BUF_ID_W - 1:0]    I_FETCH_ERROR_BUFFER_ID,
 
-    output logic                            O_READY_BUFFER_VALID,
-    output logic [PARA_BUF_ID_W - 1:0]      O_READY_BUFFER_ID,
-    output logic [PARA_CTU_TASK_WD - 1:0]   O_READY_BUFFER_META,
+    output logic                          O_READY_BUFFER_VALID,
+    output logic [PARA_BUF_ID_W - 1:0]    O_READY_BUFFER_ID,
+    output logic [PARA_CTU_TASK_WD - 1:0] O_READY_BUFFER_META,
 
-    input                                   I_READY_TAKE_VALID,
-    input [PARA_BUF_ID_W - 1:0]             I_READY_TAKE_BUFFER_ID,
+    input                                 I_READY_TAKE_VALID,
+    input        [PARA_BUF_ID_W - 1:0]    I_READY_TAKE_BUFFER_ID,
 
-    input                                   I_CTU_RELEASE_VALID,
-    input [PARA_BUF_ID_W - 1:0]             I_CTU_RELEASE_BUFFER_ID,
+    input                                 I_CTU_RELEASE_VALID,
+    input        [PARA_BUF_ID_W - 1:0]    I_CTU_RELEASE_BUFFER_ID,
 
-    output logic                            O_ALL_BUFFERS_FREE
+    output logic                          O_ALL_BUFFERS_FREE
   );
 
   typedef enum logic [2:0] {
@@ -77,62 +77,62 @@ module CTU_BUFFER_MANAGER
   // READY FIFO keeps the temporal order of completed CTUs.
   // The current manager implementation is for four physical buffers,
   // therefore a depth of PARA_NUM_BUFFERS is sufficient.
-  logic [PARA_BUF_ID_W - 1:0]  w_ready_fifo_wdata;
-  logic [PARA_BUF_ID_W - 1:0]  w_ready_fifo_rdata;
-  logic                        w_ready_fifo_wr_en;
-  logic                        w_ready_fifo_rd_en;
-  logic                        w_ready_fifo_full;
-  logic                        w_ready_fifo_empty;
-  logic                        w_fetch_done_state_valid;
+  logic [PARA_BUF_ID_W - 1:0]    w_ready_fifo_wdata;
+  logic [PARA_BUF_ID_W - 1:0]    w_ready_fifo_rdata;
+  logic                          w_ready_fifo_wr_en;
+  logic                          w_ready_fifo_rd_en;
+  logic                          w_ready_fifo_full;
+  logic                          w_ready_fifo_empty;
+  logic                          w_fetch_done_state_valid;
 
-  logic w_buffer0_free;
-  logic w_buffer1_free;
-  logic w_buffer2_free;
-  logic w_buffer3_free;
+  logic                          w_buffer0_free;
+  logic                          w_buffer1_free;
+  logic                          w_buffer2_free;
+  logic                          w_buffer3_free;
 
-  logic w_buf0_reserved;
-  logic w_buf1_reserved;
-  logic w_buf2_reserved;
-  logic w_buf3_reserved;
+  logic                          w_buf0_reserved;
+  logic                          w_buf1_reserved;
+  logic                          w_buf2_reserved;
+  logic                          w_buf3_reserved;
 
-  logic w_buf0_fetch_start;
-  logic w_buf1_fetch_start;
-  logic w_buf2_fetch_start;
-  logic w_buf3_fetch_start;
+  logic                          w_buf0_fetch_start;
+  logic                          w_buf1_fetch_start;
+  logic                          w_buf2_fetch_start;
+  logic                          w_buf3_fetch_start;
 
-  logic w_buf0_fetch_done;
-  logic w_buf1_fetch_done;
-  logic w_buf2_fetch_done;
-  logic w_buf3_fetch_done;
+  logic                          w_buf0_fetch_done;
+  logic                          w_buf1_fetch_done;
+  logic                          w_buf2_fetch_done;
+  logic                          w_buf3_fetch_done;
 
-  logic w_buf0_fetch_error;
-  logic w_buf1_fetch_error;
-  logic w_buf2_fetch_error;
-  logic w_buf3_fetch_error;
+  logic                          w_buf0_fetch_error;
+  logic                          w_buf1_fetch_error;
+  logic                          w_buf2_fetch_error;
+  logic                          w_buf3_fetch_error;
 
-  logic w_buf0_ready_take;
-  logic w_buf1_ready_take;
-  logic w_buf2_ready_take;
-  logic w_buf3_ready_take;
+  logic                          w_buf0_ready_take;
+  logic                          w_buf1_ready_take;
+  logic                          w_buf2_ready_take;
+  logic                          w_buf3_ready_take;
 
-  logic w_buf0_release;
-  logic w_buf1_release;
-  logic w_buf2_release;
-  logic w_buf3_release;
+  logic                          w_buf0_release;
+  logic                          w_buf1_release;
+  logic                          w_buf2_release;
+  logic                          w_buf3_release;
 
-  assign w_buffer0_free = (r_buffer0_state == ST_BUF_FREE);
-  assign w_buffer1_free = (r_buffer1_state == ST_BUF_FREE);
-  assign w_buffer2_free = (r_buffer2_state == ST_BUF_FREE);
-  assign w_buffer3_free = (r_buffer3_state == ST_BUF_FREE);
+  assign w_buffer0_free     = (r_buffer0_state == ST_BUF_FREE);
+  assign w_buffer1_free     = (r_buffer1_state == ST_BUF_FREE);
+  assign w_buffer2_free     = (r_buffer2_state == ST_BUF_FREE);
+  assign w_buffer3_free     = (r_buffer3_state == ST_BUF_FREE);
 
   assign O_ALL_BUFFERS_FREE = w_buffer0_free & w_buffer1_free &
                               w_buffer2_free & w_buffer3_free &
                               w_ready_fifo_empty;
 
-  assign w_buf0_reserved = I_BUFFER_RESERVED_VALID & (I_BUFFER_RESERVED_ID == 2'd0);
-  assign w_buf1_reserved = I_BUFFER_RESERVED_VALID & (I_BUFFER_RESERVED_ID == 2'd1);
-  assign w_buf2_reserved = I_BUFFER_RESERVED_VALID & (I_BUFFER_RESERVED_ID == 2'd2);
-  assign w_buf3_reserved = I_BUFFER_RESERVED_VALID & (I_BUFFER_RESERVED_ID == 2'd3);
+  assign w_buf0_reserved    = I_BUFFER_RESERVED_VALID & (I_BUFFER_RESERVED_ID == 2'd0);
+  assign w_buf1_reserved    = I_BUFFER_RESERVED_VALID & (I_BUFFER_RESERVED_ID == 2'd1);
+  assign w_buf2_reserved    = I_BUFFER_RESERVED_VALID & (I_BUFFER_RESERVED_ID == 2'd2);
+  assign w_buf3_reserved    = I_BUFFER_RESERVED_VALID & (I_BUFFER_RESERVED_ID == 2'd3);
 
   assign w_buf0_fetch_start = I_BUFFER_FETCH_START_VALID & (I_BUFFER_FETCH_START_ID == 2'd0);
   assign w_buf1_fetch_start = I_BUFFER_FETCH_START_VALID & (I_BUFFER_FETCH_START_ID == 2'd1);
@@ -163,10 +163,10 @@ module CTU_BUFFER_MANAGER
                               (~w_ready_fifo_full);
   assign w_ready_fifo_wdata = I_FETCH_DONE_BUFFER_ID;
 
-  assign w_buf0_fetch_done = w_ready_fifo_wr_en & (I_FETCH_DONE_BUFFER_ID == 2'd0);
-  assign w_buf1_fetch_done = w_ready_fifo_wr_en & (I_FETCH_DONE_BUFFER_ID == 2'd1);
-  assign w_buf2_fetch_done = w_ready_fifo_wr_en & (I_FETCH_DONE_BUFFER_ID == 2'd2);
-  assign w_buf3_fetch_done = w_ready_fifo_wr_en & (I_FETCH_DONE_BUFFER_ID == 2'd3);
+  assign w_buf0_fetch_done  = w_ready_fifo_wr_en & (I_FETCH_DONE_BUFFER_ID == 2'd0);
+  assign w_buf1_fetch_done  = w_ready_fifo_wr_en & (I_FETCH_DONE_BUFFER_ID == 2'd1);
+  assign w_buf2_fetch_done  = w_ready_fifo_wr_en & (I_FETCH_DONE_BUFFER_ID == 2'd2);
+  assign w_buf3_fetch_done  = w_ready_fifo_wr_en & (I_FETCH_DONE_BUFFER_ID == 2'd3);
 
   assign w_buf0_fetch_error = I_FETCH_ERROR_VALID & (I_FETCH_ERROR_BUFFER_ID == 2'd0);
   assign w_buf1_fetch_error = I_FETCH_ERROR_VALID & (I_FETCH_ERROR_BUFFER_ID == 2'd1);
@@ -178,15 +178,15 @@ module CTU_BUFFER_MANAGER
                               (~w_ready_fifo_empty) &
                               (I_READY_TAKE_BUFFER_ID == w_ready_fifo_rdata);
 
-  assign w_buf0_ready_take = w_ready_fifo_rd_en & (w_ready_fifo_rdata == 2'd0);
-  assign w_buf1_ready_take = w_ready_fifo_rd_en & (w_ready_fifo_rdata == 2'd1);
-  assign w_buf2_ready_take = w_ready_fifo_rd_en & (w_ready_fifo_rdata == 2'd2);
-  assign w_buf3_ready_take = w_ready_fifo_rd_en & (w_ready_fifo_rdata == 2'd3);
+  assign w_buf0_ready_take  = w_ready_fifo_rd_en & (w_ready_fifo_rdata == 2'd0);
+  assign w_buf1_ready_take  = w_ready_fifo_rd_en & (w_ready_fifo_rdata == 2'd1);
+  assign w_buf2_ready_take  = w_ready_fifo_rd_en & (w_ready_fifo_rdata == 2'd2);
+  assign w_buf3_ready_take  = w_ready_fifo_rd_en & (w_ready_fifo_rdata == 2'd3);
 
-  assign w_buf0_release = I_CTU_RELEASE_VALID & (I_CTU_RELEASE_BUFFER_ID == 2'd0);
-  assign w_buf1_release = I_CTU_RELEASE_VALID & (I_CTU_RELEASE_BUFFER_ID == 2'd1);
-  assign w_buf2_release = I_CTU_RELEASE_VALID & (I_CTU_RELEASE_BUFFER_ID == 2'd2);
-  assign w_buf3_release = I_CTU_RELEASE_VALID & (I_CTU_RELEASE_BUFFER_ID == 2'd3);
+  assign w_buf0_release     = I_CTU_RELEASE_VALID & (I_CTU_RELEASE_BUFFER_ID == 2'd0);
+  assign w_buf1_release     = I_CTU_RELEASE_VALID & (I_CTU_RELEASE_BUFFER_ID == 2'd1);
+  assign w_buf2_release     = I_CTU_RELEASE_VALID & (I_CTU_RELEASE_BUFFER_ID == 2'd2);
+  assign w_buf3_release     = I_CTU_RELEASE_VALID & (I_CTU_RELEASE_BUFFER_ID == 2'd3);
 
   // ---------------------------------------------------------
   // Free buffer fixed-priority selection
@@ -216,17 +216,17 @@ module CTU_BUFFER_MANAGER
   // FIFO order is the fetch-completion order. Because the current fetch
   // engine services CTU tasks sequentially, this is also the CTU task order.
   FIFO_SYNC #(
-      .PARA_FIFO_DEPTH(PARA_NUM_BUFFERS),
-      .PARA_DATA_WIDTH(PARA_BUF_ID_W))
+      .PARA_FIFO_DEPTH (PARA_NUM_BUFFERS),
+      .PARA_DATA_WIDTH (PARA_BUF_ID_W))
     U_READY_FIFO(
-        .I_CLK(I_CLK),
-        .I_RESET_N(I_RST_N),
-        .I_WR_EN(w_ready_fifo_wr_en),
-        .I_RD_EN(w_ready_fifo_rd_en),
-        .I_FIFO_WDATA(w_ready_fifo_wdata),
-        .O_FIFO_RDATA(w_ready_fifo_rdata),
-        .O_FIFO_FULL(w_ready_fifo_full),
-        .O_FIFO_EMPTY(w_ready_fifo_empty))
+        .I_CLK        (I_CLK),
+        .I_RESET_N    (I_RST_N),
+        .I_WR_EN      (w_ready_fifo_wr_en),
+        .I_RD_EN      (w_ready_fifo_rd_en),
+        .I_FIFO_WDATA (w_ready_fifo_wdata),
+        .O_FIFO_RDATA (w_ready_fifo_rdata),
+        .O_FIFO_FULL  (w_ready_fifo_full),
+        .O_FIFO_EMPTY (w_ready_fifo_empty))
   ;
 
   assign O_READY_BUFFER_VALID = ~w_ready_fifo_empty;

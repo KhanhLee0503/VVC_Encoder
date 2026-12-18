@@ -13,9 +13,9 @@
 module PARTITION_CTU_CHILD_NODE_GENERATOR
 (
   input               I_VALID,
-  input      [63:0]   I_PARENT_NODE_DATA,
-  input      [2:0]    I_SPLIT_TYPE,
-  input      [10:0]   I_CHILD_NODE_ID_BASE,
+  input        [63:0] I_PARENT_NODE_DATA,
+  input        [2:0]  I_SPLIT_TYPE,
+  input        [10:0] I_CHILD_NODE_ID_BASE,
 
   output logic        O_VALID,
   output logic [2:0]  O_CHILD_COUNT,
@@ -32,101 +32,101 @@ localparam PARA_SPLIT_VBT  = 3'd3;
 localparam PARA_SPLIT_HTT  = 3'd4;
 localparam PARA_SPLIT_VTT  = 3'd5;
 
-logic [4:0] w_parent_x_unit;
-logic [4:0] w_parent_y_unit;
-logic [2:0] w_parent_width_code;
-logic [2:0] w_parent_height_code;
-logic [7:0] w_parent_valid_width;
-logic [7:0] w_parent_valid_height;
-logic [2:0] w_parent_qt_depth;
-logic [2:0] w_parent_mtt_depth;
-logic [2:0] w_parent_depth_offset;
-logic [2:0] w_child_depth_offset;
-logic       w_parent_tree_phase;
-logic [1:0] w_parent_tree_type;
-logic [3:0] w_parent_boundary_flags;
+logic [4:0]  w_parent_x_unit;
+logic [4:0]  w_parent_y_unit;
+logic [2:0]  w_parent_width_code;
+logic [2:0]  w_parent_height_code;
+logic [7:0]  w_parent_valid_width;
+logic [7:0]  w_parent_valid_height;
+logic [2:0]  w_parent_qt_depth;
+logic [2:0]  w_parent_mtt_depth;
+logic [2:0]  w_parent_depth_offset;
+logic [2:0]  w_child_depth_offset;
+logic        w_parent_tree_phase;
+logic [1:0]  w_parent_tree_type;
+logic [3:0]  w_parent_boundary_flags;
 
-logic       w_parent_left_boundary;
-logic       w_parent_right_boundary;
-logic       w_parent_top_boundary;
-logic       w_parent_bottom_boundary;
+logic        w_parent_left_boundary;
+logic        w_parent_right_boundary;
+logic        w_parent_top_boundary;
+logic        w_parent_bottom_boundary;
 
-logic [7:0] w_parent_width;
-logic [7:0] w_parent_height;
+logic [7:0]  w_parent_width;
+logic [7:0]  w_parent_height;
 
-logic       w_split_geometry_valid;
+logic        w_split_geometry_valid;
 
-logic [7:0] w_child_0_offset_x;
-logic [7:0] w_child_0_offset_y;
-logic [7:0] w_child_1_offset_x;
-logic [7:0] w_child_1_offset_y;
-logic [7:0] w_child_2_offset_x;
-logic [7:0] w_child_2_offset_y;
-logic [7:0] w_child_3_offset_x;
-logic [7:0] w_child_3_offset_y;
+logic [7:0]  w_child_0_offset_x;
+logic [7:0]  w_child_0_offset_y;
+logic [7:0]  w_child_1_offset_x;
+logic [7:0]  w_child_1_offset_y;
+logic [7:0]  w_child_2_offset_x;
+logic [7:0]  w_child_2_offset_y;
+logic [7:0]  w_child_3_offset_x;
+logic [7:0]  w_child_3_offset_y;
 
-logic [7:0] w_child_0_width;
-logic [7:0] w_child_0_height;
-logic [7:0] w_child_1_width;
-logic [7:0] w_child_1_height;
-logic [7:0] w_child_2_width;
-logic [7:0] w_child_2_height;
-logic [7:0] w_child_3_width;
-logic [7:0] w_child_3_height;
+logic [7:0]  w_child_0_width;
+logic [7:0]  w_child_0_height;
+logic [7:0]  w_child_1_width;
+logic [7:0]  w_child_1_height;
+logic [7:0]  w_child_2_width;
+logic [7:0]  w_child_2_height;
+logic [7:0]  w_child_3_width;
+logic [7:0]  w_child_3_height;
 
-logic [2:0] w_child_0_width_code;
-logic [2:0] w_child_0_height_code;
-logic [2:0] w_child_1_width_code;
-logic [2:0] w_child_1_height_code;
-logic [2:0] w_child_2_width_code;
-logic [2:0] w_child_2_height_code;
-logic [2:0] w_child_3_width_code;
-logic [2:0] w_child_3_height_code;
+logic [2:0]  w_child_0_width_code;
+logic [2:0]  w_child_0_height_code;
+logic [2:0]  w_child_1_width_code;
+logic [2:0]  w_child_1_height_code;
+logic [2:0]  w_child_2_width_code;
+logic [2:0]  w_child_2_height_code;
+logic [2:0]  w_child_3_width_code;
+logic [2:0]  w_child_3_height_code;
 
-logic [1:0] w_child_0_part_idx;
-logic [1:0] w_child_1_part_idx;
-logic [1:0] w_child_2_part_idx;
-logic [1:0] w_child_3_part_idx;
+logic [1:0]  w_child_0_part_idx;
+logic [1:0]  w_child_1_part_idx;
+logic [1:0]  w_child_2_part_idx;
+logic [1:0]  w_child_3_part_idx;
 
-logic [2:0] w_child_qt_depth;
-logic [2:0] w_child_mtt_depth;
+logic [2:0]  w_child_qt_depth;
+logic [2:0]  w_child_mtt_depth;
 
-logic [4:0] w_child_0_x_unit;
-logic [4:0] w_child_0_y_unit;
-logic [4:0] w_child_1_x_unit;
-logic [4:0] w_child_1_y_unit;
-logic [4:0] w_child_2_x_unit;
-logic [4:0] w_child_2_y_unit;
-logic [4:0] w_child_3_x_unit;
-logic [4:0] w_child_3_y_unit;
+logic [4:0]  w_child_0_x_unit;
+logic [4:0]  w_child_0_y_unit;
+logic [4:0]  w_child_1_x_unit;
+logic [4:0]  w_child_1_y_unit;
+logic [4:0]  w_child_2_x_unit;
+logic [4:0]  w_child_2_y_unit;
+logic [4:0]  w_child_3_x_unit;
+logic [4:0]  w_child_3_y_unit;
 
-logic [7:0] w_child_0_valid_width;
-logic [7:0] w_child_0_valid_height;
-logic [7:0] w_child_1_valid_width;
-logic [7:0] w_child_1_valid_height;
-logic [7:0] w_child_2_valid_width;
-logic [7:0] w_child_2_valid_height;
-logic [7:0] w_child_3_valid_width;
-logic [7:0] w_child_3_valid_height;
+logic [7:0]  w_child_0_valid_width;
+logic [7:0]  w_child_0_valid_height;
+logic [7:0]  w_child_1_valid_width;
+logic [7:0]  w_child_1_valid_height;
+logic [7:0]  w_child_2_valid_width;
+logic [7:0]  w_child_2_valid_height;
+logic [7:0]  w_child_3_valid_width;
+logic [7:0]  w_child_3_valid_height;
 
-logic [7:0] w_child_0_remaining_width;
-logic [7:0] w_child_0_remaining_height;
-logic [7:0] w_child_1_remaining_width;
-logic [7:0] w_child_1_remaining_height;
-logic [7:0] w_child_2_remaining_width;
-logic [7:0] w_child_2_remaining_height;
-logic [7:0] w_child_3_remaining_width;
-logic [7:0] w_child_3_remaining_height;
+logic [7:0]  w_child_0_remaining_width;
+logic [7:0]  w_child_0_remaining_height;
+logic [7:0]  w_child_1_remaining_width;
+logic [7:0]  w_child_1_remaining_height;
+logic [7:0]  w_child_2_remaining_width;
+logic [7:0]  w_child_2_remaining_height;
+logic [7:0]  w_child_3_remaining_width;
+logic [7:0]  w_child_3_remaining_height;
 
-logic       w_child_0_has_samples;
-logic       w_child_1_has_samples;
-logic       w_child_2_has_samples;
-logic       w_child_3_has_samples;
+logic        w_child_0_has_samples;
+logic        w_child_1_has_samples;
+logic        w_child_2_has_samples;
+logic        w_child_3_has_samples;
 
-logic [3:0] w_child_0_boundary_flags;
-logic [3:0] w_child_1_boundary_flags;
-logic [3:0] w_child_2_boundary_flags;
-logic [3:0] w_child_3_boundary_flags;
+logic [3:0]  w_child_0_boundary_flags;
+logic [3:0]  w_child_1_boundary_flags;
+logic [3:0]  w_child_2_boundary_flags;
+logic [3:0]  w_child_3_boundary_flags;
 
 logic [52:0] w_child_0_payload;
 logic [52:0] w_child_1_payload;
@@ -138,18 +138,18 @@ logic [10:0] w_child_node_id_1;
 logic [10:0] w_child_node_id_2;
 logic [10:0] w_child_node_id_3;
 
-assign w_parent_x_unit         = I_PARENT_NODE_DATA[52:48];
-assign w_parent_y_unit         = I_PARENT_NODE_DATA[47:43];
-assign w_parent_width_code     = I_PARENT_NODE_DATA[42:40];
-assign w_parent_height_code    = I_PARENT_NODE_DATA[39:37];
-assign w_parent_valid_width    = I_PARENT_NODE_DATA[36:29];
-assign w_parent_valid_height   = I_PARENT_NODE_DATA[28:21];
-assign w_parent_qt_depth       = I_PARENT_NODE_DATA[20:18];
+assign w_parent_x_unit          = I_PARENT_NODE_DATA[52:48];
+assign w_parent_y_unit          = I_PARENT_NODE_DATA[47:43];
+assign w_parent_width_code      = I_PARENT_NODE_DATA[42:40];
+assign w_parent_height_code     = I_PARENT_NODE_DATA[39:37];
+assign w_parent_valid_width     = I_PARENT_NODE_DATA[36:29];
+assign w_parent_valid_height    = I_PARENT_NODE_DATA[28:21];
+assign w_parent_qt_depth        = I_PARENT_NODE_DATA[20:18];
 assign w_parent_mtt_depth       = I_PARENT_NODE_DATA[17:15];
 assign w_parent_depth_offset    = I_PARENT_NODE_DATA[2:0];
-assign w_parent_tree_phase     = I_PARENT_NODE_DATA[14];
-assign w_parent_tree_type      = I_PARENT_NODE_DATA[13:12];
-assign w_parent_boundary_flags = I_PARENT_NODE_DATA[8:5];
+assign w_parent_tree_phase      = I_PARENT_NODE_DATA[14];
+assign w_parent_tree_type       = I_PARENT_NODE_DATA[13:12];
+assign w_parent_boundary_flags  = I_PARENT_NODE_DATA[8:5];
 
 assign w_parent_left_boundary   = w_parent_boundary_flags[3];
 assign w_parent_right_boundary  = w_parent_boundary_flags[2];
@@ -781,7 +781,7 @@ always_comb begin
 
       PARA_SPLIT_HBT: begin
         if (w_child_0_has_samples) begin
-          O_VALID   = 1'b1;
+          O_VALID = 1'b1;
           O_CHILD_0 =
             {w_child_node_id_0, w_child_0_payload};
 
@@ -798,7 +798,7 @@ always_comb begin
 
       PARA_SPLIT_VBT: begin
         if (w_child_0_has_samples) begin
-          O_VALID   = 1'b1;
+          O_VALID = 1'b1;
           O_CHILD_0 =
             {w_child_node_id_0, w_child_0_payload};
 

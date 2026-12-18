@@ -32,19 +32,19 @@ module CABAC_PROBABILITY_ENGINE
 
   state_t                             r_current_state;
   state_t                             w_next_state;
-  logic   [PARA_CONTEXT_STATE_WD-1:0] r_req_state;
-  logic   [PARA_RANGE_WD-1:0]         r_req_range;
-  logic                               r_req_bin;
-  logic                               r_rsp_mps;
-  logic   [7:0]                       r_rsp_range_lps;
-  logic   [PARA_CONTEXT_STATE_WD-1:0] r_rsp_state;
-  logic                               r_rsp_error;
-  logic                               w_req_accept;
-  logic                               w_calculate;
-  logic                               w_mps;
-  logic   [7:0]                       w_range_lps;
-  logic   [PARA_CONTEXT_STATE_WD-1:0] w_context_state;
-  logic                               w_error;
+  logic [PARA_CONTEXT_STATE_WD-1:0] r_req_state;
+  logic [PARA_RANGE_WD-1:0]         r_req_range;
+  logic                             r_req_bin;
+  logic                             r_rsp_mps;
+  logic [7:0]                       r_rsp_range_lps;
+  logic [PARA_CONTEXT_STATE_WD-1:0] r_rsp_state;
+  logic                             r_rsp_error;
+  logic                             w_req_accept;
+  logic                             w_calculate;
+  logic                             w_mps;
+  logic [7:0]                       w_range_lps;
+  logic [PARA_CONTEXT_STATE_WD-1:0] w_context_state;
+  logic                             w_error;
 
   assign w_req_accept = I_PROB_REQ_VALID && O_PROB_REQ_READY;
   assign w_calculate  = (r_current_state == ST_CALCULATE) && I_RESETN && !I_ABORT;

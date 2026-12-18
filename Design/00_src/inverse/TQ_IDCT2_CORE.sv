@@ -12,21 +12,23 @@
 // to the inverse 2-D transform scaling stages.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_IDCT2_CORE #(
-  parameter PARA_DATA_WD = 16,
+  parameter PARA_DATA_WD   = 16,
   parameter PARA_RESULT_WD = 28
 )(
-  input                                      I_CLK,
-  input                                      I_RESETN,
-  input        [1:0]                         I_TRANSFORM_SIZE,
-  input        [4*PARA_DATA_WD-1:0]          I_DATA,
-  input                                      I_DATA_VALID,
-  output logic                               I_DATA_READY,
-  output logic [4*PARA_RESULT_WD-1:0]        O_DATA,
-  output logic                               O_DATA_VALID,
-  input                                      O_DATA_READY,
-  output logic                               O_DATA_LAST
+  input                               I_CLK,
+  input                               I_RESETN,
+  input        [1:0]                  I_TRANSFORM_SIZE,
+  input        [4*PARA_DATA_WD-1:0]   I_DATA,
+  input                               I_DATA_VALID,
+  output logic                        I_DATA_READY,
+  output logic [4*PARA_RESULT_WD-1:0] O_DATA,
+  output logic                        O_DATA_VALID,
+  input                               O_DATA_READY,
+  output logic                        O_DATA_LAST
 );
+
   localparam [1:0] SIZE_4  = 2'b00;
   localparam [1:0] SIZE_8  = 2'b01;
   localparam [1:0] SIZE_16 = 2'b10;
@@ -42,71 +44,71 @@ module TQ_IDCT2_CORE #(
 
   state_t r_current_state;
   state_t w_next_state;
-  logic [1:0] r_transform_size;
-  logic [2:0] r_input_beat;
-  logic [2:0] r_output_beat;
-  logic [2:0] w_last_beat;
-  logic [4:0] r_sent;
-  logic [4:0] w_required;
-  logic [4:0] w_dispatch_valid;
-  logic [4:0] w_dispatch_ready;
-  logic [4:0] w_dispatch_fire;
-  logic w_input_handshake;
-  logic w_output_handshake;
-  logic w_collect_valid;
-  logic w_collect_ready;
+  logic [1:0]                   r_transform_size;
+  logic [2:0]                   r_input_beat;
+  logic [2:0]                   r_output_beat;
+  logic [2:0]                   w_last_beat;
+  logic [4:0]                   r_sent;
+  logic [4:0]                   w_required;
+  logic [4:0]                   w_dispatch_valid;
+  logic [4:0]                   w_dispatch_ready;
+  logic [4:0]                   w_dispatch_fire;
+  logic                         w_input_handshake;
+  logic                         w_output_handshake;
+  logic                         w_collect_valid;
+  logic                         w_collect_ready;
   logic [32*PARA_RESULT_WD-1:0] w_collect_data;
-  logic [PARA_DATA_WD-1:0] r_input_vector [0:31];
-  logic [PARA_RESULT_WD-1:0] r_output_vector [0:31];
+  logic [PARA_DATA_WD-1:0]      r_input_vector [0:31];
+  logic [PARA_RESULT_WD-1:0]    r_output_vector [0:31];
 
-  logic [2*PARA_DATA_WD-1:0] w_base_input;
-  logic [2*PARA_DATA_WD-1:0] w_odd4_input;
-  logic [4*PARA_DATA_WD-1:0] w_odd8_input;
-  logic [8*PARA_DATA_WD-1:0] w_odd16_input;
-  logic [16*PARA_DATA_WD-1:0] w_odd32_input;
+  logic [2*PARA_DATA_WD-1:0]    w_base_input;
+  logic [2*PARA_DATA_WD-1:0]    w_odd4_input;
+  logic [4*PARA_DATA_WD-1:0]    w_odd8_input;
+  logic [8*PARA_DATA_WD-1:0]    w_odd16_input;
+  logic [16*PARA_DATA_WD-1:0]   w_odd32_input;
 
-  logic w_base_valid;
-  logic w_base_out_ready;
-  logic [2*PARA_RESULT_WD-1:0] w_base_data;
-  logic w_odd4_valid;
-  logic w_odd4_out_ready;
-  logic [2*PARA_RESULT_WD-1:0] w_odd4_data;
-  logic w_odd8_valid;
-  logic w_odd8_out_ready;
-  logic [4*PARA_RESULT_WD-1:0] w_odd8_data;
-  logic w_odd16_valid;
-  logic w_odd16_out_ready;
-  logic [8*PARA_RESULT_WD-1:0] w_odd16_data;
-  logic w_odd32_valid;
-  logic w_odd32_out_ready;
+  logic                         w_base_valid;
+  logic                         w_base_out_ready;
+  logic [2*PARA_RESULT_WD-1:0]  w_base_data;
+  logic                         w_odd4_valid;
+  logic                         w_odd4_out_ready;
+  logic [2*PARA_RESULT_WD-1:0]  w_odd4_data;
+  logic                         w_odd8_valid;
+  logic                         w_odd8_out_ready;
+  logic [4*PARA_RESULT_WD-1:0]  w_odd8_data;
+  logic                         w_odd16_valid;
+  logic                         w_odd16_out_ready;
+  logic [8*PARA_RESULT_WD-1:0]  w_odd16_data;
+  logic                         w_odd32_valid;
+  logic                         w_odd32_out_ready;
   logic [16*PARA_RESULT_WD-1:0] w_odd32_data;
 
-  logic w_combine8_even_ready;
-  logic w_combine16_even_ready;
-  logic w_combine32_even_ready;
-  logic w_combine4_valid;
-  logic w_combine4_ready;
-  logic [4*PARA_RESULT_WD-1:0] w_combine4_data;
-  logic w_combine8_valid;
-  logic w_combine8_ready;
-  logic [8*PARA_RESULT_WD-1:0] w_combine8_data;
-  logic w_combine16_valid;
-  logic w_combine16_ready;
+  logic                         w_combine8_even_ready;
+  logic                         w_combine16_even_ready;
+  logic                         w_combine32_even_ready;
+  logic                         w_combine4_valid;
+  logic                         w_combine4_ready;
+  logic [4*PARA_RESULT_WD-1:0]  w_combine4_data;
+  logic                         w_combine8_valid;
+  logic                         w_combine8_ready;
+  logic [8*PARA_RESULT_WD-1:0]  w_combine8_data;
+  logic                         w_combine16_valid;
+  logic                         w_combine16_ready;
   logic [16*PARA_RESULT_WD-1:0] w_combine16_data;
-  logic w_combine32_valid;
-  logic w_combine32_ready;
+  logic                         w_combine32_valid;
+  logic                         w_combine32_ready;
   logic [32*PARA_RESULT_WD-1:0] w_combine32_data;
 
-  logic [1:0] w_shift8;
-  logic [1:0] w_shift16;
-  logic [1:0] w_shift32;
+  logic [1:0]                   w_shift8;
+  logic [1:0]                   w_shift16;
+  logic [1:0]                   w_shift32;
 
   // Each level consumes odd-indexed coefficients from its
   // corresponding even-frequency subtree. The final input
   // coefficient indices are legal whenever the level is used.
-  assign w_shift8 = (r_transform_size >= SIZE_8) ? r_transform_size - 2'd1 : 2'd0;
-  assign w_shift16 = (r_transform_size >= SIZE_16) ? r_transform_size - 2'd2 : 2'd0;
-  assign w_shift32 = (r_transform_size >= SIZE_32) ? r_transform_size - 2'd3 : 2'd0;
+  assign w_shift8                                     = (r_transform_size >= SIZE_8) ? r_transform_size - 2'd1 : 2'd0;
+  assign w_shift16                                    = (r_transform_size >= SIZE_16) ? r_transform_size - 2'd2 : 2'd0;
+  assign w_shift32                                    = (r_transform_size >= SIZE_32) ? r_transform_size - 2'd3 : 2'd0;
 
   assign w_base_input[0*PARA_DATA_WD +: PARA_DATA_WD] = r_input_vector[0];
   assign w_base_input[1*PARA_DATA_WD +: PARA_DATA_WD] = r_input_vector[2 << r_transform_size];
@@ -136,9 +138,9 @@ module TQ_IDCT2_CORE #(
     endcase
   end
 
-  assign w_dispatch_valid = {5{r_current_state == ST_DISPATCH}} & w_required & ~r_sent;
-  assign w_dispatch_fire = w_dispatch_valid & w_dispatch_ready;
-  assign w_input_handshake = I_DATA_VALID && I_DATA_READY;
+  assign w_dispatch_valid   = {5{r_current_state == ST_DISPATCH}} & w_required & ~r_sent;
+  assign w_dispatch_fire    = w_dispatch_valid & w_dispatch_ready;
+  assign w_input_handshake  = I_DATA_VALID && I_DATA_READY;
   assign w_output_handshake = O_DATA_VALID && O_DATA_READY;
 
   always_comb begin
@@ -194,11 +196,11 @@ module TQ_IDCT2_CORE #(
 
   // Process 3: Outputs and handshakes.
   always_comb begin
-    I_DATA_READY = (r_current_state == ST_IDLE) || (r_current_state == ST_LOAD);
-    O_DATA_VALID = (r_current_state == ST_OUTPUT);
-    O_DATA_LAST = O_DATA_VALID && (r_output_beat == w_last_beat);
+    I_DATA_READY    = (r_current_state == ST_IDLE) || (r_current_state == ST_LOAD);
+    O_DATA_VALID    = (r_current_state == ST_OUTPUT);
+    O_DATA_LAST     = O_DATA_VALID && (r_output_beat == w_last_beat);
     w_collect_ready = (r_current_state == ST_WAIT_RESULT);
-    O_DATA = '0;
+    O_DATA          = '0;
     for (integer lane_idx = 0; lane_idx < 4; lane_idx++)
       O_DATA[lane_idx*PARA_RESULT_WD +: PARA_RESULT_WD] = r_output_vector[4*r_output_beat + lane_idx];
   end
@@ -224,17 +226,17 @@ module TQ_IDCT2_CORE #(
   always_ff @(posedge I_CLK, negedge I_RESETN) begin
     if (!I_RESETN) begin
       r_transform_size <= SIZE_4;
-      r_input_beat <= 3'd0;
-      r_output_beat <= 3'd0;
-      r_sent <= '0;
+      r_input_beat     <= 3'd0;
+      r_output_beat    <= 3'd0;
+      r_sent           <= '0;
     end
     else begin
       if (w_input_handshake) begin
         if (r_current_state == ST_IDLE) begin
           r_transform_size <= I_TRANSFORM_SIZE;
-          r_input_beat <= 3'd1;
-          r_output_beat <= 3'd0;
-          r_sent <= '0;
+          r_input_beat     <= 3'd1;
+          r_output_beat    <= 3'd0;
+          r_sent           <= '0;
         end
         else
           r_input_beat <= r_input_beat + 3'd1;
@@ -247,166 +249,166 @@ module TQ_IDCT2_CORE #(
   end
 
   TQ_IDCT2_BASE_2 #(
-    .PARA_DATA_WD(PARA_DATA_WD),
-    .PARA_RESULT_WD(PARA_RESULT_WD)
+    .PARA_DATA_WD   (PARA_DATA_WD),
+    .PARA_RESULT_WD (PARA_RESULT_WD)
   ) u_idct2_base_2 (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_DATA_VALID(w_dispatch_valid[0]),
-    .O_DATA_READY(w_dispatch_ready[0]),
-    .I_DATA(w_base_input),
-    .O_DATA_VALID(w_base_valid),
-    .I_DATA_READY(w_base_out_ready),
-    .O_DATA(w_base_data)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_DATA_VALID (w_dispatch_valid[0]),
+    .O_DATA_READY (w_dispatch_ready[0]),
+    .I_DATA       (w_base_input),
+    .O_DATA_VALID (w_base_valid),
+    .I_DATA_READY (w_base_out_ready),
+    .O_DATA       (w_base_data)
   );
 
   TQ_IDCT2_ODD_MCM_4 #(
-    .PARA_DATA_WD(PARA_DATA_WD),
-    .PARA_RESULT_WD(PARA_RESULT_WD)
+    .PARA_DATA_WD   (PARA_DATA_WD),
+    .PARA_RESULT_WD (PARA_RESULT_WD)
   ) u_idct2_odd_mcm_4 (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_DATA_VALID(w_dispatch_valid[1]),
-    .O_DATA_READY(w_dispatch_ready[1]),
-    .I_DATA(w_odd4_input),
-    .O_DATA_VALID(w_odd4_valid),
-    .I_DATA_READY(w_odd4_out_ready),
-    .O_DATA(w_odd4_data)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_DATA_VALID (w_dispatch_valid[1]),
+    .O_DATA_READY (w_dispatch_ready[1]),
+    .I_DATA       (w_odd4_input),
+    .O_DATA_VALID (w_odd4_valid),
+    .I_DATA_READY (w_odd4_out_ready),
+    .O_DATA       (w_odd4_data)
   );
 
   TQ_IDCT2_ODD_MCM_8 #(
-    .PARA_DATA_WD(PARA_DATA_WD),
-    .PARA_RESULT_WD(PARA_RESULT_WD)
+    .PARA_DATA_WD   (PARA_DATA_WD),
+    .PARA_RESULT_WD (PARA_RESULT_WD)
   ) u_idct2_odd_mcm_8 (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_DATA_VALID(w_dispatch_valid[2]),
-    .O_DATA_READY(w_dispatch_ready[2]),
-    .I_DATA(w_odd8_input),
-    .O_DATA_VALID(w_odd8_valid),
-    .I_DATA_READY(w_odd8_out_ready),
-    .O_DATA(w_odd8_data)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_DATA_VALID (w_dispatch_valid[2]),
+    .O_DATA_READY (w_dispatch_ready[2]),
+    .I_DATA       (w_odd8_input),
+    .O_DATA_VALID (w_odd8_valid),
+    .I_DATA_READY (w_odd8_out_ready),
+    .O_DATA       (w_odd8_data)
   );
 
   TQ_IDCT2_ODD_MCM_16 #(
-    .PARA_DATA_WD(PARA_DATA_WD),
-    .PARA_RESULT_WD(PARA_RESULT_WD)
+    .PARA_DATA_WD   (PARA_DATA_WD),
+    .PARA_RESULT_WD (PARA_RESULT_WD)
   ) u_idct2_odd_mcm_16 (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_DATA_VALID(w_dispatch_valid[3]),
-    .O_DATA_READY(w_dispatch_ready[3]),
-    .I_DATA(w_odd16_input),
-    .O_DATA_VALID(w_odd16_valid),
-    .I_DATA_READY(w_odd16_out_ready),
-    .O_DATA(w_odd16_data)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_DATA_VALID (w_dispatch_valid[3]),
+    .O_DATA_READY (w_dispatch_ready[3]),
+    .I_DATA       (w_odd16_input),
+    .O_DATA_VALID (w_odd16_valid),
+    .I_DATA_READY (w_odd16_out_ready),
+    .O_DATA       (w_odd16_data)
   );
 
   TQ_IDCT2_ODD_MCM_32 #(
-    .PARA_DATA_WD(PARA_DATA_WD),
-    .PARA_RESULT_WD(PARA_RESULT_WD)
+    .PARA_DATA_WD   (PARA_DATA_WD),
+    .PARA_RESULT_WD (PARA_RESULT_WD)
   ) u_idct2_odd_mcm_32 (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_DATA_VALID(w_dispatch_valid[4]),
-    .O_DATA_READY(w_dispatch_ready[4]),
-    .I_DATA(w_odd32_input),
-    .O_DATA_VALID(w_odd32_valid),
-    .I_DATA_READY(w_odd32_out_ready),
-    .O_DATA(w_odd32_data)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_DATA_VALID (w_dispatch_valid[4]),
+    .O_DATA_READY (w_dispatch_ready[4]),
+    .I_DATA       (w_odd32_input),
+    .O_DATA_VALID (w_odd32_valid),
+    .I_DATA_READY (w_odd32_out_ready),
+    .O_DATA       (w_odd32_data)
   );
 
   TQ_IDCT2_COMBINE_4 #(.PARA_RESULT_WD(PARA_RESULT_WD)) u_idct2_combine_4 (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_EVEN_VALID(w_base_valid),
-    .O_EVEN_READY(w_base_out_ready),
-    .I_EVEN_DATA(w_base_data),
-    .I_ODD_VALID(w_odd4_valid),
-    .O_ODD_READY(w_odd4_out_ready),
-    .I_ODD_DATA(w_odd4_data),
-    .O_DATA_VALID(w_combine4_valid),
-    .I_DATA_READY(w_combine4_ready),
-    .O_DATA(w_combine4_data)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_EVEN_VALID (w_base_valid),
+    .O_EVEN_READY (w_base_out_ready),
+    .I_EVEN_DATA  (w_base_data),
+    .I_ODD_VALID  (w_odd4_valid),
+    .O_ODD_READY  (w_odd4_out_ready),
+    .I_ODD_DATA   (w_odd4_data),
+    .O_DATA_VALID (w_combine4_valid),
+    .I_DATA_READY (w_combine4_ready),
+    .O_DATA       (w_combine4_data)
   );
 
   TQ_IDCT2_COMBINE_8 #(.PARA_RESULT_WD(PARA_RESULT_WD)) u_idct2_combine_8 (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_EVEN_VALID(w_combine4_valid && (r_transform_size >= SIZE_8)),
-    .O_EVEN_READY(w_combine8_even_ready),
-    .I_EVEN_DATA(w_combine4_data),
-    .I_ODD_VALID(w_odd8_valid),
-    .O_ODD_READY(w_odd8_out_ready),
-    .I_ODD_DATA(w_odd8_data),
-    .O_DATA_VALID(w_combine8_valid),
-    .I_DATA_READY(w_combine8_ready),
-    .O_DATA(w_combine8_data)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_EVEN_VALID (w_combine4_valid && (r_transform_size >= SIZE_8)),
+    .O_EVEN_READY (w_combine8_even_ready),
+    .I_EVEN_DATA  (w_combine4_data),
+    .I_ODD_VALID  (w_odd8_valid),
+    .O_ODD_READY  (w_odd8_out_ready),
+    .I_ODD_DATA   (w_odd8_data),
+    .O_DATA_VALID (w_combine8_valid),
+    .I_DATA_READY (w_combine8_ready),
+    .O_DATA       (w_combine8_data)
   );
 
   TQ_IDCT2_COMBINE_16 #(.PARA_RESULT_WD(PARA_RESULT_WD)) u_idct2_combine_16 (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_EVEN_VALID(w_combine8_valid && (r_transform_size >= SIZE_16)),
-    .O_EVEN_READY(w_combine16_even_ready),
-    .I_EVEN_DATA(w_combine8_data),
-    .I_ODD_VALID(w_odd16_valid),
-    .O_ODD_READY(w_odd16_out_ready),
-    .I_ODD_DATA(w_odd16_data),
-    .O_DATA_VALID(w_combine16_valid),
-    .I_DATA_READY(w_combine16_ready),
-    .O_DATA(w_combine16_data)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_EVEN_VALID (w_combine8_valid && (r_transform_size >= SIZE_16)),
+    .O_EVEN_READY (w_combine16_even_ready),
+    .I_EVEN_DATA  (w_combine8_data),
+    .I_ODD_VALID  (w_odd16_valid),
+    .O_ODD_READY  (w_odd16_out_ready),
+    .I_ODD_DATA   (w_odd16_data),
+    .O_DATA_VALID (w_combine16_valid),
+    .I_DATA_READY (w_combine16_ready),
+    .O_DATA       (w_combine16_data)
   );
 
   TQ_IDCT2_COMBINE_32 #(.PARA_RESULT_WD(PARA_RESULT_WD)) u_idct2_combine_32 (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_EVEN_VALID(w_combine16_valid && (r_transform_size == SIZE_32)),
-    .O_EVEN_READY(w_combine32_even_ready),
-    .I_EVEN_DATA(w_combine16_data),
-    .I_ODD_VALID(w_odd32_valid),
-    .O_ODD_READY(w_odd32_out_ready),
-    .I_ODD_DATA(w_odd32_data),
-    .O_DATA_VALID(w_combine32_valid),
-    .I_DATA_READY(w_combine32_ready),
-    .O_DATA(w_combine32_data)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_EVEN_VALID (w_combine16_valid && (r_transform_size == SIZE_32)),
+    .O_EVEN_READY (w_combine32_even_ready),
+    .I_EVEN_DATA  (w_combine16_data),
+    .I_ODD_VALID  (w_odd32_valid),
+    .O_ODD_READY  (w_odd32_out_ready),
+    .I_ODD_DATA   (w_odd32_data),
+    .O_DATA_VALID (w_combine32_valid),
+    .I_DATA_READY (w_combine32_ready),
+    .O_DATA       (w_combine32_data)
   );
 
   // The selected active Combine output feeds the collector;
   // intermediate Combine results go to the next larger stage.
   always_comb begin
-    w_combine4_ready = 1'b0;
-    w_combine8_ready = 1'b0;
+    w_combine4_ready  = 1'b0;
+    w_combine8_ready  = 1'b0;
     w_combine16_ready = 1'b0;
     w_combine32_ready = 1'b0;
-    w_collect_valid = 1'b0;
-    w_collect_data = '0;
+    w_collect_valid   = 1'b0;
+    w_collect_data    = '0;
     unique casez (r_transform_size)
       SIZE_4: begin
-        w_combine4_ready = w_collect_ready;
-        w_collect_valid = w_combine4_valid;
+        w_combine4_ready                      = w_collect_ready;
+        w_collect_valid                       = w_combine4_valid;
         w_collect_data[0 +: 4*PARA_RESULT_WD] = w_combine4_data;
       end
       SIZE_8: begin
-        w_combine4_ready = w_combine8_even_ready;
-        w_combine8_ready = w_collect_ready;
-        w_collect_valid = w_combine8_valid;
+        w_combine4_ready                      = w_combine8_even_ready;
+        w_combine8_ready                      = w_collect_ready;
+        w_collect_valid                       = w_combine8_valid;
         w_collect_data[0 +: 8*PARA_RESULT_WD] = w_combine8_data;
       end
       SIZE_16: begin
-        w_combine4_ready = w_combine8_even_ready;
-        w_combine8_ready = w_combine16_even_ready;
-        w_combine16_ready = w_collect_ready;
-        w_collect_valid = w_combine16_valid;
+        w_combine4_ready                       = w_combine8_even_ready;
+        w_combine8_ready                       = w_combine16_even_ready;
+        w_combine16_ready                      = w_collect_ready;
+        w_collect_valid                        = w_combine16_valid;
         w_collect_data[0 +: 16*PARA_RESULT_WD] = w_combine16_data;
       end
       SIZE_32: begin
-        w_combine4_ready = w_combine8_even_ready;
-        w_combine8_ready = w_combine16_even_ready;
+        w_combine4_ready  = w_combine8_even_ready;
+        w_combine8_ready  = w_combine16_even_ready;
         w_combine16_ready = w_combine32_even_ready;
         w_combine32_ready = w_collect_ready;
-        w_collect_valid = w_combine32_valid;
-        w_collect_data = w_combine32_data;
+        w_collect_valid   = w_combine32_valid;
+        w_collect_data    = w_combine32_data;
       end
       default: begin
         w_combine4_ready = w_collect_ready;

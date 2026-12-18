@@ -16,64 +16,64 @@ module INTRA_ANGULAR_CHROMA_INTERP_LANE #(
   parameter PARA_REF_IDX_WD = 11
 )
 (
-  input                                                      I_CLK,
-  input                                                      I_RESETN,
-  input                                                      I_VALID,
-  input signed [PARA_REF_IDX_WD-1:0]                         I_REF_BASE_IDX,
-  input [((PARA_NEG_NUM+1+PARA_MAIN_NUM)*PARA_PIXEL_WD)-1:0] I_EXT_REF,
-  input [4:0]                                                I_IFACT,
+  input                                                                    I_CLK,
+  input                                                                    I_RESETN,
+  input                                                                    I_VALID,
+  input        signed [PARA_REF_IDX_WD-1:0]                                I_REF_BASE_IDX,
+  input               [((PARA_NEG_NUM+1+PARA_MAIN_NUM)*PARA_PIXEL_WD)-1:0] I_EXT_REF,
+  input               [4:0]                                                I_IFACT,
 
-  output logic                                               O_VALID,
-  output logic [PARA_PIXEL_WD-1:0]                           O_PRED_SAMPLE
+  output logic                                                             O_VALID,
+  output logic        [PARA_PIXEL_WD-1:0]                                  O_PRED_SAMPLE
 );
 
-localparam PARA_EXT_NUM       = PARA_NEG_NUM + 1 + PARA_MAIN_NUM;
-localparam PARA_EXT_ADDR_WD   = (PARA_EXT_NUM <= 1) ? 1 : $clog2(PARA_EXT_NUM);
-localparam PARA_WEIGHT_WD     = 6;
-localparam PARA_PRODUCT_WD    = PARA_PIXEL_WD + PARA_WEIGHT_WD;
-localparam PARA_SUM_WD        = PARA_PRODUCT_WD + 1;
+localparam                              PARA_EXT_NUM         = PARA_NEG_NUM + 1 + PARA_MAIN_NUM;
+localparam                              PARA_EXT_ADDR_WD     = (PARA_EXT_NUM <= 1) ? 1 : $clog2(PARA_EXT_NUM);
+localparam                              PARA_WEIGHT_WD       = 6;
+localparam                              PARA_PRODUCT_WD      = PARA_PIXEL_WD + PARA_WEIGHT_WD;
+localparam                              PARA_SUM_WD          = PARA_PRODUCT_WD + 1;
 
 localparam signed [PARA_REF_IDX_WD-1:0] PARA_LOGICAL_REF_MIN = -PARA_NEG_NUM;
 localparam signed [PARA_REF_IDX_WD-1:0] PARA_LOGICAL_REF_MAX = PARA_MAIN_NUM;
 
-logic [PARA_PIXEL_WD-1:0] w_ext_ref [0:PARA_EXT_NUM-1];
+logic        [PARA_PIXEL_WD-1:0]    w_ext_ref [0:PARA_EXT_NUM-1];
 
-logic signed [PARA_REF_IDX_WD-1:0] w_logical_idx_1;
-logic signed [PARA_REF_IDX_WD-1:0] w_logical_idx_2;
-logic [PARA_EXT_ADDR_WD-1:0] w_physical_idx_1;
-logic [PARA_EXT_ADDR_WD-1:0] w_physical_idx_2;
-logic [PARA_PIXEL_WD-1:0] w_ref_1;
-logic [PARA_PIXEL_WD-1:0] w_ref_2;
-logic [PARA_WEIGHT_WD-1:0] w_weight_0;
-logic [PARA_WEIGHT_WD-1:0] w_weight_1;
+logic signed [PARA_REF_IDX_WD-1:0]  w_logical_idx_1;
+logic signed [PARA_REF_IDX_WD-1:0]  w_logical_idx_2;
+logic        [PARA_EXT_ADDR_WD-1:0] w_physical_idx_1;
+logic        [PARA_EXT_ADDR_WD-1:0] w_physical_idx_2;
+logic        [PARA_PIXEL_WD-1:0]    w_ref_1;
+logic        [PARA_PIXEL_WD-1:0]    w_ref_2;
+logic        [PARA_WEIGHT_WD-1:0]   w_weight_0;
+logic        [PARA_WEIGHT_WD-1:0]   w_weight_1;
 
-logic r_valid_stage1;
-logic r_valid_stage2;
-logic r_valid_stage3;
-logic r_valid_stage4;
+logic                               r_valid_stage1;
+logic                               r_valid_stage2;
+logic                               r_valid_stage3;
+logic                               r_valid_stage4;
 
-logic [PARA_PIXEL_WD-1:0] r_ref_1_stage1;
-logic [PARA_PIXEL_WD-1:0] r_ref_2_stage1;
-logic [PARA_WEIGHT_WD-1:0] r_weight_0_stage1;
-logic [PARA_WEIGHT_WD-1:0] r_weight_1_stage1;
-logic r_bypass_stage1;
+logic        [PARA_PIXEL_WD-1:0]    r_ref_1_stage1;
+logic        [PARA_PIXEL_WD-1:0]    r_ref_2_stage1;
+logic        [PARA_WEIGHT_WD-1:0]   r_weight_0_stage1;
+logic        [PARA_WEIGHT_WD-1:0]   r_weight_1_stage1;
+logic                               r_bypass_stage1;
 
-logic [PARA_PRODUCT_WD-1:0] w_product_0;
-logic [PARA_PRODUCT_WD-1:0] w_product_1;
-logic [PARA_PRODUCT_WD-1:0] r_product_0_stage2;
-logic [PARA_PRODUCT_WD-1:0] r_product_1_stage2;
-logic [PARA_PIXEL_WD-1:0] r_ref_1_stage2;
-logic r_bypass_stage2;
+logic        [PARA_PRODUCT_WD-1:0]  w_product_0;
+logic        [PARA_PRODUCT_WD-1:0]  w_product_1;
+logic        [PARA_PRODUCT_WD-1:0]  r_product_0_stage2;
+logic        [PARA_PRODUCT_WD-1:0]  r_product_1_stage2;
+logic        [PARA_PIXEL_WD-1:0]    r_ref_1_stage2;
+logic                               r_bypass_stage2;
 
-logic [PARA_SUM_WD-1:0] w_sum;
-logic [PARA_SUM_WD-1:0] w_rounded_sum;
-logic [PARA_SUM_WD-1:0] r_rounded_sum_stage3;
-logic [PARA_PIXEL_WD-1:0] r_ref_1_stage3;
-logic r_bypass_stage3;
+logic        [PARA_SUM_WD-1:0]      w_sum;
+logic        [PARA_SUM_WD-1:0]      w_rounded_sum;
+logic        [PARA_SUM_WD-1:0]      r_rounded_sum_stage3;
+logic        [PARA_PIXEL_WD-1:0]    r_ref_1_stage3;
+logic                               r_bypass_stage3;
 
-logic [PARA_SUM_WD-1:0] w_shifted_value;
-logic [PARA_PIXEL_WD-1:0] w_pred_sample;
-logic [PARA_PIXEL_WD-1:0] r_pred_sample_stage4;
+logic        [PARA_SUM_WD-1:0]      w_shifted_value;
+logic        [PARA_PIXEL_WD-1:0]    w_pred_sample;
+logic        [PARA_PIXEL_WD-1:0]    r_pred_sample_stage4;
 
 genvar gen_ref;
 
@@ -105,19 +105,19 @@ always_comb begin
     w_physical_idx_2 = PARA_EXT_ADDR_WD'(w_logical_idx_2 + PARA_NEG_NUM);
 end
 
-assign w_ref_1 = w_ext_ref[w_physical_idx_1];
-assign w_ref_2 = w_ext_ref[w_physical_idx_2];
+assign w_ref_1         = w_ext_ref[w_physical_idx_1];
+assign w_ref_2         = w_ext_ref[w_physical_idx_2];
 
-assign w_weight_0 = PARA_WEIGHT_WD'(32) - {1'b0, I_IFACT};
-assign w_weight_1 = {1'b0, I_IFACT};
+assign w_weight_0      = PARA_WEIGHT_WD'(32) - {1'b0, I_IFACT};
+assign w_weight_1      = {1'b0, I_IFACT};
 
-assign w_product_0 = r_ref_1_stage1 * r_weight_0_stage1;
-assign w_product_1 = r_ref_2_stage1 * r_weight_1_stage1;
+assign w_product_0     = r_ref_1_stage1 * r_weight_0_stage1;
+assign w_product_1     = r_ref_2_stage1 * r_weight_1_stage1;
 
-assign w_sum = {1'b0, r_product_0_stage2} + {1'b0, r_product_1_stage2};
-assign w_rounded_sum = w_sum + PARA_SUM_WD'(16);
+assign w_sum           = {1'b0, r_product_0_stage2} + {1'b0, r_product_1_stage2};
+assign w_rounded_sum   = w_sum + PARA_SUM_WD'(16);
 assign w_shifted_value = r_rounded_sum_stage3 >> 5;
-assign w_pred_sample = r_bypass_stage3 ? r_ref_1_stage3 : w_shifted_value[PARA_PIXEL_WD-1:0];
+assign w_pred_sample   = r_bypass_stage3 ? r_ref_1_stage3 : w_shifted_value[PARA_PIXEL_WD-1:0];
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
@@ -136,31 +136,31 @@ end
 
 always_ff @ (posedge I_CLK) begin
   if (I_VALID) begin
-    r_ref_1_stage1 <= w_ref_1;
-    r_ref_2_stage1 <= w_ref_2;
+    r_ref_1_stage1    <= w_ref_1;
+    r_ref_2_stage1    <= w_ref_2;
     r_weight_0_stage1 <= w_weight_0;
     r_weight_1_stage1 <= w_weight_1;
-    r_bypass_stage1 <= (I_IFACT == 5'd0);
+    r_bypass_stage1   <= (I_IFACT == 5'd0);
   end
 
   if (r_valid_stage1) begin
     r_product_0_stage2 <= w_product_0;
     r_product_1_stage2 <= w_product_1;
-    r_ref_1_stage2 <= r_ref_1_stage1;
-    r_bypass_stage2 <= r_bypass_stage1;
+    r_ref_1_stage2     <= r_ref_1_stage1;
+    r_bypass_stage2    <= r_bypass_stage1;
   end
 
   if (r_valid_stage2) begin
     r_rounded_sum_stage3 <= w_rounded_sum;
-    r_ref_1_stage3 <= r_ref_1_stage2;
-    r_bypass_stage3 <= r_bypass_stage2;
+    r_ref_1_stage3       <= r_ref_1_stage2;
+    r_bypass_stage3      <= r_bypass_stage2;
   end
 
   if (r_valid_stage3)
     r_pred_sample_stage4 <= w_pred_sample;
 end
 
-assign O_VALID = r_valid_stage4;
+assign O_VALID       = r_valid_stage4;
 assign O_PRED_SAMPLE = r_pred_sample_stage4;
 
 endmodule: INTRA_ANGULAR_CHROMA_INTERP_LANE

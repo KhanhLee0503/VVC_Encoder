@@ -19,23 +19,23 @@
 module IME_PE #(
   parameter int unsigned PARA_PIXEL_WD = 10
 )(
-  input                           I_CLK,
-  input                           I_RESETN,
-  input                           I_CURRENT_LOAD,
+  input                            I_CLK,
+  input                            I_RESETN,
+  input                            I_CURRENT_LOAD,
   input        [PARA_PIXEL_WD-1:0] I_CURRENT_PIXEL,
-  input                           I_REFERENCE_LOAD,
+  input                            I_REFERENCE_LOAD,
   input        [PARA_PIXEL_WD-1:0] I_REFERENCE_PIXEL,
-  input                           I_SHIFT_UP,
-  input                           I_SHIFT_DOWN,
-  input                           I_SHIFT_LEFT,
+  input                            I_SHIFT_UP,
+  input                            I_SHIFT_DOWN,
+  input                            I_SHIFT_LEFT,
   input        [PARA_PIXEL_WD-1:0] I_REF_ABOVE_PIXEL,
   input        [PARA_PIXEL_WD-1:0] I_REF_BELOW_PIXEL,
   input        [PARA_PIXEL_WD-1:0] I_REF_RIGHT_PIXEL,
-  input                           I_AD_ENABLE,
+  input                            I_AD_ENABLE,
   output logic [PARA_PIXEL_WD-1:0] O_CURRENT_PIXEL,
   output logic [PARA_PIXEL_WD-1:0] O_REFERENCE_PIXEL,
   output logic [PARA_PIXEL_WD-1:0] O_AD,
-  output logic                    O_AD_VALID
+  output logic                     O_AD_VALID
 );
 
 logic [PARA_PIXEL_WD-1:0] r_current_pixel;

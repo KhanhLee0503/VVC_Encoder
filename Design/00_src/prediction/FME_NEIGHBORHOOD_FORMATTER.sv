@@ -13,12 +13,12 @@
 module FME_NEIGHBORHOOD_FORMATTER #(
   parameter int PARA_COST_WD = 32
 )(
-  input  [PARA_COST_WD-1:0]     I_BEST_SAD,
-  input  [8*PARA_COST_WD-1:0]   I_NEIGHBOR_SAD,
-  input  [7:0]                  I_NEIGHBOR_VALID,
-  output logic  [9*PARA_COST_WD-1:0]   O_C_SAD,
-  output logic  [8:0]                  O_C_VALID,
-  output logic                        O_ALL_NEIGHBORS_VALID
+  input        [PARA_COST_WD-1:0]   I_BEST_SAD,
+  input        [8*PARA_COST_WD-1:0] I_NEIGHBOR_SAD,
+  input        [7:0]                I_NEIGHBOR_VALID,
+  output logic [9*PARA_COST_WD-1:0] O_C_SAD,
+  output logic [8:0]                O_C_VALID,
+  output logic                      O_ALL_NEIGHBORS_VALID
 );
 
   // IME index: NW, N, NE, W, E, SW, S, SE.
@@ -42,7 +42,7 @@ module FME_NEIGHBORHOOD_FORMATTER #(
   assign O_C_SAD[8*PARA_COST_WD +: PARA_COST_WD] =
     I_NEIGHBOR_SAD[7*PARA_COST_WD +: PARA_COST_WD];
 
-  assign O_C_VALID = {I_NEIGHBOR_VALID[7:4], 1'b1,
+  assign O_C_VALID             = {I_NEIGHBOR_VALID[7:4], 1'b1,
             I_NEIGHBOR_VALID[3:0]};
   assign O_ALL_NEIGHBORS_VALID = &I_NEIGHBOR_VALID;
 

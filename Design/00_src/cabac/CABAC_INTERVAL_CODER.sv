@@ -19,12 +19,12 @@ module CABAC_INTERVAL_CODER
 
   logic [PARA_RANGE_WD-1:0] w_upper_range;
   logic [PARA_RANGE_WD-1:0] w_lower_range;
-  logic                    w_select_upper;
+  logic                     w_select_upper;
 
   assign w_upper_range  = I_TERMINATION ? 9'd2 : {1'b0, I_RANGE_LPS};
   assign w_lower_range  = I_RANGE - w_upper_range;
   assign w_select_upper = I_TERMINATION ? I_BIN : (I_BIN != I_MPS);
 
-  assign O_RANGE = w_select_upper ? w_upper_range : w_lower_range;
-  assign O_LOW   = I_LOW + (w_select_upper ? {{23{1'b0}}, w_lower_range} : 32'd0);
+  assign O_RANGE        = w_select_upper ? w_upper_range : w_lower_range;
+  assign O_LOW          = I_LOW + (w_select_upper ? {{23{1'b0}}, w_lower_range} : 32'd0);
 endmodule: CABAC_INTERVAL_CODER

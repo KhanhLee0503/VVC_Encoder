@@ -4,38 +4,40 @@
 // RTL-12 consumes both internal MVD/cost pairs for selection.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module AMVP_MVD_COST_PARALLEL
   import AMVP_PKG::*;
 (
-  input                                     I_CLK,
-  input                                     I_RESETN,
-  input                                     I_JOB_VALID,
-  output logic                              O_JOB_READY,
-  input [PARA_CU_ID_WD-1:0]                 I_CU_ID,
-  input signed [PARA_MV_WD-1:0]            I_FINAL_MV_X,
-  input signed [PARA_MV_WD-1:0]            I_FINAL_MV_Y,
-  input signed [PARA_MV_WD-1:0]            I_MVP0_X,
-  input signed [PARA_MV_WD-1:0]            I_MVP0_Y,
-  input signed [PARA_MV_WD-1:0]            I_MVP1_X,
-  input signed [PARA_MV_WD-1:0]            I_MVP1_Y,
-  output logic                              O_RSP_VALID,
-  input                                     I_RSP_READY,
-  output logic [PARA_CU_ID_WD-1:0]          O_RSP_CU_ID,
-  output logic signed [PARA_MV_WD:0]       O_MVD0_X,
-  output logic signed [PARA_MV_WD:0]       O_MVD0_Y,
-  output logic [PARA_MV_WD:0]              O_COST0,
-  output logic signed [PARA_MV_WD:0]       O_MVD1_X,
-  output logic signed [PARA_MV_WD:0]       O_MVD1_Y,
-  output logic [PARA_MV_WD:0]              O_COST1,
-  output logic                              O_IDLE
+  input                                   I_CLK,
+  input                                   I_RESETN,
+  input                                   I_JOB_VALID,
+  output logic                            O_JOB_READY,
+  input               [PARA_CU_ID_WD-1:0] I_CU_ID,
+  input        signed [PARA_MV_WD-1:0]    I_FINAL_MV_X,
+  input        signed [PARA_MV_WD-1:0]    I_FINAL_MV_Y,
+  input        signed [PARA_MV_WD-1:0]    I_MVP0_X,
+  input        signed [PARA_MV_WD-1:0]    I_MVP0_Y,
+  input        signed [PARA_MV_WD-1:0]    I_MVP1_X,
+  input        signed [PARA_MV_WD-1:0]    I_MVP1_Y,
+  output logic                            O_RSP_VALID,
+  input                                   I_RSP_READY,
+  output logic        [PARA_CU_ID_WD-1:0] O_RSP_CU_ID,
+  output logic signed [PARA_MV_WD:0]      O_MVD0_X,
+  output logic signed [PARA_MV_WD:0]      O_MVD0_Y,
+  output logic        [PARA_MV_WD:0]      O_COST0,
+  output logic signed [PARA_MV_WD:0]      O_MVD1_X,
+  output logic signed [PARA_MV_WD:0]      O_MVD1_Y,
+  output logic        [PARA_MV_WD:0]      O_COST1,
+  output logic                            O_IDLE
 );
+
   typedef enum logic [1:0] {ST_IDLE, ST_SUB, ST_COST, ST_DONE} state_t;
   state_t r_state, w_state;
-  logic [PARA_CU_ID_WD-1:0] r_cu_id;
-  logic signed [PARA_MV_WD-1:0] r_final_x, r_final_y;
-  logic signed [PARA_MV_WD-1:0] r_mvp0_x, r_mvp0_y;
-  logic signed [PARA_MV_WD-1:0] r_mvp1_x, r_mvp1_y;
-  logic w_job_fire, w_rsp_fire, w_sub_en, w_cost_en;
+  logic        [PARA_CU_ID_WD-1:0] r_cu_id;
+  logic signed [PARA_MV_WD-1:0]    r_final_x, r_final_y;
+  logic signed [PARA_MV_WD-1:0]    r_mvp0_x, r_mvp0_y;
+  logic signed [PARA_MV_WD-1:0]    r_mvp1_x, r_mvp1_y;
+  logic                            w_job_fire, w_rsp_fire, w_sub_en, w_cost_en;
 
   // State register.
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
@@ -87,18 +89,30 @@ module AMVP_MVD_COST_PARALLEL
   end
 
   AMVP_MVD_COST_DATAPATH U_MVP0 (
-    .I_CLK(I_CLK), .I_RESETN(I_RESETN),
-    .I_SUB_EN(w_sub_en), .I_COST_EN(w_cost_en),
-    .I_FINAL_MV_X(r_final_x), .I_FINAL_MV_Y(r_final_y),
-    .I_MVP_X(r_mvp0_x), .I_MVP_Y(r_mvp0_y),
-    .O_MVD_X(O_MVD0_X), .O_MVD_Y(O_MVD0_Y), .O_COST(O_COST0)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_SUB_EN     (w_sub_en),
+    .I_COST_EN    (w_cost_en),
+    .I_FINAL_MV_X (r_final_x),
+    .I_FINAL_MV_Y (r_final_y),
+    .I_MVP_X      (r_mvp0_x),
+    .I_MVP_Y      (r_mvp0_y),
+    .O_MVD_X      (O_MVD0_X),
+    .O_MVD_Y      (O_MVD0_Y),
+    .O_COST       (O_COST0)
   );
 
   AMVP_MVD_COST_DATAPATH U_MVP1 (
-    .I_CLK(I_CLK), .I_RESETN(I_RESETN),
-    .I_SUB_EN(w_sub_en), .I_COST_EN(w_cost_en),
-    .I_FINAL_MV_X(r_final_x), .I_FINAL_MV_Y(r_final_y),
-    .I_MVP_X(r_mvp1_x), .I_MVP_Y(r_mvp1_y),
-    .O_MVD_X(O_MVD1_X), .O_MVD_Y(O_MVD1_Y), .O_COST(O_COST1)
+    .I_CLK        (I_CLK),
+    .I_RESETN     (I_RESETN),
+    .I_SUB_EN     (w_sub_en),
+    .I_COST_EN    (w_cost_en),
+    .I_FINAL_MV_X (r_final_x),
+    .I_FINAL_MV_Y (r_final_y),
+    .I_MVP_X      (r_mvp1_x),
+    .I_MVP_Y      (r_mvp1_y),
+    .O_MVD_X      (O_MVD1_X),
+    .O_MVD_Y      (O_MVD1_Y),
+    .O_COST       (O_COST1)
   );
 endmodule: AMVP_MVD_COST_PARALLEL

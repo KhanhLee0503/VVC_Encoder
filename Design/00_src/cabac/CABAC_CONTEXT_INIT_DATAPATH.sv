@@ -8,12 +8,12 @@ module CABAC_CONTEXT_INIT_DATAPATH
   import CABAC_PKG::*;
   import CABAC_CONTEXT_DATA_PKG::*;
 (
-  input signed [PARA_SLICE_QP_WD-1:0]      I_SLICE_QP,
-  input        [PARA_INIT_VALUE_WD-1:0]    I_INIT_VALUE,
-  input        [PARA_WINDOW_WD-1:0]        I_WINDOW,
-  input                                    I_VALID,
-  output logic [PARA_CONTEXT_STATE_WD-1:0] O_CONTEXT_STATE,
-  output logic                             O_VALID
+  input        signed [PARA_SLICE_QP_WD-1:0]      I_SLICE_QP,
+  input               [PARA_INIT_VALUE_WD-1:0]    I_INIT_VALUE,
+  input               [PARA_WINDOW_WD-1:0]        I_WINDOW,
+  input                                           I_VALID,
+  output logic        [PARA_CONTEXT_STATE_WD-1:0] O_CONTEXT_STATE,
+  output logic                                    O_VALID
 );
 
   logic signed [15:0] w_qp;
@@ -27,13 +27,13 @@ module CABAC_CONTEXT_INIT_DATAPATH
   logic        [4:0]  w_rate_b;
   context_state_t     w_context_state;
 
-  assign w_qp = {{8{I_SLICE_QP[7]}}, I_SLICE_QP};
-  assign w_slope = signed'({13'd0, I_INIT_VALUE[5:3]}) - 16'sd4;
-  assign w_offset = signed'({13'd0, I_INIT_VALUE[2:0]}) * 16'sd18 + 16'sd1;
+  assign w_qp      = {{8{I_SLICE_QP[7]}}, I_SLICE_QP};
+  assign w_slope   = signed'({13'd0, I_INIT_VALUE[5:3]}) - 16'sd4;
+  assign w_offset  = signed'({13'd0, I_INIT_VALUE[2:0]}) * 16'sd18 + 16'sd1;
   assign w_product = w_slope * (w_qp_clipped - 16'sd16);
   assign w_initial = (w_product >>> 1) + w_offset;
-  assign w_rate_a = 4'd2 + {2'd0, I_WINDOW[3:2]};
-  assign w_rate_b = 5'd3 + {1'b0, w_rate_a} + {3'd0, I_WINDOW[1:0]};
+  assign w_rate_a  = 4'd2 + {2'd0, I_WINDOW[3:2]};
+  assign w_rate_b  = 5'd3 + {1'b0, w_rate_a} + {3'd0, I_WINDOW[1:0]};
 
   always_comb begin
     w_qp_clipped = w_qp;
@@ -59,6 +59,6 @@ module CABAC_CONTEXT_INIT_DATAPATH
   assign w_context_state.rate_b  = w_rate_b[3:0];
 
   // A window whose second shift exceeds nine is not supported.
-  assign O_VALID = I_VALID && (w_rate_b <= 5'd9);
-  assign O_CONTEXT_STATE = O_VALID ? w_context_state : '0;
+  assign O_VALID                 = I_VALID && (w_rate_b <= 5'd9);
+  assign O_CONTEXT_STATE         = O_VALID ? w_context_state : '0;
 endmodule: CABAC_CONTEXT_INIT_DATAPATH

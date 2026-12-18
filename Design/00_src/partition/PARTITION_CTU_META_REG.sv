@@ -9,14 +9,14 @@
 
 module PARTITION_CTU_META_REG
 #(
-  parameter PARA_CTU_ID_WD         = 9,
-  parameter PARA_CTU_X_WD          = 5,
-  parameter PARA_CTU_Y_WD          = 5,
-  parameter PARA_QP_WD             = 6,
-  parameter PARA_NODE_WD           = 64,
-  parameter PARA_ROOT_WIDTH_CODE   = 3'd5,
-  parameter PARA_ROOT_HEIGHT_CODE  = 3'd5,
-  parameter PARA_SINGLE_TREE_TYPE  = 2'b00
+  parameter PARA_CTU_ID_WD        = 9,
+  parameter PARA_CTU_X_WD         = 5,
+  parameter PARA_CTU_Y_WD         = 5,
+  parameter PARA_QP_WD            = 6,
+  parameter PARA_NODE_WD          = 64,
+  parameter PARA_ROOT_WIDTH_CODE  = 3'd5,
+  parameter PARA_ROOT_HEIGHT_CODE = 3'd5,
+  parameter PARA_SINGLE_TREE_TYPE = 2'b00
 )
 (
   input                             I_CLK,
@@ -26,13 +26,13 @@ module PARTITION_CTU_META_REG
   input                             I_CLEAR,
   input                             I_FEATURE_DONE,
 
-  input      [PARA_CTU_ID_WD-1:0]   I_CTU_ID,
-  input      [PARA_CTU_X_WD-1:0]    I_CTU_X,
-  input      [PARA_CTU_Y_WD-1:0]    I_CTU_Y,
-  input      [7:0]                  I_VALID_WIDTH,
-  input      [7:0]                  I_VALID_HEIGHT,
-  input      [PARA_QP_WD-1:0]       I_QP,
-  input      [3:0]                  I_BOUNDARY_FLAGS,
+  input        [PARA_CTU_ID_WD-1:0] I_CTU_ID,
+  input        [PARA_CTU_X_WD-1:0]  I_CTU_X,
+  input        [PARA_CTU_Y_WD-1:0]  I_CTU_Y,
+  input        [7:0]                I_VALID_WIDTH,
+  input        [7:0]                I_VALID_HEIGHT,
+  input        [PARA_QP_WD-1:0]     I_QP,
+  input        [3:0]                I_BOUNDARY_FLAGS,
 
   output logic                      O_META_VALID,
   output logic                      O_FEATURE_READY,
@@ -48,29 +48,29 @@ module PARTITION_CTU_META_REG
   output logic [PARA_NODE_WD-1:0]   O_ROOT_NODE
 );
 
-logic                              r_meta_valid;
-logic                              r_feature_ready;
+logic                      r_meta_valid;
+logic                      r_feature_ready;
 
-logic [PARA_CTU_ID_WD-1:0]         r_ctu_id;
-logic [PARA_CTU_X_WD-1:0]          r_ctu_x;
-logic [PARA_CTU_Y_WD-1:0]          r_ctu_y;
-logic [7:0]                        r_valid_width;
-logic [7:0]                        r_valid_height;
-logic [PARA_QP_WD-1:0]             r_qp;
-logic [3:0]                        r_boundary_flags;
+logic [PARA_CTU_ID_WD-1:0] r_ctu_id;
+logic [PARA_CTU_X_WD-1:0]  r_ctu_x;
+logic [PARA_CTU_Y_WD-1:0]  r_ctu_y;
+logic [7:0]                r_valid_width;
+logic [7:0]                r_valid_height;
+logic [PARA_QP_WD-1:0]     r_qp;
+logic [3:0]                r_boundary_flags;
 
-logic [10:0]                       w_root_node_id;
-logic [4:0]                        w_root_x_unit;
-logic [4:0]                        w_root_y_unit;
-logic [2:0]                        w_root_width_code;
-logic [2:0]                        w_root_height_code;
-logic [2:0]                        w_root_qt_depth;
-logic [2:0]                        w_root_mtt_depth;
-logic                              w_root_tree_phase;
-logic [1:0]                        w_root_tree_type;
-logic [2:0]                        w_root_parent_split_type;
-logic [1:0]                        w_root_part_idx;
-logic [2:0]                        w_root_depth_offset;
+logic [10:0]               w_root_node_id;
+logic [4:0]                w_root_x_unit;
+logic [4:0]                w_root_y_unit;
+logic [2:0]                w_root_width_code;
+logic [2:0]                w_root_height_code;
+logic [2:0]                w_root_qt_depth;
+logic [2:0]                w_root_mtt_depth;
+logic                      w_root_tree_phase;
+logic [1:0]                w_root_tree_type;
+logic [2:0]                w_root_parent_split_type;
+logic [1:0]                w_root_part_idx;
+logic [2:0]                w_root_depth_offset;
 
 // The metadata validity and feature-ready state are resettable
 // control registers.
@@ -121,7 +121,7 @@ always_comb begin
   w_root_tree_type         = PARA_SINGLE_TREE_TYPE;
   w_root_parent_split_type = 3'd0;
   w_root_part_idx          = 2'd0;
-  w_root_depth_offset          = 3'd0;
+  w_root_depth_offset      = 3'd0;
 end
 
 // The 64-bit node descriptor layout is:

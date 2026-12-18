@@ -16,27 +16,27 @@ module PARTITION_DIRECTION_CLASSIFIER
   parameter PARA_DV_WD = 23
 )
 (
-  input                           I_VALID,
+  input                         I_VALID,
 
-  input      [PARA_DV_WD-1:0]     I_DV_H,
-  input      [PARA_DV_WD-1:0]     I_DV_V,
-  input      [PARA_DV_WD-1:0]     I_DV_DL,
-  input      [PARA_DV_WD-1:0]     I_DV_DR,
+  input        [PARA_DV_WD-1:0] I_DV_H,
+  input        [PARA_DV_WD-1:0] I_DV_V,
+  input        [PARA_DV_WD-1:0] I_DV_DL,
+  input        [PARA_DV_WD-1:0] I_DV_DR,
 
-  output logic                    O_VALID,
+  output logic                  O_VALID,
 
-  output logic                    O_DOMINANT,
-  output logic                    O_STRONG_DOMINANT,
+  output logic                  O_DOMINANT,
+  output logic                  O_STRONG_DOMINANT,
 
-  output logic [2:0]              O_DIRECTION,
-  output logic [2:0]              O_SECOND_DIRECTION,
+  output logic [2:0]            O_DIRECTION,
+  output logic [2:0]            O_SECOND_DIRECTION,
 
-  output logic                    O_HORIZONTAL_DOMINANT,
-  output logic                    O_VERTICAL_DOMINANT,
-  output logic                    O_DIAGONAL_DOMINANT,
+  output logic                  O_HORIZONTAL_DOMINANT,
+  output logic                  O_VERTICAL_DOMINANT,
+  output logic                  O_DIAGONAL_DOMINANT,
 
-  output logic [PARA_DV_WD-1:0]   O_M1,
-  output logic [PARA_DV_WD-1:0]   O_M2
+  output logic [PARA_DV_WD-1:0] O_M1,
+  output logic [PARA_DV_WD-1:0] O_M2
 );
 
 localparam PARA_DIR_NONE = 3'd0;
@@ -50,24 +50,24 @@ logic [PARA_DV_WD-1:0] w_pair_0_max;
 logic [PARA_DV_WD-1:0] w_pair_1_min;
 logic [PARA_DV_WD-1:0] w_pair_1_max;
 
-logic [2:0] w_pair_0_min_dir;
-logic [2:0] w_pair_0_max_dir;
-logic [2:0] w_pair_1_min_dir;
-logic [2:0] w_pair_1_max_dir;
+logic [2:0]            w_pair_0_min_dir;
+logic [2:0]            w_pair_0_max_dir;
+logic [2:0]            w_pair_1_min_dir;
+logic [2:0]            w_pair_1_max_dir;
 
 logic [PARA_DV_WD-1:0] w_m1;
 logic [PARA_DV_WD-1:0] w_m2;
 
-logic [2:0] w_m1_dir;
-logic [2:0] w_m2_dir;
+logic [2:0]            w_m1_dir;
+logic [2:0]            w_m2_dir;
 
-logic [PARA_DV_WD:0] w_m2_x2;
-logic [PARA_DV_WD:0] w_m1_x2;
-logic [PARA_DV_WD:0] w_m1_x3;
-logic [PARA_DV_WD:0] w_m2_ext;
+logic [PARA_DV_WD:0]   w_m2_x2;
+logic [PARA_DV_WD:0]   w_m1_x2;
+logic [PARA_DV_WD:0]   w_m1_x3;
+logic [PARA_DV_WD:0]   w_m2_ext;
 
-logic w_dominant;
-logic w_strong_dominant;
+logic                  w_dominant;
+logic                  w_strong_dominant;
 
 // The first compare-select pair sorts horizontal and vertical
 // variation values. The less-than-or-equal relation defines a

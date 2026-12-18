@@ -9,73 +9,75 @@
 // The module contains no coefficient array or allocator.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_COEFF_STORE_WRITE_CONTROLLER #(
-  parameter PARA_COEFF_WD     = 16,
-  parameter PARA_TU_ID_WD     = 16,
+  parameter PARA_COEFF_WD      = 16,
+  parameter PARA_TU_ID_WD      = 16,
   parameter PARA_COEFF_ADDR_WD = 13,
-  parameter PARA_COEFF_DEPTH  = 6144,
+  parameter PARA_COEFF_DEPTH   = 6144,
   parameter PARA_DESC_INDEX_WD = 11,
-  parameter PARA_DESC_DATA_WD = 160
+  parameter PARA_DESC_DATA_WD  = 160
 )(
-  input                                    I_CLK,
-  input                                    I_RESETN,
-  input                                    I_GLOBAL_FLUSH,
-  input                                    I_CTU_ABORT,
-  input                                    I_ABORT_BANK_ID,
-  input       [15:0]                       I_ABORT_CTU_ID,
+  input                                 I_CLK,
+  input                                 I_RESETN,
+  input                                 I_GLOBAL_FLUSH,
+  input                                 I_CTU_ABORT,
+  input                                 I_ABORT_BANK_ID,
+  input        [15:0]                   I_ABORT_CTU_ID,
 
   // Descriptor Manager reservation (held for the active TU).
-  input                                    I_ACTIVE_VALID,
-  input                                    I_ACTIVE_BANK_ID,
-  input       [15:0]                       I_ACTIVE_CTU_ID,
-  input       [PARA_TU_ID_WD-1:0]          I_ACTIVE_TU_ID,
-  input       [PARA_COEFF_ADDR_WD-1:0]     I_ACTIVE_BASE_ADDR,
-  input       [8:0]                        I_ACTIVE_BEAT_COUNT,
-  input       [PARA_DESC_DATA_WD-1:0]      I_ACTIVE_DESCRIPTOR,
+  input                                 I_ACTIVE_VALID,
+  input                                 I_ACTIVE_BANK_ID,
+  input        [15:0]                   I_ACTIVE_CTU_ID,
+  input        [PARA_TU_ID_WD-1:0]      I_ACTIVE_TU_ID,
+  input        [PARA_COEFF_ADDR_WD-1:0] I_ACTIVE_BASE_ADDR,
+  input        [8:0]                    I_ACTIVE_BEAT_COUNT,
+  input        [PARA_DESC_DATA_WD-1:0]  I_ACTIVE_DESCRIPTOR,
 
   // Bank Manager write ownership.
-  input                                    I_WRITE_BANK_VALID,
-  input                                    I_WRITE_BANK_ID,
-  input       [15:0]                       I_WRITE_CTU_ID,
+  input                                 I_WRITE_BANK_VALID,
+  input                                 I_WRITE_BANK_ID,
+  input        [15:0]                   I_WRITE_CTU_ID,
 
   // Stream from TQ_SELECTED_COEFF_FORK, STORE branch.
-  input       [4*PARA_COEFF_WD-1:0]        I_DATA,
-  input                                    I_DATA_VALID,
-  output logic                             O_DATA_READY,
-  input                                    I_DATA_LAST,
-  input                                    I_TU_START,
-  input                                    I_TU_LAST,
-  input       [PARA_TU_ID_WD-1:0]          I_TU_ID,
-  input       [1:0]                        I_TU_WIDTH_SIZE,
-  input       [1:0]                        I_TU_HEIGHT_SIZE,
-  input       [1:0]                        I_ROW_TRANSFORM_MODE,
-  input       [1:0]                        I_COLUMN_TRANSFORM_MODE,
-  input       [6:0]                        I_QP_PRIME,
-  input                                    I_IS_IRAP,
-  input                                    I_CLIPPED_ANY,
+  input        [4*PARA_COEFF_WD-1:0]    I_DATA,
+  input                                 I_DATA_VALID,
+  output logic                          O_DATA_READY,
+  input                                 I_DATA_LAST,
+  input                                 I_TU_START,
+  input                                 I_TU_LAST,
+  input        [PARA_TU_ID_WD-1:0]      I_TU_ID,
+  input        [1:0]                    I_TU_WIDTH_SIZE,
+  input        [1:0]                    I_TU_HEIGHT_SIZE,
+  input        [1:0]                    I_ROW_TRANSFORM_MODE,
+  input        [1:0]                    I_COLUMN_TRANSFORM_MODE,
+  input        [6:0]                    I_QP_PRIME,
+  input                                 I_IS_IRAP,
+  input                                 I_CLIPPED_ANY,
 
   // Registered write acknowledgment from TQ_COEFF_STORE_RAM.
-  output logic                             O_WR_EN,
-  output logic                             O_WR_BANK_ID,
-  output logic [PARA_COEFF_ADDR_WD-1:0]    O_WR_ADDR,
-  output logic [4*PARA_COEFF_WD-1:0]       O_WR_DATA,
-  input                                    I_WR_ACCEPT,
-  input                                    I_WR_ADDR_ERROR,
+  output logic                          O_WR_EN,
+  output logic                          O_WR_BANK_ID,
+  output logic [PARA_COEFF_ADDR_WD-1:0] O_WR_ADDR,
+  output logic [4*PARA_COEFF_WD-1:0]    O_WR_DATA,
+  input                                 I_WR_ACCEPT,
+  input                                 I_WR_ADDR_ERROR,
 
   // Descriptor Manager COMMIT request: held until accepted.
-  output logic                             O_COMMIT_VALID,
-  input                                    I_COMMIT_READY,
-  output logic [PARA_TU_ID_WD-1:0]         O_COMMIT_TU_ID,
-  output logic [8:0]                       O_COMMIT_BEAT_COUNT,
+  output logic                          O_COMMIT_VALID,
+  input                                 I_COMMIT_READY,
+  output logic [PARA_TU_ID_WD-1:0]      O_COMMIT_TU_ID,
+  output logic [8:0]                    O_COMMIT_BEAT_COUNT,
 
-  output logic                             O_TU_WRITE_DONE,
-  output logic                             O_WRITE_IDLE,
-  output logic                             O_BUSY,
-  output logic [8:0]                       O_ACCEPTED_COUNT,
-  output logic [8:0]                       O_ACK_COUNT,
-  output logic                             O_ERROR,
-  output logic [3:0]                       O_ERROR_CODE
+  output logic                          O_TU_WRITE_DONE,
+  output logic                          O_WRITE_IDLE,
+  output logic                          O_BUSY,
+  output logic [8:0]                    O_ACCEPTED_COUNT,
+  output logic [8:0]                    O_ACK_COUNT,
+  output logic                          O_ERROR,
+  output logic [3:0]                    O_ERROR_CODE
 );
+
   localparam logic [3:0] PARA_ERR_CONTEXT = 4'd1;
   localparam logic [3:0] PARA_ERR_FRAME   = 4'd2;
   localparam logic [3:0] PARA_ERR_RAM     = 4'd3;
@@ -88,16 +90,16 @@ module TQ_COEFF_STORE_WRITE_CONTROLLER #(
   // Increasing TU_SEQUENCE width shifts TU_ID, CU_ID, CTU_ID upwards.
   // Derive all variable field positions from their widths; low 20 bits
   // (coding flags and modes) remain invariant.
-  localparam int PARA_BEAT_LSB      = 20;
-  localparam int PARA_BASE_LSB      = PARA_BEAT_LSB + 9;
-  localparam int PARA_HEIGHT_LSB    = PARA_BASE_LSB + PARA_COEFF_ADDR_WD;
-  localparam int PARA_WIDTH_LSB     = PARA_HEIGHT_LSB + 2;
-  localparam int PARA_SEQUENCE_LSB  = PARA_WIDTH_LSB + 2 + 7 + 7 + 2;
-  localparam int PARA_TU_ID_LSB     = PARA_SEQUENCE_LSB + PARA_DESC_INDEX_WD;
-  localparam int PARA_CTU_ID_LSB    = PARA_TU_ID_LSB + 16 + 16;
-  localparam int PARA_ROW_MODE_LSB  = 18;
-  localparam int PARA_COL_MODE_LSB  = 16;
-  localparam int PARA_QP_LSB        = 5;
+  localparam int PARA_BEAT_LSB     = 20;
+  localparam int PARA_BASE_LSB     = PARA_BEAT_LSB + 9;
+  localparam int PARA_HEIGHT_LSB   = PARA_BASE_LSB + PARA_COEFF_ADDR_WD;
+  localparam int PARA_WIDTH_LSB    = PARA_HEIGHT_LSB + 2;
+  localparam int PARA_SEQUENCE_LSB = PARA_WIDTH_LSB + 2 + 7 + 7 + 2;
+  localparam int PARA_TU_ID_LSB    = PARA_SEQUENCE_LSB + PARA_DESC_INDEX_WD;
+  localparam int PARA_CTU_ID_LSB   = PARA_TU_ID_LSB + 16 + 16;
+  localparam int PARA_ROW_MODE_LSB = 18;
+  localparam int PARA_COL_MODE_LSB = 16;
+  localparam int PARA_QP_LSB       = 5;
   typedef enum logic [2:0] {
     ST_IDLE     = 3'd0,
     ST_WRITE    = 3'd1,
@@ -109,35 +111,35 @@ module TQ_COEFF_STORE_WRITE_CONTROLLER #(
   state_t r_current_state;
   state_t w_next_state;
 
-  logic                                   r_bank_id;
-  logic [15:0]                            r_ctu_id;
-  logic [PARA_TU_ID_WD-1:0]               r_tu_id;
-  logic [PARA_COEFF_ADDR_WD-1:0]          r_base_addr;
-  logic [8:0]                             r_expected_beats;
-  logic [PARA_DESC_DATA_WD-1:0]           r_descriptor;
-  logic [8:0]                             r_accepted_count;
-  logic [8:0]                             r_ack_count;
-  logic                                   r_error;
-  logic [3:0]                             r_error_code;
+  logic                          r_bank_id;
+  logic [15:0]                   r_ctu_id;
+  logic [PARA_TU_ID_WD-1:0]      r_tu_id;
+  logic [PARA_COEFF_ADDR_WD-1:0] r_base_addr;
+  logic [8:0]                    r_expected_beats;
+  logic [PARA_DESC_DATA_WD-1:0]  r_descriptor;
+  logic [8:0]                    r_accepted_count;
+  logic [8:0]                    r_ack_count;
+  logic                          r_error;
+  logic [3:0]                    r_error_code;
 
-  logic [2:0]                             w_size_sum;
-  logic [8:0]                             w_descriptor_beats;
-  logic [PARA_COEFF_ADDR_WD:0]            w_alloc_end_addr;
-  logic [PARA_COEFF_ADDR_WD:0]            w_write_addr_ext;
-  logic                                   w_reservation_bad;
-  logic                                   w_owner_bad;
-  logic                                   w_stream_bad;
-  logic                                   w_ack_outstanding;
-  logic                                   w_ack_fault;
-  logic                                   w_ram_fault;
-  logic                                   w_input_fire;
-  logic                                   w_ack_fire;
-  logic                                   w_commit_fire;
-  logic                                   w_fault;
-  logic [3:0]                             w_fault_code;
-  logic                                   w_operational;
-  logic                                   w_abort_local;
-  assign w_abort_local = I_CTU_ABORT &&
+  logic [2:0]                    w_size_sum;
+  logic [8:0]                    w_descriptor_beats;
+  logic [PARA_COEFF_ADDR_WD:0]   w_alloc_end_addr;
+  logic [PARA_COEFF_ADDR_WD:0]   w_write_addr_ext;
+  logic                          w_reservation_bad;
+  logic                          w_owner_bad;
+  logic                          w_stream_bad;
+  logic                          w_ack_outstanding;
+  logic                          w_ack_fault;
+  logic                          w_ram_fault;
+  logic                          w_input_fire;
+  logic                          w_ack_fire;
+  logic                          w_commit_fire;
+  logic                          w_fault;
+  logic [3:0]                    w_fault_code;
+  logic                          w_operational;
+  logic                          w_abort_local;
+  assign w_abort_local      = I_CTU_ABORT &&
       (((r_current_state != ST_IDLE) &&
         (r_bank_id == I_ABORT_BANK_ID) &&
         (r_ctu_id == I_ABORT_CTU_ID)) ||
@@ -145,13 +147,13 @@ module TQ_COEFF_STORE_WRITE_CONTROLLER #(
         (I_ACTIVE_BANK_ID == I_ABORT_BANK_ID) &&
         (I_ACTIVE_CTU_ID == I_ABORT_CTU_ID)));
 
-  assign w_size_sum = {1'b0, I_ACTIVE_DESCRIPTOR[PARA_WIDTH_LSB +: 2]} +
-                      {1'b0, I_ACTIVE_DESCRIPTOR[PARA_HEIGHT_LSB +: 2]};
+  assign w_size_sum         = {1'b0, I_ACTIVE_DESCRIPTOR[PARA_WIDTH_LSB +: 2]} +
+                              {1'b0, I_ACTIVE_DESCRIPTOR[PARA_HEIGHT_LSB +: 2]};
   assign w_descriptor_beats = 9'd4 << w_size_sum;
-  assign w_alloc_end_addr = {1'b0, I_ACTIVE_BASE_ADDR} +
+  assign w_alloc_end_addr   = {1'b0, I_ACTIVE_BASE_ADDR} +
                             (PARA_COEFF_ADDR_WD+1)'(I_ACTIVE_BEAT_COUNT);
-  assign w_write_addr_ext = {1'b0, r_base_addr} +
-                            (PARA_COEFF_ADDR_WD+1)'(r_accepted_count);
+  assign w_write_addr_ext   = {1'b0, r_base_addr} +
+                              (PARA_COEFF_ADDR_WD+1)'(r_accepted_count);
 
   // Verify the Descriptor Manager context on the first cycle
   // after a reservation and hold it throughout the TU.
@@ -207,33 +209,33 @@ module TQ_COEFF_STORE_WRITE_CONTROLLER #(
 
   // Failure priority: RAM > ACK > transaction ownership > framing.
   always_comb begin
-    w_fault = 1'b0;
+    w_fault      = 1'b0;
     w_fault_code = 4'd0;
     if (w_ram_fault) begin
-      w_fault = 1'b1;
+      w_fault      = 1'b1;
       w_fault_code = PARA_ERR_RAM;
     end else if (w_ack_fault) begin
-      w_fault = 1'b1;
+      w_fault      = 1'b1;
       w_fault_code = PARA_ERR_ACK;
     end else if (r_current_state == ST_IDLE && I_ACTIVE_VALID &&
                  (!I_WRITE_BANK_VALID ||
                   (I_ACTIVE_BANK_ID != I_WRITE_BANK_ID) ||
                   (I_ACTIVE_CTU_ID != I_WRITE_CTU_ID) || w_reservation_bad)) begin
-      w_fault = 1'b1;
+      w_fault      = 1'b1;
       w_fault_code = PARA_ERR_CONTEXT;
     end else if (((r_current_state == ST_WRITE) ||
                   (r_current_state == ST_DRAIN) ||
                   (r_current_state == ST_COMMIT)) && w_owner_bad) begin
-      w_fault = 1'b1;
+      w_fault      = 1'b1;
       w_fault_code = PARA_ERR_CONTEXT;
     end else if ((r_current_state == ST_WRITE) && I_DATA_VALID && w_stream_bad) begin
-      w_fault = 1'b1;
+      w_fault      = 1'b1;
       w_fault_code = PARA_ERR_FRAME;
     end
   end
 
-  assign w_input_fire = I_DATA_VALID && O_DATA_READY;
-  assign w_ack_fire = w_operational && !w_fault &&
+  assign w_input_fire  = I_DATA_VALID && O_DATA_READY;
+  assign w_ack_fire    = w_operational && !w_fault &&
                       ((r_current_state == ST_WRITE) ||
                        (r_current_state == ST_DRAIN)) && I_WR_ACCEPT;
   assign w_commit_fire = O_COMMIT_VALID && I_COMMIT_READY;
@@ -318,7 +320,7 @@ module TQ_COEFF_STORE_WRITE_CONTROLLER #(
       ST_WRITE: begin
         if (w_operational && !w_fault) begin
           O_DATA_READY = 1'b1;
-          O_WR_EN = I_DATA_VALID && O_DATA_READY;
+          O_WR_EN      = I_DATA_VALID && O_DATA_READY;
         end
       end
       ST_DRAIN: begin

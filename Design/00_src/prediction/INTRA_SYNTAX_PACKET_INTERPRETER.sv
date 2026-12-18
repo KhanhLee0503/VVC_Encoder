@@ -29,41 +29,42 @@
 //   it is never sent to CABAC Binarizer or Arithmetic Encoder.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module INTRA_SYNTAX_PACKET_INTERPRETER
 (
-  input                  I_CLK,
-  input                  I_RESETN,
-  input                  I_PACKET_VALID,
-  output logic           O_PACKET_READY,
-  input      [30:0]      I_PACKET_DATA,
-  output logic           O_SE_VALID,
-  input                  I_SE_READY,
-  output logic [2:0]     O_SE_ID,
-  output logic [5:0]     O_SE_VALUE,
-  output logic [2:0]     O_SE_CTX_FAMILY,
-  output logic [1:0]     O_SE_CODING_CLASS,
-  output logic           O_CU_SE_DONE_VALID,
-  input                  I_CU_SE_DONE_READY,
-  output logic [8:0]     O_TOKEN_CTU_ID,
-  output logic [7:0]     O_TOKEN_CU_ID,
-  output logic           O_BUSY,
-  output logic           O_ERROR
+  input               I_CLK,
+  input               I_RESETN,
+  input               I_PACKET_VALID,
+  output logic        O_PACKET_READY,
+  input        [30:0] I_PACKET_DATA,
+  output logic        O_SE_VALID,
+  input               I_SE_READY,
+  output logic [2:0]  O_SE_ID,
+  output logic [5:0]  O_SE_VALUE,
+  output logic [2:0]  O_SE_CTX_FAMILY,
+  output logic [1:0]  O_SE_CODING_CLASS,
+  output logic        O_CU_SE_DONE_VALID,
+  input               I_CU_SE_DONE_READY,
+  output logic [8:0]  O_TOKEN_CTU_ID,
+  output logic [7:0]  O_TOKEN_CU_ID,
+  output logic        O_BUSY,
+  output logic        O_ERROR
 );
 
-localparam [2:0] PARA_SE_LUMA_MPM_FLAG       = 3'd0;
-localparam [2:0] PARA_SE_LUMA_NOT_PLANAR     = 3'd1;
-localparam [2:0] PARA_SE_LUMA_MPM_IDX        = 3'd2;
-localparam [2:0] PARA_SE_LUMA_MPM_REMAINDER  = 3'd3;
-localparam [2:0] PARA_SE_CHROMA_PRED_MODE    = 3'd4;
+localparam [2:0] PARA_SE_LUMA_MPM_FLAG      = 3'd0;
+localparam [2:0] PARA_SE_LUMA_NOT_PLANAR    = 3'd1;
+localparam [2:0] PARA_SE_LUMA_MPM_IDX       = 3'd2;
+localparam [2:0] PARA_SE_LUMA_MPM_REMAINDER = 3'd3;
+localparam [2:0] PARA_SE_CHROMA_PRED_MODE   = 3'd4;
 
-localparam [2:0] PARA_CTX_LUMA_MPM_FLAG      = 3'd0;
-localparam [2:0] PARA_CTX_LUMA_PLANAR_FLAG   = 3'd1;
-localparam [2:0] PARA_CTX_CHROMA_PRED_MODE   = 3'd2;
-localparam [2:0] PARA_CTX_NONE               = 3'd7;
+localparam [2:0] PARA_CTX_LUMA_MPM_FLAG     = 3'd0;
+localparam [2:0] PARA_CTX_LUMA_PLANAR_FLAG  = 3'd1;
+localparam [2:0] PARA_CTX_CHROMA_PRED_MODE  = 3'd2;
+localparam [2:0] PARA_CTX_NONE              = 3'd7;
 
-localparam [1:0] PARA_CODING_REGULAR         = 2'd0;
-localparam [1:0] PARA_CODING_BYPASS          = 2'd1;
-localparam [1:0] PARA_CODING_MIXED           = 2'd2;
+localparam [1:0] PARA_CODING_REGULAR        = 2'd0;
+localparam [1:0] PARA_CODING_BYPASS         = 2'd1;
+localparam [1:0] PARA_CODING_MIXED          = 2'd2;
 
 typedef enum logic [2:0] {
   ST_PACKET_WAIT,
@@ -79,43 +80,43 @@ typedef enum logic [2:0] {
 state_t r_current_state;
 state_t w_next_state;
 logic [30:0] r_packet;
-logic r_error;
-logic w_packet_fire;
-logic w_se_fire;
-logic w_done_fire;
-logic w_packet_bad;
+logic        r_error;
+logic        w_packet_fire;
+logic        w_se_fire;
+logic        w_done_fire;
+logic        w_packet_bad;
 
 // Packet fields are only interpreted after successful input handshake.
-logic [8:0] w_packet_ctu_id;
-logic [7:0] w_packet_cu_id;
-logic       w_mpm_flag;
-logic       w_not_planar;
-logic [2:0] w_mpm_idx;
-logic [5:0] w_mpm_remainder;
-logic [2:0] w_chroma_mode;
+logic [8:0]  w_packet_ctu_id;
+logic [7:0]  w_packet_cu_id;
+logic        w_mpm_flag;
+logic        w_not_planar;
+logic [2:0]  w_mpm_idx;
+logic [5:0]  w_mpm_remainder;
+logic [2:0]  w_chroma_mode;
 
 assign w_packet_ctu_id = r_packet[30:22];
-assign w_packet_cu_id = r_packet[21:14];
-assign w_mpm_flag = r_packet[13];
-assign w_not_planar = r_packet[12];
-assign w_mpm_idx = r_packet[11:9];
+assign w_packet_cu_id  = r_packet[21:14];
+assign w_mpm_flag      = r_packet[13];
+assign w_not_planar    = r_packet[12];
+assign w_mpm_idx       = r_packet[11:9];
 assign w_mpm_remainder = r_packet[8:3];
-assign w_chroma_mode = r_packet[2:0];
+assign w_chroma_mode   = r_packet[2:0];
 
 // Check only fields that will actually be coded. Non-present fields
 // may contain don't-care values in existing producer implementations.
-assign w_packet_bad = (I_PACKET_DATA[2:0] > 3'd4) ||
+assign w_packet_bad    = (I_PACKET_DATA[2:0] > 3'd4) ||
   (I_PACKET_DATA[13] && I_PACKET_DATA[12] && (I_PACKET_DATA[11:9] > 3'd4)) ||
   (!I_PACKET_DATA[13] && (I_PACKET_DATA[8:3] > 6'd60));
 
-assign O_PACKET_READY = (r_current_state == ST_PACKET_WAIT) && !r_error;
-assign w_packet_fire = I_PACKET_VALID && O_PACKET_READY;
-assign w_se_fire = O_SE_VALID && I_SE_READY;
-assign w_done_fire = O_CU_SE_DONE_VALID && I_CU_SE_DONE_READY;
-assign O_TOKEN_CTU_ID = w_packet_ctu_id;
-assign O_TOKEN_CU_ID = w_packet_cu_id;
-assign O_BUSY = (r_current_state != ST_PACKET_WAIT);
-assign O_ERROR = r_error || (r_current_state == ST_ERROR);
+assign O_PACKET_READY  = (r_current_state == ST_PACKET_WAIT) && !r_error;
+assign w_packet_fire   = I_PACKET_VALID && O_PACKET_READY;
+assign w_se_fire       = O_SE_VALID && I_SE_READY;
+assign w_done_fire     = O_CU_SE_DONE_VALID && I_CU_SE_DONE_READY;
+assign O_TOKEN_CTU_ID  = w_packet_ctu_id;
+assign O_TOKEN_CU_ID   = w_packet_cu_id;
+assign O_BUSY          = (r_current_state != ST_PACKET_WAIT);
+assign O_ERROR         = r_error || (r_current_state == ST_ERROR);
 
 // Process 1: Current state.
 always_ff @(posedge I_CLK, negedge I_RESETN) begin
@@ -164,43 +165,43 @@ end
 
 // Process 3: Stable output payload while a state is stalled.
 always_comb begin
-  O_SE_VALID = 1'b0;
-  O_SE_ID = '0;
-  O_SE_VALUE = '0;
-  O_SE_CTX_FAMILY = PARA_CTX_NONE;
-  O_SE_CODING_CLASS = PARA_CODING_BYPASS;
+  O_SE_VALID         = 1'b0;
+  O_SE_ID            = '0;
+  O_SE_VALUE         = '0;
+  O_SE_CTX_FAMILY    = PARA_CTX_NONE;
+  O_SE_CODING_CLASS  = PARA_CODING_BYPASS;
   O_CU_SE_DONE_VALID = 1'b0;
 
   unique casez (r_current_state)
     ST_MPM_FLAG: begin
-      O_SE_VALID = 1'b1;
-      O_SE_ID = PARA_SE_LUMA_MPM_FLAG;
-      O_SE_VALUE = {5'd0, w_mpm_flag};
-      O_SE_CTX_FAMILY = PARA_CTX_LUMA_MPM_FLAG;
+      O_SE_VALID        = 1'b1;
+      O_SE_ID           = PARA_SE_LUMA_MPM_FLAG;
+      O_SE_VALUE        = {5'd0, w_mpm_flag};
+      O_SE_CTX_FAMILY   = PARA_CTX_LUMA_MPM_FLAG;
       O_SE_CODING_CLASS = PARA_CODING_REGULAR;
     end
     ST_NOT_PLANAR: begin
-      O_SE_VALID = 1'b1;
-      O_SE_ID = PARA_SE_LUMA_NOT_PLANAR;
-      O_SE_VALUE = {5'd0, w_not_planar};
-      O_SE_CTX_FAMILY = PARA_CTX_LUMA_PLANAR_FLAG;
+      O_SE_VALID        = 1'b1;
+      O_SE_ID           = PARA_SE_LUMA_NOT_PLANAR;
+      O_SE_VALUE        = {5'd0, w_not_planar};
+      O_SE_CTX_FAMILY   = PARA_CTX_LUMA_PLANAR_FLAG;
       O_SE_CODING_CLASS = PARA_CODING_REGULAR;
     end
     ST_MPM_IDX: begin
       O_SE_VALID = 1'b1;
-      O_SE_ID = PARA_SE_LUMA_MPM_IDX;
+      O_SE_ID    = PARA_SE_LUMA_MPM_IDX;
       O_SE_VALUE = {3'd0, w_mpm_idx};
     end
     ST_MPM_REMAINDER: begin
       O_SE_VALID = 1'b1;
-      O_SE_ID = PARA_SE_LUMA_MPM_REMAINDER;
+      O_SE_ID    = PARA_SE_LUMA_MPM_REMAINDER;
       O_SE_VALUE = w_mpm_remainder;
     end
     ST_CHROMA: begin
-      O_SE_VALID = 1'b1;
-      O_SE_ID = PARA_SE_CHROMA_PRED_MODE;
-      O_SE_VALUE = {3'd0, w_chroma_mode};
-      O_SE_CTX_FAMILY = PARA_CTX_CHROMA_PRED_MODE;
+      O_SE_VALID        = 1'b1;
+      O_SE_ID           = PARA_SE_CHROMA_PRED_MODE;
+      O_SE_VALUE        = {3'd0, w_chroma_mode};
+      O_SE_CTX_FAMILY   = PARA_CTX_CHROMA_PRED_MODE;
       O_SE_CODING_CLASS = PARA_CODING_MIXED;
     end
     ST_CU_DONE: O_CU_SE_DONE_VALID = 1'b1;
@@ -214,7 +215,7 @@ end
 always_ff @(posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
     r_packet <= '0;
-    r_error <= 1'b0;
+    r_error  <= 1'b0;
   end
   else begin
     if (w_packet_fire)

@@ -1,7 +1,0 @@
-PASS LUMA arithmetic: 3840
-PASS CHROMA arithmetic: 7936
-PASS reference P8 reads: 3198
-PASS prediction P8 vector writes: 1568
-PASS reference P4 reads: 798
-PASS prediction P4 vector writes: 784
-PASS mathematical checks only; no RTL simulator or VTM executable was used.

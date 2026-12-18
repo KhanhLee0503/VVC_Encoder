@@ -44,26 +44,38 @@ module CABAC_PARTITION_SYNTAX_SCHEDULER
 
   state_t r_current_state;
   state_t w_next_state;
-  logic [4:0] w_present, w_values, r_pending, r_values;
+  logic [4:0]   w_present, w_values, r_pending, r_values;
   logic [223:0] w_template, r_template;
-  logic [2:0] w_count, r_count, w_slot;
-  logic [3:0] w_error_code, r_error_code;
-  logic [31:0] r_ordinal;
-  logic w_accept, w_retire;
-  logic [4:0] w_after_retire;
+  logic [2:0]   w_count, r_count, w_slot;
+  logic [3:0]   w_error_code, r_error_code;
+  logic [31:0]  r_ordinal;
+  logic         w_accept, w_retire;
+  logic [4:0]   w_after_retire;
 
   CABAC_PARTITION_SYNTAX_DATAPATH u_datapath (
-    .I_SPLIT_MASK(I_SPLIT_MASK), .I_MASK_VALID(I_MASK_VALID),
-    .I_SELECTED_SPLIT(I_SELECTED_SPLIT), .I_MODE_CONS_VALID(I_MODE_CONS_VALID),
-    .I_MODE_CONS_SIGNAL(I_MODE_CONS_SIGNAL), .I_MODE_CONS_INTRA(I_MODE_CONS_INTRA),
-    .I_NODE_X(I_NODE_X), .I_NODE_Y(I_NODE_Y), .I_LOG2_W(I_LOG2_W), .I_LOG2_H(I_LOG2_H),
-    .I_QT_DEPTH(I_QT_DEPTH), .I_MT_DEPTH(I_MT_DEPTH), .I_CTU_ID(I_CTU_ID),
-    .I_ORDINAL_BASE(I_ORDINAL_BASE), .O_PRESENT(w_present), .O_VALUES(w_values),
-    .O_TEMPLATE(w_template), .O_COUNT(w_count), .O_ERROR_CODE(w_error_code)
+    .I_SPLIT_MASK       (I_SPLIT_MASK),
+    .I_MASK_VALID       (I_MASK_VALID),
+    .I_SELECTED_SPLIT   (I_SELECTED_SPLIT),
+    .I_MODE_CONS_VALID  (I_MODE_CONS_VALID),
+    .I_MODE_CONS_SIGNAL (I_MODE_CONS_SIGNAL),
+    .I_MODE_CONS_INTRA  (I_MODE_CONS_INTRA),
+    .I_NODE_X           (I_NODE_X),
+    .I_NODE_Y           (I_NODE_Y),
+    .I_LOG2_W           (I_LOG2_W),
+    .I_LOG2_H           (I_LOG2_H),
+    .I_QT_DEPTH         (I_QT_DEPTH),
+    .I_MT_DEPTH         (I_MT_DEPTH),
+    .I_CTU_ID           (I_CTU_ID),
+    .I_ORDINAL_BASE     (I_ORDINAL_BASE),
+    .O_PRESENT          (w_present),
+    .O_VALUES           (w_values),
+    .O_TEMPLATE         (w_template),
+    .O_COUNT            (w_count),
+    .O_ERROR_CODE       (w_error_code)
   );
 
-  assign w_accept = I_NODE_VALID && O_NODE_READY;
-  assign w_retire = (r_current_state == ST_WAIT) && I_DESC_DONE && !I_ABORT && !I_DOWNSTREAM_ERROR;
+  assign w_accept       = I_NODE_VALID && O_NODE_READY;
+  assign w_retire       = (r_current_state == ST_WAIT) && I_DESC_DONE && !I_ABORT && !I_DOWNSTREAM_ERROR;
   assign w_after_retire = r_pending & ~(5'd1 << w_slot);
 
   // The lowest pending slot always has the next normative syntax order.
@@ -83,10 +95,10 @@ module CABAC_PARTITION_SYNTAX_SCHEDULER
   always_comb begin
     O_DESC = '0;
     if ((r_current_state == ST_ISSUE) || (r_current_state == ST_WAIT)) begin
-      O_DESC = r_template;
-      O_DESC[PARA_DESC_VALUE_LSB +: PARA_DESC_VALUE_WD] = {31'd0,r_values[w_slot]};
-      O_DESC[PARA_DESC_FAMILY_LSB +: PARA_DESC_FAMILY_WD] = {4'd0,w_slot};
-      O_DESC[PARA_DESC_SYNTAX_ID_LSB +: PARA_DESC_SYNTAX_ID_WD] = {5'd0,w_slot} + 8'd1;
+      O_DESC                                                              = r_template;
+      O_DESC[PARA_DESC_VALUE_LSB +: PARA_DESC_VALUE_WD]                   = {31'd0,r_values[w_slot]};
+      O_DESC[PARA_DESC_FAMILY_LSB +: PARA_DESC_FAMILY_WD]                 = {4'd0,w_slot};
+      O_DESC[PARA_DESC_SYNTAX_ID_LSB +: PARA_DESC_SYNTAX_ID_WD]           = {5'd0,w_slot} + 8'd1;
       O_DESC[PARA_DESC_SYNTAX_ORDINAL_LSB +: PARA_DESC_SYNTAX_ORDINAL_WD] = r_ordinal;
     end
   end

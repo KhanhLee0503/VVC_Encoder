@@ -20,11 +20,11 @@ module PARTITION_FEATURE_BANK
   input                                   I_RESETN,
 
   input                                   I_WR_EN,
-  input      [PARA_ADDR_WD-1:0]           I_WR_ADDR,
-  input      [PARA_FEATURE_DATA_WD-1:0]   I_WR_DATA,
+  input        [PARA_ADDR_WD-1:0]         I_WR_ADDR,
+  input        [PARA_FEATURE_DATA_WD-1:0] I_WR_DATA,
 
   input                                   I_RD_EN,
-  input      [PARA_ADDR_WD-1:0]           I_RD_ADDR,
+  input        [PARA_ADDR_WD-1:0]         I_RD_ADDR,
 
   output logic                            O_RD_VALID,
   output logic [PARA_FEATURE_DATA_WD-1:0] O_RD_DATA

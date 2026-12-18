@@ -4,34 +4,35 @@
 // edge. All strobes are owned by the line bank controller.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module SPATIAL_MV_LINE_BANK
   import AMVP_PKG::*;
 (
-  input                              I_CLK,
-  input                              I_RESETN,
-  input                              I_INVALIDATE,
-  input                              I_WR_EN,
-  input [PARA_LINE_ADDR_WD-1:0]       I_WR_ADDR,
-  input                              I_WR_VALID,
-  input                              I_WR_IS_INTER,
-  input signed [PARA_MV_WD-1:0]      I_WR_MV_X,
-  input signed [PARA_MV_WD-1:0]      I_WR_MV_Y,
-  input                              I_RD_EN,
-  input [PARA_LINE_ADDR_WD-1:0]       I_RD_ADDR,
-  output logic                       O_ENTRY_VALID,
-  output logic                       O_ENTRY_IS_INTER,
-  output logic signed [PARA_MV_WD-1:0] O_MV_X,
-  output logic signed [PARA_MV_WD-1:0] O_MV_Y
+  input                                       I_CLK,
+  input                                       I_RESETN,
+  input                                       I_INVALIDATE,
+  input                                       I_WR_EN,
+  input               [PARA_LINE_ADDR_WD-1:0] I_WR_ADDR,
+  input                                       I_WR_VALID,
+  input                                       I_WR_IS_INTER,
+  input        signed [PARA_MV_WD-1:0]        I_WR_MV_X,
+  input        signed [PARA_MV_WD-1:0]        I_WR_MV_Y,
+  input                                       I_RD_EN,
+  input               [PARA_LINE_ADDR_WD-1:0] I_RD_ADDR,
+  output logic                                O_ENTRY_VALID,
+  output logic                                O_ENTRY_IS_INTER,
+  output logic signed [PARA_MV_WD-1:0]        O_MV_X,
+  output logic signed [PARA_MV_WD-1:0]        O_MV_Y
 );
   (* ram_style = "block" *) logic [PARA_MV_PAYLOAD_WD-1:0] r_memory [0:PARA_LINE_DEPTH-1];
-  logic [PARA_LINE_DEPTH-1:0] r_valid_map, r_inter_map;
+  logic [PARA_LINE_DEPTH-1:0]    r_valid_map, r_inter_map;
   logic [PARA_MV_PAYLOAD_WD-1:0] r_rd_payload;
-  logic r_rd_valid, r_rd_inter;
-  logic w_wr_fire, w_rd_fire, w_rd_in_range;
+  logic                          r_rd_valid, r_rd_inter;
+  logic                          w_wr_fire, w_rd_fire, w_rd_in_range;
 
-  assign w_wr_fire = I_RESETN && I_WR_EN && !I_INVALIDATE && !I_RD_EN &&
-                     (int'(I_WR_ADDR) < PARA_LINE_DEPTH);
-  assign w_rd_fire = I_RESETN && I_RD_EN && !I_INVALIDATE && !I_WR_EN;
+  assign w_wr_fire     = I_RESETN && I_WR_EN && !I_INVALIDATE && !I_RD_EN &&
+                         (int'(I_WR_ADDR) < PARA_LINE_DEPTH);
+  assign w_rd_fire     = I_RESETN && I_RD_EN && !I_INVALIDATE && !I_WR_EN;
   assign w_rd_in_range = (int'(I_RD_ADDR) < PARA_LINE_DEPTH);
 
   // No reset on either the RAM contents or its registered read payload.
@@ -83,10 +84,10 @@ module SPATIAL_MV_LINE_BANK
     end
   end
 
-  assign O_ENTRY_VALID = r_rd_valid;
+  assign O_ENTRY_VALID    = r_rd_valid;
   assign O_ENTRY_IS_INTER = r_rd_valid && r_rd_inter;
-  assign O_MV_X = O_ENTRY_IS_INTER ? $signed(r_rd_payload[PARA_MV_PAYLOAD_WD-1:PARA_MV_WD]) : '0;
-  assign O_MV_Y = O_ENTRY_IS_INTER ? $signed(r_rd_payload[PARA_MV_WD-1:0]) : '0;
+  assign O_MV_X           = O_ENTRY_IS_INTER ? $signed(r_rd_payload[PARA_MV_PAYLOAD_WD-1:PARA_MV_WD]) : '0;
+  assign O_MV_Y           = O_ENTRY_IS_INTER ? $signed(r_rd_payload[PARA_MV_WD-1:0]) : '0;
 
 `ifndef SYNTHESIS
   always @ (posedge I_CLK) begin

@@ -20,18 +20,18 @@ module INTRA_ANGULAR_INTERP_LANE #(
   parameter integer PARA_REF_IDX_WD = 11
 )
 (
-  input                                                      I_CLK,
-  input                                                      I_RESETN,
+  input                                                                    I_CLK,
+  input                                                                    I_RESETN,
 
-  input                                                      I_VALID,
-  input signed [PARA_REF_IDX_WD-1:0]                         I_REF_BASE_IDX,
-  input [((PARA_NEG_NUM+1+PARA_MAIN_NUM)*PARA_PIXEL_WD)-1:0] I_EXT_REF,
-  input signed [PARA_COEFF_WD-1:0]                           I_COEFF_0,
-  input signed [PARA_COEFF_WD-1:0]                           I_COEFF_1,
-  input signed [PARA_COEFF_WD-1:0]                           I_COEFF_2,
-  input signed [PARA_COEFF_WD-1:0]                           I_COEFF_3,
-  output logic                                               O_VALID,
-  output logic [PARA_PIXEL_WD-1:0]                           O_PRED_SAMPLE
+  input                                                                    I_VALID,
+  input        signed [PARA_REF_IDX_WD-1:0]                                I_REF_BASE_IDX,
+  input               [((PARA_NEG_NUM+1+PARA_MAIN_NUM)*PARA_PIXEL_WD)-1:0] I_EXT_REF,
+  input        signed [PARA_COEFF_WD-1:0]                                  I_COEFF_0,
+  input        signed [PARA_COEFF_WD-1:0]                                  I_COEFF_1,
+  input        signed [PARA_COEFF_WD-1:0]                                  I_COEFF_2,
+  input        signed [PARA_COEFF_WD-1:0]                                  I_COEFF_3,
+  output logic                                                             O_VALID,
+  output logic        [PARA_PIXEL_WD-1:0]                                  O_PRED_SAMPLE
 );
 
 localparam integer PARA_EXT_NUM =
@@ -61,62 +61,62 @@ localparam signed [PARA_REF_IDX_WD-1:0]
 localparam [PARA_PIXEL_WD-1:0]
   PARA_PIXEL_MAX = {PARA_PIXEL_WD{1'b1}};
 
-logic [PARA_PIXEL_WD-1:0] w_ext_ref [0:PARA_EXT_NUM-1];
+logic        [PARA_PIXEL_WD-1:0]      w_ext_ref [0:PARA_EXT_NUM-1];
 
-logic signed [PARA_REF_IDX_WD-1:0] w_logical_idx_0;
-logic signed [PARA_REF_IDX_WD-1:0] w_logical_idx_1;
-logic signed [PARA_REF_IDX_WD-1:0] w_logical_idx_2;
-logic signed [PARA_REF_IDX_WD-1:0] w_logical_idx_3;
+logic signed [PARA_REF_IDX_WD-1:0]    w_logical_idx_0;
+logic signed [PARA_REF_IDX_WD-1:0]    w_logical_idx_1;
+logic signed [PARA_REF_IDX_WD-1:0]    w_logical_idx_2;
+logic signed [PARA_REF_IDX_WD-1:0]    w_logical_idx_3;
 
-logic [PARA_EXT_ADDR_WD-1:0] w_physical_idx_0;
-logic [PARA_EXT_ADDR_WD-1:0] w_physical_idx_1;
-logic [PARA_EXT_ADDR_WD-1:0] w_physical_idx_2;
-logic [PARA_EXT_ADDR_WD-1:0] w_physical_idx_3;
+logic        [PARA_EXT_ADDR_WD-1:0]   w_physical_idx_0;
+logic        [PARA_EXT_ADDR_WD-1:0]   w_physical_idx_1;
+logic        [PARA_EXT_ADDR_WD-1:0]   w_physical_idx_2;
+logic        [PARA_EXT_ADDR_WD-1:0]   w_physical_idx_3;
 
-logic [PARA_PIXEL_WD-1:0] w_ref_0;
-logic [PARA_PIXEL_WD-1:0] w_ref_1;
-logic [PARA_PIXEL_WD-1:0] w_ref_2;
-logic [PARA_PIXEL_WD-1:0] w_ref_3;
+logic        [PARA_PIXEL_WD-1:0]      w_ref_0;
+logic        [PARA_PIXEL_WD-1:0]      w_ref_1;
+logic        [PARA_PIXEL_WD-1:0]      w_ref_2;
+logic        [PARA_PIXEL_WD-1:0]      w_ref_3;
 
-logic r_valid_stage1;
-logic r_valid_stage2;
-logic r_valid_stage3;
-logic r_valid_stage4;
+logic                                 r_valid_stage1;
+logic                                 r_valid_stage2;
+logic                                 r_valid_stage3;
+logic                                 r_valid_stage4;
 
 logic signed [PARA_REF_SIGNED_WD-1:0] r_ref_0_stage1;
 logic signed [PARA_REF_SIGNED_WD-1:0] r_ref_1_stage1;
 logic signed [PARA_REF_SIGNED_WD-1:0] r_ref_2_stage1;
 logic signed [PARA_REF_SIGNED_WD-1:0] r_ref_3_stage1;
 
-logic signed [PARA_COEFF_WD-1:0] r_coeff_0_stage1;
-logic signed [PARA_COEFF_WD-1:0] r_coeff_1_stage1;
-logic signed [PARA_COEFF_WD-1:0] r_coeff_2_stage1;
-logic signed [PARA_COEFF_WD-1:0] r_coeff_3_stage1;
+logic signed [PARA_COEFF_WD-1:0]      r_coeff_0_stage1;
+logic signed [PARA_COEFF_WD-1:0]      r_coeff_1_stage1;
+logic signed [PARA_COEFF_WD-1:0]      r_coeff_2_stage1;
+logic signed [PARA_COEFF_WD-1:0]      r_coeff_3_stage1;
 
-logic signed [PARA_PRODUCT_WD-1:0] w_product_0;
-logic signed [PARA_PRODUCT_WD-1:0] w_product_1;
-logic signed [PARA_PRODUCT_WD-1:0] w_product_2;
-logic signed [PARA_PRODUCT_WD-1:0] w_product_3;
+logic signed [PARA_PRODUCT_WD-1:0]    w_product_0;
+logic signed [PARA_PRODUCT_WD-1:0]    w_product_1;
+logic signed [PARA_PRODUCT_WD-1:0]    w_product_2;
+logic signed [PARA_PRODUCT_WD-1:0]    w_product_3;
 
-logic signed [PARA_PRODUCT_WD-1:0] r_product_0_stage2;
-logic signed [PARA_PRODUCT_WD-1:0] r_product_1_stage2;
-logic signed [PARA_PRODUCT_WD-1:0] r_product_2_stage2;
-logic signed [PARA_PRODUCT_WD-1:0] r_product_3_stage2;
+logic signed [PARA_PRODUCT_WD-1:0]    r_product_0_stage2;
+logic signed [PARA_PRODUCT_WD-1:0]    r_product_1_stage2;
+logic signed [PARA_PRODUCT_WD-1:0]    r_product_2_stage2;
+logic signed [PARA_PRODUCT_WD-1:0]    r_product_3_stage2;
 
-logic signed [PARA_PAIR_SUM_WD-1:0] w_pair_sum_01;
-logic signed [PARA_PAIR_SUM_WD-1:0] w_pair_sum_23;
+logic signed [PARA_PAIR_SUM_WD-1:0]   w_pair_sum_01;
+logic signed [PARA_PAIR_SUM_WD-1:0]   w_pair_sum_23;
 
-logic signed [PARA_TOTAL_SUM_WD-1:0] w_total_sum;
-logic signed [PARA_TOTAL_SUM_WD-1:0] w_rounded_sum;
+logic signed [PARA_TOTAL_SUM_WD-1:0]  w_total_sum;
+logic signed [PARA_TOTAL_SUM_WD-1:0]  w_rounded_sum;
 
-logic signed [PARA_TOTAL_SUM_WD-1:0] r_rounded_sum_stage3;
+logic signed [PARA_TOTAL_SUM_WD-1:0]  r_rounded_sum_stage3;
 
-logic signed [PARA_TOTAL_SUM_WD-1:0] w_shifted_value;
-logic signed [PARA_TOTAL_SUM_WD-1:0] w_pixel_max_ext;
+logic signed [PARA_TOTAL_SUM_WD-1:0]  w_shifted_value;
+logic signed [PARA_TOTAL_SUM_WD-1:0]  w_pixel_max_ext;
 
-logic [PARA_PIXEL_WD-1:0] w_clipped_sample;
+logic        [PARA_PIXEL_WD-1:0]      w_clipped_sample;
 
-logic [PARA_PIXEL_WD-1:0] r_pred_sample_stage4;
+logic        [PARA_PIXEL_WD-1:0]      r_pred_sample_stage4;
 
 genvar gen_ref;
 

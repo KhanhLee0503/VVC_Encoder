@@ -18,162 +18,162 @@ module INTRA_PLANAR_PRED_CORE #(
   parameter integer PARA_REF_STORAGE_NUM = 64,
   parameter integer PARA_LANE_NUM        = 4
 )(
-  input                                                 I_CLK,
-  input                                                 I_RESETN,
+  input                                                       I_CLK,
+  input                                                       I_RESETN,
 
-  input                                                 I_VALID,
-  output logic                                          O_READY,
+  input                                                       I_VALID,
+  output logic                                                O_READY,
 
-  input  [2:0]                                          I_TU_WIDTH_CODE,
-  input  [2:0]                                          I_TU_HEIGHT_CODE,
-  input  [1:0]                                          I_COMPONENT_ID,
+  input        [2:0]                                          I_TU_WIDTH_CODE,
+  input        [2:0]                                          I_TU_HEIGHT_CODE,
+  input        [1:0]                                          I_COMPONENT_ID,
 
-  input  [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_TOP_REF,
-  input  [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_LEFT_REF,
+  input        [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_TOP_REF,
+  input        [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_LEFT_REF,
 
-  input                                                 I_FILTERED_VALID,
-  input  [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_FILTERED_TOP_REF,
-  input  [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_FILTERED_LEFT_REF,
+  input                                                       I_FILTERED_VALID,
+  input        [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_FILTERED_TOP_REF,
+  input        [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_FILTERED_LEFT_REF,
 
-  output logic                                          O_VALID,
-  input                                                 I_READY,
-  output logic [(PARA_LANE_NUM*PARA_PIXEL_WD)-1:0]      O_PRED_SAMPLE,
-  output logic [PARA_LANE_NUM-1:0]                      O_LANE_VALID,
-  output logic [4:0]                                    O_X_BASE,
-  output logic [4:0]                                    O_Y,
-  output logic                                          O_LAST
+  output logic                                                O_VALID,
+  input                                                       I_READY,
+  output logic [(PARA_LANE_NUM*PARA_PIXEL_WD)-1:0]            O_PRED_SAMPLE,
+  output logic [PARA_LANE_NUM-1:0]                            O_LANE_VALID,
+  output logic [4:0]                                          O_X_BASE,
+  output logic [4:0]                                          O_Y,
+  output logic                                                O_LAST
 );
 
-localparam integer PARA_PLANAR_REF_NUM     = 33;
-localparam integer PARA_COORD_WD           = 6;
-localparam integer PARA_MAX_SHIFT          = 5;
-localparam integer PARA_COORD_EXT_WD       = PARA_COORD_WD + 1;
-localparam integer PARA_DELTA_WD           = PARA_PIXEL_WD + 1;
-localparam integer PARA_WEIGHT_WD          = PARA_COORD_WD;
-localparam integer PARA_WEIGHT_SIGNED_WD   = PARA_WEIGHT_WD + 1;
-localparam integer PARA_MULT_WD            = PARA_DELTA_WD + PARA_WEIGHT_SIGNED_WD;
-localparam integer PARA_BASE_WD            = PARA_MULT_WD + 1;
-localparam integer PARA_PART_WD            = PARA_BASE_WD + PARA_MAX_SHIFT;
-localparam integer PARA_NUM_WD             = PARA_PART_WD + 2;
-localparam integer PARA_FINAL_SHIFT_WD     = 4;
+localparam integer       PARA_PLANAR_REF_NUM   = 33;
+localparam integer       PARA_COORD_WD         = 6;
+localparam integer       PARA_MAX_SHIFT        = 5;
+localparam integer       PARA_COORD_EXT_WD     = PARA_COORD_WD + 1;
+localparam integer       PARA_DELTA_WD         = PARA_PIXEL_WD + 1;
+localparam integer       PARA_WEIGHT_WD        = PARA_COORD_WD;
+localparam integer       PARA_WEIGHT_SIGNED_WD = PARA_WEIGHT_WD + 1;
+localparam integer       PARA_MULT_WD          = PARA_DELTA_WD + PARA_WEIGHT_SIGNED_WD;
+localparam integer       PARA_BASE_WD          = PARA_MULT_WD + 1;
+localparam integer       PARA_PART_WD          = PARA_BASE_WD + PARA_MAX_SHIFT;
+localparam integer       PARA_NUM_WD           = PARA_PART_WD + 2;
+localparam integer       PARA_FINAL_SHIFT_WD   = 4;
 
-localparam [1:0] PARA_COMPONENT_Y = 2'b00;
+localparam         [1:0] PARA_COMPONENT_Y      = 2'b00;
 
-logic [PARA_COORD_WD-1:0] w_input_width;
-logic [PARA_COORD_WD-1:0] w_input_height;
-logic                      w_width_supported;
-logic                      w_height_supported;
-logic                      w_size_valid;
-logic [3:0]                w_size_code_sum;
-logic                      w_filter_required;
-logic                      w_reference_ready;
-logic                      w_use_filtered;
-logic                      w_input_accept;
+logic        [PARA_COORD_WD-1:0]                       w_input_width;
+logic        [PARA_COORD_WD-1:0]                       w_input_height;
+logic                                                  w_width_supported;
+logic                                                  w_height_supported;
+logic                                                  w_size_valid;
+logic        [3:0]                                     w_size_code_sum;
+logic                                                  w_filter_required;
+logic                                                  w_reference_ready;
+logic                                                  w_use_filtered;
+logic                                                  w_input_accept;
 
-logic [(PARA_PLANAR_REF_NUM*PARA_PIXEL_WD)-1:0] w_selected_top_ref;
-logic [(PARA_PLANAR_REF_NUM*PARA_PIXEL_WD)-1:0] w_selected_left_ref;
+logic        [(PARA_PLANAR_REF_NUM*PARA_PIXEL_WD)-1:0] w_selected_top_ref;
+logic        [(PARA_PLANAR_REF_NUM*PARA_PIXEL_WD)-1:0] w_selected_left_ref;
 
-logic [(PARA_PLANAR_REF_NUM*PARA_PIXEL_WD)-1:0] r_top_ref;
-logic [(PARA_PLANAR_REF_NUM*PARA_PIXEL_WD)-1:0] r_left_ref;
-logic [2:0]                               r_width_code;
-logic [2:0]                               r_height_code;
-logic [PARA_COORD_WD-1:0]                r_width;
-logic [PARA_COORD_WD-1:0]                r_height;
-logic                                      r_issue_active;
-logic [PARA_COORD_WD-1:0]                 r_x_base;
-logic [PARA_COORD_WD-1:0]                 r_y;
+logic        [(PARA_PLANAR_REF_NUM*PARA_PIXEL_WD)-1:0] r_top_ref;
+logic        [(PARA_PLANAR_REF_NUM*PARA_PIXEL_WD)-1:0] r_left_ref;
+logic        [2:0]                                     r_width_code;
+logic        [2:0]                                     r_height_code;
+logic        [PARA_COORD_WD-1:0]                       r_width;
+logic        [PARA_COORD_WD-1:0]                       r_height;
+logic                                                  r_issue_active;
+logic        [PARA_COORD_WD-1:0]                       r_x_base;
+logic        [PARA_COORD_WD-1:0]                       r_y;
 
-logic [PARA_COORD_WD:0] w_x_next_ext;
-logic                    w_end_of_row;
-logic                    w_last_issue;
-logic                    w_issue_fire;
-logic [PARA_LANE_NUM-1:0] w_issue_lane_valid;
-logic [PARA_COORD_WD-1:0] w_lane_x [0:PARA_LANE_NUM-1];
-logic [PARA_COORD_WD-1:0] w_lane_x_safe [0:PARA_LANE_NUM-1];
-logic [PARA_PIXEL_WD-1:0] w_top_sample [0:PARA_LANE_NUM-1];
-logic [PARA_PIXEL_WD-1:0] w_left_sample;
-logic [PARA_PIXEL_WD-1:0] w_top_right;
-logic [PARA_PIXEL_WD-1:0] w_bottom_left;
-logic [PARA_WEIGHT_WD-1:0] w_y_plus_1;
+logic        [PARA_COORD_WD:0]                         w_x_next_ext;
+logic                                                  w_end_of_row;
+logic                                                  w_last_issue;
+logic                                                  w_issue_fire;
+logic        [PARA_LANE_NUM-1:0]                       w_issue_lane_valid;
+logic        [PARA_COORD_WD-1:0]                       w_lane_x [0:PARA_LANE_NUM-1];
+logic        [PARA_COORD_WD-1:0]                       w_lane_x_safe [0:PARA_LANE_NUM-1];
+logic        [PARA_PIXEL_WD-1:0]                       w_top_sample [0:PARA_LANE_NUM-1];
+logic        [PARA_PIXEL_WD-1:0]                       w_left_sample;
+logic        [PARA_PIXEL_WD-1:0]                       w_top_right;
+logic        [PARA_PIXEL_WD-1:0]                       w_bottom_left;
+logic        [PARA_WEIGHT_WD-1:0]                      w_y_plus_1;
 
-logic signed [PARA_DELTA_WD-1:0] w_delta_h_shared;
-logic signed [PARA_BASE_WD-1:0]  w_left_sample_ext;
-logic signed [PARA_BASE_WD-1:0]  w_left_scaled_shared;
-logic signed [PARA_DELTA_WD-1:0] w_delta_v [0:PARA_LANE_NUM-1];
-logic signed [PARA_BASE_WD-1:0]  w_top_sample_ext [0:PARA_LANE_NUM-1];
-logic signed [PARA_BASE_WD-1:0]  w_top_scaled [0:PARA_LANE_NUM-1];
-logic [PARA_WEIGHT_WD-1:0]       w_x_plus_1 [0:PARA_LANE_NUM-1];
+logic signed [PARA_DELTA_WD-1:0]                       w_delta_h_shared;
+logic signed [PARA_BASE_WD-1:0]                        w_left_sample_ext;
+logic signed [PARA_BASE_WD-1:0]                        w_left_scaled_shared;
+logic signed [PARA_DELTA_WD-1:0]                       w_delta_v [0:PARA_LANE_NUM-1];
+logic signed [PARA_BASE_WD-1:0]                        w_top_sample_ext [0:PARA_LANE_NUM-1];
+logic signed [PARA_BASE_WD-1:0]                        w_top_scaled [0:PARA_LANE_NUM-1];
+logic        [PARA_WEIGHT_WD-1:0]                      w_x_plus_1 [0:PARA_LANE_NUM-1];
 
-logic signed [PARA_DELTA_WD-1:0] r_stage1_delta_h_shared;
-logic signed [PARA_BASE_WD-1:0]  r_stage1_left_scaled_shared;
-logic [PARA_WEIGHT_WD-1:0]       r_stage1_y_plus_1;
-logic signed [PARA_DELTA_WD-1:0] r_stage1_delta_v [0:PARA_LANE_NUM-1];
-logic signed [PARA_BASE_WD-1:0]  r_stage1_top_scaled [0:PARA_LANE_NUM-1];
-logic [PARA_WEIGHT_WD-1:0]       r_stage1_x_plus_1 [0:PARA_LANE_NUM-1];
-logic [2:0]                       r_stage1_width_code;
-logic [2:0]                       r_stage1_height_code;
-logic [PARA_COORD_WD-1:0]        r_stage1_x_base;
-logic [PARA_COORD_WD-1:0]        r_stage1_y;
-logic [PARA_LANE_NUM-1:0]        r_stage1_lane_valid;
-logic                              r_stage1_last;
-logic                              r_stage1_valid;
+logic signed [PARA_DELTA_WD-1:0]                       r_stage1_delta_h_shared;
+logic signed [PARA_BASE_WD-1:0]                        r_stage1_left_scaled_shared;
+logic        [PARA_WEIGHT_WD-1:0]                      r_stage1_y_plus_1;
+logic signed [PARA_DELTA_WD-1:0]                       r_stage1_delta_v [0:PARA_LANE_NUM-1];
+logic signed [PARA_BASE_WD-1:0]                        r_stage1_top_scaled [0:PARA_LANE_NUM-1];
+logic        [PARA_WEIGHT_WD-1:0]                      r_stage1_x_plus_1 [0:PARA_LANE_NUM-1];
+logic        [2:0]                                     r_stage1_width_code;
+logic        [2:0]                                     r_stage1_height_code;
+logic        [PARA_COORD_WD-1:0]                       r_stage1_x_base;
+logic        [PARA_COORD_WD-1:0]                       r_stage1_y;
+logic        [PARA_LANE_NUM-1:0]                       r_stage1_lane_valid;
+logic                                                  r_stage1_last;
+logic                                                  r_stage1_valid;
 
-logic signed [PARA_WEIGHT_SIGNED_WD-1:0] w_stage1_y_weight;
-logic signed [PARA_WEIGHT_SIGNED_WD-1:0] w_stage1_x_weight [0:PARA_LANE_NUM-1];
-logic signed [PARA_MULT_WD-1:0]          w_mul_v [0:PARA_LANE_NUM-1];
-logic signed [PARA_MULT_WD-1:0]          w_mul_h [0:PARA_LANE_NUM-1];
+logic signed [PARA_WEIGHT_SIGNED_WD-1:0]               w_stage1_y_weight;
+logic signed [PARA_WEIGHT_SIGNED_WD-1:0]               w_stage1_x_weight [0:PARA_LANE_NUM-1];
+logic signed [PARA_MULT_WD-1:0]                        w_mul_v [0:PARA_LANE_NUM-1];
+logic signed [PARA_MULT_WD-1:0]                        w_mul_h [0:PARA_LANE_NUM-1];
 
-logic signed [PARA_MULT_WD-1:0] r_stage2_mul_v [0:PARA_LANE_NUM-1];
-logic signed [PARA_MULT_WD-1:0] r_stage2_mul_h [0:PARA_LANE_NUM-1];
-logic signed [PARA_BASE_WD-1:0] r_stage2_top_scaled [0:PARA_LANE_NUM-1];
-logic signed [PARA_BASE_WD-1:0] r_stage2_left_scaled_shared;
-logic [2:0]                      r_stage2_width_code;
-logic [2:0]                      r_stage2_height_code;
-logic [PARA_COORD_WD-1:0]       r_stage2_x_base;
-logic [PARA_COORD_WD-1:0]       r_stage2_y;
-logic [PARA_LANE_NUM-1:0]       r_stage2_lane_valid;
-logic                             r_stage2_last;
-logic                             r_stage2_valid;
+logic signed [PARA_MULT_WD-1:0]                        r_stage2_mul_v [0:PARA_LANE_NUM-1];
+logic signed [PARA_MULT_WD-1:0]                        r_stage2_mul_h [0:PARA_LANE_NUM-1];
+logic signed [PARA_BASE_WD-1:0]                        r_stage2_top_scaled [0:PARA_LANE_NUM-1];
+logic signed [PARA_BASE_WD-1:0]                        r_stage2_left_scaled_shared;
+logic        [2:0]                                     r_stage2_width_code;
+logic        [2:0]                                     r_stage2_height_code;
+logic        [PARA_COORD_WD-1:0]                       r_stage2_x_base;
+logic        [PARA_COORD_WD-1:0]                       r_stage2_y;
+logic        [PARA_LANE_NUM-1:0]                       r_stage2_lane_valid;
+logic                                                  r_stage2_last;
+logic                                                  r_stage2_valid;
 
-logic signed [PARA_BASE_WD-1:0] w_mul_v_ext [0:PARA_LANE_NUM-1];
-logic signed [PARA_BASE_WD-1:0] w_mul_h_ext [0:PARA_LANE_NUM-1];
-logic signed [PARA_BASE_WD-1:0] w_v_base [0:PARA_LANE_NUM-1];
-logic signed [PARA_BASE_WD-1:0] w_h_base [0:PARA_LANE_NUM-1];
-logic signed [PARA_PART_WD-1:0] w_v_base_ext [0:PARA_LANE_NUM-1];
-logic signed [PARA_PART_WD-1:0] w_h_base_ext [0:PARA_LANE_NUM-1];
-logic signed [PARA_PART_WD-1:0] w_pred_v [0:PARA_LANE_NUM-1];
-logic signed [PARA_PART_WD-1:0] w_pred_h [0:PARA_LANE_NUM-1];
-logic [PARA_FINAL_SHIFT_WD-1:0] w_final_shift;
-logic [PARA_NUM_WD-1:0]         w_wh_round;
+logic signed [PARA_BASE_WD-1:0]                        w_mul_v_ext [0:PARA_LANE_NUM-1];
+logic signed [PARA_BASE_WD-1:0]                        w_mul_h_ext [0:PARA_LANE_NUM-1];
+logic signed [PARA_BASE_WD-1:0]                        w_v_base [0:PARA_LANE_NUM-1];
+logic signed [PARA_BASE_WD-1:0]                        w_h_base [0:PARA_LANE_NUM-1];
+logic signed [PARA_PART_WD-1:0]                        w_v_base_ext [0:PARA_LANE_NUM-1];
+logic signed [PARA_PART_WD-1:0]                        w_h_base_ext [0:PARA_LANE_NUM-1];
+logic signed [PARA_PART_WD-1:0]                        w_pred_v [0:PARA_LANE_NUM-1];
+logic signed [PARA_PART_WD-1:0]                        w_pred_h [0:PARA_LANE_NUM-1];
+logic        [PARA_FINAL_SHIFT_WD-1:0]                 w_final_shift;
+logic        [PARA_NUM_WD-1:0]                         w_wh_round;
 
-logic signed [PARA_PART_WD-1:0] r_stage3_pred_v [0:PARA_LANE_NUM-1];
-logic signed [PARA_PART_WD-1:0] r_stage3_pred_h [0:PARA_LANE_NUM-1];
-logic [PARA_FINAL_SHIFT_WD-1:0] r_stage3_final_shift;
-logic [PARA_NUM_WD-1:0]         r_stage3_wh_round;
-logic [PARA_COORD_WD-1:0]       r_stage3_x_base;
-logic [PARA_COORD_WD-1:0]       r_stage3_y;
-logic [PARA_LANE_NUM-1:0]       r_stage3_lane_valid;
-logic                             r_stage3_last;
-logic                             r_stage3_valid;
+logic signed [PARA_PART_WD-1:0]                        r_stage3_pred_v [0:PARA_LANE_NUM-1];
+logic signed [PARA_PART_WD-1:0]                        r_stage3_pred_h [0:PARA_LANE_NUM-1];
+logic        [PARA_FINAL_SHIFT_WD-1:0]                 r_stage3_final_shift;
+logic        [PARA_NUM_WD-1:0]                         r_stage3_wh_round;
+logic        [PARA_COORD_WD-1:0]                       r_stage3_x_base;
+logic        [PARA_COORD_WD-1:0]                       r_stage3_y;
+logic        [PARA_LANE_NUM-1:0]                       r_stage3_lane_valid;
+logic                                                  r_stage3_last;
+logic                                                  r_stage3_valid;
 
-logic signed [PARA_NUM_WD-1:0] w_pred_v_ext [0:PARA_LANE_NUM-1];
-logic signed [PARA_NUM_WD-1:0] w_pred_h_ext [0:PARA_LANE_NUM-1];
-logic signed [PARA_NUM_WD-1:0] w_wh_round_signed;
-logic signed [PARA_NUM_WD-1:0] w_numerator [0:PARA_LANE_NUM-1];
-logic signed [PARA_NUM_WD-1:0] w_shifted_prediction [0:PARA_LANE_NUM-1];
-logic [PARA_PIXEL_WD-1:0]      w_prediction [0:PARA_LANE_NUM-1];
+logic signed [PARA_NUM_WD-1:0]                         w_pred_v_ext [0:PARA_LANE_NUM-1];
+logic signed [PARA_NUM_WD-1:0]                         w_pred_h_ext [0:PARA_LANE_NUM-1];
+logic signed [PARA_NUM_WD-1:0]                         w_wh_round_signed;
+logic signed [PARA_NUM_WD-1:0]                         w_numerator [0:PARA_LANE_NUM-1];
+logic signed [PARA_NUM_WD-1:0]                         w_shifted_prediction [0:PARA_LANE_NUM-1];
+logic        [PARA_PIXEL_WD-1:0]                       w_prediction [0:PARA_LANE_NUM-1];
 
-logic [PARA_PIXEL_WD-1:0] r_stage4_prediction [0:PARA_LANE_NUM-1];
-logic [PARA_COORD_WD-1:0] r_stage4_x_base;
-logic [PARA_COORD_WD-1:0] r_stage4_y;
-logic [PARA_LANE_NUM-1:0] r_stage4_lane_valid;
-logic                       r_stage4_last;
-logic                       r_stage4_valid;
+logic        [PARA_PIXEL_WD-1:0]                       r_stage4_prediction [0:PARA_LANE_NUM-1];
+logic        [PARA_COORD_WD-1:0]                       r_stage4_x_base;
+logic        [PARA_COORD_WD-1:0]                       r_stage4_y;
+logic        [PARA_LANE_NUM-1:0]                       r_stage4_lane_valid;
+logic                                                  r_stage4_last;
+logic                                                  r_stage4_valid;
 
-logic w_stage1_ready;
-logic w_stage2_ready;
-logic w_stage3_ready;
-logic w_stage4_ready;
+logic                                                  w_stage1_ready;
+logic                                                  w_stage2_ready;
+logic                                                  w_stage3_ready;
+logic                                                  w_stage4_ready;
 
 genvar gen_ref;
 genvar gen_lane;
@@ -185,7 +185,7 @@ genvar gen_output;
 
 // Decode the transform-block width into the numeric sample count.
 always_comb begin
-  w_input_width = '0;
+  w_input_width     = '0;
   w_width_supported = 1'b1;
 
   unique casez (I_TU_WIDTH_CODE)
@@ -202,7 +202,7 @@ always_comb begin
       w_input_width = 6'd32;
     end
     default: begin
-      w_input_width = '0;
+      w_input_width     = '0;
       w_width_supported = 1'b0;
     end
   endcase
@@ -210,7 +210,7 @@ end
 
 // Decode the transform-block height into the numeric sample count.
 always_comb begin
-  w_input_height = '0;
+  w_input_height     = '0;
   w_height_supported = 1'b1;
 
   unique casez (I_TU_HEIGHT_CODE)
@@ -227,7 +227,7 @@ always_comb begin
       w_input_height = 6'd32;
     end
     default: begin
-      w_input_height = '0;
+      w_input_height     = '0;
       w_height_supported = 1'b0;
     end
   endcase
@@ -312,21 +312,21 @@ assign w_end_of_row = w_x_next_ext >= {1'b0, r_width};
 assign w_last_issue = w_end_of_row && (r_y == (r_height - PARA_COORD_WD'(1)));
 
 // The output payload is held in the fourth pipeline stage during backpressure.
-assign O_VALID = r_stage4_valid;
+assign O_VALID      = r_stage4_valid;
 assign O_LANE_VALID = r_stage4_lane_valid;
-assign O_X_BASE = r_stage4_x_base[4:0];
-assign O_Y = r_stage4_y[4:0];
-assign O_LAST = r_stage4_last;
+assign O_X_BASE     = r_stage4_x_base[4:0];
+assign O_Y          = r_stage4_y[4:0];
+assign O_LAST       = r_stage4_last;
 
 // The reference buffer and transform-block geometry are captured for one block transaction.
 always_ff @ (posedge I_CLK) begin
   if (w_input_accept) begin
-    r_top_ref <= w_selected_top_ref;
-    r_left_ref <= w_selected_left_ref;
-    r_width_code <= I_TU_WIDTH_CODE;
+    r_top_ref     <= w_selected_top_ref;
+    r_left_ref    <= w_selected_left_ref;
+    r_width_code  <= I_TU_WIDTH_CODE;
     r_height_code <= I_TU_HEIGHT_CODE;
-    r_width <= w_input_width;
-    r_height <= w_input_height;
+    r_width       <= w_input_width;
+    r_height      <= w_input_height;
   end
 end
 
@@ -344,11 +344,11 @@ end
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
     r_x_base <= '0;
-    r_y <= '0;
+    r_y      <= '0;
   end
   else if (w_input_accept) begin
     r_x_base <= '0;
-    r_y <= '0;
+    r_y      <= '0;
   end
   else if (w_issue_fire) begin
     if (w_end_of_row) begin
@@ -426,15 +426,15 @@ end
 // The row-shared first-stage registers do not require reset because valid qualifies them.
 always_ff @ (posedge I_CLK) begin
   if (w_stage1_ready && r_issue_active) begin
-    r_stage1_delta_h_shared <= w_delta_h_shared;
+    r_stage1_delta_h_shared     <= w_delta_h_shared;
     r_stage1_left_scaled_shared <= w_left_scaled_shared;
-    r_stage1_y_plus_1 <= w_y_plus_1;
-    r_stage1_width_code <= r_width_code;
-    r_stage1_height_code <= r_height_code;
-    r_stage1_x_base <= r_x_base;
-    r_stage1_y <= r_y;
-    r_stage1_lane_valid <= w_issue_lane_valid;
-    r_stage1_last <= w_last_issue;
+    r_stage1_y_plus_1           <= w_y_plus_1;
+    r_stage1_width_code         <= r_width_code;
+    r_stage1_height_code        <= r_height_code;
+    r_stage1_x_base             <= r_x_base;
+    r_stage1_y                  <= r_y;
+    r_stage1_lane_valid         <= w_issue_lane_valid;
+    r_stage1_last               <= w_last_issue;
   end
 end
 
@@ -442,9 +442,9 @@ generate
   for (gen_stage1_reg = 0; gen_stage1_reg < PARA_LANE_NUM; gen_stage1_reg = gen_stage1_reg + 1) begin: GEN_STAGE1_REG
     always_ff @ (posedge I_CLK) begin
       if (w_stage1_ready && r_issue_active) begin
-        r_stage1_delta_v[gen_stage1_reg] <= w_delta_v[gen_stage1_reg];
+        r_stage1_delta_v[gen_stage1_reg]    <= w_delta_v[gen_stage1_reg];
         r_stage1_top_scaled[gen_stage1_reg] <= w_top_scaled[gen_stage1_reg];
-        r_stage1_x_plus_1[gen_stage1_reg] <= w_x_plus_1[gen_stage1_reg];
+        r_stage1_x_plus_1[gen_stage1_reg]   <= w_x_plus_1[gen_stage1_reg];
       end
     end
   end
@@ -478,12 +478,12 @@ end
 always_ff @ (posedge I_CLK) begin
   if (w_stage2_ready && r_stage1_valid) begin
     r_stage2_left_scaled_shared <= r_stage1_left_scaled_shared;
-    r_stage2_width_code <= r_stage1_width_code;
-    r_stage2_height_code <= r_stage1_height_code;
-    r_stage2_x_base <= r_stage1_x_base;
-    r_stage2_y <= r_stage1_y;
-    r_stage2_lane_valid <= r_stage1_lane_valid;
-    r_stage2_last <= r_stage1_last;
+    r_stage2_width_code         <= r_stage1_width_code;
+    r_stage2_height_code        <= r_stage1_height_code;
+    r_stage2_x_base             <= r_stage1_x_base;
+    r_stage2_y                  <= r_stage1_y;
+    r_stage2_lane_valid         <= r_stage1_lane_valid;
+    r_stage2_last               <= r_stage1_last;
   end
 end
 
@@ -491,8 +491,8 @@ generate
   for (gen_stage2_reg = 0; gen_stage2_reg < PARA_LANE_NUM; gen_stage2_reg = gen_stage2_reg + 1) begin: GEN_STAGE2_REG
     always_ff @ (posedge I_CLK) begin
       if (w_stage2_ready && r_stage1_valid) begin
-        r_stage2_mul_v[gen_stage2_reg] <= w_mul_v[gen_stage2_reg];
-        r_stage2_mul_h[gen_stage2_reg] <= w_mul_h[gen_stage2_reg];
+        r_stage2_mul_v[gen_stage2_reg]      <= w_mul_v[gen_stage2_reg];
+        r_stage2_mul_h[gen_stage2_reg]      <= w_mul_h[gen_stage2_reg];
         r_stage2_top_scaled[gen_stage2_reg] <= r_stage1_top_scaled[gen_stage2_reg];
       end
     end
@@ -554,11 +554,11 @@ end
 always_ff @ (posedge I_CLK) begin
   if (w_stage3_ready && r_stage2_valid) begin
     r_stage3_final_shift <= w_final_shift;
-    r_stage3_wh_round <= w_wh_round;
-    r_stage3_x_base <= r_stage2_x_base;
-    r_stage3_y <= r_stage2_y;
-    r_stage3_lane_valid <= r_stage2_lane_valid;
-    r_stage3_last <= r_stage2_last;
+    r_stage3_wh_round    <= w_wh_round;
+    r_stage3_x_base      <= r_stage2_x_base;
+    r_stage3_y           <= r_stage2_y;
+    r_stage3_lane_valid  <= r_stage2_lane_valid;
+    r_stage3_last        <= r_stage2_last;
   end
 end
 
@@ -610,10 +610,10 @@ end
 
 always_ff @ (posedge I_CLK) begin
   if (w_stage4_ready && r_stage3_valid) begin
-    r_stage4_x_base <= r_stage3_x_base;
-    r_stage4_y <= r_stage3_y;
+    r_stage4_x_base     <= r_stage3_x_base;
+    r_stage4_y          <= r_stage3_y;
     r_stage4_lane_valid <= r_stage3_lane_valid;
-    r_stage4_last <= r_stage3_last;
+    r_stage4_last       <= r_stage3_last;
   end
 end
 

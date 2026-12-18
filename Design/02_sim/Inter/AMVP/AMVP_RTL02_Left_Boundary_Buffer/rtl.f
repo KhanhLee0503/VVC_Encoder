@@ -1,2 +1,0 @@
-rtl/AMVP_PKG.sv
-rtl/SPATIAL_MV_LEFT_BUF.sv

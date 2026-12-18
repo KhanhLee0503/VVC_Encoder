@@ -3,49 +3,51 @@
 // record. Legacy syntax-element records are deliberately not accepted.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module CABAC_RECORD_PARSER #(
-  parameter logic [6:0] PARA_QP_Y_PRIME = 7'd34,
+  parameter logic [6:0] PARA_QP_Y_PRIME  = 7'd34,
   parameter logic [6:0] PARA_QP_CB_PRIME = 7'd35,
   parameter logic [6:0] PARA_QP_CR_PRIME = 7'd36
 )(
-  input              I_RECORD_IS_EVENT,
-  input       [1:0]  I_RECORD_CLASS,
-  input       [255:0] I_RECORD_DATA,
-  input       [15:0] I_RECORD_CTU_ID,
-  input       [7:0]  I_RECORD_CU_ID,
-  input       [127:0] I_RECORD_TRANSFORM,
-  input              I_SLICE_IS_I,
-  input              I_INTRA_VALID,
-  input       [44:0] I_INTRA_DATA,
-  output logic [2:0] O_CMD,
+  input                I_RECORD_IS_EVENT,
+  input        [1:0]   I_RECORD_CLASS,
+  input        [255:0] I_RECORD_DATA,
+  input        [15:0]  I_RECORD_CTU_ID,
+  input        [7:0]   I_RECORD_CU_ID,
+  input        [127:0] I_RECORD_TRANSFORM,
+  input                I_SLICE_IS_I,
+  input                I_INTRA_VALID,
+  input        [44:0]  I_INTRA_DATA,
+  output logic [2:0]   O_CMD,
   output logic [255:0] O_CMD_DATA,
-  output logic       O_INTRA_RECORD,
-  output logic [44:0] O_INTRA_DATA,
-  output logic       O_NODE_LEAF,
-  output logic [3:0] O_ERROR_CODE
+  output logic         O_INTRA_RECORD,
+  output logic [44:0]  O_INTRA_DATA,
+  output logic         O_NODE_LEAF,
+  output logic [3:0]   O_ERROR_CODE
 );
+
   logic [63:0] w_token, w_node;
   logic [38:0] w_y, w_cb, w_cr;
-  logic [7:0] w_width, w_height;
-  logic [8:0] w_end_x, w_end_y;
-  logic [2:0] w_event;
-  logic [3:0] w_expected_mode;
-  logic w_inter, w_mpm_ok;
-  logic [6:0] w_mpm [0:4];
-  logic [2:0] w_lg_w, w_lg_h;
-  assign w_event = I_RECORD_DATA[2:0];
-  assign w_token = I_RECORD_DATA[66:3];
-  assign w_node = I_RECORD_DATA[255:192];
-  assign w_y = I_RECORD_TRANSFORM[38:0];
-  assign w_cb = I_RECORD_TRANSFORM[77:39];
-  assign w_cr = I_RECORD_TRANSFORM[116:78];
-  assign w_inter = I_RECORD_DATA[25];
-  assign w_width = 8'd4 << w_node[42:40];
+  logic [7:0]  w_width, w_height;
+  logic [8:0]  w_end_x, w_end_y;
+  logic [2:0]  w_event;
+  logic [3:0]  w_expected_mode;
+  logic        w_inter, w_mpm_ok;
+  logic [6:0]  w_mpm [0:4];
+  logic [2:0]  w_lg_w, w_lg_h;
+  assign w_event  = I_RECORD_DATA[2:0];
+  assign w_token  = I_RECORD_DATA[66:3];
+  assign w_node   = I_RECORD_DATA[255:192];
+  assign w_y      = I_RECORD_TRANSFORM[38:0];
+  assign w_cb     = I_RECORD_TRANSFORM[77:39];
+  assign w_cr     = I_RECORD_TRANSFORM[116:78];
+  assign w_inter  = I_RECORD_DATA[25];
+  assign w_width  = 8'd4 << w_node[42:40];
   assign w_height = 8'd4 << w_node[39:37];
-  assign w_end_x = {2'b00,I_RECORD_DATA[68:62]} + {1'b0,w_width};
-  assign w_end_y = {2'b00,I_RECORD_DATA[61:55]} + {1'b0,w_height};
-  assign w_lg_w = w_node[42:40] + 3'd2;
-  assign w_lg_h = w_node[39:37] + 3'd2;
+  assign w_end_x  = {2'b00,I_RECORD_DATA[68:62]} + {1'b0,w_width};
+  assign w_end_y  = {2'b00,I_RECORD_DATA[61:55]} + {1'b0,w_height};
+  assign w_lg_w   = w_node[42:40] + 3'd2;
+  assign w_lg_h   = w_node[39:37] + 3'd2;
   for (genvar g=0; g<5; g=g+1) begin : gen_mpm
     assign w_mpm[g] = I_INTRA_DATA[7+7*g +: 7];
   end
@@ -72,12 +74,12 @@ module CABAC_RECORD_PARSER #(
     endcase
   end
   always_comb begin
-    O_CMD = w_event;
-    O_CMD_DATA = '0;
+    O_CMD          = w_event;
+    O_CMD_DATA     = '0;
     O_INTRA_RECORD = 1'b0;
-    O_INTRA_DATA = I_RECORD_DATA[44:0];
-    O_NODE_LEAF = 1'b0;
-    O_ERROR_CODE = 4'd0;
+    O_INTRA_DATA   = I_RECORD_DATA[44:0];
+    O_NODE_LEAF    = 1'b0;
+    O_ERROR_CODE   = 4'd0;
     if (!I_RECORD_IS_EVENT) begin
       // Class 2 in the NEW semantic stream, not the old 16-bit intra SE.
       O_INTRA_RECORD = 1'b1;
@@ -97,11 +99,11 @@ module CABAC_RECORD_PARSER #(
         3'd1: begin
           // The source's suppressed NODE_DONE token carries the full node.
           // Proposed extension: mask[47:42], mask_valid[48].
-          O_CMD = 3'd6;
-          O_NODE_LEAF = w_token[40];
-          O_CMD_DATA[5:0] = w_token[47:42];
-          O_CMD_DATA[6] = w_token[48];
-          O_CMD_DATA[9:7] = w_token[7:5];
+          O_CMD             = 3'd6;
+          O_NODE_LEAF       = w_token[40];
+          O_CMD_DATA[5:0]   = w_token[47:42];
+          O_CMD_DATA[6]     = w_token[48];
+          O_CMD_DATA[9:7]   = w_token[7:5];
           O_CMD_DATA[12:10] = I_RECORD_DATA[69:67];
           O_CMD_DATA[16:13] = w_token[31:28];
           O_CMD_DATA[20:17] = w_token[26:23];
@@ -139,34 +141,34 @@ module CABAC_RECORD_PARSER #(
           O_CMD_DATA[26:24] = w_lg_h;
           O_CMD_DATA[29:27] = w_node[20:18];
           O_CMD_DATA[31:30] = w_node[16:15];
-          O_CMD_DATA[32] = I_RECORD_DATA[3];
+          O_CMD_DATA[32]    = I_RECORD_DATA[3];
           O_CMD_DATA[34:33] = I_RECORD_DATA[5:4];
-          O_CMD_DATA[35] = !w_inter;
-          O_CMD_DATA[37] = I_RECORD_DATA[6];
-          O_CMD_DATA[39] = I_RECORD_DATA[7];
+          O_CMD_DATA[35]    = !w_inter;
+          O_CMD_DATA[37]    = I_RECORD_DATA[6];
+          O_CMD_DATA[39]    = I_RECORD_DATA[7];
           if (!w_inter) begin
-            O_CMD_DATA[41] = I_INTRA_VALID;
+            O_CMD_DATA[41]    = I_INTRA_VALID;
             O_CMD_DATA[48:42] = I_INTRA_DATA[6:0];
             // Planar is separate in DP05; prepend it at MPM index zero.
             O_CMD_DATA[90:49] = {I_INTRA_DATA[41:7],7'd0};
-            O_CMD_DATA[91] = I_INTRA_VALID;
+            O_CMD_DATA[91]    = I_INTRA_VALID;
             O_CMD_DATA[94:92] = I_INTRA_DATA[44:42];
           end
           else begin
-            O_CMD_DATA[96] = I_RECORD_DATA[11];
-            O_CMD_DATA[97] = I_RECORD_DATA[12];
+            O_CMD_DATA[96]  = I_RECORD_DATA[11];
+            O_CMD_DATA[97]  = I_RECORD_DATA[12];
             O_CMD_DATA[104] = 1'b1;
             // DP05 MVD is already Q2; no additional shift.
             O_CMD_DATA[125:106] = {{3{I_RECORD_DATA[190]}},I_RECORD_DATA[190:174]};
             O_CMD_DATA[145:126] = {{3{I_RECORD_DATA[173]}},I_RECORD_DATA[173:157]};
             O_CMD_DATA[147:146] = {1'b0,I_RECORD_DATA[191]};
           end
-          O_CMD_DATA[148] = I_RECORD_DATA[10];
-          O_CMD_DATA[149] = 1'b1;
-          O_CMD_DATA[150] = |I_RECORD_DATA[24:22];
+          O_CMD_DATA[148]     = I_RECORD_DATA[10];
+          O_CMD_DATA[149]     = 1'b1;
+          O_CMD_DATA[150]     = |I_RECORD_DATA[24:22];
           O_CMD_DATA[153:151] = I_RECORD_DATA[24:22];
-          O_CMD_DATA[154] = I_RECORD_DATA[8];
-          O_CMD_DATA[156] = I_RECORD_DATA[9];
+          O_CMD_DATA[154]     = I_RECORD_DATA[8];
+          O_CMD_DATA[156]     = I_RECORD_DATA[9];
           O_CMD_DATA[159:157] = w_y[18:16];
           if (!I_RECORD_DATA[3] || !I_RECORD_DATA[10] || I_RECORD_DATA[18:13] != 0 ||
               I_RECORD_DATA[26] != I_SLICE_IS_I || (I_SLICE_IS_I && w_inter) ||

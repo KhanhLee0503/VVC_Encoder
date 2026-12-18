@@ -19,34 +19,34 @@ module PARTITION_REGION_FEATURE_QUERY
   parameter PARA_DV_WD           = 23
 )
 (
-  input                                 I_CLK,
-  input                                 I_RESETN,
+  input                                   I_CLK,
+  input                                   I_RESETN,
 
-  input                                 I_START,
-  input      [4:0]                      I_X_UNIT,
-  input      [4:0]                      I_Y_UNIT,
-  input      [7:0]                      I_WIDTH,
-  input      [7:0]                      I_HEIGHT,
+  input                                   I_START,
+  input        [4:0]                      I_X_UNIT,
+  input        [4:0]                      I_Y_UNIT,
+  input        [7:0]                      I_WIDTH,
+  input        [7:0]                      I_HEIGHT,
 
-  output logic                          O_BANK_A_RD_EN,
-  output logic [PARA_BANK_ADDR_WD-1:0]  O_BANK_A_RD_ADDR,
-  input                                 I_BANK_A_RD_VALID,
-  input      [PARA_FEATURE_DATA_WD-1:0] I_BANK_A_RD_DATA,
+  output logic                            O_BANK_A_RD_EN,
+  output logic [PARA_BANK_ADDR_WD-1:0]    O_BANK_A_RD_ADDR,
+  input                                   I_BANK_A_RD_VALID,
+  input        [PARA_FEATURE_DATA_WD-1:0] I_BANK_A_RD_DATA,
 
-  output logic                          O_BANK_B_RD_EN,
-  output logic [PARA_BANK_ADDR_WD-1:0]  O_BANK_B_RD_ADDR,
-  input                                 I_BANK_B_RD_VALID,
-  input      [PARA_FEATURE_DATA_WD-1:0] I_BANK_B_RD_DATA,
+  output logic                            O_BANK_B_RD_EN,
+  output logic [PARA_BANK_ADDR_WD-1:0]    O_BANK_B_RD_ADDR,
+  input                                   I_BANK_B_RD_VALID,
+  input        [PARA_FEATURE_DATA_WD-1:0] I_BANK_B_RD_DATA,
 
-  output logic                          O_BUSY,
-  output logic                          O_DONE,
+  output logic                            O_BUSY,
+  output logic                            O_DONE,
 
-  output logic [PARA_SUM_WD-1:0]        O_SUM,
-  output logic [PARA_SUM_SQ_WD-1:0]     O_SUM_SQ,
-  output logic [PARA_DV_WD-1:0]         O_DV_H,
-  output logic [PARA_DV_WD-1:0]         O_DV_V,
-  output logic [PARA_DV_WD-1:0]         O_DV_DL,
-  output logic [PARA_DV_WD-1:0]         O_DV_DR
+  output logic [PARA_SUM_WD-1:0]          O_SUM,
+  output logic [PARA_SUM_SQ_WD-1:0]       O_SUM_SQ,
+  output logic [PARA_DV_WD-1:0]           O_DV_H,
+  output logic [PARA_DV_WD-1:0]           O_DV_V,
+  output logic [PARA_DV_WD-1:0]           O_DV_DL,
+  output logic [PARA_DV_WD-1:0]           O_DV_DR
 );
 
 typedef enum logic [1:0] {
@@ -58,48 +58,48 @@ typedef enum logic [1:0] {
 state_t r_current_state;
 state_t w_next_state;
 
-logic [4:0] r_tile_x_start;
-logic [4:0] r_tile_x;
-logic [4:0] r_tile_x_end;
-logic [4:0] r_tile_y;
-logic [4:0] r_tile_y_end;
+logic [4:0]                      r_tile_x_start;
+logic [4:0]                      r_tile_x;
+logic [4:0]                      r_tile_x_end;
+logic [4:0]                      r_tile_y;
+logic [4:0]                      r_tile_y_end;
 
-logic       r_issue_done;
-logic       r_last_request_delay;
+logic                            r_issue_done;
+logic                            r_last_request_delay;
 
-logic [PARA_SUM_WD-1:0]    r_sum_acc;
-logic [PARA_SUM_SQ_WD-1:0] r_sum_sq_acc;
-logic [PARA_DV_WD-1:0]     r_dv_h_acc;
-logic [PARA_DV_WD-1:0]     r_dv_v_acc;
-logic [PARA_DV_WD-1:0]     r_dv_dl_acc;
-logic [PARA_DV_WD-1:0]     r_dv_dr_acc;
+logic [PARA_SUM_WD-1:0]          r_sum_acc;
+logic [PARA_SUM_SQ_WD-1:0]       r_sum_sq_acc;
+logic [PARA_DV_WD-1:0]           r_dv_h_acc;
+logic [PARA_DV_WD-1:0]           r_dv_v_acc;
+logic [PARA_DV_WD-1:0]           r_dv_dl_acc;
+logic [PARA_DV_WD-1:0]           r_dv_dr_acc;
 
-logic [5:0] w_input_tile_width;
-logic [5:0] w_input_tile_height;
-logic [5:0] w_input_tile_x_end;
-logic [5:0] w_input_tile_y_end;
+logic [5:0]                      w_input_tile_width;
+logic [5:0]                      w_input_tile_height;
+logic [5:0]                      w_input_tile_x_end;
+logic [5:0]                      w_input_tile_y_end;
 
-logic       w_issue;
-logic       w_last_issue;
-logic       w_bank_select;
-logic [PARA_BANK_ADDR_WD-1:0] w_bank_addr;
+logic                            w_issue;
+logic                            w_last_issue;
+logic                            w_bank_select;
+logic [PARA_BANK_ADDR_WD-1:0]    w_bank_addr;
 
-logic                          w_response_valid;
+logic                            w_response_valid;
 logic [PARA_FEATURE_DATA_WD-1:0] w_response_data;
 
-logic [13:0] w_feature_sum;
-logic [23:0] w_feature_sum_sq;
-logic [12:0] w_feature_dv_h;
-logic [12:0] w_feature_dv_v;
-logic [12:0] w_feature_dv_dl;
-logic [12:0] w_feature_dv_dr;
+logic [13:0]                     w_feature_sum;
+logic [23:0]                     w_feature_sum_sq;
+logic [12:0]                     w_feature_dv_h;
+logic [12:0]                     w_feature_dv_v;
+logic [12:0]                     w_feature_dv_dl;
+logic [12:0]                     w_feature_dv_dr;
 
-logic [PARA_SUM_WD-1:0]    w_feature_sum_ext;
-logic [PARA_SUM_SQ_WD-1:0] w_feature_sum_sq_ext;
-logic [PARA_DV_WD-1:0]     w_feature_dv_h_ext;
-logic [PARA_DV_WD-1:0]     w_feature_dv_v_ext;
-logic [PARA_DV_WD-1:0]     w_feature_dv_dl_ext;
-logic [PARA_DV_WD-1:0]     w_feature_dv_dr_ext;
+logic [PARA_SUM_WD-1:0]          w_feature_sum_ext;
+logic [PARA_SUM_SQ_WD-1:0]       w_feature_sum_sq_ext;
+logic [PARA_DV_WD-1:0]           w_feature_dv_h_ext;
+logic [PARA_DV_WD-1:0]           w_feature_dv_v_ext;
+logic [PARA_DV_WD-1:0]           w_feature_dv_dl_ext;
+logic [PARA_DV_WD-1:0]           w_feature_dv_dr_ext;
 
 // Node dimensions are multiples of four luma samples. Therefore,
 // division by four is implemented by wiring rather than arithmetic.

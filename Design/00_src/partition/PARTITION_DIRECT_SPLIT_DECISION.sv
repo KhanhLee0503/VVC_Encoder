@@ -13,7 +13,7 @@ module PARTITION_DIRECT_SPLIT_DECISION
 (
   input              I_VALID,
 
-  input      [1:0]   I_ACTIVITY,
+  input        [1:0] I_ACTIVITY,
 
   input              I_DOMINANT,
   input              I_STRONG_DOMINANT,
@@ -21,7 +21,7 @@ module PARTITION_DIRECT_SPLIT_DECISION
   input              I_VERTICAL_DOMINANT,
   input              I_DIAGONAL_DOMINANT,
 
-  input      [5:0]   I_LEGAL_MASK,
+  input        [5:0] I_LEGAL_MASK,
 
   output logic       O_VALID,
   output logic [2:0] O_SPLIT_TYPE,
@@ -32,12 +32,12 @@ localparam PARA_ACTIVITY_LOW    = 2'd0;
 localparam PARA_ACTIVITY_MEDIUM = 2'd1;
 localparam PARA_ACTIVITY_HIGH   = 2'd2;
 
-localparam PARA_SPLIT_NONE = 3'd0;
-localparam PARA_SPLIT_QT   = 3'd1;
-localparam PARA_SPLIT_HBT  = 3'd2;
-localparam PARA_SPLIT_VBT  = 3'd3;
-localparam PARA_SPLIT_HTT  = 3'd4;
-localparam PARA_SPLIT_VTT  = 3'd5;
+localparam PARA_SPLIT_NONE      = 3'd0;
+localparam PARA_SPLIT_QT        = 3'd1;
+localparam PARA_SPLIT_HBT       = 3'd2;
+localparam PARA_SPLIT_VBT       = 3'd3;
+localparam PARA_SPLIT_HTT       = 3'd4;
+localparam PARA_SPLIT_VTT       = 3'd5;
 
 logic [2:0] w_preferred_split;
 logic [2:0] w_selected_split;
@@ -61,7 +61,7 @@ assign w_legal_vbt  = I_LEGAL_MASK[3];
 assign w_legal_htt  = I_LEGAL_MASK[4];
 assign w_legal_vtt  = I_LEGAL_MASK[5];
 
-assign w_any_legal = |I_LEGAL_MASK;
+assign w_any_legal  = |I_LEGAL_MASK;
 
 // The preferred split is selected only from activity and direction.
 // This is the project heuristic and is intentionally independent

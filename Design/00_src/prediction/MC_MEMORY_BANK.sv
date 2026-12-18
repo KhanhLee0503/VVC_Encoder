@@ -4,7 +4,7 @@
 `timescale 1ns/1ps
 
 module MC_MEMORY_BANK #(
-  parameter int  PARA_DEPTH   = 117,
+  parameter  int PARA_DEPTH   = 117,
   localparam int PARA_ADDR_WD = $clog2(PARA_DEPTH)
 ) (
   input                           I_CLK,

@@ -9,38 +9,38 @@
 module INTRA_REF_CONTROL #(
   parameter integer PARA_COORD_WD = 7
 )(
-  input                         I_CLK,
-  input                         I_RESETN,
+  input                            I_CLK,
+  input                            I_RESETN,
 
-  input                         I_REQ_VALID,
-  output logic                  O_REQ_READY,
-  input [1:0]                   I_COMPONENT_ID,
-  input [PARA_COORD_WD-1:0]     I_TU_X,
-  input [PARA_COORD_WD-1:0]     I_TU_Y,
-  input [2:0]                   I_TU_WIDTH_CODE,
-  input [2:0]                   I_TU_HEIGHT_CODE,
+  input                            I_REQ_VALID,
+  output logic                     O_REQ_READY,
+  input        [1:0]               I_COMPONENT_ID,
+  input        [PARA_COORD_WD-1:0] I_TU_X,
+  input        [PARA_COORD_WD-1:0] I_TU_Y,
+  input        [2:0]               I_TU_WIDTH_CODE,
+  input        [2:0]               I_TU_HEIGHT_CODE,
 
-  output logic                  O_FETCH_START,
-  input                         I_FETCH_DONE,
+  output logic                     O_FETCH_START,
+  input                            I_FETCH_DONE,
 
-  output logic                  O_SUB_START,
-  input                         I_SUB_DONE,
+  output logic                     O_SUB_START,
+  input                            I_SUB_DONE,
 
-  output logic                  O_FILTER_START,
-  input                         I_FILTER_DONE,
+  output logic                     O_FILTER_START,
+  input                            I_FILTER_DONE,
 
-  output logic                  O_REF_VALID,
-  input                         I_REF_READY,
-  output logic                  O_FILTERED_VALID,
+  output logic                     O_REF_VALID,
+  input                            I_REF_READY,
+  output logic                     O_FILTERED_VALID,
 
-  output logic [1:0]            O_COMPONENT_ID,
+  output logic [1:0]               O_COMPONENT_ID,
   output logic [PARA_COORD_WD-1:0] O_TU_X,
   output logic [PARA_COORD_WD-1:0] O_TU_Y,
-  output logic [2:0]            O_TU_WIDTH_CODE,
-  output logic [2:0]            O_TU_HEIGHT_CODE
+  output logic [2:0]               O_TU_WIDTH_CODE,
+  output logic [2:0]               O_TU_HEIGHT_CODE
 );
 
-localparam [1:0] PARA_COMP_Y = 2'b00;
+localparam [1:0] PARA_COMP_Y        = 2'b00;
 
 localparam [2:0] PARA_ST_IDLE       = 3'b000;
 localparam [2:0] PARA_ST_FETCH      = 3'b001;
@@ -48,24 +48,24 @@ localparam [2:0] PARA_ST_SUBSTITUTE = 3'b010;
 localparam [2:0] PARA_ST_FILTER     = 3'b011;
 localparam [2:0] PARA_ST_READY      = 3'b100;
 
-logic [2:0]                   r_current_state;
-logic [2:0]                   w_next_state;
+logic [2:0]               r_current_state;
+logic [2:0]               w_next_state;
 
-logic [1:0]                   r_component_id;
-logic [PARA_COORD_WD-1:0]     r_tu_x;
-logic [PARA_COORD_WD-1:0]     r_tu_y;
-logic [2:0]                   r_tu_width_code;
-logic [2:0]                   r_tu_height_code;
+logic [1:0]               r_component_id;
+logic [PARA_COORD_WD-1:0] r_tu_x;
+logic [PARA_COORD_WD-1:0] r_tu_y;
+logic [2:0]               r_tu_width_code;
+logic [2:0]               r_tu_height_code;
 
-logic                         r_fetch_start;
-logic                         r_sub_start;
-logic                         r_filter_start;
-logic                         r_filtered_valid;
+logic                     r_fetch_start;
+logic                     r_sub_start;
+logic                     r_filter_start;
+logic                     r_filtered_valid;
 
-logic                         w_req_accept;
-logic                         w_ref_accept;
-logic [3:0]                   w_log2_area;
-logic                         w_filter_required;
+logic                     w_req_accept;
+logic                     w_ref_accept;
+logic [3:0]               w_log2_area;
+logic                     w_filter_required;
 
 assign w_req_accept = I_REQ_VALID && O_REQ_READY;
 assign w_ref_accept = O_REF_VALID && I_REF_READY;
@@ -77,14 +77,14 @@ assign w_filter_required =
   (r_component_id == PARA_COMP_Y) &&
   (w_log2_area > 4'd5);
 
-assign O_FETCH_START = r_fetch_start;
-assign O_SUB_START = r_sub_start;
-assign O_FILTER_START = r_filter_start;
+assign O_FETCH_START    = r_fetch_start;
+assign O_SUB_START      = r_sub_start;
+assign O_FILTER_START   = r_filter_start;
 
-assign O_COMPONENT_ID = r_component_id;
-assign O_TU_X = r_tu_x;
-assign O_TU_Y = r_tu_y;
-assign O_TU_WIDTH_CODE = r_tu_width_code;
+assign O_COMPONENT_ID   = r_component_id;
+assign O_TU_X           = r_tu_x;
+assign O_TU_Y           = r_tu_y;
+assign O_TU_WIDTH_CODE  = r_tu_width_code;
 assign O_TU_HEIGHT_CODE = r_tu_height_code;
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
@@ -129,8 +129,8 @@ always_comb begin
 end
 
 always_comb begin
-  O_REQ_READY = 1'b0;
-  O_REF_VALID = 1'b0;
+  O_REQ_READY      = 1'b0;
+  O_REF_VALID      = 1'b0;
   O_FILTERED_VALID = 1'b0;
 
   unique casez (r_current_state)
@@ -147,12 +147,12 @@ always_comb begin
       O_REQ_READY = 1'b0;
     end
     PARA_ST_READY: begin
-      O_REF_VALID = 1'b1;
+      O_REF_VALID      = 1'b1;
       O_FILTERED_VALID = r_filtered_valid;
     end
     default: begin
-      O_REQ_READY = 1'b0;
-      O_REF_VALID = 1'b0;
+      O_REQ_READY      = 1'b0;
+      O_REF_VALID      = 1'b0;
       O_FILTERED_VALID = 1'b0;
     end
   endcase
@@ -160,25 +160,25 @@ end
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
-    r_component_id <= '0;
-    r_tu_x <= '0;
-    r_tu_y <= '0;
-    r_tu_width_code <= '0;
+    r_component_id   <= '0;
+    r_tu_x           <= '0;
+    r_tu_y           <= '0;
+    r_tu_width_code  <= '0;
     r_tu_height_code <= '0;
   end
   else if (w_req_accept) begin
-    r_component_id <= I_COMPONENT_ID;
-    r_tu_x <= I_TU_X;
-    r_tu_y <= I_TU_Y;
-    r_tu_width_code <= I_TU_WIDTH_CODE;
+    r_component_id   <= I_COMPONENT_ID;
+    r_tu_x           <= I_TU_X;
+    r_tu_y           <= I_TU_Y;
+    r_tu_width_code  <= I_TU_WIDTH_CODE;
     r_tu_height_code <= I_TU_HEIGHT_CODE;
   end
 end
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
-    r_fetch_start <= 1'b0;
-    r_sub_start <= 1'b0;
+    r_fetch_start  <= 1'b0;
+    r_sub_start    <= 1'b0;
     r_filter_start <= 1'b0;
   end
   else begin

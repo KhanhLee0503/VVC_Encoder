@@ -15,31 +15,31 @@ module FME_INPUT_RECEIVER #(
   parameter int PARA_JOB_ID_WD = 16,
   parameter int PARA_COST_WD   = 32
 )(
-  input                               I_CLK,
-  input                               I_RESETN,
+  input                                    I_CLK,
+  input                                    I_RESETN,
 
   // Pin-compatible with the IME_TOP FME packet source
-  input                               I_FME_VALID,
-  output logic                              O_FME_READY,
-  input  [PARA_JOB_ID_WD-1:0]         I_FME_JOB_ID,
-  input  signed [5:0]                 I_BEST_MV_X,
-  input  signed [5:0]                 I_BEST_MV_Y,
-  input  [10:0]                       I_BEST_ADDR,
-  input  [PARA_COST_WD-1:0]           I_BEST_SAD,
-  input  [8*PARA_COST_WD-1:0]         I_NEIGHBOR_SAD,
-  input  [7:0]                        I_NEIGHBOR_VALID,
+  input                                    I_FME_VALID,
+  output logic                             O_FME_READY,
+  input               [PARA_JOB_ID_WD-1:0] I_FME_JOB_ID,
+  input        signed [5:0]                I_BEST_MV_X,
+  input        signed [5:0]                I_BEST_MV_Y,
+  input               [10:0]               I_BEST_ADDR,
+  input               [PARA_COST_WD-1:0]   I_BEST_SAD,
+  input               [8*PARA_COST_WD-1:0] I_NEIGHBOR_SAD,
+  input               [7:0]                I_NEIGHBOR_VALID,
 
   // Registered packet for downstream FME stages
-  output logic                              O_PACKET_VALID,
-  input                               I_PACKET_READY,
-  output logic [PARA_JOB_ID_WD-1:0]         O_PACKET_JOB_ID,
-  output logic signed [5:0]                 O_PACKET_BEST_MV_X,
-  output logic signed [5:0]                 O_PACKET_BEST_MV_Y,
-  output logic [10:0]                       O_PACKET_BEST_ADDR,
-  output logic [PARA_COST_WD-1:0]           O_PACKET_BEST_SAD,
-  output logic [8*PARA_COST_WD-1:0]         O_PACKET_NEIGHBOR_SAD,
-  output logic [7:0]                        O_PACKET_NEIGHBOR_VALID,
-  output logic                              O_PACKET_INPUT_ERROR
+  output logic                             O_PACKET_VALID,
+  input                                    I_PACKET_READY,
+  output logic        [PARA_JOB_ID_WD-1:0] O_PACKET_JOB_ID,
+  output logic signed [5:0]                O_PACKET_BEST_MV_X,
+  output logic signed [5:0]                O_PACKET_BEST_MV_Y,
+  output logic        [10:0]               O_PACKET_BEST_ADDR,
+  output logic        [PARA_COST_WD-1:0]   O_PACKET_BEST_SAD,
+  output logic        [8*PARA_COST_WD-1:0] O_PACKET_NEIGHBOR_SAD,
+  output logic        [7:0]                O_PACKET_NEIGHBOR_VALID,
+  output logic                             O_PACKET_INPUT_ERROR
 );
 
   // Contract of current IME-RTL-07: 10-bit luma, max 32x32 CU.
@@ -53,8 +53,8 @@ module FME_INPUT_RECEIVER #(
   logic               w_input_error;
 
   always_comb begin
-    w_mv_x_biased = $signed(I_BEST_MV_X) + 16'sd16;
-    w_mv_y_biased = $signed(I_BEST_MV_Y) + 16'sd16;
+    w_mv_x_biased   = $signed(I_BEST_MV_X) + 16'sd16;
+    w_mv_y_biased   = $signed(I_BEST_MV_Y) + 16'sd16;
     w_expected_addr = (w_mv_y_biased <<< 5)
             + w_mv_y_biased + w_mv_x_biased;
   end
@@ -107,7 +107,7 @@ module FME_INPUT_RECEIVER #(
       O_PACKET_BEST_SAD       <= '0;
       O_PACKET_NEIGHBOR_SAD   <= '0;
       O_PACKET_NEIGHBOR_VALID <= '0;
-      O_PACKET_INPUT_ERROR   <= 1'b0;
+      O_PACKET_INPUT_ERROR    <= 1'b0;
     end else begin
       if (!O_PACKET_VALID) begin
         if (I_FME_VALID && O_FME_READY) begin
@@ -119,7 +119,7 @@ module FME_INPUT_RECEIVER #(
           O_PACKET_BEST_SAD       <= I_BEST_SAD;
           O_PACKET_NEIGHBOR_SAD   <= I_NEIGHBOR_SAD;
           O_PACKET_NEIGHBOR_VALID <= I_NEIGHBOR_VALID;
-          O_PACKET_INPUT_ERROR   <= w_input_error;
+          O_PACKET_INPUT_ERROR    <= w_input_error;
         end
       end else if (I_PACKET_READY) begin
         O_PACKET_VALID <= 1'b0;

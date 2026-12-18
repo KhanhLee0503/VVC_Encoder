@@ -33,9 +33,9 @@ module CABAC_BYTE_OUTPUT_ENGINE #(
   output logic [PARA_COUNTER_WD-1:0] O_PENDING_COUNT
 );
 
-  localparam logic [1:0] PARA_CMD_WRITEOUT = 2'd0;
-  localparam logic [1:0] PARA_CMD_FINISH   = 2'd1;
-  localparam logic [PARA_COUNTER_WD-1:0] PARA_COUNT_ONE = PARA_COUNTER_WD'(1);
+  localparam logic [1:0]                 PARA_CMD_WRITEOUT = 2'd0;
+  localparam logic [1:0]                 PARA_CMD_FINISH   = 2'd1;
+  localparam logic [PARA_COUNTER_WD-1:0] PARA_COUNT_ONE    = PARA_COUNTER_WD'(1);
 
   typedef enum logic [2:0] {
     ST_IDLE,
@@ -49,33 +49,33 @@ module CABAC_BYTE_OUTPUT_ENGINE #(
 
   state_t                      r_current_state;
   state_t                      w_next_state;
-  logic [7:0]                  r_buffered_byte;
+  logic [7:0]                 r_buffered_byte;
   logic [PARA_COUNTER_WD-1:0] r_pending_count;
-  logic [7:0]                  r_emit_byte;
-  logic [7:0]                  r_fill_byte;
-  logic [15:0]                 r_tail_word;
-  logic                        r_two_bytes;
-  logic                        r_finish;
-  logic [31:0]                 r_rsp_low;
-  logic [4:0]                  r_rsp_bits_left;
-  logic                        r_rsp_error;
-  logic [8:0]                  w_lead_byte;
-  logic [31:0]                 w_write_low;
-  logic [4:0]                  w_write_bits_left;
-  logic                        w_write_error;
-  logic                        w_finish_carry;
-  logic [31:0]                 w_finish_low;
-  logic [15:0]                 w_tail_word;
-  logic                        w_two_bytes;
-  logic                        w_finish_error;
-  logic                        w_is_finish;
-  logic                        w_carry;
-  logic                        w_hold_ff;
-  logic                        w_cmd_error;
-  logic                        w_init_accept;
-  logic                        w_req_accept;
-  logic                        w_byte_accept;
-  logic                        w_rsp_accept;
+  logic [7:0]                 r_emit_byte;
+  logic [7:0]                 r_fill_byte;
+  logic [15:0]                r_tail_word;
+  logic                       r_two_bytes;
+  logic                       r_finish;
+  logic [31:0]                r_rsp_low;
+  logic [4:0]                 r_rsp_bits_left;
+  logic                       r_rsp_error;
+  logic [8:0]                 w_lead_byte;
+  logic [31:0]                w_write_low;
+  logic [4:0]                 w_write_bits_left;
+  logic                       w_write_error;
+  logic                       w_finish_carry;
+  logic [31:0]                w_finish_low;
+  logic [15:0]                w_tail_word;
+  logic                       w_two_bytes;
+  logic                       w_finish_error;
+  logic                       w_is_finish;
+  logic                       w_carry;
+  logic                       w_hold_ff;
+  logic                       w_cmd_error;
+  logic                       w_init_accept;
+  logic                       w_req_accept;
+  logic                       w_byte_accept;
+  logic                       w_rsp_accept;
 
   CABAC_WRITEOUT_DATAPATH u_writeout_datapath (
     .I_LOW       (I_BYTE_REQ_LOW),
@@ -96,9 +96,9 @@ module CABAC_BYTE_OUTPUT_ENGINE #(
     .O_ERROR     (w_finish_error)
   );
 
-  assign w_is_finish  = (I_BYTE_REQ_CMD == PARA_CMD_FINISH);
-  assign w_carry      = w_is_finish ? w_finish_carry : w_lead_byte[8];
-  assign w_hold_ff    = !w_is_finish && (w_lead_byte == 9'h0FF);
+  assign w_is_finish   = (I_BYTE_REQ_CMD == PARA_CMD_FINISH);
+  assign w_carry       = w_is_finish ? w_finish_carry : w_lead_byte[8];
+  assign w_hold_ff     = !w_is_finish && (w_lead_byte == 9'h0FF);
   assign w_init_accept = I_INIT_VALID && O_INIT_READY;
   assign w_req_accept  = I_BYTE_REQ_VALID && O_BYTE_REQ_READY;
   assign w_byte_accept = O_BYTE_VALID && I_BYTE_READY;
@@ -178,17 +178,17 @@ module CABAC_BYTE_OUTPUT_ENGINE #(
 
   // Process 3: Decode the handshake and byte output signals.
   always_comb begin
-    O_INIT_READY    = 1'b0;
-    O_BYTE_REQ_READY = 1'b0;
-    O_BYTE_RSP_VALID = 1'b0;
-    O_BYTE_RSP_LOW = '0;
+    O_INIT_READY         = 1'b0;
+    O_BYTE_REQ_READY     = 1'b0;
+    O_BYTE_RSP_VALID     = 1'b0;
+    O_BYTE_RSP_LOW       = '0;
     O_BYTE_RSP_BITS_LEFT = '0;
-    O_BYTE_RSP_ERROR = 1'b0;
-    O_BYTE_VALID = 1'b0;
-    O_BYTE_DATA = '0;
-    O_BYTE_LAST = 1'b0;
-    O_BUSY = 1'b0;
-    O_FINISHED = 1'b0;
+    O_BYTE_RSP_ERROR     = 1'b0;
+    O_BYTE_VALID         = 1'b0;
+    O_BYTE_DATA          = '0;
+    O_BYTE_LAST          = 1'b0;
+    O_BUSY               = 1'b0;
+    O_FINISHED           = 1'b0;
 
     if (I_RESETN && !I_ABORT) begin
       unique casez (r_current_state)

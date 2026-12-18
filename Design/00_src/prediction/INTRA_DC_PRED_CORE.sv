@@ -16,28 +16,28 @@ module INTRA_DC_PRED_CORE #(
   parameter integer PARA_CONTAINER_WD    = 16,
   parameter integer PARA_REF_STORAGE_NUM = 64
 )(
-  input                                                 I_CLK,
-  input                                                 I_RESETN,
+  input                                                       I_CLK,
+  input                                                       I_RESETN,
 
-  input                                                 I_VALID,
-  output logic                                          O_READY,
+  input                                                       I_VALID,
+  output logic                                                O_READY,
 
-  input  [2:0]                                          I_TU_WIDTH_CODE,
-  input  [2:0]                                          I_TU_HEIGHT_CODE,
-  input  [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_TOP_REF,
-  input  [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_LEFT_REF,
+  input        [2:0]                                          I_TU_WIDTH_CODE,
+  input        [2:0]                                          I_TU_HEIGHT_CODE,
+  input        [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_TOP_REF,
+  input        [(PARA_REF_STORAGE_NUM*PARA_CONTAINER_WD)-1:0] I_UNFILT_LEFT_REF,
 
-  output logic                                          O_VALID,
-  input                                                 I_READY,
-  output logic [PARA_PIXEL_WD-1:0]                      O_DC_VAL
+  output logic                                                O_VALID,
+  input                                                       I_READY,
+  output logic [PARA_PIXEL_WD-1:0]                            O_DC_VAL
 );
 
 localparam integer PARA_DC_REF_NUM = 32;
-localparam integer PARA_MASK_WD = 32;
-localparam PARA_SIZE_WD = 6;
-localparam PARA_SHIFT_WD = 3;
-localparam PARA_ROUND_WD = 6;
-localparam PARA_MUX_SEL_WD = 2;
+localparam integer PARA_MASK_WD    = 32;
+localparam         PARA_SIZE_WD    = 6;
+localparam         PARA_SHIFT_WD   = 3;
+localparam         PARA_ROUND_WD   = 6;
+localparam         PARA_MUX_SEL_WD = 2;
 
 logic [PARA_MASK_WD-1:0]    w_top_size_mask;
 logic [PARA_MASK_WD-1:0]    w_left_size_mask;
@@ -103,30 +103,30 @@ genvar gen_l4;
 
 // Decode the transform-block width into the lane mask and numeric size.
 always_comb begin
-  w_top_size_mask = '0;
-  w_tu_width = '0;
+  w_top_size_mask   = '0;
+  w_tu_width        = '0;
   w_width_supported = 1'b1;
 
   unique casez (I_TU_WIDTH_CODE)
     3'd2: begin
       w_top_size_mask = 32'h0000_000F;
-      w_tu_width = 6'd4;
+      w_tu_width      = 6'd4;
     end
     3'd3: begin
       w_top_size_mask = 32'h0000_00FF;
-      w_tu_width = 6'd8;
+      w_tu_width      = 6'd8;
     end
     3'd4: begin
       w_top_size_mask = 32'h0000_FFFF;
-      w_tu_width = 6'd16;
+      w_tu_width      = 6'd16;
     end
     3'd5: begin
       w_top_size_mask = 32'hFFFF_FFFF;
-      w_tu_width = 6'd32;
+      w_tu_width      = 6'd32;
     end
     default: begin
-      w_top_size_mask = '0;
-      w_tu_width = '0;
+      w_top_size_mask   = '0;
+      w_tu_width        = '0;
       w_width_supported = 1'b0;
     end
   endcase
@@ -134,30 +134,30 @@ end
 
 // Decode the transform-block height into the lane mask and numeric size.
 always_comb begin
-  w_left_size_mask = '0;
-  w_tu_height = '0;
+  w_left_size_mask   = '0;
+  w_tu_height        = '0;
   w_height_supported = 1'b1;
 
   unique casez (I_TU_HEIGHT_CODE)
     3'd2: begin
       w_left_size_mask = 32'h0000_000F;
-      w_tu_height = 6'd4;
+      w_tu_height      = 6'd4;
     end
     3'd3: begin
       w_left_size_mask = 32'h0000_00FF;
-      w_tu_height = 6'd8;
+      w_tu_height      = 6'd8;
     end
     3'd4: begin
       w_left_size_mask = 32'h0000_FFFF;
-      w_tu_height = 6'd16;
+      w_tu_height      = 6'd16;
     end
     3'd5: begin
       w_left_size_mask = 32'hFFFF_FFFF;
-      w_tu_height = 6'd32;
+      w_tu_height      = 6'd32;
     end
     default: begin
-      w_left_size_mask = '0;
-      w_tu_height = '0;
+      w_left_size_mask   = '0;
+      w_tu_height        = '0;
       w_height_supported = 1'b0;
     end
   endcase
@@ -173,33 +173,33 @@ assign w_input_valid =
 
 // Select the DC equation and generate the rounding and shift controls.
 always_comb begin
-  w_top_tree_enable = 1'b0;
+  w_top_tree_enable  = 1'b0;
   w_left_tree_enable = 1'b0;
-  w_mux_sel = 2'b00;
-  w_round_value = '0;
-  w_shift_amount = '0;
+  w_mux_sel          = 2'b00;
+  w_round_value      = '0;
+  w_shift_amount     = '0;
 
   if (w_size_valid) begin
     if (I_TU_WIDTH_CODE == I_TU_HEIGHT_CODE) begin
-      w_top_tree_enable = 1'b1;
+      w_top_tree_enable  = 1'b1;
       w_left_tree_enable = 1'b1;
-      w_mux_sel = 2'b00;
-      w_round_value = w_tu_width;
-      w_shift_amount = I_TU_WIDTH_CODE + 3'd1;
+      w_mux_sel          = 2'b00;
+      w_round_value      = w_tu_width;
+      w_shift_amount     = I_TU_WIDTH_CODE + 3'd1;
     end
     else if (I_TU_WIDTH_CODE > I_TU_HEIGHT_CODE) begin
-      w_top_tree_enable = 1'b1;
+      w_top_tree_enable  = 1'b1;
       w_left_tree_enable = 1'b0;
-      w_mux_sel = 2'b01;
-      w_round_value = w_tu_width >> 1;
-      w_shift_amount = I_TU_WIDTH_CODE;
+      w_mux_sel          = 2'b01;
+      w_round_value      = w_tu_width >> 1;
+      w_shift_amount     = I_TU_WIDTH_CODE;
     end
     else begin
-      w_top_tree_enable = 1'b0;
+      w_top_tree_enable  = 1'b0;
       w_left_tree_enable = 1'b1;
-      w_mux_sel = 2'b10;
-      w_round_value = w_tu_height >> 1;
-      w_shift_amount = I_TU_HEIGHT_CODE;
+      w_mux_sel          = 2'b10;
+      w_round_value      = w_tu_height >> 1;
+      w_shift_amount     = I_TU_HEIGHT_CODE;
     end
   end
 end
@@ -216,9 +216,9 @@ assign w_stage3_ready = !r_stage3_valid || I_READY;
 assign w_stage2_ready = !r_stage2_valid || w_stage3_ready;
 assign w_stage1_ready = !r_stage1_valid || w_stage2_ready;
 
-assign O_READY = w_stage1_ready;
-assign O_VALID = r_stage3_valid;
-assign O_DC_VAL = r_dc_value;
+assign O_READY        = w_stage1_ready;
+assign O_VALID        = r_stage3_valid;
+assign O_DC_VAL       = r_dc_value;
 
 generate
   for (gen_input = 0; gen_input < PARA_DC_REF_NUM; gen_input = gen_input + 1) begin: GEN_INPUT_MASK
@@ -276,7 +276,7 @@ generate
   for (gen_stage1_reg = 0; gen_stage1_reg < 8; gen_stage1_reg = gen_stage1_reg + 1) begin: GEN_STAGE1_REG
     always_ff @ (posedge I_CLK) begin
       if (w_stage1_ready && w_input_valid) begin
-        r_top_l2[gen_stage1_reg] <= w_top_l2[gen_stage1_reg];
+        r_top_l2[gen_stage1_reg]  <= w_top_l2[gen_stage1_reg];
         r_left_l2[gen_stage1_reg] <= w_left_l2[gen_stage1_reg];
       end
     end
@@ -285,8 +285,8 @@ endgenerate
 
 always_ff @ (posedge I_CLK) begin
   if (w_stage1_ready && w_input_valid) begin
-    r_stage1_mux_sel <= w_mux_sel;
-    r_stage1_round_value <= w_round_value;
+    r_stage1_mux_sel      <= w_mux_sel;
+    r_stage1_round_value  <= w_round_value;
     r_stage1_shift_amount <= w_shift_amount;
   end
 end
@@ -334,10 +334,10 @@ end
 
 always_ff @ (posedge I_CLK) begin
   if (w_stage2_ready && r_stage1_valid) begin
-    r_sum_top <= w_top_l5;
-    r_sum_left <= w_left_l5;
-    r_stage2_mux_sel <= r_stage1_mux_sel;
-    r_stage2_round_value <= r_stage1_round_value;
+    r_sum_top             <= w_top_l5;
+    r_sum_left            <= w_left_l5;
+    r_stage2_mux_sel      <= r_stage1_mux_sel;
+    r_stage2_round_value  <= r_stage1_round_value;
     r_stage2_shift_amount <= r_stage1_shift_amount;
   end
 end

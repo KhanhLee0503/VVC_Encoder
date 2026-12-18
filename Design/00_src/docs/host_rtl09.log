@@ -1,8 +1,0 @@
-HOST_CONTEXT_FIXTURE_GENERATED cases=4322 valid=2040 invalid=2282 supported_families=43
-HOST_HV_QUOTIENT_EQUIVALENCE_PASS cases=225
-HOST_SPATIAL_LINE_MODEL_PASS ctus=135 cells=32400 comparisons=64800
-HOST_REGISTRY_LAYOUT_PASS contexts=379 families=86 registry_vectors=507
-NOTE: Software checks only; not RTL execution or VTM equivalence.
-ORIGINAL_RTL08_BYTE_COMPARE_PASS 27/27
-PREFLIGHT09_PASS baseline=27 new_rtl=3 tb=3 named_instances=10
-NOTE: Static source checks only; no HDL compilation or simulation.

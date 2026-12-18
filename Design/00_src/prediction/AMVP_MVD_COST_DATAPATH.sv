@@ -4,27 +4,29 @@
 // and mutually exclusive stage enables. No selector here.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module AMVP_MVD_COST_DATAPATH
   import AMVP_PKG::*;
 (
-  input                                     I_CLK,
-  input                                     I_RESETN,
-  input                                     I_SUB_EN,
-  input                                     I_COST_EN,
-  input signed [PARA_MV_WD-1:0]            I_FINAL_MV_X,
-  input signed [PARA_MV_WD-1:0]            I_FINAL_MV_Y,
-  input signed [PARA_MV_WD-1:0]            I_MVP_X,
-  input signed [PARA_MV_WD-1:0]            I_MVP_Y,
-  output logic signed [PARA_MV_WD:0]       O_MVD_X,
-  output logic signed [PARA_MV_WD:0]       O_MVD_Y,
-  output logic [PARA_MV_WD:0]              O_COST
+  input                                I_CLK,
+  input                                I_RESETN,
+  input                                I_SUB_EN,
+  input                                I_COST_EN,
+  input        signed [PARA_MV_WD-1:0] I_FINAL_MV_X,
+  input        signed [PARA_MV_WD-1:0] I_FINAL_MV_Y,
+  input        signed [PARA_MV_WD-1:0] I_MVP_X,
+  input        signed [PARA_MV_WD-1:0] I_MVP_Y,
+  output logic signed [PARA_MV_WD:0]   O_MVD_X,
+  output logic signed [PARA_MV_WD:0]   O_MVD_Y,
+  output logic        [PARA_MV_WD:0]   O_COST
 );
+
   localparam int PARA_MVD_WD = PARA_MV_WD + 1;
   logic signed [PARA_MVD_WD-1:0] w_mvd_x, w_mvd_y;
   logic signed [PARA_MVD_WD-1:0] r_mvd_x, r_mvd_y;
-  logic [PARA_MVD_WD-1:0] w_abs_ext_x, w_abs_ext_y;
-  logic [PARA_MV_WD-1:0] w_abs_x, w_abs_y;
-  logic [PARA_MV_WD:0] w_cost, r_cost;
+  logic        [PARA_MVD_WD-1:0] w_abs_ext_x, w_abs_ext_y;
+  logic        [PARA_MV_WD-1:0]  w_abs_x, w_abs_y;
+  logic        [PARA_MV_WD:0]    w_cost, r_cost;
 
   // Stage 1: explicitly extend both signed operands before subtracting.
   assign w_mvd_x = $signed({I_FINAL_MV_X[PARA_MV_WD-1], I_FINAL_MV_X})
@@ -49,10 +51,10 @@ module AMVP_MVD_COST_DATAPATH
                      ? $unsigned(-r_mvd_x) : $unsigned(r_mvd_x);
   assign w_abs_ext_y = r_mvd_y[PARA_MVD_WD-1]
                      ? $unsigned(-r_mvd_y) : $unsigned(r_mvd_y);
-  assign w_abs_x = w_abs_ext_x[PARA_MV_WD-1:0];
-  assign w_abs_y = w_abs_ext_y[PARA_MV_WD-1:0];
+  assign w_abs_x     = w_abs_ext_x[PARA_MV_WD-1:0];
+  assign w_abs_y     = w_abs_ext_y[PARA_MV_WD-1:0];
   // Zero extend before addition; do not interpret magnitude as signed.
-  assign w_cost = {1'b0, w_abs_x} + {1'b0, w_abs_y};
+  assign w_cost      = {1'b0, w_abs_x} + {1'b0, w_abs_y};
 
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
     if (!I_RESETN) begin

@@ -15,7 +15,7 @@ module PARTITION_NODE_REG
   input               I_RESETN,
   input               I_CLEAR,
   input               I_LOAD,
-  input      [63:0]   I_NODE_DATA,
+  input        [63:0] I_NODE_DATA,
 
   output logic        O_VALID,
   output logic [63:0] O_NODE_DATA,
@@ -47,8 +47,8 @@ module PARTITION_NODE_REG
 logic [63:0] r_node_data;
 logic        r_node_valid;
 
-logic [7:0] w_width;
-logic [7:0] w_height;
+logic [7:0]  w_width;
+logic [7:0]  w_height;
 
 // The node payload only changes when a new descriptor is loaded.
 // Reset is intentionally omitted from this datapath register because

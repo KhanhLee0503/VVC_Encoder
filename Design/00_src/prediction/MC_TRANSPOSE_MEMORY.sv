@@ -4,7 +4,7 @@
 `timescale 1ns/1ps
 
 module MC_TRANSPOSE_MEMORY #(
-  parameter int  PARA_LANES        = 8,
+  parameter  int PARA_LANES        = 8,
   localparam int PARA_ROWS         = 5*PARA_LANES-1,
   localparam int PARA_READ_SAMPLES = 2*PARA_LANES-1,
   localparam int PARA_ROW_WD       = $clog2(PARA_ROWS),

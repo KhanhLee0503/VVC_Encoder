@@ -15,33 +15,33 @@
 
 module PARTITION_CONSTRAINT_CHECKER
 #(
-  parameter PARA_MIN_QT_SIZE     = 8,
-  parameter PARA_MIN_BT_SIZE     = 8,
-  parameter PARA_MAX_BT_SIZE_INTRA = 32,
-  parameter PARA_MAX_BT_SIZE_INTER = 128,
-  parameter PARA_MIN_TT_SIZE     = 8,
-  parameter PARA_MAX_TT_SIZE_INTRA = 32,
-  parameter PARA_MAX_TT_SIZE_INTER = 64,
-  parameter PARA_MAX_MTT_DEPTH   = 3,
-  parameter PARA_MAX_LEAF_SIZE   = 32,
-  parameter PARA_MIN_LEAF_SIZE   = 8,
-  parameter PARA_ENABLE_TT       = 1,
-  parameter PARA_MIN_CB_SIZE     = 4,
-  localparam PARA_VPDU_SIZE      = 64
+  parameter  PARA_MIN_QT_SIZE       = 8,
+  parameter  PARA_MIN_BT_SIZE       = 8,
+  parameter  PARA_MAX_BT_SIZE_INTRA = 32,
+  parameter  PARA_MAX_BT_SIZE_INTER = 128,
+  parameter  PARA_MIN_TT_SIZE       = 8,
+  parameter  PARA_MAX_TT_SIZE_INTRA = 32,
+  parameter  PARA_MAX_TT_SIZE_INTER = 64,
+  parameter  PARA_MAX_MTT_DEPTH     = 3,
+  parameter  PARA_MAX_LEAF_SIZE     = 32,
+  parameter  PARA_MIN_LEAF_SIZE     = 8,
+  parameter  PARA_ENABLE_TT         = 1,
+  parameter  PARA_MIN_CB_SIZE       = 4,
+  localparam PARA_VPDU_SIZE         = 64
 )
 (
   input              I_VALID,
   input              I_INTRA_SLICE, // 1: I-slice, 0: P-slice (latched per CTU by TOP)
 
-  input      [7:0]   I_WIDTH,
-  input      [7:0]   I_HEIGHT,
-  input      [7:0]   I_VALID_WIDTH,
-  input      [7:0]   I_VALID_HEIGHT,
+  input        [7:0] I_WIDTH,
+  input        [7:0] I_HEIGHT,
+  input        [7:0] I_VALID_WIDTH,
+  input        [7:0] I_VALID_HEIGHT,
 
-  input      [2:0]   I_MTT_DEPTH,
-  input      [2:0]   I_DEPTH_OFFSET,
-  input      [1:0]   I_PART_IDX,
-  input      [2:0]   I_PARENT_SPLIT_TYPE,
+  input        [2:0] I_MTT_DEPTH,
+  input        [2:0] I_DEPTH_OFFSET,
+  input        [1:0] I_PART_IDX,
+  input        [2:0] I_PARENT_SPLIT_TYPE,
 
   output logic       O_LEGAL_NONE,
   output logic       O_LEGAL_QT,
@@ -63,33 +63,37 @@ logic [7:0] w_effective_max_bt;
 logic [7:0] w_effective_max_tt;
 logic [7:0] w_effective_tt_limit;
 
-logic w_geometry_valid;
-logic w_input_valid;
+logic       w_geometry_valid;
+logic       w_input_valid;
 logic [3:0] w_max_mtt_depth_with_offset;
-logic w_depth_limit_reached;
+logic       w_depth_limit_reached;
 
-logic w_outside_right;
-logic w_outside_bottom;
+logic       w_outside_right;
+logic       w_outside_bottom;
 
-logic w_norm_none;
-logic w_norm_qt;
-logic w_norm_hbt;
-logic w_norm_vbt;
-logic w_norm_htt;
-logic w_norm_vtt;
+logic       w_norm_none;
+logic       w_norm_qt;
+logic       w_norm_hbt;
+logic       w_norm_vbt;
+logic       w_norm_htt;
+logic       w_norm_vtt;
 
-logic w_enc_none;
-logic w_enc_qt;
-logic w_enc_hbt;
-logic w_enc_vbt;
-logic w_enc_htt;
-logic w_enc_vtt;
+logic       w_enc_none;
+logic       w_enc_qt;
+logic       w_enc_hbt;
+logic       w_enc_vbt;
+logic       w_enc_htt;
+logic       w_enc_vtt;
+
+logic       w_force_qt;
+logic [5:0] w_encoder_mask_base;
+logic [5:0] w_encoder_mask_final;
 
 // The node descriptor uses [2:0] to carry the accumulated H.266
 // depthOffset from implicit BT splits at picture boundaries.
-assign w_effective_max_bt = I_INTRA_SLICE ?
+assign w_effective_max_bt   = I_INTRA_SLICE ?
   8'(PARA_MAX_BT_SIZE_INTRA) : 8'(PARA_MAX_BT_SIZE_INTER);
-assign w_effective_max_tt = I_INTRA_SLICE ?
+assign w_effective_max_tt   = I_INTRA_SLICE ?
   8'(PARA_MAX_TT_SIZE_INTRA) : 8'(PARA_MAX_TT_SIZE_INTER);
 assign w_effective_tt_limit = (w_effective_max_tt < 8'(PARA_VPDU_SIZE)) ?
   w_effective_max_tt : 8'(PARA_VPDU_SIZE);
@@ -297,14 +301,16 @@ assign O_NORMATIVE_MASK = {
   w_norm_none
 };
 
-assign O_LEGAL_NONE = w_enc_none;
-assign O_LEGAL_QT   = w_enc_qt;
-assign O_LEGAL_HBT  = w_enc_hbt;
-assign O_LEGAL_VBT  = w_enc_vbt;
-assign O_LEGAL_HTT  = w_enc_htt;
-assign O_LEGAL_VTT  = w_enc_vtt;
+// A2-BQT: oversized and picture-crossing nodes must use an already
+// legal QT split. In the fixed 8-aligned target domain this preserves
+// raw MTT depth <= 3. Unexpected states without legal QT fail closed.
+// This is encoder-only pruning: never modify the normative mask.
+assign w_force_qt =
+  (I_WIDTH > 8'(PARA_MAX_LEAF_SIZE)) ||
+  (I_HEIGHT > 8'(PARA_MAX_LEAF_SIZE)) ||
+  w_outside_right || w_outside_bottom;
 
-assign O_LEGAL_MASK = {
+assign w_encoder_mask_base = {
   w_enc_vtt,
   w_enc_htt,
   w_enc_vbt,
@@ -313,7 +319,18 @@ assign O_LEGAL_MASK = {
   w_enc_none
 };
 
-assign O_GEOMETRY_ERROR = I_VALID && !w_geometry_valid;
+assign w_encoder_mask_final = w_force_qt ?
+  (w_encoder_mask_base & 6'b000010) : w_encoder_mask_base;
+
+assign O_LEGAL_NONE         = w_encoder_mask_final[0];
+assign O_LEGAL_QT           = w_encoder_mask_final[1];
+assign O_LEGAL_HBT          = w_encoder_mask_final[2];
+assign O_LEGAL_VBT          = w_encoder_mask_final[3];
+assign O_LEGAL_HTT          = w_encoder_mask_final[4];
+assign O_LEGAL_VTT          = w_encoder_mask_final[5];
+assign O_LEGAL_MASK         = w_encoder_mask_final;
+
+assign O_GEOMETRY_ERROR     = I_VALID && !w_geometry_valid;
 assign O_UNSUPPORTED_NODE =
   w_input_valid && (O_LEGAL_MASK == 6'b000000);
 

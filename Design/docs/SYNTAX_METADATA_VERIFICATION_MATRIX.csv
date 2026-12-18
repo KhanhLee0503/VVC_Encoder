@@ -1,0 +1,14 @@
+gate,case,pass_criteria,status
+META-01,Source identity and elaboration,all intended RTL loaded and exact source delta reviewed,NOT_RUN
+META-02,Payload RAM all addresses,token 0..2554 and CU 0..255 on both banks bit exact including field boundaries,NOT_RUN
+META-03,Concurrent producer consumer,opposite bank NODE and CU writes while reader reads no collision data loss or ordering error,NOT_RUN
+META-04,Bounds and owner errors,invalid token index or invalid CU or stale owner or same bank read/write fails closed with no stale replay,NOT_RUN
+META-05,Response stalls,request and response valid/payload/tag stable while stalled and no duplicate/lost response,NOT_RUN
+META-06,Abort/reset/reuse,flush during request wait response hold active CU and CTU release no late response no stale payload valid,NOT_RUN
+META-07,Semantic replay differential,node skips leaf intra/inter and CTU boundary event sequence record payloads exact ignoring clock displacement,NOT_RUN
+META-08,Group reader shared cache,prescan and actual group reads each component correct tag descriptor coefficient and group metadata; cache held through record DONE,NOT_RUN
+META-09,Full capacity and dual bank rollover,256 CU IDs and maximal allocated token depth bounded; CTU order acquire/seal/drain/retire preserved,NOT_RUN
+META-10,Regression first and multi CTU,actual pixel path records bins bytes and recon agree matched baseline no artificial injection,NOT_RUN
+META-11,Full I and I-P-P,real pixels all 135 CTUs per picture bitstream byte equivalence if baseline succeeds; VTM decoder samples equal actual DDR recon,NOT_RUN
+META-12,Synthesis resource,BRAM inferred no bulk FF/mux and achieved LUT FF BRAM URAM compared with named baseline,NOT_RUN
+META-13,Performance measurement,record metadata read counts waits and actual frame cycles estimated FPS and compression ratio on complete streams,NOT_RUN

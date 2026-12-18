@@ -15,66 +15,66 @@ module INTRA_COST_EVALUATION #(
   parameter PARA_COST_WD         = PARA_PIXEL_WD + $clog2(PARA_MAX_TU_WD * PARA_MAX_TU_HT)
 )
 (
-  input                                            I_CLK,
-  input                                            I_RESETN,
+  input                                                   I_CLK,
+  input                                                   I_RESETN,
 
-  input                                            I_VALID,
-  output logic                                     O_READY,
-  input [PARA_CANDIDATE_ID_WD-1:0]                 I_CANDIDATE_ID,
-  input [(PARA_PIXEL_WD*PARA_PIXELS_PER_BEAT)-1:0] I_PRED_DATA,
-  input [(PARA_PIXEL_WD*PARA_PIXELS_PER_BEAT)-1:0] I_ORIG_DATA,
-  input                                            I_LAST,
+  input                                                   I_VALID,
+  output logic                                            O_READY,
+  input        [PARA_CANDIDATE_ID_WD-1:0]                 I_CANDIDATE_ID,
+  input        [(PARA_PIXEL_WD*PARA_PIXELS_PER_BEAT)-1:0] I_PRED_DATA,
+  input        [(PARA_PIXEL_WD*PARA_PIXELS_PER_BEAT)-1:0] I_ORIG_DATA,
+  input                                                   I_LAST,
 
-  output logic                                     O_COST_VALID,
-  input                                            I_COST_READY,
-  output logic [PARA_CANDIDATE_ID_WD-1:0]          O_COST_CANDIDATE_ID,
-  output logic [PARA_COST_WD-1:0]                  O_COST_VALUE
+  output logic                                            O_COST_VALID,
+  input                                                   I_COST_READY,
+  output logic [PARA_CANDIDATE_ID_WD-1:0]                 O_COST_CANDIDATE_ID,
+  output logic [PARA_COST_WD-1:0]                         O_COST_VALUE
 );
 
 localparam PARA_PAIR_SUM_WD = PARA_PIXEL_WD + 1;
 localparam PARA_BEAT_SAD_WD = PARA_PIXEL_WD + 2;
 
-logic [PARA_PIXEL_WD-1:0] w_pred_0;
-logic [PARA_PIXEL_WD-1:0] w_pred_1;
-logic [PARA_PIXEL_WD-1:0] w_pred_2;
-logic [PARA_PIXEL_WD-1:0] w_pred_3;
-logic [PARA_PIXEL_WD-1:0] w_orig_0;
-logic [PARA_PIXEL_WD-1:0] w_orig_1;
-logic [PARA_PIXEL_WD-1:0] w_orig_2;
-logic [PARA_PIXEL_WD-1:0] w_orig_3;
-logic [PARA_PIXEL_WD-1:0] w_abs_diff_0;
-logic [PARA_PIXEL_WD-1:0] w_abs_diff_1;
-logic [PARA_PIXEL_WD-1:0] w_abs_diff_2;
-logic [PARA_PIXEL_WD-1:0] w_abs_diff_3;
+logic [PARA_PIXEL_WD-1:0]        w_pred_0;
+logic [PARA_PIXEL_WD-1:0]        w_pred_1;
+logic [PARA_PIXEL_WD-1:0]        w_pred_2;
+logic [PARA_PIXEL_WD-1:0]        w_pred_3;
+logic [PARA_PIXEL_WD-1:0]        w_orig_0;
+logic [PARA_PIXEL_WD-1:0]        w_orig_1;
+logic [PARA_PIXEL_WD-1:0]        w_orig_2;
+logic [PARA_PIXEL_WD-1:0]        w_orig_3;
+logic [PARA_PIXEL_WD-1:0]        w_abs_diff_0;
+logic [PARA_PIXEL_WD-1:0]        w_abs_diff_1;
+logic [PARA_PIXEL_WD-1:0]        w_abs_diff_2;
+logic [PARA_PIXEL_WD-1:0]        w_abs_diff_3;
 
-logic w_stage1_ready;
-logic r_stage1_valid;
-logic [PARA_PIXEL_WD-1:0] r_stage1_diff_0;
-logic [PARA_PIXEL_WD-1:0] r_stage1_diff_1;
-logic [PARA_PIXEL_WD-1:0] r_stage1_diff_2;
-logic [PARA_PIXEL_WD-1:0] r_stage1_diff_3;
+logic                            w_stage1_ready;
+logic                            r_stage1_valid;
+logic [PARA_PIXEL_WD-1:0]        r_stage1_diff_0;
+logic [PARA_PIXEL_WD-1:0]        r_stage1_diff_1;
+logic [PARA_PIXEL_WD-1:0]        r_stage1_diff_2;
+logic [PARA_PIXEL_WD-1:0]        r_stage1_diff_3;
 logic [PARA_CANDIDATE_ID_WD-1:0] r_stage1_candidate_id;
-logic r_stage1_last;
+logic                            r_stage1_last;
 
-logic w_stage2_ready;
-logic r_stage2_valid;
-logic [PARA_PAIR_SUM_WD-1:0] r_stage2_sum_01;
-logic [PARA_PAIR_SUM_WD-1:0] r_stage2_sum_23;
+logic                            w_stage2_ready;
+logic                            r_stage2_valid;
+logic [PARA_PAIR_SUM_WD-1:0]     r_stage2_sum_01;
+logic [PARA_PAIR_SUM_WD-1:0]     r_stage2_sum_23;
 logic [PARA_CANDIDATE_ID_WD-1:0] r_stage2_candidate_id;
-logic r_stage2_last;
+logic                            r_stage2_last;
 
-logic w_stage3_ready;
-logic r_stage3_valid;
-logic [PARA_BEAT_SAD_WD-1:0] r_stage3_beat_sad;
+logic                            w_stage3_ready;
+logic                            r_stage3_valid;
+logic [PARA_BEAT_SAD_WD-1:0]     r_stage3_beat_sad;
 logic [PARA_CANDIDATE_ID_WD-1:0] r_stage3_candidate_id;
-logic r_stage3_last;
-logic [PARA_COST_WD-1:0] w_stage3_beat_sad_ext;
+logic                            r_stage3_last;
+logic [PARA_COST_WD-1:0]         w_stage3_beat_sad_ext;
 
-logic [PARA_COST_WD-1:0] r_cost_accumulator;
-logic w_cost_output_ready;
-logic r_cost_valid;
+logic [PARA_COST_WD-1:0]         r_cost_accumulator;
+logic                            w_cost_output_ready;
+logic                            r_cost_valid;
 logic [PARA_CANDIDATE_ID_WD-1:0] r_cost_candidate_id;
-logic [PARA_COST_WD-1:0] r_cost_value;
+logic [PARA_COST_WD-1:0]         r_cost_value;
 
 assign w_pred_0 = I_PRED_DATA[(PARA_PIXEL_WD*0) +: PARA_PIXEL_WD];
 assign w_pred_1 = I_PRED_DATA[(PARA_PIXEL_WD*1) +: PARA_PIXEL_WD];
@@ -109,10 +109,10 @@ always_comb begin
 end
 
 assign w_cost_output_ready = !r_cost_valid || I_COST_READY;
-assign w_stage3_ready = !r_stage3_valid || w_cost_output_ready;
-assign w_stage2_ready = !r_stage2_valid || w_stage3_ready;
-assign w_stage1_ready = !r_stage1_valid || w_stage2_ready;
-assign O_READY = w_stage1_ready;
+assign w_stage3_ready      = !r_stage3_valid || w_cost_output_ready;
+assign w_stage2_ready      = !r_stage2_valid || w_stage3_ready;
+assign w_stage1_ready      = !r_stage1_valid || w_stage2_ready;
+assign O_READY             = w_stage1_ready;
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN)
@@ -123,12 +123,12 @@ end
 
 always_ff @ (posedge I_CLK) begin
   if (w_stage1_ready && I_VALID) begin
-    r_stage1_diff_0 <= w_abs_diff_0;
-    r_stage1_diff_1 <= w_abs_diff_1;
-    r_stage1_diff_2 <= w_abs_diff_2;
-    r_stage1_diff_3 <= w_abs_diff_3;
+    r_stage1_diff_0       <= w_abs_diff_0;
+    r_stage1_diff_1       <= w_abs_diff_1;
+    r_stage1_diff_2       <= w_abs_diff_2;
+    r_stage1_diff_3       <= w_abs_diff_3;
     r_stage1_candidate_id <= I_CANDIDATE_ID;
-    r_stage1_last <= I_LAST;
+    r_stage1_last         <= I_LAST;
   end
 end
 
@@ -141,10 +141,10 @@ end
 
 always_ff @ (posedge I_CLK) begin
   if (w_stage2_ready && r_stage1_valid) begin
-    r_stage2_sum_01 <= {1'b0, r_stage1_diff_0} + {1'b0, r_stage1_diff_1};
-    r_stage2_sum_23 <= {1'b0, r_stage1_diff_2} + {1'b0, r_stage1_diff_3};
+    r_stage2_sum_01       <= {1'b0, r_stage1_diff_0} + {1'b0, r_stage1_diff_1};
+    r_stage2_sum_23       <= {1'b0, r_stage1_diff_2} + {1'b0, r_stage1_diff_3};
     r_stage2_candidate_id <= r_stage1_candidate_id;
-    r_stage2_last <= r_stage1_last;
+    r_stage2_last         <= r_stage1_last;
   end
 end
 
@@ -157,9 +157,9 @@ end
 
 always_ff @ (posedge I_CLK) begin
   if (w_stage3_ready && r_stage2_valid) begin
-    r_stage3_beat_sad <= {1'b0, r_stage2_sum_01} + {1'b0, r_stage2_sum_23};
+    r_stage3_beat_sad     <= {1'b0, r_stage2_sum_01} + {1'b0, r_stage2_sum_23};
     r_stage3_candidate_id <= r_stage2_candidate_id;
-    r_stage3_last <= r_stage2_last;
+    r_stage3_last         <= r_stage2_last;
   end
 end
 
@@ -168,17 +168,17 @@ assign w_stage3_beat_sad_ext = {{(PARA_COST_WD-PARA_BEAT_SAD_WD){1'b0}}, r_stage
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
     r_cost_accumulator <= '0;
-    r_cost_valid <= 1'b0;
+    r_cost_valid       <= 1'b0;
   end
   else if (w_cost_output_ready) begin
     if (r_stage3_valid) begin
       if (r_stage3_last) begin
         r_cost_accumulator <= '0;
-        r_cost_valid <= 1'b1;
+        r_cost_valid       <= 1'b1;
       end
       else begin
         r_cost_accumulator <= r_cost_accumulator + w_stage3_beat_sad_ext;
-        r_cost_valid <= 1'b0;
+        r_cost_valid       <= 1'b0;
       end
     end
     else
@@ -189,12 +189,12 @@ end
 always_ff @ (posedge I_CLK) begin
   if (w_cost_output_ready && r_stage3_valid && r_stage3_last) begin
     r_cost_candidate_id <= r_stage3_candidate_id;
-    r_cost_value <= r_cost_accumulator + w_stage3_beat_sad_ext;
+    r_cost_value        <= r_cost_accumulator + w_stage3_beat_sad_ext;
   end
 end
 
-assign O_COST_VALID = r_cost_valid;
+assign O_COST_VALID        = r_cost_valid;
 assign O_COST_CANDIDATE_ID = r_cost_candidate_id;
-assign O_COST_VALUE = r_cost_value;
+assign O_COST_VALUE        = r_cost_value;
 
 endmodule: INTRA_COST_EVALUATION

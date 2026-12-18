@@ -26,8 +26,8 @@ module CABAC_ARITHMETIC_DATAPATH
   logic [PARA_LOW_WD-1:0]   w_interval_low;
   logic [PARA_RANGE_WD-1:0] w_bypass_range;
   logic [PARA_LOW_WD-1:0]   w_bypass_low;
-  logic                    w_state_valid;
-  logic                    w_lps_valid;
+  logic                     w_state_valid;
+  logic                     w_lps_valid;
 
   CABAC_INTERVAL_CODER u_interval_coder (
     .I_RANGE       (I_RANGE),

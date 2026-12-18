@@ -9,6 +9,7 @@
 // is allowed to update reconstructed or syntax state.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module CU_TRANSACTION_CONTROLLER
 (
   input               I_CLK,
@@ -18,41 +19,41 @@ module CU_TRANSACTION_CONTROLLER
   input               I_CU_VALID,
   output logic        O_CU_READY,
   input               I_PICTURE_IS_I,
-  input         [5:0] I_CU_W,
-  input         [5:0] I_CU_H,
-  input         [7:0] I_CU_EPOCH,
-  input         [8:0] I_CU_CTU_ID,
-  input         [7:0] I_CU_CU_ID,
+  input        [5:0]  I_CU_W,
+  input        [5:0]  I_CU_H,
+  input        [7:0]  I_CU_EPOCH,
+  input        [8:0]  I_CU_CTU_ID,
+  input        [7:0]  I_CU_CU_ID,
   input        [15:0] I_CU_TU_ID,
-  input         [1:0] I_BANK_SEALED,
+  input        [1:0]  I_BANK_SEALED,
   input        [31:0] I_INTRA_COST,
   input        [31:0] I_INTER_COST,
   output logic        O_CMD_VALID,
   input               I_CMD_READY,
-  output logic  [4:0] O_CMD_KIND,
-  output logic  [1:0] O_CMD_COMPONENT,
+  output logic [4:0]  O_CMD_KIND,
+  output logic [1:0]  O_CMD_COMPONENT,
   output logic        O_CMD_IS_INTER,
   output logic        O_CMD_PICTURE_IS_I,
-  output logic  [6:0] O_CMD_INTRA_MODE,
-  output logic  [7:0] O_CMD_EPOCH,
-  output logic  [8:0] O_CMD_CTU_ID,
-  output logic  [7:0] O_CMD_CU_ID,
+  output logic [6:0]  O_CMD_INTRA_MODE,
+  output logic [7:0]  O_CMD_EPOCH,
+  output logic [8:0]  O_CMD_CTU_ID,
+  output logic [7:0]  O_CMD_CU_ID,
   output logic [15:0] O_CMD_TU_ID,
   input               I_EVT_VALID,
   output logic        O_EVT_READY,
   output logic [31:0] O_BOUNDARY_EVT_MASK,
-  input         [4:0] I_EVT_KIND,
-  input         [7:0] I_EVT_EPOCH,
-  input         [8:0] I_EVT_CTU_ID,
-  input         [7:0] I_EVT_CU_ID,
+  input        [4:0]  I_EVT_KIND,
+  input        [7:0]  I_EVT_EPOCH,
+  input        [8:0]  I_EVT_CTU_ID,
+  input        [7:0]  I_EVT_CU_ID,
   input        [15:0] I_EVT_TU_ID,
-  input         [6:0] I_EVT_INTRA_MODE,
+  input        [6:0]  I_EVT_INTRA_MODE,
   input               I_JOB_VALID,
   output logic        O_JOB_READY,
-  input         [1:0] I_JOB_COMPONENT,
-  input         [7:0] I_JOB_EPOCH,
-  input         [8:0] I_JOB_CTU_ID,
-  input         [7:0] I_JOB_CU_ID,
+  input        [1:0]  I_JOB_COMPONENT,
+  input        [7:0]  I_JOB_EPOCH,
+  input        [8:0]  I_JOB_CTU_ID,
+  input        [7:0]  I_JOB_CU_ID,
   input        [15:0] I_JOB_TU_ID,
   output logic        O_CU_RETIRE_VALID,
   input               I_CU_RETIRE_READY,
@@ -61,32 +62,33 @@ module CU_TRANSACTION_CONTROLLER
   output logic        O_MODE_LOCK_PULSE,
   output logic        O_FINAL_IS_INTER,
   output logic [31:0] O_WINNER_COST,
-  output logic  [7:0] O_EPOCH,
-  output logic  [8:0] O_CTU_ID,
-  output logic  [7:0] O_CU_ID,
+  output logic [7:0]  O_EPOCH,
+  output logic [8:0]  O_CTU_ID,
+  output logic [7:0]  O_CU_ID,
   output logic [15:0] O_TU_ID,
   output logic        O_BUSY,
   output logic        O_ERROR_STICKY,
-  output logic  [4:0] O_ERROR_CODE,
+  output logic [4:0]  O_ERROR_CODE,
   output logic        O_PICTURE_DISCARD_REQUIRED
 );
-  localparam PARA_CMD_SETUP          = 5'd1;
-  localparam PARA_CMD_INTER_START    = 5'd2;
-  localparam PARA_CMD_INTRA_START    = 5'd3;
-  localparam PARA_CMD_INTRA_ACCEPT   = 5'd4;
-  localparam PARA_CMD_INTRA_REJECT   = 5'd5;
-  localparam PARA_CMD_RES_PREFETCH   = 5'd6;
-  localparam PARA_CMD_Y_REPLAY       = 5'd7;
-  localparam PARA_CMD_Y_JOB_DONE     = 5'd8;
-  localparam PARA_CMD_CB_PRED        = 5'd9;
-  localparam PARA_CMD_CB_JOB_DONE    = 5'd10;
-  localparam PARA_CMD_CR_PRED        = 5'd11;
-  localparam PARA_CMD_CR_JOB_DONE    = 5'd12;
-  localparam PARA_CMD_INTRA_COMMIT   = 5'd13;
-  localparam PARA_CMD_MAP_COMMIT     = 5'd14;
-  localparam PARA_CMD_INTER_FINAL    = 5'd15;
-  localparam PARA_CMD_SCRATCH_FREE   = 5'd16;
-  localparam PARA_CMD_SCORE_FREE     = 5'd17;
+
+  localparam PARA_CMD_SETUP            = 5'd1;
+  localparam PARA_CMD_INTER_START      = 5'd2;
+  localparam PARA_CMD_INTRA_START      = 5'd3;
+  localparam PARA_CMD_INTRA_ACCEPT     = 5'd4;
+  localparam PARA_CMD_INTRA_REJECT     = 5'd5;
+  localparam PARA_CMD_RES_PREFETCH     = 5'd6;
+  localparam PARA_CMD_Y_REPLAY         = 5'd7;
+  localparam PARA_CMD_Y_JOB_DONE       = 5'd8;
+  localparam PARA_CMD_CB_PRED          = 5'd9;
+  localparam PARA_CMD_CB_JOB_DONE      = 5'd10;
+  localparam PARA_CMD_CR_PRED          = 5'd11;
+  localparam PARA_CMD_CR_JOB_DONE      = 5'd12;
+  localparam PARA_CMD_INTRA_COMMIT     = 5'd13;
+  localparam PARA_CMD_MAP_COMMIT       = 5'd14;
+  localparam PARA_CMD_INTER_FINAL      = 5'd15;
+  localparam PARA_CMD_SCRATCH_FREE     = 5'd16;
+  localparam PARA_CMD_SCORE_FREE       = 5'd17;
 
   localparam PARA_EVT_SETUP_DONE       = 5'd1;
   localparam PARA_EVT_INTER_Y_DONE     = 5'd2;
@@ -153,13 +155,13 @@ module CU_TRANSACTION_CONTROLLER
   state_t w_next_state;
 
   logic        r_picture_is_i;
-  logic  [5:0] r_cu_w;
-  logic  [5:0] r_cu_h;
-  logic  [7:0] r_epoch;
-  logic  [8:0] r_ctu_id;
-  logic  [7:0] r_cu_id;
+  logic [5:0]  r_cu_w;
+  logic [5:0]  r_cu_h;
+  logic [7:0]  r_epoch;
+  logic [8:0]  r_ctu_id;
+  logic [7:0]  r_cu_id;
   logic [15:0] r_tu_id;
-  logic  [6:0] r_intra_mode;
+  logic [6:0]  r_intra_mode;
   logic        r_final_is_inter;
   logic [31:0] r_winner_cost;
   logic        r_mode_locked;
@@ -169,7 +171,7 @@ module CU_TRANSACTION_CONTROLLER
   logic        r_syntax_safe;
   logic        r_recon_committed;
   logic        r_error_sticky;
-  logic  [4:0] r_error_code;
+  logic [4:0]  r_error_code;
   logic        r_picture_discard;
   logic        r_retire_pulse;
   logic        r_mode_lock_pulse;
@@ -184,8 +186,8 @@ module CU_TRANSACTION_CONTROLLER
   logic        w_event_legal;
   logic        w_cu_invalid;
   logic        w_fault;
-  logic  [4:0] w_fault_code;
-  logic  [1:0] w_required_mask;
+  logic [4:0]  w_fault_code;
+  logic [1:0]  w_required_mask;
   logic        w_score_sealed;
   logic        w_y_barrier_done;
   logic        w_selector_select_valid;
@@ -193,9 +195,9 @@ module CU_TRANSACTION_CONTROLLER
   logic        w_selector_mode_valid;
   logic        w_selector_mode_ready;
   logic        w_selector_final_inter;
-  logic  [7:0] w_selector_epoch;
-  logic  [8:0] w_selector_ctu_id;
-  logic  [7:0] w_selector_cu_id;
+  logic [7:0]  w_selector_epoch;
+  logic [8:0]  w_selector_ctu_id;
+  logic [7:0]  w_selector_cu_id;
   logic [15:0] w_selector_tu_id;
   logic [31:0] w_selector_winner_cost;
   logic        w_selector_release_valid;
@@ -205,9 +207,9 @@ module CU_TRANSACTION_CONTROLLER
   logic        w_selector_owner_ok;
 
   assign w_required_mask = r_picture_is_i ? 2'b01 : 2'b11;
-  assign w_score_sealed = ((I_BANK_SEALED & w_required_mask) == w_required_mask);
-  assign w_cu_fire = I_CU_VALID && O_CU_READY;
-  assign w_cmd_fire = O_CMD_VALID && I_CMD_READY;
+  assign w_score_sealed  = ((I_BANK_SEALED & w_required_mask) == w_required_mask);
+  assign w_cu_fire       = I_CU_VALID && O_CU_READY;
+  assign w_cmd_fire      = O_CMD_VALID && I_CMD_READY;
   // Advertise phase independently of incoming VALID/KIND.
   always_comb begin
     O_BOUNDARY_EVT_MASK = '0;
@@ -224,29 +226,29 @@ module CU_TRANSACTION_CONTROLLER
     endcase
     if (I_FLUSH || I_FATAL || !I_RESETN) O_BOUNDARY_EVT_MASK = '0;
   end
-  assign w_evt_fire = I_EVT_VALID && O_EVT_READY;
-  assign w_job_fire = I_JOB_VALID && O_JOB_READY;
-  assign w_retire_fire = O_CU_RETIRE_VALID && I_CU_RETIRE_READY;
-  assign w_evt_owner_ok = (I_EVT_EPOCH == r_epoch) &&
-                          (I_EVT_CTU_ID == r_ctu_id) &&
-                          (I_EVT_CU_ID == r_cu_id) &&
-                          (I_EVT_TU_ID == r_tu_id);
-  assign w_job_owner_ok = (I_JOB_EPOCH == r_epoch) &&
-                          (I_JOB_CTU_ID == r_ctu_id) &&
-                          (I_JOB_CU_ID == r_cu_id) &&
-                          (I_JOB_TU_ID == r_tu_id);
-  assign w_cu_invalid = ((I_CU_W != 6'd8) &&
-                         (I_CU_W != 6'd16) &&
-                         (I_CU_W != 6'd32)) ||
-                        ((I_CU_H != 6'd8) &&
-                         (I_CU_H != 6'd16) &&
-                         (I_CU_H != 6'd32));
-  assign w_selector_owner_ok = (w_selector_epoch == r_epoch) &&
+  assign w_evt_fire           = I_EVT_VALID && O_EVT_READY;
+  assign w_job_fire           = I_JOB_VALID && O_JOB_READY;
+  assign w_retire_fire        = O_CU_RETIRE_VALID && I_CU_RETIRE_READY;
+  assign w_evt_owner_ok       = (I_EVT_EPOCH == r_epoch) &&
+                                (I_EVT_CTU_ID == r_ctu_id) &&
+                                (I_EVT_CU_ID == r_cu_id) &&
+                                (I_EVT_TU_ID == r_tu_id);
+  assign w_job_owner_ok       = (I_JOB_EPOCH == r_epoch) &&
+                                (I_JOB_CTU_ID == r_ctu_id) &&
+                                (I_JOB_CU_ID == r_cu_id) &&
+                                (I_JOB_TU_ID == r_tu_id);
+  assign w_cu_invalid         = ((I_CU_W != 6'd8) &&
+                                 (I_CU_W != 6'd16) &&
+                                 (I_CU_W != 6'd32)) ||
+                                ((I_CU_H != 6'd8) &&
+                                 (I_CU_H != 6'd16) &&
+                                 (I_CU_H != 6'd32));
+  assign w_selector_owner_ok  = (w_selector_epoch == r_epoch) &&
                          (w_selector_ctu_id == r_ctu_id) &&
                          (w_selector_cu_id == r_cu_id) &&
                          (w_selector_tu_id == r_tu_id);
   assign w_selector_mode_fire = w_selector_mode_valid && w_selector_mode_ready;
-  assign w_y_barrier_done = (r_replay_seen ||
+  assign w_y_barrier_done     = (r_replay_seen ||
                             (w_evt_fire && (I_EVT_KIND == PARA_EVT_REPLAY_DONE))) &&
                            (r_y_durable_seen ||
                             (w_evt_fire && (I_EVT_KIND == PARA_EVT_Y_DURABLE)));
@@ -308,34 +310,34 @@ module CU_TRANSACTION_CONTROLLER
              (w_selector_final_inter && r_picture_is_i))
       w_fault_code = 5'd8;
   end
-  assign w_fault = (w_fault_code != 5'd0);
+  assign w_fault                    = (w_fault_code != 5'd0);
 
-  assign O_CMD_EPOCH = r_epoch;
-  assign O_CMD_CTU_ID = r_ctu_id;
-  assign O_CMD_CU_ID = r_cu_id;
-  assign O_CMD_TU_ID = r_tu_id;
-  assign O_CMD_IS_INTER = r_final_is_inter;
-  assign O_CMD_PICTURE_IS_I = r_picture_is_i;
-  assign O_CMD_INTRA_MODE = r_intra_mode;
-  assign O_EPOCH = r_epoch;
-  assign O_CTU_ID = r_ctu_id;
-  assign O_CU_ID = r_cu_id;
-  assign O_TU_ID = r_tu_id;
-  assign O_FINAL_IS_INTER = r_final_is_inter;
-  assign O_WINNER_COST = r_winner_cost;
-  assign O_MODE_LOCKED = r_mode_locked;
-  assign O_MODE_LOCK_PULSE = r_mode_lock_pulse;
-  assign O_CU_RETIRED = r_retire_pulse;
-  assign O_BUSY = (r_current_state != ST_IDLE);
-  assign O_ERROR_STICKY = r_error_sticky;
-  assign O_ERROR_CODE = r_error_code;
+  assign O_CMD_EPOCH                = r_epoch;
+  assign O_CMD_CTU_ID               = r_ctu_id;
+  assign O_CMD_CU_ID                = r_cu_id;
+  assign O_CMD_TU_ID                = r_tu_id;
+  assign O_CMD_IS_INTER             = r_final_is_inter;
+  assign O_CMD_PICTURE_IS_I         = r_picture_is_i;
+  assign O_CMD_INTRA_MODE           = r_intra_mode;
+  assign O_EPOCH                    = r_epoch;
+  assign O_CTU_ID                   = r_ctu_id;
+  assign O_CU_ID                    = r_cu_id;
+  assign O_TU_ID                    = r_tu_id;
+  assign O_FINAL_IS_INTER           = r_final_is_inter;
+  assign O_WINNER_COST              = r_winner_cost;
+  assign O_MODE_LOCKED              = r_mode_locked;
+  assign O_MODE_LOCK_PULSE          = r_mode_lock_pulse;
+  assign O_CU_RETIRED               = r_retire_pulse;
+  assign O_BUSY                     = (r_current_state != ST_IDLE);
+  assign O_ERROR_STICKY             = r_error_sticky;
+  assign O_ERROR_CODE               = r_error_code;
   assign O_PICTURE_DISCARD_REQUIRED = r_picture_discard;
 
-  assign w_selector_select_valid = (r_current_state == ST_SELECT_CMD) &&
+  assign w_selector_select_valid    = (r_current_state == ST_SELECT_CMD) &&
                              w_score_sealed && I_RESETN && !I_FLUSH && !w_fault;
-  assign w_selector_mode_ready = (r_current_state == ST_SELECT_WAIT) &&
+  assign w_selector_mode_ready      = (r_current_state == ST_SELECT_WAIT) &&
                             I_RESETN && !I_FLUSH && !w_fault;
-  assign w_selector_release_valid = (r_current_state == ST_SELECTOR_RELEASE) &&
+  assign w_selector_release_valid   = (r_current_state == ST_SELECTOR_RELEASE) &&
                               I_RESETN && !I_FLUSH && !w_fault;
 
   // The previously implemented mode selector is instantiated, not emulated.
@@ -440,12 +442,12 @@ module CU_TRANSACTION_CONTROLLER
 
   // Process 3: Command and acceptance outputs are pure state decodes.
   always_comb begin
-    O_CU_READY = 1'b0;
-    O_CMD_VALID = 1'b0;
-    O_CMD_KIND = '0;
-    O_CMD_COMPONENT = '0;
-    O_EVT_READY = 1'b0;
-    O_JOB_READY = 1'b0;
+    O_CU_READY        = 1'b0;
+    O_CMD_VALID       = 1'b0;
+    O_CMD_KIND        = '0;
+    O_CMD_COMPONENT   = '0;
+    O_EVT_READY       = 1'b0;
+    O_JOB_READY       = 1'b0;
     O_CU_RETIRE_VALID = 1'b0;
     unique casez (r_current_state)
       ST_IDLE: O_CU_READY = 1'b1;
@@ -454,52 +456,52 @@ module CU_TRANSACTION_CONTROLLER
       ST_INTRA_CMD: begin O_CMD_VALID = 1'b1; O_CMD_KIND = PARA_CMD_INTRA_START; end
       ST_DISPOSE_CMD: begin
         O_CMD_VALID = 1'b1;
-        O_CMD_KIND = r_final_is_inter ? PARA_CMD_INTRA_REJECT : PARA_CMD_INTRA_ACCEPT;
+        O_CMD_KIND  = r_final_is_inter ? PARA_CMD_INTRA_REJECT : PARA_CMD_INTRA_ACCEPT;
       end
       ST_RES_CMD: begin O_CMD_VALID = 1'b1; O_CMD_KIND = PARA_CMD_RES_PREFETCH; end
       ST_REPLAY_CMD: begin O_CMD_VALID = 1'b1; O_CMD_KIND = PARA_CMD_Y_REPLAY; end
       ST_Y_JOB_DONE_CMD: begin
         O_CMD_VALID = 1'b1;
-        O_CMD_KIND = PARA_CMD_Y_JOB_DONE;
+        O_CMD_KIND  = PARA_CMD_Y_JOB_DONE;
       end
       ST_CB_JOB_WAIT: O_JOB_READY = 1'b1;
       ST_CB_CMD: begin
-        O_CMD_VALID = 1'b1;
-        O_CMD_KIND = PARA_CMD_CB_PRED;
+        O_CMD_VALID     = 1'b1;
+        O_CMD_KIND      = PARA_CMD_CB_PRED;
         O_CMD_COMPONENT = 2'd1;
       end
       ST_CB_JOB_DONE_CMD: begin
-        O_CMD_VALID = 1'b1;
-        O_CMD_KIND = PARA_CMD_CB_JOB_DONE;
+        O_CMD_VALID     = 1'b1;
+        O_CMD_KIND      = PARA_CMD_CB_JOB_DONE;
         O_CMD_COMPONENT = 2'd1;
       end
       ST_CR_JOB_WAIT: O_JOB_READY = 1'b1;
       ST_CR_CMD: begin
-        O_CMD_VALID = 1'b1;
-        O_CMD_KIND = PARA_CMD_CR_PRED;
+        O_CMD_VALID     = 1'b1;
+        O_CMD_KIND      = PARA_CMD_CR_PRED;
         O_CMD_COMPONENT = 2'd2;
       end
       ST_CR_JOB_DONE_CMD: begin
-        O_CMD_VALID = 1'b1;
-        O_CMD_KIND = PARA_CMD_CR_JOB_DONE;
+        O_CMD_VALID     = 1'b1;
+        O_CMD_KIND      = PARA_CMD_CR_JOB_DONE;
         O_CMD_COMPONENT = 2'd2;
       end
       ST_INTRA_COMMIT_CMD: begin
         O_CMD_VALID = 1'b1;
-        O_CMD_KIND = PARA_CMD_INTRA_COMMIT;
+        O_CMD_KIND  = PARA_CMD_INTRA_COMMIT;
       end
       ST_MAP_CMD: begin O_CMD_VALID = 1'b1; O_CMD_KIND = PARA_CMD_MAP_COMMIT; end
       ST_INTER_FINAL_CMD: begin
         O_CMD_VALID = 1'b1;
-        O_CMD_KIND = PARA_CMD_INTER_FINAL;
+        O_CMD_KIND  = PARA_CMD_INTER_FINAL;
       end
       ST_SCRATCH_RELEASE_CMD: begin
         O_CMD_VALID = 1'b1;
-        O_CMD_KIND = PARA_CMD_SCRATCH_FREE;
+        O_CMD_KIND  = PARA_CMD_SCRATCH_FREE;
       end
       ST_SCORE_RELEASE_CMD: begin
         O_CMD_VALID = 1'b1;
-        O_CMD_KIND = PARA_CMD_SCORE_FREE;
+        O_CMD_KIND  = PARA_CMD_SCORE_FREE;
       end
       ST_RETIRE: O_CU_RETIRE_VALID = 1'b1;
       default: begin end
@@ -507,10 +509,10 @@ module CU_TRANSACTION_CONTROLLER
     if (r_current_state != ST_IDLE && r_current_state != ST_ERROR)
       O_EVT_READY = 1'b1;
     if (I_FLUSH || !I_RESETN || w_fault || r_picture_discard) begin
-      O_CU_READY = 1'b0;
-      O_CMD_VALID = 1'b0;
-      O_EVT_READY = 1'b0;
-      O_JOB_READY = 1'b0;
+      O_CU_READY        = 1'b0;
+      O_CMD_VALID       = 1'b0;
+      O_EVT_READY       = 1'b0;
+      O_JOB_READY       = 1'b0;
       O_CU_RETIRE_VALID = 1'b0;
     end
   end
@@ -518,62 +520,62 @@ module CU_TRANSACTION_CONTROLLER
   // Owner, mode and all completion flags are registered separately.
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_picture_is_i <= 1'b0;
-      r_cu_w <= '0;
-      r_cu_h <= '0;
-      r_epoch <= '0;
-      r_ctu_id <= '0;
-      r_cu_id <= '0;
-      r_tu_id <= '0;
-      r_intra_mode <= '0;
-      r_final_is_inter <= 1'b0;
-      r_winner_cost <= '0;
-      r_mode_locked <= 1'b0;
-      r_replay_seen <= 1'b0;
-      r_y_durable_seen <= 1'b0;
-      r_coeff_safe <= 1'b0;
-      r_syntax_safe <= 1'b0;
+      r_picture_is_i    <= 1'b0;
+      r_cu_w            <= '0;
+      r_cu_h            <= '0;
+      r_epoch           <= '0;
+      r_ctu_id          <= '0;
+      r_cu_id           <= '0;
+      r_tu_id           <= '0;
+      r_intra_mode      <= '0;
+      r_final_is_inter  <= 1'b0;
+      r_winner_cost     <= '0;
+      r_mode_locked     <= 1'b0;
+      r_replay_seen     <= 1'b0;
+      r_y_durable_seen  <= 1'b0;
+      r_coeff_safe      <= 1'b0;
+      r_syntax_safe     <= 1'b0;
       r_recon_committed <= 1'b0;
-      r_error_sticky <= 1'b0;
-      r_error_code <= '0;
+      r_error_sticky    <= 1'b0;
+      r_error_code      <= '0;
       r_picture_discard <= 1'b0;
-      r_retire_pulse <= 1'b0;
+      r_retire_pulse    <= 1'b0;
       r_mode_lock_pulse <= 1'b0;
     end
     else if (I_FLUSH) begin
-      r_mode_locked <= 1'b0;
-      r_replay_seen <= 1'b0;
-      r_y_durable_seen <= 1'b0;
-      r_coeff_safe <= 1'b0;
-      r_syntax_safe <= 1'b0;
+      r_mode_locked     <= 1'b0;
+      r_replay_seen     <= 1'b0;
+      r_y_durable_seen  <= 1'b0;
+      r_coeff_safe      <= 1'b0;
+      r_syntax_safe     <= 1'b0;
       r_recon_committed <= 1'b0;
-      r_error_sticky <= 1'b0;
-      r_error_code <= '0;
-      r_retire_pulse <= 1'b0;
+      r_error_sticky    <= 1'b0;
+      r_error_code      <= '0;
+      r_retire_pulse    <= 1'b0;
       r_mode_lock_pulse <= 1'b0;
       // The system must explicitly reset before reusing a discarded picture.
       if (r_recon_committed)
         r_picture_discard <= 1'b1;
     end
     else begin
-      r_retire_pulse <= w_retire_fire && !w_fault;
+      r_retire_pulse    <= w_retire_fire && !w_fault;
       r_mode_lock_pulse <= w_selector_mode_fire && !w_fault;
       if (w_cu_fire && !w_fault) begin
-        r_picture_is_i <= I_PICTURE_IS_I;
-        r_cu_w <= I_CU_W;
-        r_cu_h <= I_CU_H;
-        r_epoch <= I_CU_EPOCH;
-        r_ctu_id <= I_CU_CTU_ID;
-        r_cu_id <= I_CU_CU_ID;
-        r_tu_id <= I_CU_TU_ID;
-        r_intra_mode <= '0;
-        r_final_is_inter <= 1'b0;
-        r_winner_cost <= '0;
-        r_mode_locked <= 1'b0;
-        r_replay_seen <= 1'b0;
-        r_y_durable_seen <= 1'b0;
-        r_coeff_safe <= 1'b0;
-        r_syntax_safe <= 1'b0;
+        r_picture_is_i    <= I_PICTURE_IS_I;
+        r_cu_w            <= I_CU_W;
+        r_cu_h            <= I_CU_H;
+        r_epoch           <= I_CU_EPOCH;
+        r_ctu_id          <= I_CU_CTU_ID;
+        r_cu_id           <= I_CU_CU_ID;
+        r_tu_id           <= I_CU_TU_ID;
+        r_intra_mode      <= '0;
+        r_final_is_inter  <= 1'b0;
+        r_winner_cost     <= '0;
+        r_mode_locked     <= 1'b0;
+        r_replay_seen     <= 1'b0;
+        r_y_durable_seen  <= 1'b0;
+        r_coeff_safe      <= 1'b0;
+        r_syntax_safe     <= 1'b0;
         r_recon_committed <= 1'b0;
       end
       if (w_evt_fire && !w_fault) begin
@@ -592,12 +594,12 @@ module CU_TRANSACTION_CONTROLLER
       end
       if (w_selector_mode_fire && !w_fault) begin
         r_final_is_inter <= w_selector_final_inter;
-        r_winner_cost <= w_selector_winner_cost;
-        r_mode_locked <= 1'b1;
+        r_winner_cost    <= w_selector_winner_cost;
+        r_mode_locked    <= 1'b1;
       end
       if (w_fault && !r_error_sticky) begin
         r_error_sticky <= 1'b1;
-        r_error_code <= w_fault_code;
+        r_error_code   <= w_fault_code;
         if (r_recon_committed)
           r_picture_discard <= 1'b1;
       end

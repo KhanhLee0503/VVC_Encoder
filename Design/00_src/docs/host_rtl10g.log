@@ -1,7 +1,0 @@
-HOST_LIFECYCLE_PICTURE is_i=0 ctus=135 cus=2100 commands=8673 descriptors=14719 bin_count=14721 regular=14718 bypass=3 owners=[2, 4200, 8400, 2103, 14]
-HOST_LIFECYCLE_PICTURE is_i=1 ctus=135 cus=2100 commands=8673 descriptors=12617 bin_count=12619 regular=12616 bypass=3 owners=[2, 6300, 0, 6301, 14]
-HOST_RESIDUAL_FIXTURE_PASS descriptors=14 bin_count=14 group_rows=64
-BASELINE_HASH_PASS inherited_files=136 previous_rtl=41 contract_package=1
-ORIGINAL_RTL10F_BYTE_COMPARE_PASS inherited_files=136
-PREFLIGHT10G_PASS previous_rtl=41 new_rtl=3 tb=2 named_instances=13
-NOTE: Static source checks only; no HDL compilation or simulation.

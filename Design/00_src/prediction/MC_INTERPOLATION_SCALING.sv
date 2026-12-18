@@ -4,9 +4,9 @@
 `timescale 1ns/1ps
 
 module MC_INTERPOLATION_SCALING (
-  input  signed [23:0] I_SUM,
-  input         [1:0]  I_SCALE_MODE,
-  output logic  [15:0] O_DATA
+  input        signed [23:0] I_SUM,
+  input               [1:0]  I_SCALE_MODE,
+  output logic        [15:0] O_DATA
 );
 
 logic signed [23:0] w_offset;

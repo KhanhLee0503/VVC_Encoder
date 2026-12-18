@@ -7,79 +7,80 @@
 // descriptor/write path. This module does not access RAM.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_COEFF_STORE_BANK_MANAGER #(
-  parameter PARA_CTU_ID_WD       = 16,
-  parameter PARA_CTU_ORDER_WD    = 16,
-  parameter PARA_TU_COUNT_WD     = 11,
-  parameter PARA_MAX_TU_PER_CTU  = 1536
+  parameter PARA_CTU_ID_WD      = 16,
+  parameter PARA_CTU_ORDER_WD   = 16,
+  parameter PARA_TU_COUNT_WD    = 11,
+  parameter PARA_MAX_TU_PER_CTU = 1536
 )(
-  input                              I_CLK,
-  input                              I_RESETN,
-  input                              I_GLOBAL_FLUSH,
+  input                                I_CLK,
+  input                                I_RESETN,
+  input                                I_GLOBAL_FLUSH,
 
   // Selective CTU cancellation (accepted only for one matching bank).
-  input                              I_CTU_ABORT_VALID,
-  output logic                       O_CTU_ABORT_READY,
-  input  [PARA_CTU_ID_WD-1:0]        I_CTU_ABORT_ID,
-  output logic                       O_CTU_ABORT_DONE,
-  output logic                       O_CTU_ABORT_BANK_ID,
-  output logic [PARA_CTU_ID_WD-1:0]  O_CTU_ABORT_ID,
-  output logic                       O_CTU_ABORT_FIRE,
-  output logic                       O_ABORT_TARGET_BANK_ID,
+  input                                I_CTU_ABORT_VALID,
+  output logic                         O_CTU_ABORT_READY,
+  input        [PARA_CTU_ID_WD-1:0]    I_CTU_ABORT_ID,
+  output logic                         O_CTU_ABORT_DONE,
+  output logic                         O_CTU_ABORT_BANK_ID,
+  output logic [PARA_CTU_ID_WD-1:0]    O_CTU_ABORT_ID,
+  output logic                         O_CTU_ABORT_FIRE,
+  output logic                         O_ABORT_TARGET_BANK_ID,
 
-  input                              I_CTU_OPEN_VALID,
-  output logic                       O_CTU_OPEN_READY,
-  input  [PARA_CTU_ID_WD-1:0]        I_CTU_ID,
-  input  [PARA_CTU_ORDER_WD-1:0]     I_CTU_ORDER,
+  input                                I_CTU_OPEN_VALID,
+  output logic                         O_CTU_OPEN_READY,
+  input        [PARA_CTU_ID_WD-1:0]    I_CTU_ID,
+  input        [PARA_CTU_ORDER_WD-1:0] I_CTU_ORDER,
 
-  input                              I_CTU_CLOSE_VALID,
-  output logic                       O_CTU_CLOSE_READY,
-  input  [PARA_CTU_ID_WD-1:0]        I_CTU_CLOSE_ID,
-  input  [PARA_TU_COUNT_WD-1:0]      I_CTU_EXPECTED_TU_COUNT,
+  input                                I_CTU_CLOSE_VALID,
+  output logic                         O_CTU_CLOSE_READY,
+  input        [PARA_CTU_ID_WD-1:0]    I_CTU_CLOSE_ID,
+  input        [PARA_TU_COUNT_WD-1:0]  I_CTU_EXPECTED_TU_COUNT,
 
-  input                              I_TU_RESERVE_FIRE,
-  input                              I_TU_COMMIT_FIRE,
-  input                              I_WRITE_PATH_IDLE,
-  input                              I_WRITE_ERROR,
+  input                                I_TU_RESERVE_FIRE,
+  input                                I_TU_COMMIT_FIRE,
+  input                                I_WRITE_PATH_IDLE,
+  input                                I_WRITE_ERROR,
 
-  output logic                       O_WRITE_BANK_VALID,
-  output logic                       O_WRITE_BANK_ID,
-  output logic [PARA_CTU_ID_WD-1:0]  O_WRITE_CTU_ID,
-  output logic                       O_TU_RESERVE_ALLOW,
-  output logic                       O_TU_COMMIT_ALLOW,
-  output logic [PARA_TU_COUNT_WD-1:0] O_WRITE_RESERVED_COUNT,
-  output logic [PARA_TU_COUNT_WD-1:0] O_WRITE_COMMITTED_COUNT,
-  output logic [PARA_TU_COUNT_WD-1:0] O_WRITE_PENDING_COUNT,
+  output logic                         O_WRITE_BANK_VALID,
+  output logic                         O_WRITE_BANK_ID,
+  output logic [PARA_CTU_ID_WD-1:0]    O_WRITE_CTU_ID,
+  output logic                         O_TU_RESERVE_ALLOW,
+  output logic                         O_TU_COMMIT_ALLOW,
+  output logic [PARA_TU_COUNT_WD-1:0]  O_WRITE_RESERVED_COUNT,
+  output logic [PARA_TU_COUNT_WD-1:0]  O_WRITE_COMMITTED_COUNT,
+  output logic [PARA_TU_COUNT_WD-1:0]  O_WRITE_PENDING_COUNT,
 
-  output logic                       O_BANK_INIT,
-  output logic                       O_BANK_INIT_ID,
+  output logic                         O_BANK_INIT,
+  output logic                         O_BANK_INIT_ID,
 
-  output logic                       O_CTU_SEALED,
-  output logic                       O_CTU_SEALED_BANK_ID,
-  output logic [PARA_CTU_ID_WD-1:0]  O_CTU_SEALED_ID,
+  output logic                         O_CTU_SEALED,
+  output logic                         O_CTU_SEALED_BANK_ID,
+  output logic [PARA_CTU_ID_WD-1:0]    O_CTU_SEALED_ID,
 
-  output logic                       O_READ_CTU_VALID,
-  input                              I_READ_CTU_READY,
-  output logic                       O_READ_CTU_BANK_ID,
-  output logic [PARA_CTU_ID_WD-1:0]  O_READ_CTU_ID,
+  output logic                         O_READ_CTU_VALID,
+  input                                I_READ_CTU_READY,
+  output logic                         O_READ_CTU_BANK_ID,
+  output logic [PARA_CTU_ID_WD-1:0]    O_READ_CTU_ID,
   output logic [PARA_CTU_ORDER_WD-1:0] O_READ_CTU_ORDER,
 
-  output logic                       O_READ_BANK_VALID,
-  output logic                       O_READ_BANK_ID,
-  input                              I_READ_RETIRE_VALID,
-  output logic                       O_READ_RETIRE_READY,
-  input                              I_READ_PATH_DRAINED,
-  input                              I_READ_ERROR,
+  output logic                         O_READ_BANK_VALID,
+  output logic                         O_READ_BANK_ID,
+  input                                I_READ_RETIRE_VALID,
+  output logic                         O_READ_RETIRE_READY,
+  input                                I_READ_PATH_DRAINED,
+  input                                I_READ_ERROR,
 
-  output logic                       O_CTU_RETIRED,
-  output logic                       O_CTU_RETIRED_BANK_ID,
-  output logic [PARA_CTU_ID_WD-1:0]  O_CTU_RETIRED_ID,
+  output logic                         O_CTU_RETIRED,
+  output logic                         O_CTU_RETIRED_BANK_ID,
+  output logic [PARA_CTU_ID_WD-1:0]    O_CTU_RETIRED_ID,
 
-  output logic [2:0]                 O_BANK0_STATE,
-  output logic [2:0]                 O_BANK1_STATE,
-  output logic                       O_BUSY,
-  output logic                       O_ERROR,
-  output logic [3:0]                 O_ERROR_CODE
+  output logic [2:0]                   O_BANK0_STATE,
+  output logic [2:0]                   O_BANK1_STATE,
+  output logic                         O_BUSY,
+  output logic                         O_ERROR,
+  output logic [3:0]                   O_ERROR_CODE
 );
 
   localparam logic [PARA_TU_COUNT_WD-1:0] PARA_TU_LIMIT =
@@ -104,50 +105,50 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
   state_t r_current_state [0:1];
   state_t w_next_state [0:1];
 
-  logic r_write_bank_sel;
-  logic r_read_bank_sel;
-  logic r_write_owner_valid;
-  logic r_write_owner_bank;
-  logic r_read_owner_valid;
-  logic r_read_owner_bank;
+  logic                         r_write_bank_sel;
+  logic                         r_read_bank_sel;
+  logic                         r_write_owner_valid;
+  logic                         r_write_owner_bank;
+  logic                         r_read_owner_valid;
+  logic                         r_read_owner_bank;
 
-  logic [PARA_CTU_ID_WD-1:0]     r_ctu_id [0:1];
-  logic [PARA_CTU_ORDER_WD-1:0]  r_ctu_order [0:1];
-  logic [PARA_TU_COUNT_WD-1:0]   r_reserved_count [0:1];
-  logic [PARA_TU_COUNT_WD-1:0]   r_committed_count [0:1];
-  logic [PARA_TU_COUNT_WD-1:0]   r_expected_count [0:1];
+  logic [PARA_CTU_ID_WD-1:0]    r_ctu_id [0:1];
+  logic [PARA_CTU_ORDER_WD-1:0] r_ctu_order [0:1];
+  logic [PARA_TU_COUNT_WD-1:0]  r_reserved_count [0:1];
+  logic [PARA_TU_COUNT_WD-1:0]  r_committed_count [0:1];
+  logic [PARA_TU_COUNT_WD-1:0]  r_expected_count [0:1];
 
-  logic r_error;
-  logic [3:0] r_error_code;
+  logic                         r_error;
+  logic [3:0]                   r_error_code;
 
-  logic w_reserve_legal;
-  logic w_commit_legal;
-  logic w_close_legal;
-  logic w_close_payload_bad;
-  logic w_open_fire;
-  logic w_close_fire;
-  logic w_read_start_fire;
-  logic w_retire_fire;
-  logic w_seal_event [0:1];
-  logic w_protocol_error;
-  logic [3:0] w_protocol_error_code;
-  logic w_healthy;
-  logic w_abort_match0;
-  logic w_abort_match1;
-  logic w_abort_fire;
-  logic w_abort_bank;
+  logic                         w_reserve_legal;
+  logic                         w_commit_legal;
+  logic                         w_close_legal;
+  logic                         w_close_payload_bad;
+  logic                         w_open_fire;
+  logic                         w_close_fire;
+  logic                         w_read_start_fire;
+  logic                         w_retire_fire;
+  logic                         w_seal_event [0:1];
+  logic                         w_protocol_error;
+  logic [3:0]                   w_protocol_error_code;
+  logic                         w_healthy;
+  logic                         w_abort_match0;
+  logic                         w_abort_match1;
+  logic                         w_abort_fire;
+  logic                         w_abort_bank;
 
   // Lookup is independent of READY/VALID. Two identical live CTU IDs
   // would make cancellation ambiguous, so no abort handshake is accepted.
-  assign w_abort_match0 = (r_current_state[0] != ST_BANK_FREE) &&
-                          (r_ctu_id[0] == I_CTU_ABORT_ID);
-  assign w_abort_match1 = (r_current_state[1] != ST_BANK_FREE) &&
-                          (r_ctu_id[1] == I_CTU_ABORT_ID);
-  assign w_abort_bank = w_abort_match1;
-  assign O_CTU_ABORT_READY = I_RESETN && !I_GLOBAL_FLUSH && !r_error &&
-                              (w_abort_match0 ^ w_abort_match1);
-  assign w_abort_fire = I_CTU_ABORT_VALID && O_CTU_ABORT_READY;
-  assign O_CTU_ABORT_FIRE = w_abort_fire;
+  assign w_abort_match0         = (r_current_state[0] != ST_BANK_FREE) &&
+                                  (r_ctu_id[0] == I_CTU_ABORT_ID);
+  assign w_abort_match1         = (r_current_state[1] != ST_BANK_FREE) &&
+                                  (r_ctu_id[1] == I_CTU_ABORT_ID);
+  assign w_abort_bank           = w_abort_match1;
+  assign O_CTU_ABORT_READY      = I_RESETN && !I_GLOBAL_FLUSH && !r_error &&
+                                   (w_abort_match0 ^ w_abort_match1);
+  assign w_abort_fire           = I_CTU_ABORT_VALID && O_CTU_ABORT_READY;
+  assign O_CTU_ABORT_FIRE       = w_abort_fire;
   assign O_ABORT_TARGET_BANK_ID = w_abort_bank;
 
   // A pending CLOSE is allowed to wait for all TU reservations.
@@ -164,12 +165,12 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
       // reservations finish. It must NOT freeze reserve admission.
       w_reserve_legal = (r_current_state[r_write_owner_bank] == ST_BANK_WRITING) &&
                         (r_reserved_count[r_write_owner_bank] < PARA_TU_LIMIT);
-      w_commit_legal = ((r_current_state[r_write_owner_bank] == ST_BANK_WRITING) ||
-                        (r_current_state[r_write_owner_bank] == ST_BANK_DRAINING)) &&
-                       (r_committed_count[r_write_owner_bank] < PARA_TU_LIMIT) &&
-                       ((r_committed_count[r_write_owner_bank] <
-                         r_reserved_count[r_write_owner_bank]) ||
-                        (I_TU_RESERVE_FIRE && w_reserve_legal));
+      w_commit_legal  = ((r_current_state[r_write_owner_bank] == ST_BANK_WRITING) ||
+                         (r_current_state[r_write_owner_bank] == ST_BANK_DRAINING)) &&
+                        (r_committed_count[r_write_owner_bank] < PARA_TU_LIMIT) &&
+                        ((r_committed_count[r_write_owner_bank] <
+                          r_reserved_count[r_write_owner_bank]) ||
+                         (I_TU_RESERVE_FIRE && w_reserve_legal));
 
       w_close_legal = (r_current_state[r_write_owner_bank] == ST_BANK_WRITING) &&
                       (I_CTU_CLOSE_ID == r_ctu_id[r_write_owner_bank]) &&
@@ -314,22 +315,22 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
     O_ERROR_CODE            = r_error_code;
 
     if (w_healthy) begin
-      O_CTU_OPEN_READY = !w_abort_fire && !r_write_owner_valid &&
-                         (r_current_state[r_write_bank_sel] == ST_BANK_FREE) &&
-                         ((r_current_state[~r_write_bank_sel] == ST_BANK_FREE) ||
-                          (r_ctu_id[~r_write_bank_sel] != I_CTU_ID));
+      O_CTU_OPEN_READY  = !w_abort_fire && !r_write_owner_valid &&
+                          (r_current_state[r_write_bank_sel] == ST_BANK_FREE) &&
+                          ((r_current_state[~r_write_bank_sel] == ST_BANK_FREE) ||
+                           (r_ctu_id[~r_write_bank_sel] != I_CTU_ID));
       O_CTU_CLOSE_READY = !w_abort_fire && w_close_legal;
 
       if (r_write_owner_valid) begin
-        O_WRITE_BANK_VALID = (r_current_state[r_write_owner_bank] == ST_BANK_WRITING) ||
-                             (r_current_state[r_write_owner_bank] == ST_BANK_DRAINING);
-        O_WRITE_CTU_ID = r_ctu_id[r_write_owner_bank];
-        O_TU_RESERVE_ALLOW = !w_abort_fire && w_reserve_legal;
-        O_TU_COMMIT_ALLOW = !w_abort_fire && w_commit_legal;
-        O_WRITE_RESERVED_COUNT = r_reserved_count[r_write_owner_bank];
+        O_WRITE_BANK_VALID      = (r_current_state[r_write_owner_bank] == ST_BANK_WRITING) ||
+                                  (r_current_state[r_write_owner_bank] == ST_BANK_DRAINING);
+        O_WRITE_CTU_ID          = r_ctu_id[r_write_owner_bank];
+        O_TU_RESERVE_ALLOW      = !w_abort_fire && w_reserve_legal;
+        O_TU_COMMIT_ALLOW       = !w_abort_fire && w_commit_legal;
+        O_WRITE_RESERVED_COUNT  = r_reserved_count[r_write_owner_bank];
         O_WRITE_COMMITTED_COUNT = r_committed_count[r_write_owner_bank];
-        O_WRITE_PENDING_COUNT = r_reserved_count[r_write_owner_bank] -
-                                r_committed_count[r_write_owner_bank];
+        O_WRITE_PENDING_COUNT   = r_reserved_count[r_write_owner_bank] -
+                                  r_committed_count[r_write_owner_bank];
       end
 
       O_READ_CTU_VALID = !w_abort_fire && !r_read_owner_valid &&
@@ -340,11 +341,11 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
       end
 
       if (r_read_owner_valid) begin
-        O_READ_BANK_VALID = (r_current_state[r_read_owner_bank] == ST_BANK_READING);
+        O_READ_BANK_VALID   = (r_current_state[r_read_owner_bank] == ST_BANK_READING);
         O_READ_RETIRE_READY = !w_abort_fire && O_READ_BANK_VALID && I_READ_PATH_DRAINED;
       end
 
-      O_BANK_INIT = w_open_fire;
+      O_BANK_INIT   = w_open_fire;
       O_CTU_RETIRED = w_retire_fire;
       if (w_retire_fire)
         O_CTU_RETIRED_ID = r_ctu_id[r_read_owner_bank];
@@ -382,17 +383,17 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
   // Register CTU context, TU counters, bank pointers, and error information.
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_write_bank_sel   <= 1'b0;
-      r_read_bank_sel    <= 1'b0;
+      r_write_bank_sel    <= 1'b0;
+      r_read_bank_sel     <= 1'b0;
       r_write_owner_valid <= 1'b0;
       r_write_owner_bank  <= 1'b0;
       r_read_owner_valid  <= 1'b0;
       r_read_owner_bank   <= 1'b0;
       r_error             <= 1'b0;
       r_error_code        <= 4'd0;
-      O_CTU_ABORT_DONE   <= 1'b0;
+      O_CTU_ABORT_DONE    <= 1'b0;
       O_CTU_ABORT_BANK_ID <= 1'b0;
-      O_CTU_ABORT_ID     <= '0;
+      O_CTU_ABORT_ID      <= '0;
       for (int i = 0; i < 2; i++) begin
         r_ctu_id[i]          <= '0;
         r_ctu_order[i]       <= '0;
@@ -401,17 +402,17 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
         r_expected_count[i]  <= '0;
       end
     end else if (I_GLOBAL_FLUSH) begin
-      r_write_bank_sel   <= 1'b0;
-      r_read_bank_sel    <= 1'b0;
+      r_write_bank_sel    <= 1'b0;
+      r_read_bank_sel     <= 1'b0;
       r_write_owner_valid <= 1'b0;
       r_write_owner_bank  <= 1'b0;
       r_read_owner_valid  <= 1'b0;
       r_read_owner_bank   <= 1'b0;
       r_error             <= 1'b0;
       r_error_code        <= 4'd0;
-      O_CTU_ABORT_DONE   <= 1'b0;
+      O_CTU_ABORT_DONE    <= 1'b0;
       O_CTU_ABORT_BANK_ID <= 1'b0;
-      O_CTU_ABORT_ID     <= '0;
+      O_CTU_ABORT_ID      <= '0;
       for (int i = 0; i < 2; i++) begin
         r_ctu_id[i]          <= '0;
         r_ctu_order[i]       <= '0;
@@ -424,8 +425,8 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
       if (w_abort_fire) begin
         // Abort wins over normal ownership updates on this clock edge.
         // Another bank's in-flight RAM traffic remains undisturbed.
-        O_CTU_ABORT_BANK_ID <= w_abort_bank;
-        O_CTU_ABORT_ID <= r_ctu_id[w_abort_bank];
+        O_CTU_ABORT_BANK_ID             <= w_abort_bank;
+        O_CTU_ABORT_ID                  <= r_ctu_id[w_abort_bank];
         r_reserved_count[w_abort_bank]  <= '0;
         r_committed_count[w_abort_bank] <= '0;
         r_expected_count[w_abort_bank]  <= '0;
@@ -451,9 +452,9 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
           r_error_code <= w_protocol_error_code;
         end else begin
           if (w_open_fire) begin
-            r_write_owner_valid <= 1'b1;
-            r_write_owner_bank  <= r_write_bank_sel;
-            r_write_bank_sel    <= ~r_write_bank_sel;
+            r_write_owner_valid                 <= 1'b1;
+            r_write_owner_bank                  <= r_write_bank_sel;
+            r_write_bank_sel                    <= ~r_write_bank_sel;
             r_ctu_id[r_write_bank_sel]          <= I_CTU_ID;
             r_ctu_order[r_write_bank_sel]       <= I_CTU_ORDER;
             r_reserved_count[r_write_bank_sel]  <= '0;

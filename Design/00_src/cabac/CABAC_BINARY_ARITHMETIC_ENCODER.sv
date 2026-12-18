@@ -53,19 +53,19 @@ module CABAC_BINARY_ARITHMETIC_ENCODER
   logic [PARA_RANGE_WD-1:0]     r_rsp_range;
   logic [PARA_LOW_WD-1:0]       r_rsp_low;
   logic [PARA_BITS_LEFT_WD-1:0] r_rsp_bits_left;
-  logic [1:0]                  r_rsp_mode;
-  logic                        r_rsp_terminal;
-  logic                        r_rsp_error;
+  logic [1:0]                   r_rsp_mode;
+  logic                         r_rsp_terminal;
+  logic                         r_rsp_error;
   logic [PARA_RANGE_WD-1:0]     w_raw_range;
   logic [PARA_LOW_WD-1:0]       w_raw_low;
   logic [PARA_BITS_LEFT_WD-1:0] w_raw_bits_left;
-  logic [1:0]                  w_raw_mode;
-  logic                        w_raw_terminal;
-  logic                        w_raw_error;
-  logic                        w_init_accept;
-  logic                        w_req_accept;
-  logic                        w_commit_accept;
-  logic                        w_commit_valid;
+  logic [1:0]                   w_raw_mode;
+  logic                         w_raw_terminal;
+  logic                         w_raw_error;
+  logic                         w_init_accept;
+  logic                         w_req_accept;
+  logic                         w_commit_accept;
+  logic                         w_commit_valid;
 
   assign w_init_accept   = I_INIT_VALID && O_INIT_READY;
   assign w_req_accept    = I_ARITH_REQ_VALID && O_ARITH_REQ_READY;
@@ -75,7 +75,7 @@ module CABAC_BINARY_ARITHMETIC_ENCODER
                             && (I_COMMIT_BITS_LEFT >= PARA_WRITE_THRESHOLD)
                             && (I_COMMIT_BITS_LEFT <= PARA_BITS_LEFT_INIT)
                             && (!r_rsp_terminal || (I_COMMIT_RANGE == 9'd256));
-  assign O_COMMIT_ERROR = w_commit_accept && !w_commit_valid;
+  assign O_COMMIT_ERROR  = w_commit_accept && !w_commit_valid;
 
   CABAC_ARITHMETIC_STATE u_arithmetic_state (
     .I_CLK       (I_CLK),

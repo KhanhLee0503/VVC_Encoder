@@ -23,32 +23,32 @@ module IME_SHARED_SEARCH_CONTROLLER #(
   input                                      I_CLK,
   input                                      I_RESETN,
   input                                      I_START,
-  input        [5:0]                        I_CU_W,
-  input        [5:0]                        I_CU_H,
+  input               [5:0]                  I_CU_W,
+  input               [5:0]                  I_CU_H,
   input                                      I_WINDOW_READY,
   input                                      I_ROW_VALID,
-  input        [33*PARA_PIXEL_WD-1:0]       I_ROW_DATA,
-  input        [5:0]                        I_ROW_Y,
-  input        [5:0]                        I_START_X,
+  input               [33*PARA_PIXEL_WD-1:0] I_ROW_DATA,
+  input               [5:0]                  I_ROW_Y,
+  input               [5:0]                  I_START_X,
   input                                      I_EXTRA_VALID,
   input                                      I_LAST_RESULT_VALID,
-  output logic                              O_ROW_READ_REQ,
-  output logic [5:0]                        O_ROW_READ_X,
-  output logic [5:0]                        O_ROW_READ_Y,
-  output logic                              O_CURRENT_ROW_READ_REQ,
-  output logic                              O_LOAD_ROW,
-  output logic [4:0]                        O_LOAD_ROW_INDEX,
-  output logic [33*PARA_PIXEL_WD-1:0]       O_INITIAL_REFERENCE_ROW_DATA,
-  output logic [33*PARA_PIXEL_WD-1:0]       O_NEW_REFERENCE_ROW_DATA,
-  output logic                              O_SHIFT_UP,
-  output logic                              O_SHIFT_DOWN,
-  output logic                              O_SHIFT_LEFT,
-  output logic                              O_AD_ENABLE,
-  output logic signed [5:0]                 O_CANDIDATE_MV_X,
-  output logic signed [5:0]                 O_CANDIDATE_MV_Y,
-  output logic [10:0]                       O_CANDIDATE_ADDR,
-  output logic                              O_BUSY,
-  output logic                              O_ERROR
+  output logic                               O_ROW_READ_REQ,
+  output logic        [5:0]                  O_ROW_READ_X,
+  output logic        [5:0]                  O_ROW_READ_Y,
+  output logic                               O_CURRENT_ROW_READ_REQ,
+  output logic                               O_LOAD_ROW,
+  output logic        [4:0]                  O_LOAD_ROW_INDEX,
+  output logic        [33*PARA_PIXEL_WD-1:0] O_INITIAL_REFERENCE_ROW_DATA,
+  output logic        [33*PARA_PIXEL_WD-1:0] O_NEW_REFERENCE_ROW_DATA,
+  output logic                               O_SHIFT_UP,
+  output logic                               O_SHIFT_DOWN,
+  output logic                               O_SHIFT_LEFT,
+  output logic                               O_AD_ENABLE,
+  output logic signed [5:0]                  O_CANDIDATE_MV_X,
+  output logic signed [5:0]                  O_CANDIDATE_MV_Y,
+  output logic        [10:0]                 O_CANDIDATE_ADDR,
+  output logic                               O_BUSY,
+  output logic                               O_ERROR
 );
 
 localparam int unsigned PARA_SEARCH_SIDE    = 33;
@@ -69,24 +69,24 @@ typedef enum logic [3:0] {
 
 state_t                       r_current_state;
 state_t                       w_next_state;
-logic [4:0]                   r_load_row;
-logic [PARA_INDEX_WD-1:0]     r_candidate_index;
-logic [5:0]                   r_scan_x;
-logic [5:0]                   r_scan_y;
-logic [5:0]                   r_prefetch_x;
-logic [5:0]                   r_prefetch_y;
-logic [PARA_INDEX_WD-1:0]     r_prefetch_index;
-logic                         w_prefetch_advance;
-logic                         w_prefetch_horizontal;
-logic                         w_prefetch_downward;
-logic                         w_read_valid;
-logic                         w_run_vertical;
-logic                         w_run_horizontal;
-logic                         w_run_downward;
-logic [5:0]                   w_expected_row_y;
-logic                         w_run_row_good;
-logic                         w_initial_row_good;
-logic                         w_launch_allowed;
+logic [4:0]               r_load_row;
+logic [PARA_INDEX_WD-1:0] r_candidate_index;
+logic [5:0]               r_scan_x;
+logic [5:0]               r_scan_y;
+logic [5:0]               r_prefetch_x;
+logic [5:0]               r_prefetch_y;
+logic [PARA_INDEX_WD-1:0] r_prefetch_index;
+logic                     w_prefetch_advance;
+logic                     w_prefetch_horizontal;
+logic                     w_prefetch_downward;
+logic                     w_read_valid;
+logic                     w_run_vertical;
+logic                     w_run_horizontal;
+logic                     w_run_downward;
+logic [5:0]               w_expected_row_y;
+logic                     w_run_row_good;
+logic                     w_initial_row_good;
+logic                     w_launch_allowed;
 
 // A second coordinate cursor stays two transitions ahead
 // of the AD cursor. It is advanced on the two prime edges
@@ -100,23 +100,23 @@ assign w_prefetch_advance =
   (r_current_state == ST_PRIME_ZERO) ||
   (r_current_state == ST_PRIME_ONE) ||
   ((r_current_state == ST_RUN) && w_launch_allowed);
-assign w_read_valid = w_prefetch_advance &&
+assign w_read_valid       = w_prefetch_advance &&
   (r_prefetch_index < 11'(PARA_LAST_CANDIDATE)) &&
   !w_prefetch_horizontal;
 
-assign w_run_horizontal = (r_scan_y == 6'd32 && !r_scan_x[0]) ||
-                          (r_scan_y == 6'd0 && r_scan_x[0]);
-assign w_run_vertical = !w_run_horizontal;
-assign w_run_downward = !r_scan_x[0];
-assign w_expected_row_y = w_run_downward
+assign w_run_horizontal   = (r_scan_y == 6'd32 && !r_scan_x[0]) ||
+                            (r_scan_y == 6'd0 && r_scan_x[0]);
+assign w_run_vertical     = !w_run_horizontal;
+assign w_run_downward     = !r_scan_x[0];
+assign w_expected_row_y   = w_run_downward
   ? (r_scan_y + I_CU_H) : (r_scan_y - 6'd1);
 assign w_initial_row_good = I_ROW_VALID && (I_START_X == 6'd0) &&
   (I_ROW_Y == 6'(r_load_row)) && I_EXTRA_VALID;
-assign w_run_row_good = w_run_horizontal ||
+assign w_run_row_good     = w_run_horizontal ||
   (I_ROW_VALID && (I_START_X == r_scan_x) &&
    (I_ROW_Y == w_expected_row_y) &&
    (I_EXTRA_VALID || (r_scan_x == 6'd32)));
-assign w_launch_allowed = (r_current_state == ST_RUN) &&
+assign w_launch_allowed   = (r_current_state == ST_RUN) &&
   ((r_candidate_index == 11'(PARA_LAST_CANDIDATE)) || w_run_row_good);
 
 // Process 1: Store the current FSM state.
@@ -186,27 +186,27 @@ end
 
 // Process 3: Decode controller outputs.
 always_comb begin
-  O_ROW_READ_REQ             = 1'b0;
-  O_ROW_READ_X               = '0;
-  O_ROW_READ_Y               = '0;
-  O_CURRENT_ROW_READ_REQ    = 1'b0;
-  O_LOAD_ROW                 = 1'b0;
-  O_LOAD_ROW_INDEX           = r_load_row;
+  O_ROW_READ_REQ               = 1'b0;
+  O_ROW_READ_X                 = '0;
+  O_ROW_READ_Y                 = '0;
+  O_CURRENT_ROW_READ_REQ       = 1'b0;
+  O_LOAD_ROW                   = 1'b0;
+  O_LOAD_ROW_INDEX             = r_load_row;
   O_INITIAL_REFERENCE_ROW_DATA = I_ROW_DATA;
   O_NEW_REFERENCE_ROW_DATA     = I_ROW_DATA;
-  O_SHIFT_UP                 = 1'b0;
-  O_SHIFT_DOWN               = 1'b0;
-  O_SHIFT_LEFT               = 1'b0;
-  O_AD_ENABLE                = 1'b0;
-  O_BUSY                     = (r_current_state != ST_IDLE);
-  O_ERROR                    = (r_current_state == ST_ERROR);
+  O_SHIFT_UP                   = 1'b0;
+  O_SHIFT_DOWN                 = 1'b0;
+  O_SHIFT_LEFT                 = 1'b0;
+  O_AD_ENABLE                  = 1'b0;
+  O_BUSY                       = (r_current_state != ST_IDLE);
+  O_ERROR                      = (r_current_state == ST_ERROR);
 
   unique casez (r_current_state)
     ST_LOAD_REQ: begin
       O_CURRENT_ROW_READ_REQ = 1'b1;
-      O_ROW_READ_REQ = 1'b1;
-      O_ROW_READ_X   = 6'd0;
-      O_ROW_READ_Y   = 6'(r_load_row);
+      O_ROW_READ_REQ         = 1'b1;
+      O_ROW_READ_X           = 6'd0;
+      O_ROW_READ_Y           = 6'(r_load_row);
     end
 
     ST_LOAD_APPLY: begin
@@ -215,8 +215,8 @@ always_comb begin
 
     ST_PRIME_ZERO, ST_PRIME_ONE, ST_RUN: begin
       O_ROW_READ_REQ = w_read_valid;
-      O_ROW_READ_X = r_prefetch_x;
-      O_ROW_READ_Y = w_prefetch_downward
+      O_ROW_READ_X   = r_prefetch_x;
+      O_ROW_READ_Y   = w_prefetch_downward
         ? (r_prefetch_y + I_CU_H) : (r_prefetch_y - 6'd1);
 
       if (r_current_state == ST_RUN && w_launch_allowed) begin

@@ -39,7 +39,7 @@ module CABAC_RENORMALIZATION_DATAPATH
   );
 
   CABAC_LEFT_SHIFTER #(
-    .PARA_DATA_WD(PARA_RANGE_WD)
+    .PARA_DATA_WD (PARA_RANGE_WD)
   ) u_range_shifter (
     .I_DATA  (I_RANGE),
     .I_SHIFT (w_shift),
@@ -47,7 +47,7 @@ module CABAC_RENORMALIZATION_DATAPATH
   );
 
   CABAC_LEFT_SHIFTER #(
-    .PARA_DATA_WD(PARA_LOW_WD)
+    .PARA_DATA_WD (PARA_LOW_WD)
   ) u_low_shifter (
     .I_DATA  (I_LOW),
     .I_SHIFT (w_shift),
@@ -75,7 +75,7 @@ module CABAC_RENORMALIZATION_DATAPATH
   assign w_input_valid = !I_ERROR && w_mode_valid
                         && (I_BITS_LEFT >= PARA_WRITE_THRESHOLD)
                         && (I_BITS_LEFT <= PARA_BITS_LEFT_INIT);
-  assign w_bits_left = I_BITS_LEFT - {{(PARA_BITS_LEFT_WD-3){1'b0}}, w_bits_consumed};
+  assign w_bits_left   = I_BITS_LEFT - {{(PARA_BITS_LEFT_WD-3){1'b0}}, w_bits_consumed};
 
   // Valid input guarantees no subtraction underflow and a normalized range.
   always_comb begin

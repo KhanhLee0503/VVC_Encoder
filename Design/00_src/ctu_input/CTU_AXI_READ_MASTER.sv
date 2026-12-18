@@ -22,8 +22,8 @@ module CTU_AXI_READ_MASTER
     // ============================================================
     input                             I_RD_CMD_VALID,
     output logic                      O_RD_CMD_READY,
-    input [PARA_ADDR_WD - 1:0]        I_RD_CMD_ADDR,
-    input [7:0]                       I_RD_CMD_BEATS,
+    input        [PARA_ADDR_WD - 1:0] I_RD_CMD_ADDR,
+    input        [7:0]                I_RD_CMD_BEATS,
 
     // ============================================================
     // Internal read data channel to CTU_FETCH_ENGINE
@@ -56,9 +56,9 @@ module CTU_AXI_READ_MASTER
     // ============================================================
     // AXI4 Read Data Channel
     // ============================================================
-    input [PARA_ID_WD - 1:0]          I_M_AXI_RID,
-    input [PARA_DATA_WD - 1:0]        I_M_AXI_RDATA,
-    input [1:0]                       I_M_AXI_RRESP,
+    input        [PARA_ID_WD - 1:0]   I_M_AXI_RID,
+    input        [PARA_DATA_WD - 1:0] I_M_AXI_RDATA,
+    input        [1:0]                I_M_AXI_RRESP,
     input                             I_M_AXI_RLAST,
     input                             I_M_AXI_RVALID,
     output logic                      O_M_AXI_RREADY
@@ -67,12 +67,12 @@ module CTU_AXI_READ_MASTER
   // ============================================================
   // Local parameters
   // ============================================================
-  localparam logic [1:0] AXI_BURST_INCR = 2'b01;
-  localparam logic [1:0] AXI_RESP_OKAY  = 2'b00;
+  localparam logic [1:0]              AXI_BURST_INCR     = 2'b01;
+  localparam logic [1:0]              AXI_RESP_OKAY      = 2'b00;
 
-  localparam int AXI_BYTES_PER_BEAT = PARA_DATA_WD / 8;
-  localparam logic [2:0] AXI_SIZE_VALUE = $clog2(AXI_BYTES_PER_BEAT);
-  localparam logic [PARA_ID_WD - 1:0] AXI_FIXED_ID = {PARA_ID_WD{1'b0}};
+  localparam int                      AXI_BYTES_PER_BEAT = PARA_DATA_WD / 8;
+  localparam logic [2:0]              AXI_SIZE_VALUE     = $clog2(AXI_BYTES_PER_BEAT);
+  localparam logic [PARA_ID_WD - 1:0] AXI_FIXED_ID       = {PARA_ID_WD{1'b0}};
 
   typedef enum logic [1:0] {
     ST_IDLE = 2'd0,
@@ -90,39 +90,39 @@ module CTU_AXI_READ_MASTER
   logic [7:0]                r_cmd_beats;
   logic [7:0]                r_beat_cnt;
 
-  logic r_resp_error_seen;
-  logic r_burst_len_error;
-  logic r_id_error_seen;
+  logic                      r_resp_error_seen;
+  logic                      r_burst_len_error;
+  logic                      r_id_error_seen;
 
-  logic w_rd_cmd_fire;
-  logic w_axi_ar_fire;
-  logic w_axi_r_fire;
-  logic w_axi_burst_done;
+  logic                      w_rd_cmd_fire;
+  logic                      w_axi_ar_fire;
+  logic                      w_axi_r_fire;
+  logic                      w_axi_burst_done;
 
-  logic [7:0] w_safe_cmd_beats;
+  logic [7:0]                w_safe_cmd_beats;
 
-  logic w_expected_last_beat;
+  logic                      w_expected_last_beat;
 
-  logic w_resp_error_on_valid;
-  logic w_len_error_on_valid;
-  logic w_id_error_on_valid;
+  logic                      w_resp_error_on_valid;
+  logic                      w_len_error_on_valid;
+  logic                      w_id_error_on_valid;
 
-  logic w_resp_error_on_fire;
-  logic w_len_error_on_fire;
-  logic w_id_error_on_fire;
+  logic                      w_resp_error_on_fire;
+  logic                      w_len_error_on_fire;
+  logic                      w_id_error_on_fire;
 
   // ============================================================
   // Handshake signals
   // ============================================================
-  assign w_rd_cmd_fire    = I_RD_CMD_VALID & O_RD_CMD_READY;
-  assign w_axi_ar_fire    = O_M_AXI_ARVALID & I_M_AXI_ARREADY;
-  assign w_axi_r_fire     = I_M_AXI_RVALID & O_M_AXI_RREADY;
-  assign w_axi_burst_done = w_axi_r_fire & I_M_AXI_RLAST;
+  assign w_rd_cmd_fire         = I_RD_CMD_VALID & O_RD_CMD_READY;
+  assign w_axi_ar_fire         = O_M_AXI_ARVALID & I_M_AXI_ARREADY;
+  assign w_axi_r_fire          = I_M_AXI_RVALID & O_M_AXI_RREADY;
+  assign w_axi_burst_done      = w_axi_r_fire & I_M_AXI_RLAST;
 
   // Avoid ARLEN underflow when command beats is zero.
   // Normal case: CTU_FETCH_ENGINE should always send I_RD_CMD_BEATS >= 1.
-  assign w_safe_cmd_beats     = (I_RD_CMD_BEATS == 8'd0) ? 8'd1 : I_RD_CMD_BEATS;
-  assign w_expected_last_beat = (r_cmd_beats != 8'd0) & (r_beat_cnt == (r_cmd_beats - 8'd1));
+  assign w_safe_cmd_beats      = (I_RD_CMD_BEATS == 8'd0) ? 8'd1 : I_RD_CMD_BEATS;
+  assign w_expected_last_beat  = (r_cmd_beats != 8'd0) & (r_beat_cnt == (r_cmd_beats - 8'd1));
 
   // Error information that belongs to the current VALID beat.
   // These signals do not depend on READY.
@@ -131,9 +131,9 @@ module CTU_AXI_READ_MASTER
   assign w_id_error_on_valid   = (I_M_AXI_RID != AXI_FIXED_ID);
 
   // Error information that is latched only when the beat is really accepted.
-  assign w_resp_error_on_fire = w_axi_r_fire & w_resp_error_on_valid;
-  assign w_len_error_on_fire  = w_axi_r_fire & w_len_error_on_valid;
-  assign w_id_error_on_fire   = w_axi_r_fire & w_id_error_on_valid;
+  assign w_resp_error_on_fire  = w_axi_r_fire & w_resp_error_on_valid;
+  assign w_len_error_on_fire   = w_axi_r_fire & w_len_error_on_valid;
+  assign w_id_error_on_fire    = w_axi_r_fire & w_id_error_on_valid;
 
   // ============================================================
   // FSM state register
@@ -225,7 +225,7 @@ module CTU_AXI_READ_MASTER
                            w_len_error_on_valid |
                            w_id_error_on_valid);
 
-        O_M_AXI_RREADY  = I_RD_DATA_READY;
+        O_M_AXI_RREADY = I_RD_DATA_READY;
       end
 
       default: begin

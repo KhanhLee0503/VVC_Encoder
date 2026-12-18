@@ -1,4 +1,0 @@
-RTL13 baseline byte identical: 23/23
-AMVP_TOP child ports: 246; instances: 6; external ports: 63; TB named ports: 63
-Single-driver source-level checks: 147 nets
-AMVP_RTL14_STATIC_CHECK_PASS (not HDL compilation)

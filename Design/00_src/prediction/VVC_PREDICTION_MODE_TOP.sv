@@ -7,6 +7,7 @@
 // implemented or acknowledged by this prediction-only TOP.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module VVC_PREDICTION_MODE_TOP #(
   parameter PARA_EXTERNAL_FINAL_COMMIT = 0
 )(
@@ -288,179 +289,179 @@ module VVC_PREDICTION_MODE_TOP #(
   output logic                 O_CJOB_CU_RETIRED,
   output logic        [3:0]    O_CJOB_ERROR_CODE,
   output logic                 O_BRIDGE_BUSY,
-  output logic O_SEMANTIC_INTRA_VALID,
-  output logic [44:0] O_SEMANTIC_INTRA_DATA
+  output logic                 O_SEMANTIC_INTRA_VALID,
+  output logic        [44:0]   O_SEMANTIC_INTRA_DATA
 );
   // Shared native-ready/valid metadata and output buses.
-  logic w_cjob_valid;
-  logic w_cjob_ready;
-  logic w_cjob_leaf_ready;
-  logic [8:0] w_cjob_ctu_id;
-  logic [7:0] w_cjob_cu_id;
-  logic [1:0] w_cjob_comp;
-  logic [6:0] w_cjob_x;
-  logic [6:0] w_cjob_y;
-  logic [2:0] w_cjob_width_code;
-  logic [2:0] w_cjob_height_code;
-  logic [5:0] w_cjob_valid_width;
-  logic [5:0] w_cjob_valid_height;
+  logic        w_cjob_valid;
+  logic        w_cjob_ready;
+  logic        w_cjob_leaf_ready;
+  logic [8:0]  w_cjob_ctu_id;
+  logic [7:0]  w_cjob_cu_id;
+  logic [1:0]  w_cjob_comp;
+  logic [6:0]  w_cjob_x;
+  logic [6:0]  w_cjob_y;
+  logic [2:0]  w_cjob_width_code;
+  logic [2:0]  w_cjob_height_code;
+  logic [5:0]  w_cjob_valid_width;
+  logic [5:0]  w_cjob_valid_height;
   logic [63:0] w_cjob_node;
-  logic [1:0] w_cjob_activity;
-  logic w_cjob_dominant;
-  logic w_cjob_strong_dominant;
-  logic [2:0] w_cjob_direction;
-  logic [2:0] w_cjob_second_direction;
-  logic [1:0] w_cjob_buf_id;
+  logic [1:0]  w_cjob_activity;
+  logic        w_cjob_dominant;
+  logic        w_cjob_strong_dominant;
+  logic [2:0]  w_cjob_direction;
+  logic [2:0]  w_cjob_second_direction;
+  logic [1:0]  w_cjob_buf_id;
   logic [15:0] w_cjob_tu_id;
-  logic w_cjob_first;
-  logic w_cjob_last;
-  logic w_cjob_error;
-  logic w_cjob_fire;
-  logic w_cu_admit_fire;
-  logic w_core_cu_ready;
-  logic w_core_cjob_ready;
-  logic w_core_inter_ready;
-  logic w_core_intra_ready;
-  logic w_core_chroma_ready;
-  logic w_core_ext_valid;
-  logic [4:0] w_core_ext_kind;
-  logic [1:0] w_core_ext_comp;
-  logic [6:0] w_core_ext_mode;
-  logic w_core_ext_is_inter;
-  logic [7:0] w_core_ext_epoch;
-  logic [8:0] w_core_ext_ctu_id;
-  logic [7:0] w_core_ext_cu_id;
+  logic        w_cjob_first;
+  logic        w_cjob_last;
+  logic        w_cjob_error;
+  logic        w_cjob_fire;
+  logic        w_cu_admit_fire;
+  logic        w_core_cu_ready;
+  logic        w_core_cjob_ready;
+  logic        w_core_inter_ready;
+  logic        w_core_intra_ready;
+  logic        w_core_chroma_ready;
+  logic        w_core_ext_valid;
+  logic [4:0]  w_core_ext_kind;
+  logic [1:0]  w_core_ext_comp;
+  logic [6:0]  w_core_ext_mode;
+  logic        w_core_ext_is_inter;
+  logic [7:0]  w_core_ext_epoch;
+  logic [8:0]  w_core_ext_ctu_id;
+  logic [7:0]  w_core_ext_cu_id;
   logic [15:0] w_core_ext_tu_id;
-  logic w_native_cmd_ready;
-  logic w_core_evt_ready;
-  logic w_mux_evt_valid;
-  logic [4:0] w_mux_evt_kind;
-  logic [7:0] w_mux_evt_epoch;
-  logic [8:0] w_mux_evt_ctu;
-  logic [7:0] w_mux_evt_cu;
+  logic        w_native_cmd_ready;
+  logic        w_core_evt_ready;
+  logic        w_mux_evt_valid;
+  logic [4:0]  w_mux_evt_kind;
+  logic [7:0]  w_mux_evt_epoch;
+  logic [8:0]  w_mux_evt_ctu;
+  logic [7:0]  w_mux_evt_cu;
   logic [15:0] w_mux_evt_tu;
-  logic [6:0] w_mux_evt_mode;
-  logic w_core_retired;
-  logic w_core_accept_pulse;
-  logic w_core_reject_pulse;
-  logic w_core_error;
-  logic w_core_busy;
-  logic w_core_discard;
-  logic w_controller_error;
-  logic w_intra_pred_valid;
+  logic [6:0]  w_mux_evt_mode;
+  logic        w_core_retired;
+  logic        w_core_accept_pulse;
+  logic        w_core_reject_pulse;
+  logic        w_core_error;
+  logic        w_core_busy;
+  logic        w_core_discard;
+  logic        w_controller_error;
+  logic        w_intra_pred_valid;
   logic [39:0] w_intra_pred_data;
-  logic [3:0] w_intra_pred_mask;
-  logic [1:0] w_intra_pred_comp;
-  logic [4:0] w_intra_pred_x;
-  logic [4:0] w_intra_pred_y;
-  logic w_intra_pred_row_last;
-  logic w_intra_pred_last;
-  logic w_intra_pred_tu_start;
-  logic w_intra_pred_tu_last;
-  logic [8:0] w_intra_pred_ctu_id;
-  logic [7:0] w_intra_pred_cu_id;
+  logic [3:0]  w_intra_pred_mask;
+  logic [1:0]  w_intra_pred_comp;
+  logic [4:0]  w_intra_pred_x;
+  logic [4:0]  w_intra_pred_y;
+  logic        w_intra_pred_row_last;
+  logic        w_intra_pred_last;
+  logic        w_intra_pred_tu_start;
+  logic        w_intra_pred_tu_last;
+  logic [8:0]  w_intra_pred_ctu_id;
+  logic [7:0]  w_intra_pred_cu_id;
   logic [15:0] w_intra_pred_tu_id;
-  logic [6:0] w_intra_pred_cu_x;
-  logic [6:0] w_intra_pred_cu_y;
-  logic w_intra_ctu_ready;
-  logic w_intra_job_ready;
-  logic w_intra_job_done;
-  logic [1:0] w_intra_job_done_comp;
-  logic w_intra_hold;
-  logic w_intra_accept_ack;
-  logic w_intra_reject_ack;
-  logic [7:0] w_intra_winner_y_mode;
-  logic w_intra_error;
-  logic w_intra_busy;
-  logic w_inter_pred_valid;
+  logic [6:0]  w_intra_pred_cu_x;
+  logic [6:0]  w_intra_pred_cu_y;
+  logic        w_intra_ctu_ready;
+  logic        w_intra_job_ready;
+  logic        w_intra_job_done;
+  logic [1:0]  w_intra_job_done_comp;
+  logic        w_intra_hold;
+  logic        w_intra_accept_ack;
+  logic        w_intra_reject_ack;
+  logic [7:0]  w_intra_winner_y_mode;
+  logic        w_intra_error;
+  logic        w_intra_busy;
+  logic        w_inter_pred_valid;
   logic [79:0] w_inter_pred_data;
-  logic [7:0] w_inter_pred_mask;
-  logic [1:0] w_inter_pred_comp;
-  logic [4:0] w_inter_pred_x;
-  logic [4:0] w_inter_pred_y;
-  logic w_inter_pred_last;
-  logic w_inter_ctu_ready;
-  logic w_inter_job_ready;
-  logic w_inter_pred_done_valid;
-  logic w_inter_pred_done_ready;
-  logic w_inter_pred_cmd_ready;
-  logic w_inter_release_ready;
-  logic w_inter_final_ready;
-  logic w_inter_retire_valid;
+  logic [7:0]  w_inter_pred_mask;
+  logic [1:0]  w_inter_pred_comp;
+  logic [4:0]  w_inter_pred_x;
+  logic [4:0]  w_inter_pred_y;
+  logic        w_inter_pred_last;
+  logic        w_inter_ctu_ready;
+  logic        w_inter_job_ready;
+  logic        w_inter_pred_done_valid;
+  logic        w_inter_pred_done_ready;
+  logic        w_inter_pred_cmd_ready;
+  logic        w_inter_release_ready;
+  logic        w_inter_final_ready;
+  logic        w_inter_retire_valid;
   logic [15:0] w_inter_retire_cu_id;
-  logic w_inter_retire_is_inter;
-  logic w_inter_retire_ready;
-  logic w_inter_error;
-  logic w_inter_cu_idle;
-  logic w_inter_event_valid;
-  logic r_motion_accepted;
-  logic w_inter_event_owner_ok;
-  logic w_ctu_start_fire;
-  logic w_native_intra_job_valid;
-  logic w_native_inter_job_valid;
-  logic w_native_inter_pred_cmd_valid;
-  logic [1:0] w_native_inter_pred_cmd_comp;
-  logic w_native_inter_final_valid;
-  logic w_native_inter_release_valid;
-  logic w_native_component_done;
-  logic [1:0] w_native_component_done_comp;
-  logic w_native_desc_consumed;
-  logic w_bridge_error;
-  logic r_job_available;
-  logic [7:0] r_cu_epoch;
-  logic [5:0] r_cu_width;
-  logic [5:0] r_cu_height;
-  logic [3:0] r_ctu_col;
-  logic [3:0] r_ctu_row;
-  logic [8:0] r_job_ctu_id;
-  logic [7:0] r_job_cu_id;
+  logic        w_inter_retire_is_inter;
+  logic        w_inter_retire_ready;
+  logic        w_inter_error;
+  logic        w_inter_cu_idle;
+  logic        w_inter_event_valid;
+  logic        r_motion_accepted;
+  logic        w_inter_event_owner_ok;
+  logic        w_ctu_start_fire;
+  logic        w_native_intra_job_valid;
+  logic        w_native_inter_job_valid;
+  logic        w_native_inter_pred_cmd_valid;
+  logic [1:0]  w_native_inter_pred_cmd_comp;
+  logic        w_native_inter_final_valid;
+  logic        w_native_inter_release_valid;
+  logic        w_native_component_done;
+  logic [1:0]  w_native_component_done_comp;
+  logic        w_native_desc_consumed;
+  logic        w_bridge_error;
+  logic        r_job_available;
+  logic [7:0]  r_cu_epoch;
+  logic [5:0]  r_cu_width;
+  logic [5:0]  r_cu_height;
+  logic [3:0]  r_ctu_col;
+  logic [3:0]  r_ctu_row;
+  logic [8:0]  r_job_ctu_id;
+  logic [7:0]  r_job_cu_id;
   logic [63:0] r_job_node;
-  logic [1:0] r_job_activity;
-  logic r_job_dominant;
-  logic r_job_strong_dominant;
-  logic [2:0] r_job_direction;
-  logic [2:0] r_job_second_direction;
-  logic [1:0] r_job_buf_id;
-  logic [1:0] r_job_comp;
-  logic [6:0] r_job_x;
-  logic [6:0] r_job_y;
-  logic [2:0] r_job_width_code;
-  logic [2:0] r_job_height_code;
+  logic [1:0]  r_job_activity;
+  logic        r_job_dominant;
+  logic        r_job_strong_dominant;
+  logic [2:0]  r_job_direction;
+  logic [2:0]  r_job_second_direction;
+  logic [1:0]  r_job_buf_id;
+  logic [1:0]  r_job_comp;
+  logic [6:0]  r_job_x;
+  logic [6:0]  r_job_y;
+  logic [2:0]  r_job_width_code;
+  logic [2:0]  r_job_height_code;
   logic [15:0] r_job_tu_id;
-  logic r_job_first;
-  logic r_job_last;
-  logic [2:0] r_intra_done_mask;
-  logic r_reset_required;
-  assign O_CU_ADMIT_VALID = w_cu_admit_fire;
-  assign O_CU_ADMIT_EPOCH = I_EPOCH;
-  assign O_CU_ADMIT_CTU_ID = w_cjob_ctu_id;
-  assign O_CU_ADMIT_CU_ID = w_cjob_cu_id;
-  assign O_CU_ADMIT_TU_BASE = w_cjob_tu_id;
-  assign O_CU_ADMIT_X = w_cjob_x;
-  assign O_CU_ADMIT_Y = w_cjob_y;
-  assign O_CU_ADMIT_WIDTH = (6'd1 << w_cjob_width_code);
-  assign O_CU_ADMIT_HEIGHT = (6'd1 << w_cjob_height_code);
-  assign O_CU_ADMIT_VALID_WIDTH = {2'b0,w_cjob_valid_width};
+  logic        r_job_first;
+  logic        r_job_last;
+  logic [2:0]  r_intra_done_mask;
+  logic        r_reset_required;
+  assign O_CU_ADMIT_VALID        = w_cu_admit_fire;
+  assign O_CU_ADMIT_EPOCH        = I_EPOCH;
+  assign O_CU_ADMIT_CTU_ID       = w_cjob_ctu_id;
+  assign O_CU_ADMIT_CU_ID        = w_cjob_cu_id;
+  assign O_CU_ADMIT_TU_BASE      = w_cjob_tu_id;
+  assign O_CU_ADMIT_X            = w_cjob_x;
+  assign O_CU_ADMIT_Y            = w_cjob_y;
+  assign O_CU_ADMIT_WIDTH        = (6'd1 << w_cjob_width_code);
+  assign O_CU_ADMIT_HEIGHT       = (6'd1 << w_cjob_height_code);
+  assign O_CU_ADMIT_VALID_WIDTH  = {2'b0,w_cjob_valid_width};
   assign O_CU_ADMIT_VALID_HEIGHT = {2'b0,w_cjob_valid_height};
-  assign O_CU_ADMIT_BUFFER_ID = w_cjob_buf_id;
-  assign O_CU_ADMIT_NODE_DATA = w_cjob_node;
+  assign O_CU_ADMIT_BUFFER_ID    = w_cjob_buf_id;
+  assign O_CU_ADMIT_NODE_DATA    = w_cjob_node;
   // One source of truth for CJOB ownership. The Y descriptor admits
   // the CU; Cb and Cr descriptors are acknowledged at their barriers.
-  assign O_LEAF_READY = w_cjob_leaf_ready &&
+  assign O_LEAF_READY            = w_cjob_leaf_ready &&
     !r_reset_required && !I_FLUSH;
-  assign w_cjob_ready = (w_cjob_comp == 2'd0) ?
+  assign w_cjob_ready            = (w_cjob_comp == 2'd0) ?
     w_core_cu_ready : w_core_cjob_ready;
-  assign w_cjob_fire = w_cjob_valid && w_cjob_ready;
-  assign w_cu_admit_fire = w_cjob_fire && (w_cjob_comp == 2'd0);
-  assign w_ctu_start_fire = I_CTU_START_VALID && !r_reset_required &&
+  assign w_cjob_fire             = w_cjob_valid && w_cjob_ready;
+  assign w_cu_admit_fire         = w_cjob_fire && (w_cjob_comp == 2'd0);
+  assign w_ctu_start_fire        = I_CTU_START_VALID && !r_reset_required &&
     !I_FLUSH && w_intra_ctu_ready &&
     (I_PICTURE_IS_I || w_inter_ctu_ready);
-  assign O_CTU_START_READY = !r_reset_required && !I_FLUSH &&
+  assign O_CTU_START_READY       = !r_reset_required && !I_FLUSH &&
     w_intra_ctu_ready &&
     (I_PICTURE_IS_I || w_inter_ctu_ready);
   // A real Inter retirement is acknowledged only after the metadata consumer
   // accepts once and the controller accepts its event.
-  assign O_INTER_MOTION_VALID = w_inter_retire_valid &&
+  assign O_INTER_MOTION_VALID    = w_inter_retire_valid &&
     w_inter_event_owner_ok && !r_motion_accepted && !I_FLUSH;
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
     if (!I_RESETN) r_motion_accepted <= 1'b0;
@@ -472,63 +473,63 @@ module VVC_PREDICTION_MODE_TOP #(
   assign O_INTER_MOTION_CU_ID = w_inter_retire_cu_id;
   assign w_inter_event_owner_ok =
     (w_inter_retire_cu_id == {8'd0, r_job_cu_id});
-  assign w_inter_event_valid = w_inter_retire_valid &&
+  assign w_inter_event_valid        = w_inter_retire_valid &&
     r_motion_accepted && w_inter_event_owner_ok;
-  assign w_inter_retire_ready = w_core_evt_ready &&
+  assign w_inter_retire_ready       = w_core_evt_ready &&
     r_motion_accepted && w_inter_event_owner_ok;
-  assign w_mux_evt_valid = w_inter_event_valid || I_BOUNDARY_EVT_VALID;
-  assign w_mux_evt_kind = w_inter_event_valid ? 5'd14 : I_BOUNDARY_EVT_KIND;
-  assign w_mux_evt_epoch = w_inter_event_valid ? r_cu_epoch : I_BOUNDARY_EVT_EPOCH;
-  assign w_mux_evt_ctu = w_inter_event_valid ? r_job_ctu_id : I_BOUNDARY_EVT_CTU_ID;
-  assign w_mux_evt_cu = w_inter_event_valid ? r_job_cu_id : I_BOUNDARY_EVT_CU_ID;
-  assign w_mux_evt_tu = w_inter_event_valid ?
+  assign w_mux_evt_valid            = w_inter_event_valid || I_BOUNDARY_EVT_VALID;
+  assign w_mux_evt_kind             = w_inter_event_valid ? 5'd14 : I_BOUNDARY_EVT_KIND;
+  assign w_mux_evt_epoch            = w_inter_event_valid ? r_cu_epoch : I_BOUNDARY_EVT_EPOCH;
+  assign w_mux_evt_ctu              = w_inter_event_valid ? r_job_ctu_id : I_BOUNDARY_EVT_CTU_ID;
+  assign w_mux_evt_cu               = w_inter_event_valid ? r_job_cu_id : I_BOUNDARY_EVT_CU_ID;
+  assign w_mux_evt_tu               = w_inter_event_valid ?
     (r_job_tu_id - {14'd0, r_job_comp}) : I_BOUNDARY_EVT_TU_ID;
-  assign w_mux_evt_mode = w_inter_event_valid ? 7'd0 : I_BOUNDARY_EVT_INTRA_MODE;
-  assign O_BOUNDARY_EVT_READY = w_core_evt_ready && !w_inter_event_valid;
-  assign O_BOUNDARY_CMD_KIND = w_core_ext_kind;
-  assign O_BOUNDARY_CMD_COMP = w_core_ext_comp;
-  assign O_BOUNDARY_CMD_IS_INTER = w_core_ext_is_inter;
-  assign O_BOUNDARY_CMD_EPOCH = w_core_ext_epoch;
-  assign O_BOUNDARY_CMD_CTU_ID = w_core_ext_ctu_id;
-  assign O_BOUNDARY_CMD_CU_ID = w_core_ext_cu_id;
-  assign O_BOUNDARY_CMD_TU_ID = w_core_ext_tu_id;
-  assign O_BOUNDARY_CMD_INTRA_MODE = w_core_ext_mode;
-  assign O_CORE_BUSY = w_core_busy;
+  assign w_mux_evt_mode             = w_inter_event_valid ? 7'd0 : I_BOUNDARY_EVT_INTRA_MODE;
+  assign O_BOUNDARY_EVT_READY       = w_core_evt_ready && !w_inter_event_valid;
+  assign O_BOUNDARY_CMD_KIND        = w_core_ext_kind;
+  assign O_BOUNDARY_CMD_COMP        = w_core_ext_comp;
+  assign O_BOUNDARY_CMD_IS_INTER    = w_core_ext_is_inter;
+  assign O_BOUNDARY_CMD_EPOCH       = w_core_ext_epoch;
+  assign O_BOUNDARY_CMD_CTU_ID      = w_core_ext_ctu_id;
+  assign O_BOUNDARY_CMD_CU_ID       = w_core_ext_cu_id;
+  assign O_BOUNDARY_CMD_TU_ID       = w_core_ext_tu_id;
+  assign O_BOUNDARY_CMD_INTRA_MODE  = w_core_ext_mode;
+  assign O_CORE_BUSY                = w_core_busy;
   assign O_PICTURE_DISCARD_REQUIRED = w_core_discard || r_reset_required;
-  assign O_REQUIRE_PICTURE_RESET = r_reset_required;
-  assign O_NATIVE_ERROR = w_core_error || w_controller_error ||
+  assign O_REQUIRE_PICTURE_RESET    = r_reset_required;
+  assign O_NATIVE_ERROR             = w_core_error || w_controller_error ||
     w_bridge_error || w_cjob_error || w_intra_error || w_inter_error ||
     (w_inter_retire_valid && !w_inter_event_owner_ok);
-  assign O_CONTROLLER_ERROR = w_controller_error;
+  assign O_CONTROLLER_ERROR         = w_controller_error;
   // Descriptor lifetime is independent of live input pins. Each accepted
   // CJOB stays in registers until its native command is accepted.
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_job_available <= 1'b0;
-      r_cu_epoch <= '0;
-      r_cu_width <= '0;
-      r_cu_height <= '0;
-      r_ctu_col <= '0;
-      r_ctu_row <= '0;
-      r_job_ctu_id <= '0;
-      r_job_cu_id <= '0;
-      r_job_node <= '0;
-      r_job_activity <= '0;
-      r_job_dominant <= 1'b0;
-      r_job_strong_dominant <= 1'b0;
-      r_job_direction <= '0;
+      r_job_available        <= 1'b0;
+      r_cu_epoch             <= '0;
+      r_cu_width             <= '0;
+      r_cu_height            <= '0;
+      r_ctu_col              <= '0;
+      r_ctu_row              <= '0;
+      r_job_ctu_id           <= '0;
+      r_job_cu_id            <= '0;
+      r_job_node             <= '0;
+      r_job_activity         <= '0;
+      r_job_dominant         <= 1'b0;
+      r_job_strong_dominant  <= 1'b0;
+      r_job_direction        <= '0;
       r_job_second_direction <= '0;
-      r_job_buf_id <= '0;
-      r_job_comp <= '0;
-      r_job_x <= '0;
-      r_job_y <= '0;
-      r_job_width_code <= '0;
-      r_job_height_code <= '0;
-      r_job_tu_id <= '0;
-      r_job_first <= 1'b0;
-      r_job_last <= 1'b0;
-      r_intra_done_mask <= '0;
-      r_reset_required <= 1'b0;
+      r_job_buf_id           <= '0;
+      r_job_comp             <= '0;
+      r_job_x                <= '0;
+      r_job_y                <= '0;
+      r_job_width_code       <= '0;
+      r_job_height_code      <= '0;
+      r_job_tu_id            <= '0;
+      r_job_first            <= 1'b0;
+      r_job_last             <= 1'b0;
+      r_intra_done_mask      <= '0;
+      r_reset_required       <= 1'b0;
     end
     else begin
       if (I_FLUSH && (w_core_busy || r_job_available ||
@@ -540,30 +541,30 @@ module VVC_PREDICTION_MODE_TOP #(
         r_ctu_row <= I_CTU_ROW;
       end
       if (w_cu_admit_fire) begin
-        r_cu_epoch <= I_EPOCH;
-        r_cu_width <= 6'(1 << w_cjob_width_code);
-        r_cu_height <= 6'(1 << w_cjob_height_code);
+        r_cu_epoch        <= I_EPOCH;
+        r_cu_width        <= 6'(1 << w_cjob_width_code);
+        r_cu_height       <= 6'(1 << w_cjob_height_code);
         r_intra_done_mask <= '0;
       end
       if (w_cjob_fire) begin
-        r_job_available <= 1'b1;
-        r_job_ctu_id <= w_cjob_ctu_id;
-        r_job_cu_id <= w_cjob_cu_id;
-        r_job_node <= w_cjob_node;
-        r_job_activity <= w_cjob_activity;
-        r_job_dominant <= w_cjob_dominant;
-        r_job_strong_dominant <= w_cjob_strong_dominant;
-        r_job_direction <= w_cjob_direction;
+        r_job_available        <= 1'b1;
+        r_job_ctu_id           <= w_cjob_ctu_id;
+        r_job_cu_id            <= w_cjob_cu_id;
+        r_job_node             <= w_cjob_node;
+        r_job_activity         <= w_cjob_activity;
+        r_job_dominant         <= w_cjob_dominant;
+        r_job_strong_dominant  <= w_cjob_strong_dominant;
+        r_job_direction        <= w_cjob_direction;
         r_job_second_direction <= w_cjob_second_direction;
-        r_job_buf_id <= w_cjob_buf_id;
-        r_job_comp <= w_cjob_comp;
-        r_job_x <= w_cjob_x;
-        r_job_y <= w_cjob_y;
-        r_job_width_code <= w_cjob_width_code;
-        r_job_height_code <= w_cjob_height_code;
-        r_job_tu_id <= w_cjob_tu_id;
-        r_job_first <= w_cjob_first;
-        r_job_last <= w_cjob_last;
+        r_job_buf_id           <= w_cjob_buf_id;
+        r_job_comp             <= w_cjob_comp;
+        r_job_x                <= w_cjob_x;
+        r_job_y                <= w_cjob_y;
+        r_job_width_code       <= w_cjob_width_code;
+        r_job_height_code      <= w_cjob_height_code;
+        r_job_tu_id            <= w_cjob_tu_id;
+        r_job_first            <= w_cjob_first;
+        r_job_last             <= w_cjob_last;
       end
       else if (w_native_desc_consumed)
         r_job_available <= 1'b0;
@@ -620,8 +621,8 @@ module VVC_PREDICTION_MODE_TOP #(
     .PARA_FINAL_COMMIT_ENABLE      (1),
     .PARA_TRIAL_OWNER_CHECK_ENABLE (1)
   ) u_intra_prediction (
-    .O_SEMANTIC_INTRA_VALID(O_SEMANTIC_INTRA_VALID),
-    .O_SEMANTIC_INTRA_DATA(O_SEMANTIC_INTRA_DATA),
+    .O_SEMANTIC_INTRA_VALID           (O_SEMANTIC_INTRA_VALID),
+    .O_SEMANTIC_INTRA_DATA            (O_SEMANTIC_INTRA_DATA),
     .I_CLK                            (I_CLK),
     .I_RESETN                         (I_RESETN),
     .I_CTU_START                      (w_ctu_start_fire),

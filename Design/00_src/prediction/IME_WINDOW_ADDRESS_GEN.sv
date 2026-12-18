@@ -12,21 +12,21 @@
 module IME_WINDOW_ADDRESS_GEN #(
   parameter int unsigned PARA_COORD_WD = 16
 )(
-  input                                      I_REQUEST,
-  input        [PARA_COORD_WD-1:0]          I_CU_X,
-  input        [PARA_COORD_WD-1:0]          I_CU_Y,
-  input        [PARA_COORD_WD-1:0]          I_FRAME_WIDTH,
-  input        [PARA_COORD_WD-1:0]          I_FRAME_HEIGHT,
-  input        [5:0]                        I_CU_W,
-  input        [5:0]                        I_CU_H,
-  input        [5:0]                        I_WINDOW_X,
-  input        [5:0]                        I_WINDOW_Y,
-  output logic                              O_REQUEST_VALID,
-  output logic [8*PARA_COORD_WD-1:0]        O_FRAME_X,
-  output logic [PARA_COORD_WD-1:0]          O_FRAME_Y,
-  output logic [7:0]                        O_BORDER_MASK,
-  output logic [2:0]                        O_BANK_SELECT,
-  output logic [6:0]                        O_BANK_ADDR
+  input                              I_REQUEST,
+  input        [PARA_COORD_WD-1:0]   I_CU_X,
+  input        [PARA_COORD_WD-1:0]   I_CU_Y,
+  input        [PARA_COORD_WD-1:0]   I_FRAME_WIDTH,
+  input        [PARA_COORD_WD-1:0]   I_FRAME_HEIGHT,
+  input        [5:0]                 I_CU_W,
+  input        [5:0]                 I_CU_H,
+  input        [5:0]                 I_WINDOW_X,
+  input        [5:0]                 I_WINDOW_Y,
+  output logic                       O_REQUEST_VALID,
+  output logic [8*PARA_COORD_WD-1:0] O_FRAME_X,
+  output logic [PARA_COORD_WD-1:0]   O_FRAME_Y,
+  output logic [7:0]                 O_BORDER_MASK,
+  output logic [2:0]                 O_BANK_SELECT,
+  output logic [6:0]                 O_BANK_ADDR
 );
 
 integer signed w_ref_y;
@@ -44,24 +44,24 @@ always_comb begin
                       (I_CU_W == 6'd32)) &&
                      ((I_CU_H == 6'd8) || (I_CU_H == 6'd16) ||
                       (I_CU_H == 6'd32));
-  w_word_valid = (I_FRAME_WIDTH != '0) && (I_FRAME_HEIGHT != '0) &&
-                 (I_WINDOW_X[2:0] == 3'b000) &&
-                 (({1'b0, I_WINDOW_X} + 7'd8) <=
-                   ({1'b0, I_CU_W} + 7'd32)) &&
-                 ({1'b0, I_WINDOW_Y} < ({1'b0, I_CU_H} + 7'd32));
+  w_word_valid     = (I_FRAME_WIDTH != '0) && (I_FRAME_HEIGHT != '0) &&
+                     (I_WINDOW_X[2:0] == 3'b000) &&
+                     (({1'b0, I_WINDOW_X} + 7'd8) <=
+                       ({1'b0, I_CU_W} + 7'd32)) &&
+                     ({1'b0, I_WINDOW_Y} < ({1'b0, I_CU_H} + 7'd32));
 
   O_REQUEST_VALID = I_REQUEST && w_geometry_valid && w_word_valid;
-  O_FRAME_X      = '0;
-  O_FRAME_Y      = '0;
-  O_BORDER_MASK  = '0;
-  O_BANK_SELECT  = 3'd0;
-  O_BANK_ADDR    = '0;
+  O_FRAME_X       = '0;
+  O_FRAME_Y       = '0;
+  O_BORDER_MASK   = '0;
+  O_BANK_SELECT   = 3'd0;
+  O_BANK_ADDR     = '0;
 
-  w_max_x = int'(I_FRAME_WIDTH) - 1;
-  w_max_y = int'(I_FRAME_HEIGHT) - 1;
-  w_ref_x = 0;
+  w_max_x  = int'(I_FRAME_WIDTH) - 1;
+  w_max_y  = int'(I_FRAME_HEIGHT) - 1;
+  w_ref_x  = 0;
   w_clip_x = 0;
-  w_ref_y = int'(I_CU_Y) + int'(I_WINDOW_Y) - 16;
+  w_ref_y  = int'(I_CU_Y) + int'(I_WINDOW_Y) - 16;
   w_clip_y = w_ref_y;
 
   if (w_ref_y < 0)

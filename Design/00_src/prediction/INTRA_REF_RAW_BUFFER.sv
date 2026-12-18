@@ -9,38 +9,38 @@
 `timescale 1ns/1ps
 
 module INTRA_REF_RAW_BUFFER (
-  input                                  I_CLK,
-  input                                  I_RESETN,
+  input               I_CLK,
+  input               I_RESETN,
 
-  input                                  I_CLEAR,
+  input               I_CLEAR,
 
-  input                                  I_TOP_WR_EN,
-  input [3:0]                            I_TOP_WR_INDEX,
-  input [63:0]                           I_TOP_WR_DATA,
-  input [3:0]                            I_TOP_WR_AVAIL,
+  input               I_TOP_WR_EN,
+  input        [3:0]  I_TOP_WR_INDEX,
+  input        [63:0] I_TOP_WR_DATA,
+  input        [3:0]  I_TOP_WR_AVAIL,
 
-  input                                  I_LEFT_WR_EN,
-  input [3:0]                            I_LEFT_WR_INDEX,
-  input [63:0]                           I_LEFT_WR_DATA,
-  input [3:0]                            I_LEFT_WR_AVAIL,
+  input               I_LEFT_WR_EN,
+  input        [3:0]  I_LEFT_WR_INDEX,
+  input        [63:0] I_LEFT_WR_DATA,
+  input        [3:0]  I_LEFT_WR_AVAIL,
 
-  input                                  I_TL_WR_EN,
-  input [15:0]                           I_TL_WR_DATA,
-  input                                  I_TL_WR_AVAIL,
+  input               I_TL_WR_EN,
+  input        [15:0] I_TL_WR_DATA,
+  input               I_TL_WR_AVAIL,
 
-  input                                  I_QUERY_VALID,
-  input [1:0]                            I_QUERY_REF_TYPE,
-  input [5:0]                            I_QUERY_INDEX,
+  input               I_QUERY_VALID,
+  input        [1:0]  I_QUERY_REF_TYPE,
+  input        [5:0]  I_QUERY_INDEX,
 
-  output logic [15:0]                    O_QUERY_SAMPLE,
-  output logic                           O_QUERY_AVAILABLE,
+  output logic [15:0] O_QUERY_SAMPLE,
+  output logic        O_QUERY_AVAILABLE,
 
-  input                                  I_WORD_QUERY_VALID,
-  input [1:0]                            I_WORD_QUERY_REF_TYPE,
-  input [3:0]                            I_WORD_QUERY_INDEX,
+  input               I_WORD_QUERY_VALID,
+  input        [1:0]  I_WORD_QUERY_REF_TYPE,
+  input        [3:0]  I_WORD_QUERY_INDEX,
 
-  output logic [63:0]                    O_WORD_QUERY_DATA,
-  output logic [3:0]                     O_WORD_QUERY_AVAIL
+  output logic [63:0] O_WORD_QUERY_DATA,
+  output logic [3:0]  O_WORD_QUERY_AVAIL
 );
 
 localparam [1:0] PARA_REF_TOP  = 2'b00;
@@ -159,33 +159,33 @@ always_ff @ (posedge I_CLK) begin
 end
 
 always_comb begin
-  w_query_word = '0;
-  w_query_is_word = 1'b0;
+  w_query_word      = '0;
+  w_query_is_word   = 1'b0;
   O_QUERY_AVAILABLE = 1'b0;
 
   if (I_QUERY_VALID) begin
     unique casez (I_QUERY_REF_TYPE)
       PARA_REF_TOP: begin
-        w_query_word = r_top_data[w_query_word_index];
-        w_query_is_word = 1'b1;
+        w_query_word      = r_top_data[w_query_word_index];
+        w_query_is_word   = 1'b1;
         O_QUERY_AVAILABLE = r_top_available[I_QUERY_INDEX];
       end
 
       PARA_REF_LEFT: begin
-        w_query_word = r_left_data[w_query_word_index];
-        w_query_is_word = 1'b1;
+        w_query_word      = r_left_data[w_query_word_index];
+        w_query_is_word   = 1'b1;
         O_QUERY_AVAILABLE = r_left_available[I_QUERY_INDEX];
       end
 
       PARA_REF_TL: begin
-        w_query_word = '0;
-        w_query_is_word = 1'b0;
+        w_query_word      = '0;
+        w_query_is_word   = 1'b0;
         O_QUERY_AVAILABLE = r_tl_available;
       end
 
       default: begin
-        w_query_word = '0;
-        w_query_is_word = 1'b0;
+        w_query_word      = '0;
+        w_query_is_word   = 1'b0;
         O_QUERY_AVAILABLE = 1'b0;
       end
     endcase
@@ -223,7 +223,7 @@ end
 
 
 always_comb begin
-  O_WORD_QUERY_DATA = '0;
+  O_WORD_QUERY_DATA  = '0;
   O_WORD_QUERY_AVAIL = 4'b0000;
 
   if (I_WORD_QUERY_VALID) begin
@@ -281,7 +281,7 @@ always_comb begin
       end
 
       default: begin
-        O_WORD_QUERY_DATA = '0;
+        O_WORD_QUERY_DATA  = '0;
         O_WORD_QUERY_AVAIL = 4'b0000;
       end
     endcase

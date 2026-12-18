@@ -21,8 +21,8 @@ module INTRA_ANGULAR_H_INDEX_GEN #(
   input                                   I_RESETN,
 
   input                                   I_VALID,
-  input [PARA_COORD_WD-1:0]               I_X_BASE,
-  input signed [PARA_ANGLE_WD-1:0]        I_INTRA_PRED_ANGLE,
+  input               [PARA_COORD_WD-1:0] I_X_BASE,
+  input        signed [PARA_ANGLE_WD-1:0] I_INTRA_PRED_ANGLE,
 
   output logic                            O_VALID,
 
@@ -31,10 +31,10 @@ module INTRA_ANGULAR_H_INDEX_GEN #(
   output logic signed [PARA_IIDX_WD-1:0]  O_IIDX_2,
   output logic signed [PARA_IIDX_WD-1:0]  O_IIDX_3,
 
-  output logic [4:0]                      O_IFACT_0,
-  output logic [4:0]                      O_IFACT_1,
-  output logic [4:0]                      O_IFACT_2,
-  output logic [4:0]                      O_IFACT_3
+  output logic        [4:0]               O_IFACT_0,
+  output logic        [4:0]               O_IFACT_1,
+  output logic        [4:0]               O_IFACT_2,
+  output logic        [4:0]               O_IFACT_3
 );
 
 localparam integer PARA_FACTOR_WD =
@@ -55,17 +55,17 @@ logic signed [PARA_PRODUCT_WD-1:0] w_product_1;
 logic signed [PARA_PRODUCT_WD-1:0] w_product_2;
 logic signed [PARA_PRODUCT_WD-1:0] w_product_3;
 
-logic                                 r_valid;
+logic                              r_valid;
 
-logic signed [PARA_IIDX_WD-1:0]       r_iidx_0;
-logic signed [PARA_IIDX_WD-1:0]       r_iidx_1;
-logic signed [PARA_IIDX_WD-1:0]       r_iidx_2;
-logic signed [PARA_IIDX_WD-1:0]       r_iidx_3;
+logic signed [PARA_IIDX_WD-1:0]    r_iidx_0;
+logic signed [PARA_IIDX_WD-1:0]    r_iidx_1;
+logic signed [PARA_IIDX_WD-1:0]    r_iidx_2;
+logic signed [PARA_IIDX_WD-1:0]    r_iidx_3;
 
-logic [4:0]                           r_ifact_0;
-logic [4:0]                           r_ifact_1;
-logic [4:0]                           r_ifact_2;
-logic [4:0]                           r_ifact_3;
+logic        [4:0]                 r_ifact_0;
+logic        [4:0]                 r_ifact_1;
+logic        [4:0]                 r_ifact_2;
+logic        [4:0]                 r_ifact_3;
 
 assign w_x_base_ext =
   {{2{1'b0}}, I_X_BASE};

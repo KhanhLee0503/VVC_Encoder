@@ -6,46 +6,46 @@
 `timescale 1ns/1ps
 
 module ORIGINAL_SAMPLE_FEEDER (
-  input                  I_CLK,
-  input                  I_RESETN,
-  input                  I_PRELOAD_START,
-  input                  I_CU_START,
-  input        [7:0]     I_CTU_VALID_HEIGHT,
-  input        [6:0]     I_CU_X,
-  input        [6:0]     I_CU_Y,
-  input        [5:0]     I_CU_WIDTH,
-  input        [5:0]     I_CU_HEIGHT,
-  input        [7:0]     I_CU_VALID_WIDTH,
-  input        [7:0]     I_CU_VALID_HEIGHT,
-  input        [7:0]     I_EPOCH,
-  input        [8:0]     I_CTU_ID,
-  input        [7:0]     I_CU_ID,
-  input        [15:0]    I_TU_BASE,
-  output logic           O_RD_VALID,
-  output logic [15:0]    O_RD_ADDR,
-  input                  I_RD_DATA_VALID,
-  input        [127:0]   I_RD_DATA,
-  output logic           O_PRELOAD_VALID,
-  input                  I_PRELOAD_READY,
-  output logic [6:0]     O_PRELOAD_X,
-  output logic [6:0]     O_PRELOAD_Y,
-  output logic [79:0]    O_PRELOAD_DATA,
-  output logic           O_CU_VALID,
-  input                  I_CU_READY,
-  output logic [39:0]    O_CU_DATA,
-  output logic [3:0]     O_CU_MASK,
-  output logic [4:0]     O_CU_X,
-  output logic [4:0]     O_CU_Y,
-  output logic           O_CU_ROW_LAST,
-  output logic           O_CU_LAST,
-  output logic [7:0]     O_CU_EPOCH,
-  output logic [8:0]     O_CU_CTU_ID,
-  output logic [7:0]     O_CU_ID,
-  output logic [15:0]    O_CU_TU_ID,
-  output logic           O_PRELOAD_DONE,
-  output logic           O_CU_DONE,
-  output logic           O_BUSY,
-  output logic           O_ERROR
+  input                I_CLK,
+  input                I_RESETN,
+  input                I_PRELOAD_START,
+  input                I_CU_START,
+  input        [7:0]   I_CTU_VALID_HEIGHT,
+  input        [6:0]   I_CU_X,
+  input        [6:0]   I_CU_Y,
+  input        [5:0]   I_CU_WIDTH,
+  input        [5:0]   I_CU_HEIGHT,
+  input        [7:0]   I_CU_VALID_WIDTH,
+  input        [7:0]   I_CU_VALID_HEIGHT,
+  input        [7:0]   I_EPOCH,
+  input        [8:0]   I_CTU_ID,
+  input        [7:0]   I_CU_ID,
+  input        [15:0]  I_TU_BASE,
+  output logic         O_RD_VALID,
+  output logic [15:0]  O_RD_ADDR,
+  input                I_RD_DATA_VALID,
+  input        [127:0] I_RD_DATA,
+  output logic         O_PRELOAD_VALID,
+  input                I_PRELOAD_READY,
+  output logic [6:0]   O_PRELOAD_X,
+  output logic [6:0]   O_PRELOAD_Y,
+  output logic [79:0]  O_PRELOAD_DATA,
+  output logic         O_CU_VALID,
+  input                I_CU_READY,
+  output logic [39:0]  O_CU_DATA,
+  output logic [3:0]   O_CU_MASK,
+  output logic [4:0]   O_CU_X,
+  output logic [4:0]   O_CU_Y,
+  output logic         O_CU_ROW_LAST,
+  output logic         O_CU_LAST,
+  output logic [7:0]   O_CU_EPOCH,
+  output logic [8:0]   O_CU_CTU_ID,
+  output logic [7:0]   O_CU_ID,
+  output logic [15:0]  O_CU_TU_ID,
+  output logic         O_PRELOAD_DONE,
+  output logic         O_CU_DONE,
+  output logic         O_BUSY,
+  output logic         O_ERROR
 );
 
   typedef enum logic [2:0] {
@@ -82,18 +82,18 @@ module ORIGINAL_SAMPLE_FEEDER (
   logic         w_command_error;
 
   // The first version accepts only complete, eight-aligned leaf CUs.
-  assign w_geometry_ok = ((I_CU_WIDTH == 6'd8) ||
-                          (I_CU_WIDTH == 6'd16) ||
-                          (I_CU_WIDTH == 6'd32)) &&
-                         ((I_CU_HEIGHT == 6'd8) ||
-                          (I_CU_HEIGHT == 6'd16) ||
-                          (I_CU_HEIGHT == 6'd32)) &&
-                         (I_CU_VALID_WIDTH == {2'b0, I_CU_WIDTH}) &&
-                         (I_CU_VALID_HEIGHT == {2'b0, I_CU_HEIGHT}) &&
-                         (I_CU_X[2:0] == 3'd0) &&
-                         (I_CU_Y[2:0] == 3'd0) &&
-                         ({1'b0, I_CU_X} + {2'b0, I_CU_WIDTH} <= 8'd128) &&
-                         ({1'b0, I_CU_Y} + {2'b0, I_CU_HEIGHT} <= I_CTU_VALID_HEIGHT);
+  assign w_geometry_ok   = ((I_CU_WIDTH == 6'd8) ||
+                            (I_CU_WIDTH == 6'd16) ||
+                            (I_CU_WIDTH == 6'd32)) &&
+                           ((I_CU_HEIGHT == 6'd8) ||
+                            (I_CU_HEIGHT == 6'd16) ||
+                            (I_CU_HEIGHT == 6'd32)) &&
+                           (I_CU_VALID_WIDTH == {2'b0, I_CU_WIDTH}) &&
+                           (I_CU_VALID_HEIGHT == {2'b0, I_CU_HEIGHT}) &&
+                           (I_CU_X[2:0] == 3'd0) &&
+                           (I_CU_Y[2:0] == 3'd0) &&
+                           ({1'b0, I_CU_X} + {2'b0, I_CU_WIDTH} <= 8'd128) &&
+                           ({1'b0, I_CU_Y} + {2'b0, I_CU_HEIGHT} <= I_CTU_VALID_HEIGHT);
 
   assign w_command_error = (I_PRELOAD_START && I_CU_START) ||
                            ((I_PRELOAD_START || I_CU_START) &&
@@ -103,14 +103,14 @@ module ORIGINAL_SAMPLE_FEEDER (
                              (I_CTU_VALID_HEIGHT > 8'd128))) ||
                            (I_CU_START && !w_geometry_ok);
 
-  assign w_abs_x      = {1'b0, r_origin_x} + {1'b0, r_x};
-  assign w_abs_y      = {1'b0, r_origin_y} + {1'b0, r_y};
-  assign w_step       = r_preload ? 8'd8 : 8'd4;
-  assign w_row_last   = ({1'b0, r_x} + w_step == r_width);
-  assign w_last       = w_row_last && ({1'b0, r_y} + 8'd1 == r_height);
-  assign w_fire       = (O_PRELOAD_VALID && I_PRELOAD_READY) ||
-                        (O_CU_VALID && I_CU_READY);
-  assign w_reuse_word = !r_preload && !w_abs_x[2] && !w_row_last;
+  assign w_abs_x         = {1'b0, r_origin_x} + {1'b0, r_x};
+  assign w_abs_y         = {1'b0, r_origin_y} + {1'b0, r_y};
+  assign w_step          = r_preload ? 8'd8 : 8'd4;
+  assign w_row_last      = ({1'b0, r_x} + w_step == r_width);
+  assign w_last          = w_row_last && ({1'b0, r_y} + 8'd1 == r_height);
+  assign w_fire          = (O_PRELOAD_VALID && I_PRELOAD_READY) ||
+                             (O_CU_VALID && I_CU_READY);
+  assign w_reuse_word    = !r_preload && !w_abs_x[2] && !w_row_last;
 
   // Process 1: Store the current state.
   always_ff @ (posedge I_CLK, negedge I_RESETN) begin

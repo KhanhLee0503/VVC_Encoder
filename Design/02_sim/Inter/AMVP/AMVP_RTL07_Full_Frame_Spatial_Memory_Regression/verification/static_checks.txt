@@ -1,5 +1,0 @@
-14/14 inherited RTL/package files byte-identical to RTL06 archive
-57/57 DUT named ports matched
-Passive hierarchical references checked
-No negedge stimulus; task/function delimiter counts matched
-Static checks only; no HDL compile or simulation performed

@@ -6,21 +6,23 @@
 // order, then select 10-bit samples using F2 halfword indices.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module INTER_AXI_RESPONSE_UNPACKER #(
   parameter int PARA_DATA_WD = 256
 )(
-  input I_CLK, I_RESETN, I_CLEAR,
-  input I_BEAT_WE,
-  input [1:0] I_BEAT_INDEX,
-  input [PARA_DATA_WD-1:0] I_BEAT_DATA,
-  input [95:0] I_LANE_INDEX,
-  input [15:0] I_LANE_MASK,
-  output logic [159:0] O_SAMPLE_DATA
+  input                           I_CLK, I_RESETN, I_CLEAR,
+  input                           I_BEAT_WE,
+  input        [1:0]              I_BEAT_INDEX,
+  input        [PARA_DATA_WD-1:0] I_BEAT_DATA,
+  input        [95:0]             I_LANE_INDEX,
+  input        [15:0]             I_LANE_MASK,
+  output logic [159:0]            O_SAMPLE_DATA
 );
+
   localparam int PARA_MAX_BEATS = (PARA_DATA_WD == 128) ? 3 : 2;
   localparam int PARA_HALFWORDS = PARA_MAX_BEATS*PARA_DATA_WD/16;
   logic [PARA_MAX_BEATS*PARA_DATA_WD-1:0] r_buffer;
-  logic [5:0] w_index [0:15];
+  logic [5:0]                             w_index [0:15];
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
     if (!I_RESETN) r_buffer <= '0;
     else if (I_CLEAR) r_buffer <= '0;

@@ -23,53 +23,53 @@
 `timescale 1ns/1ps
 
 module FINAL_PREDICTION_BUFFER #(
-  parameter int PARA_PIXEL_WD  = 10,
-  parameter int PARA_SAMPLE_WD = 16,
-  parameter int PARA_MAX_CU    = 32,
-  parameter int PARA_CTU_ID_WD = 9,
-  parameter int PARA_CU_ID_WD  = 8,
-  localparam int PARA_DATA_WD  = 4 * PARA_SAMPLE_WD,
-  localparam int PARA_Y_STRIDE = PARA_MAX_CU / 4,
-  localparam int PARA_C_STRIDE = PARA_MAX_CU / 8,
-  localparam int PARA_Y_WORDS  = PARA_MAX_CU * PARA_MAX_CU / 4,
-  localparam int PARA_C_WORDS  = PARA_MAX_CU * PARA_MAX_CU / 16,
+  parameter  int PARA_PIXEL_WD    = 10,
+  parameter  int PARA_SAMPLE_WD   = 16,
+  parameter  int PARA_MAX_CU      = 32,
+  parameter  int PARA_CTU_ID_WD   = 9,
+  parameter  int PARA_CU_ID_WD    = 8,
+  localparam int PARA_DATA_WD     = 4 * PARA_SAMPLE_WD,
+  localparam int PARA_Y_STRIDE    = PARA_MAX_CU / 4,
+  localparam int PARA_C_STRIDE    = PARA_MAX_CU / 8,
+  localparam int PARA_Y_WORDS     = PARA_MAX_CU * PARA_MAX_CU / 4,
+  localparam int PARA_C_WORDS     = PARA_MAX_CU * PARA_MAX_CU / 16,
   localparam int PARA_TOTAL_WORDS = PARA_Y_WORDS + 2 * PARA_C_WORDS,
-  localparam int PARA_ADDR_WD = $clog2(PARA_TOTAL_WORDS)
+  localparam int PARA_ADDR_WD     = $clog2(PARA_TOTAL_WORDS)
 )(
-  input  I_CLK,
-  input  I_RESETN,
+  input                              I_CLK,
+  input                              I_RESETN,
 
   // Begin a new leaf CU. A new descriptor is accepted only when idle.
-  input  I_CU_VALID,
-  output logic                           O_CU_READY,
-  input  [PARA_CTU_ID_WD-1:0]      I_CU_CTU_ID,
-  input  [PARA_CU_ID_WD-1:0]       I_CU_CU_ID,
-  input  [5:0]                     I_CU_WIDTH,
-  input  [5:0]                     I_CU_HEIGHT,
-  input  I_RELEASE_CU,
-  output logic                           O_BUSY,
-  output logic                           O_ERROR,
+  input                              I_CU_VALID,
+  output logic                       O_CU_READY,
+  input        [PARA_CTU_ID_WD-1:0]  I_CU_CTU_ID,
+  input        [PARA_CU_ID_WD-1:0]   I_CU_CU_ID,
+  input        [5:0]                 I_CU_WIDTH,
+  input        [5:0]                 I_CU_HEIGHT,
+  input                              I_RELEASE_CU,
+  output logic                       O_BUSY,
+  output logic                       O_ERROR,
 
   // Write: ENCODER_TU_SCHEDULER final prediction stream.
-  input  I_PRED_VALID,
-  output logic                           O_PRED_READY,
-  input  [4*PARA_PIXEL_WD-1:0]     I_PRED_DATA,
-  input  [3:0]                     I_PRED_LANE_VALID,
-  input  [4:0]                     I_PRED_X_BASE,
-  input  [4:0]                     I_PRED_Y,
-  input  [1:0]                     I_PRED_COMPONENT_ID,
-  input  [PARA_CTU_ID_WD-1:0]      I_PRED_CTU_ID,
-  input  [PARA_CU_ID_WD-1:0]       I_PRED_CU_ID,
+  input                              I_PRED_VALID,
+  output logic                       O_PRED_READY,
+  input        [4*PARA_PIXEL_WD-1:0] I_PRED_DATA,
+  input        [3:0]                 I_PRED_LANE_VALID,
+  input        [4:0]                 I_PRED_X_BASE,
+  input        [4:0]                 I_PRED_Y,
+  input        [1:0]                 I_PRED_COMPONENT_ID,
+  input        [PARA_CTU_ID_WD-1:0]  I_PRED_CTU_ID,
+  input        [PARA_CU_ID_WD-1:0]   I_PRED_CU_ID,
 
   // Read: Reconstruction Engine. Fixed 1-clock synchronous latency.
   // No read READY: every qualified I_RD_REQ is accepted at a rising edge.
-  input  I_RD_REQ,
-  input  [1:0]                     I_RD_COMPONENT_ID,
-  input  [4:0]                     I_RD_X_BASE,
-  input  [4:0]                     I_RD_Y,
-  output logic                           O_RD_DATA_VALID,
-  output logic [PARA_DATA_WD-1:0]        O_RD_DATA,
-  output logic [3:0]                     O_RD_LANE_VALID
+  input                              I_RD_REQ,
+  input        [1:0]                 I_RD_COMPONENT_ID,
+  input        [4:0]                 I_RD_X_BASE,
+  input        [4:0]                 I_RD_Y,
+  output logic                       O_RD_DATA_VALID,
+  output logic [PARA_DATA_WD-1:0]    O_RD_DATA,
+  output logic [3:0]                 O_RD_LANE_VALID
 );
 
   localparam logic [1:0] PARA_COMP_Y  = 2'd0;
@@ -80,28 +80,28 @@ module FINAL_PREDICTION_BUFFER #(
   (* ram_style = "block" *) logic [PARA_DATA_WD-1:0] r_pred_mem [0:PARA_TOTAL_WORDS-1];
   (* ram_style = "block" *) logic [3:0]              r_mask_mem [0:PARA_TOTAL_WORDS-1];
 
-  logic                           r_active;
-  logic                           r_error;
-  logic [PARA_CTU_ID_WD-1:0]      r_ctu_id;
-  logic [PARA_CU_ID_WD-1:0]       r_cu_id;
-  logic [5:0]                     r_width;
-  logic [5:0]                     r_height;
+  logic                      r_active;
+  logic                      r_error;
+  logic [PARA_CTU_ID_WD-1:0] r_ctu_id;
+  logic [PARA_CU_ID_WD-1:0]  r_cu_id;
+  logic [5:0]                r_width;
+  logic [5:0]                r_height;
 
-  logic                           w_cu_accept;
-  logic                           w_wr_fire;
-  logic                           w_wr_position_ok;
-  logic                           w_rd_position_ok;
-  logic [PARA_ADDR_WD-1:0]        w_wr_addr;
-  logic [PARA_ADDR_WD-1:0]        w_rd_addr;
-  logic [PARA_DATA_WD-1:0]        w_wr_data;
-  logic [5:0]                     w_wr_limit_x;
-  logic [5:0]                     w_wr_limit_y;
-  logic [5:0]                     w_rd_limit_x;
-  logic [5:0]                     w_rd_limit_y;
-  logic                           w_valid_descriptor;
-  logic                           w_wr_in_bounds;
-  logic                           w_rd_in_bounds;
-  logic                           w_read_accept;
+  logic                      w_cu_accept;
+  logic                      w_wr_fire;
+  logic                      w_wr_position_ok;
+  logic                      w_rd_position_ok;
+  logic [PARA_ADDR_WD-1:0]   w_wr_addr;
+  logic [PARA_ADDR_WD-1:0]   w_rd_addr;
+  logic [PARA_DATA_WD-1:0]   w_wr_data;
+  logic [5:0]                w_wr_limit_x;
+  logic [5:0]                w_wr_limit_y;
+  logic [5:0]                w_rd_limit_x;
+  logic [5:0]                w_rd_limit_y;
+  logic                      w_valid_descriptor;
+  logic                      w_wr_in_bounds;
+  logic                      w_rd_in_bounds;
+  logic                      w_read_accept;
 
   // Fixed plane bases and row strides. X_BASE is in pixels,
   // and a word stores four horizontally adjacent samples.
@@ -161,22 +161,22 @@ module FINAL_PREDICTION_BUFFER #(
                           (I_CU_HEIGHT == 6'd32)) &&
                          (I_CU_WIDTH <= PARA_MAX_CU) && (I_CU_HEIGHT <= PARA_MAX_CU);
 
-    w_wr_in_bounds = (I_PRED_COMPONENT_ID != 2'd3) &&
-                     (I_PRED_X_BASE[1:0] == 2'b00) &&
-                     (({1'b0,I_PRED_X_BASE} + 6'd4) <= w_wr_limit_x) &&
-                     ({1'b0,I_PRED_Y} < w_wr_limit_y);
-    w_rd_in_bounds = (I_RD_COMPONENT_ID != 2'd3) &&
-                     (I_RD_X_BASE[1:0] == 2'b00) &&
-                     (({1'b0,I_RD_X_BASE} + 6'd4) <= w_rd_limit_x) &&
-                     ({1'b0,I_RD_Y} < w_rd_limit_y);
+    w_wr_in_bounds   = (I_PRED_COMPONENT_ID != 2'd3) &&
+                       (I_PRED_X_BASE[1:0] == 2'b00) &&
+                       (({1'b0,I_PRED_X_BASE} + 6'd4) <= w_wr_limit_x) &&
+                       ({1'b0,I_PRED_Y} < w_wr_limit_y);
+    w_rd_in_bounds   = (I_RD_COMPONENT_ID != 2'd3) &&
+                       (I_RD_X_BASE[1:0] == 2'b00) &&
+                       (({1'b0,I_RD_X_BASE} + 6'd4) <= w_rd_limit_x) &&
+                       ({1'b0,I_RD_Y} < w_rd_limit_y);
     w_wr_position_ok = w_wr_in_bounds &&
                        (I_PRED_CTU_ID == r_ctu_id) && (I_PRED_CU_ID == r_cu_id);
     w_rd_position_ok = w_rd_in_bounds;
 
-    w_cu_accept   = I_CU_VALID && O_CU_READY;
-    O_CU_READY    = !r_active && !r_error;
-    O_BUSY        = r_active;
-    O_ERROR       = r_error;
+    w_cu_accept = I_CU_VALID && O_CU_READY;
+    O_CU_READY  = !r_active && !r_error;
+    O_BUSY      = r_active;
+    O_ERROR     = r_error;
 
     // No buffered input stream. When active, every handshake writes RAM.
     O_PRED_READY  = r_active && !I_RELEASE_CU && !r_error;

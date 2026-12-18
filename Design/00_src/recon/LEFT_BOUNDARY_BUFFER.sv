@@ -13,30 +13,30 @@ module LEFT_BOUNDARY_BUFFER #(
   parameter integer PARA_CHROMA_ADDR_WD = 4
 )
 (
-  input                                      I_CLK,
-  input                                      I_RESETN,
+  input                                I_CLK,
+  input                                I_RESETN,
 
-  input                                      I_PICTURE_START,
-  input                                      I_CTU_ROW_START,
-  input                                      I_CTU_DONE,
+  input                                I_PICTURE_START,
+  input                                I_CTU_ROW_START,
+  input                                I_CTU_DONE,
 
-  input                                      I_WR_EN,
-  input [1:0]                                I_WR_COMPONENT_ID,
-  input [PARA_LUMA_ADDR_WD-1:0]              I_WR_ADDR,
-  input [PARA_DATA_WD-1:0]                   I_WR_DATA,
+  input                                I_WR_EN,
+  input        [1:0]                   I_WR_COMPONENT_ID,
+  input        [PARA_LUMA_ADDR_WD-1:0] I_WR_ADDR,
+  input        [PARA_DATA_WD-1:0]      I_WR_DATA,
 
-  input                                      I_RD_EN,
-  input [1:0]                                I_RD_COMPONENT_ID,
-  input [PARA_LUMA_ADDR_WD-1:0]              I_RD_ADDR,
-  output logic                               O_RD_VALID,
-  output logic [PARA_DATA_WD-1:0]            O_RD_DATA,
+  input                                I_RD_EN,
+  input        [1:0]                   I_RD_COMPONENT_ID,
+  input        [PARA_LUMA_ADDR_WD-1:0] I_RD_ADDR,
+  output logic                         O_RD_VALID,
+  output logic [PARA_DATA_WD-1:0]      O_RD_DATA,
 
-  output logic                               O_BOUNDARY_VALID
+  output logic                         O_BOUNDARY_VALID
 );
 
-localparam PARA_COMP_Y  = 2'b00;
-localparam PARA_COMP_CB = 2'b01;
-localparam PARA_COMP_CR = 2'b10;
+localparam         PARA_COMP_Y       = 2'b00;
+localparam         PARA_COMP_CB      = 2'b01;
+localparam         PARA_COMP_CR      = 2'b10;
 
 localparam integer PARA_LUMA_DEPTH   = (1 << PARA_LUMA_ADDR_WD);
 localparam integer PARA_CHROMA_DEPTH = (1 << PARA_CHROMA_ADDR_WD);
@@ -56,18 +56,18 @@ assign O_BOUNDARY_VALID = r_boundary_valid;
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
     r_read_bank_select <= 1'b0;
-    r_boundary_valid <= 1'b0;
+    r_boundary_valid   <= 1'b0;
   end
   else if (I_PICTURE_START) begin
     r_read_bank_select <= 1'b0;
-    r_boundary_valid <= 1'b0;
+    r_boundary_valid   <= 1'b0;
   end
   else if (I_CTU_ROW_START) begin
     r_boundary_valid <= 1'b0;
   end
   else if (I_CTU_DONE) begin
     r_read_bank_select <= ~r_read_bank_select;
-    r_boundary_valid <= 1'b1;
+    r_boundary_valid   <= 1'b1;
   end
 end
 

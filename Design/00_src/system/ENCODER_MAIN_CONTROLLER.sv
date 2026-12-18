@@ -4,72 +4,72 @@
 `timescale 1ns/1ps
 
 module ENCODER_MAIN_CONTROLLER (
-  input                   I_CLK,
-  input                   I_RESETN,
-  input                   I_PICTURE_START_VALID,
-  input         [15:0]    I_PICTURE_ID,
-  input                   I_PICTURE_IS_I,
-  input                   I_PICTURE_DONE_READY,
-  input                   I_SUBSYSTEM_ERROR,
-  input                   I_FILTER_PICTURE_START_READY,
-  input                   I_INPUT_FRAME_START_READY,
-  input                   I_INTER_PIC_START_READY,
-  input                   I_REFERENCE_VALID,
-  input         [15:0]    I_REFERENCE_ID,
-  input                   I_REFERENCE_CONFIGURED,
-  input                   I_INPUT_CTU_AVAILABLE,
-  input                   I_INPUT_CTU_ACTIVE,
-  input         [135:0]   I_INPUT_CTU_META,
-  input                   I_OPEN_READY,
-  input                   I_SYNTAX_ADMISSION_READY,
-  input                   I_CTU_START_READY,
-  input                   I_CTU_INIT_DONE,
-  input                   I_INPUT_FEEDER_BUSY,
-  input                   I_INPUT_PRELOAD_DONE,
-  input                   I_PARTITION_START_READY,
-  input                   I_PARTITION_DONE,
-  input                   I_PARTITION_BUSY,
-  input                   I_CLOSE_READY,
-  input                   I_RECON_CTU_FINISH_READY,
-  input                   I_INTER_CTU_END_READY,
-  input                   I_INTER_CTU_DONE_VALID,
-  input                   I_INTER_LAST_CTU,
-  input                   I_INPUT_CTU_RELEASE_READY,
-  input                   I_CTU_RETIRED,
-  input         [15:0]    I_CTU_RETIRED_ID,
-  input                   I_FILTER_CTU_DONE,
-  input         [8:0]     I_NEXT_FILTER_CTU_ID,
-  input                   I_INPUT_FRAME_ISSUE_DONE,
-  input                   I_INPUT_FRAME_IDLE,
-  input                   I_FILTER_PICTURE_DONE_VALID,
-  input         [17:0]    I_FILTERED_BLOCK_COUNT,
-  output logic            O_PICTURE_START_READY,
-  output logic            O_PICTURE_DONE_VALID,
-  output logic  [15:0]    O_PICTURE_DONE_ID,
-  output logic            O_BUSY,
-  output logic            O_ERROR,
-  output logic  [15:0]    O_ACTIVE_PICTURE_ID,
-  output logic            O_ACTIVE_PICTURE_IS_I,
-  output logic  [15:0]    O_ACTIVE_REFERENCE_ID,
-  output logic            O_FILTER_PICTURE_START_VALID,
-  output logic            O_RECON_PICTURE_START,
-  output logic            O_INPUT_FRAME_START,
-  output logic            O_PIC_START_VALID,
-  output logic            O_INPUT_CTU_TAKE,
-  output logic            O_OPEN_VALID,
-  output logic            O_CTU_START_VALID,
-  output logic            O_PARTITION_START,
-  output logic            O_CLOSE_VALID,
-  output logic            O_PARTITION_DONE_ACK,
-  output logic            O_CTU_DONE,
-  output logic            O_RECON_CTU_FINISH_VALID,
-  output logic            O_CTU_END_VALID,
-  output logic            O_CTU_DONE_READY,
-  output logic            O_INPUT_CTU_RELEASE_VALID,
-  output logic            O_FILTER_PICTURE_DONE_READY,
-  output logic  [8:0]     O_COMPLETED_CTUS,
-  output logic  [31:0]    O_PICTURE_CYCLES,
-  output logic  [4:0]     O_CONTROL_STATE
+  input                I_CLK,
+  input                I_RESETN,
+  input                I_PICTURE_START_VALID,
+  input        [15:0]  I_PICTURE_ID,
+  input                I_PICTURE_IS_I,
+  input                I_PICTURE_DONE_READY,
+  input                I_SUBSYSTEM_ERROR,
+  input                I_FILTER_PICTURE_START_READY,
+  input                I_INPUT_FRAME_START_READY,
+  input                I_INTER_PIC_START_READY,
+  input                I_REFERENCE_VALID,
+  input        [15:0]  I_REFERENCE_ID,
+  input                I_REFERENCE_CONFIGURED,
+  input                I_INPUT_CTU_AVAILABLE,
+  input                I_INPUT_CTU_ACTIVE,
+  input        [135:0] I_INPUT_CTU_META,
+  input                I_OPEN_READY,
+  input                I_SYNTAX_ADMISSION_READY,
+  input                I_CTU_START_READY,
+  input                I_CTU_INIT_DONE,
+  input                I_INPUT_FEEDER_BUSY,
+  input                I_INPUT_PRELOAD_DONE,
+  input                I_PARTITION_START_READY,
+  input                I_PARTITION_DONE,
+  input                I_PARTITION_BUSY,
+  input                I_CLOSE_READY,
+  input                I_RECON_CTU_FINISH_READY,
+  input                I_INTER_CTU_END_READY,
+  input                I_INTER_CTU_DONE_VALID,
+  input                I_INTER_LAST_CTU,
+  input                I_INPUT_CTU_RELEASE_READY,
+  input                I_CTU_RETIRED,
+  input        [15:0]  I_CTU_RETIRED_ID,
+  input                I_FILTER_CTU_DONE,
+  input        [8:0]   I_NEXT_FILTER_CTU_ID,
+  input                I_INPUT_FRAME_ISSUE_DONE,
+  input                I_INPUT_FRAME_IDLE,
+  input                I_FILTER_PICTURE_DONE_VALID,
+  input        [17:0]  I_FILTERED_BLOCK_COUNT,
+  output logic         O_PICTURE_START_READY,
+  output logic         O_PICTURE_DONE_VALID,
+  output logic [15:0]  O_PICTURE_DONE_ID,
+  output logic         O_BUSY,
+  output logic         O_ERROR,
+  output logic [15:0]  O_ACTIVE_PICTURE_ID,
+  output logic         O_ACTIVE_PICTURE_IS_I,
+  output logic [15:0]  O_ACTIVE_REFERENCE_ID,
+  output logic         O_FILTER_PICTURE_START_VALID,
+  output logic         O_RECON_PICTURE_START,
+  output logic         O_INPUT_FRAME_START,
+  output logic         O_PIC_START_VALID,
+  output logic         O_INPUT_CTU_TAKE,
+  output logic         O_OPEN_VALID,
+  output logic         O_CTU_START_VALID,
+  output logic         O_PARTITION_START,
+  output logic         O_CLOSE_VALID,
+  output logic         O_PARTITION_DONE_ACK,
+  output logic         O_CTU_DONE,
+  output logic         O_RECON_CTU_FINISH_VALID,
+  output logic         O_CTU_END_VALID,
+  output logic         O_CTU_DONE_READY,
+  output logic         O_INPUT_CTU_RELEASE_VALID,
+  output logic         O_FILTER_PICTURE_DONE_READY,
+  output logic [8:0]   O_COMPLETED_CTUS,
+  output logic [31:0]  O_PICTURE_CYCLES,
+  output logic [4:0]   O_CONTROL_STATE
 );
 
   typedef enum logic [4:0] {
@@ -115,9 +115,9 @@ module ENCODER_MAIN_CONTROLLER (
   logic        w_event_error;
   logic        w_fault;
 
-  assign w_start = I_PICTURE_START_VALID && O_PICTURE_START_READY;
-  assign w_ctu_active = (r_current_state >= ST_OPEN) &&
-                        (r_current_state <= ST_WAIT_CONSUMERS);
+  assign w_start         = I_PICTURE_START_VALID && O_PICTURE_START_READY;
+  assign w_ctu_active    = (r_current_state >= ST_OPEN) &&
+                           (r_current_state <= ST_WAIT_CONSUMERS);
   assign w_descriptor_ok = I_INPUT_CTU_ACTIVE &&
                            (I_INPUT_CTU_META[63:32] == {23'd0, r_ctu_count});
 
@@ -132,7 +132,7 @@ module ENCODER_MAIN_CONTROLLER (
       (I_INTER_LAST_CTU != (r_ctu_count == 9'd134))) ||
     ((r_current_state == ST_DRAIN) && I_FILTER_PICTURE_DONE_VALID &&
       (I_FILTERED_BLOCK_COUNT != 18'd194400));
-  assign w_fault = I_SUBSYSTEM_ERROR || w_event_error;
+  assign w_fault               = I_SUBSYSTEM_ERROR || w_event_error;
 
   assign O_ACTIVE_PICTURE_ID   = r_picture_id;
   assign O_ACTIVE_PICTURE_IS_I = r_picture_is_i;
@@ -251,24 +251,24 @@ module ENCODER_MAIN_CONTROLLER (
   // Process 3: Command decode. Each request is held until accepted.
   // A fault stops new commands; the system requires a coordinated reset.
   always_comb begin
-    O_PICTURE_START_READY          = 1'b0;
-    O_PICTURE_DONE_VALID           = 1'b0;
-    O_FILTER_PICTURE_START_VALID   = 1'b0;
-    O_RECON_PICTURE_START          = 1'b0;
-    O_INPUT_FRAME_START            = 1'b0;
-    O_PIC_START_VALID              = 1'b0;
-    O_INPUT_CTU_TAKE               = 1'b0;
-    O_OPEN_VALID                   = 1'b0;
-    O_CTU_START_VALID              = 1'b0;
-    O_PARTITION_START              = 1'b0;
-    O_CLOSE_VALID                  = 1'b0;
-    O_PARTITION_DONE_ACK           = 1'b0;
-    O_CTU_DONE                     = 1'b0;
-    O_RECON_CTU_FINISH_VALID       = 1'b0;
-    O_CTU_END_VALID                = 1'b0;
-    O_CTU_DONE_READY               = 1'b0;
-    O_INPUT_CTU_RELEASE_VALID      = 1'b0;
-    O_FILTER_PICTURE_DONE_READY    = 1'b0;
+    O_PICTURE_START_READY        = 1'b0;
+    O_PICTURE_DONE_VALID         = 1'b0;
+    O_FILTER_PICTURE_START_VALID = 1'b0;
+    O_RECON_PICTURE_START        = 1'b0;
+    O_INPUT_FRAME_START          = 1'b0;
+    O_PIC_START_VALID            = 1'b0;
+    O_INPUT_CTU_TAKE             = 1'b0;
+    O_OPEN_VALID                 = 1'b0;
+    O_CTU_START_VALID            = 1'b0;
+    O_PARTITION_START            = 1'b0;
+    O_CLOSE_VALID                = 1'b0;
+    O_PARTITION_DONE_ACK         = 1'b0;
+    O_CTU_DONE                   = 1'b0;
+    O_RECON_CTU_FINISH_VALID     = 1'b0;
+    O_CTU_END_VALID              = 1'b0;
+    O_CTU_DONE_READY             = 1'b0;
+    O_INPUT_CTU_RELEASE_VALID    = 1'b0;
+    O_FILTER_PICTURE_DONE_READY  = 1'b0;
     if (I_RESETN && !w_fault) begin
       unique casez (r_current_state)
         ST_IDLE: O_PICTURE_START_READY = 1'b1;

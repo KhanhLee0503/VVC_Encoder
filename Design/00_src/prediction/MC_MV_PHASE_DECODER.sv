@@ -4,7 +4,7 @@
 `timescale 1ns/1ps
 
 module MC_MV_PHASE_DECODER #(
-  parameter bit  PARA_CHROMA = 1'b0,
+  parameter  bit PARA_CHROMA = 1'b0,
   localparam int PARA_TAPS   = PARA_CHROMA ? 4 : 8,
   localparam int PARA_HALO   = PARA_TAPS/2-1
 ) (
@@ -12,8 +12,8 @@ module MC_MV_PHASE_DECODER #(
   input               [15:0] I_CU_Y,
   input               [5:0]  I_CU_W,
   input               [5:0]  I_CU_H,
-  input  signed       [15:0] I_MV_X_Q4,
-  input  signed       [15:0] I_MV_Y_Q4,
+  input        signed [15:0] I_MV_X_Q4,
+  input        signed [15:0] I_MV_Y_Q4,
   output logic        [5:0]  O_W,
   output logic        [5:0]  O_H,
   output logic        [4:0]  O_PHASE_X,

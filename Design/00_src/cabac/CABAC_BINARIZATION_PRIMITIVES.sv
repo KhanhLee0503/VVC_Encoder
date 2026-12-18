@@ -49,27 +49,27 @@ module CABAC_BINARIZATION_PRIMITIVES
   logic [32:0] w_rice_base;
   logic        w_mode_error;
 
-  assign w_value_ext      = {1'b0, I_VALUE};
-  assign w_param_power    = 33'd1 << I_PARAM;
-  assign w_rice_quotient  = w_value_ext >> I_PARAM;
-  assign w_rice_excess    = (w_rice_quotient >= {27'd0, I_CUTOFF}) ?
-                              (w_rice_quotient - {27'd0, I_CUTOFF}) : 33'd0;
-  assign w_rice_remainder = w_value_ext & (w_param_power - 33'd1);
-  assign w_cutoff_dynamic = {1'b0, I_CUTOFF} + {1'b0, I_DYNAMIC_RANGE};
-  assign w_max_prefix     = (w_cutoff_dynamic <= 7'd32) ?
-                              (6'd32 - w_cutoff_dynamic[5:0]) : 6'd0;
-  assign w_rice_prefix    = (w_log < w_max_prefix) ? w_log : w_max_prefix;
-  assign w_rice_base      = (33'd1 << w_rice_prefix) - 33'd1;
-  assign w_rice_suffix    = ((w_rice_excess - w_rice_base) << I_PARAM) | w_rice_remainder;
+  assign w_value_ext         = {1'b0, I_VALUE};
+  assign w_param_power       = 33'd1 << I_PARAM;
+  assign w_rice_quotient     = w_value_ext >> I_PARAM;
+  assign w_rice_excess       = (w_rice_quotient >= {27'd0, I_CUTOFF}) ?
+                                  (w_rice_quotient - {27'd0, I_CUTOFF}) : 33'd0;
+  assign w_rice_remainder    = w_value_ext & (w_param_power - 33'd1);
+  assign w_cutoff_dynamic    = {1'b0, I_CUTOFF} + {1'b0, I_DYNAMIC_RANGE};
+  assign w_max_prefix        = (w_cutoff_dynamic <= 7'd32) ?
+                                 (6'd32 - w_cutoff_dynamic[5:0]) : 6'd0;
+  assign w_rice_prefix       = (w_log < w_max_prefix) ? w_log : w_max_prefix;
+  assign w_rice_base         = (33'd1 << w_rice_prefix) - 33'd1;
+  assign w_rice_suffix       = ((w_rice_excess - w_rice_base) << I_PARAM) | w_rice_remainder;
   assign w_rice_suffix_count = (w_log >= w_max_prefix) ?
                                   {1'b0, I_DYNAMIC_RANGE} : ({1'b0, w_rice_prefix} + {1'b0, I_PARAM});
-  assign w_log_power      = 33'd1 << w_log;
-  assign w_tb_threshold   = (w_log_power << 1) - {1'b0, I_LIMIT};
-  assign w_tb_code        = w_value_ext + w_tb_threshold;
-  assign w_eg_suffix      = w_log_input - w_log_power;
-  assign w_mode_error     = I_FIRST_MODE[1] || I_REST_MODE[1] ||
-                            (((I_OPCODE == PARA_EG) || (I_OPCODE == PARA_REM)) &&
-                              ((I_FIRST_MODE != 2'b01) || (I_REST_MODE != 2'b01)));
+  assign w_log_power         = 33'd1 << w_log;
+  assign w_tb_threshold      = (w_log_power << 1) - {1'b0, I_LIMIT};
+  assign w_tb_code           = w_value_ext + w_tb_threshold;
+  assign w_eg_suffix         = w_log_input - w_log_power;
+  assign w_mode_error        = I_FIRST_MODE[1] || I_REST_MODE[1] ||
+                                 (((I_OPCODE == PARA_EG) || (I_OPCODE == PARA_REM)) &&
+                                   ((I_FIRST_MODE != 2'b01) || (I_REST_MODE != 2'b01)));
 
   // The same leading-one detector serves TB, EG and the Rice escape prefix.
   always_comb begin

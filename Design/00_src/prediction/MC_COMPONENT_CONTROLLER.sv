@@ -4,7 +4,7 @@
 `timescale 1ns/1ps
 
 module MC_COMPONENT_CONTROLLER #(
-  parameter int  PARA_LANES    = 8,
+  parameter  int PARA_LANES    = 8,
   localparam int PARA_LANE_WD  = $clog2(PARA_LANES),
   localparam int PARA_COUNT_WD = $clog2(5*PARA_LANES)
 ) (
@@ -111,7 +111,7 @@ assign O_RD_Y     = w_pred_y;
 assign O_TM_COL   = r_issue_cnt[PARA_LANE_WD-1:0];
 assign O_TM_GROUP = 2'(r_issue_cnt >> PARA_LANE_WD);
 // Token contains bypass, destination, direction, coordinates, scale, and phase.
-assign O_TOKEN = {w_bypass, w_intermediate, w_vertical, w_pred_x, w_pred_y, w_scale, w_phase};
+assign O_TOKEN    = {w_bypass, w_intermediate, w_vertical, w_pred_x, w_pred_y, w_scale, w_phase};
 
 always_ff @(posedge I_CLK or negedge I_RESETN) begin
   if (!I_RESETN) begin

@@ -376,8 +376,8 @@ module CABAC_CONTEXT_REGISTRY
     endcase
   end
 
-  assign w_index = {1'b0, w_base} + {1'b0, I_CTX_INC};
-  assign O_VALID = (PARA_CONTEXT_DATA_VERIFIED || PARA_ALLOW_TEST_DATA)
+  assign w_index   = {1'b0, w_base} + {1'b0, I_CTX_INC};
+  assign O_VALID   = (PARA_CONTEXT_DATA_VERIFIED || PARA_ALLOW_TEST_DATA)
                 && (I_CTX_INC < w_count) && (w_index < 17'(PARA_CONTEXT_COUNT));
   assign O_CTX_IDX = O_VALID ? w_index[PARA_CTX_IDX_WD-1:0] : '0;
 endmodule: CABAC_CONTEXT_REGISTRY

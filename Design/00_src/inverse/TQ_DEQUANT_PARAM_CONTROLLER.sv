@@ -7,27 +7,29 @@
 // This module is combinational and synthesizable.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_DEQUANT_PARAM_CONTROLLER (
-  input        [6:0]        I_QP_PRIME,
-  input        [1:0]        I_TU_WIDTH_SIZE,
-  input        [1:0]        I_TU_HEIGHT_SIZE,
-  output logic [3:0]        O_QP_PER,
-  output logic [2:0]        O_QP_REM,
+  input               [6:0] I_QP_PRIME,
+  input               [1:0] I_TU_WIDTH_SIZE,
+  input               [1:0] I_TU_HEIGHT_SIZE,
+  output logic        [3:0] O_QP_PER,
+  output logic        [2:0] O_QP_REM,
   output logic              O_SQRT_ADJUST,
-  output logic [7:0]        O_INV_QUANT_SCALE,
+  output logic        [7:0] O_INV_QUANT_SCALE,
   output logic signed [5:0] O_RIGHT_SHIFT,
-  output logic [4:0]        O_INPUT_CLIP_BITS,
+  output logic        [4:0] O_INPUT_CLIP_BITS,
   output logic              O_QP_VALID
 );
-  logic [3:0]               w_log2_sum;
-  logic [3:0]               w_transform_shift;
-  logic signed [6:0]        w_right_shift_wide;
-  logic signed [6:0]        w_input_bits_wide;
+
+  logic        [3:0] w_log2_sum;
+  logic        [3:0] w_transform_shift;
+  logic signed [6:0] w_right_shift_wide;
+  logic signed [6:0] w_input_bits_wide;
 
   // Constant quotient/remainder decoder for effective QP / 6.
   always_comb begin
-    O_QP_PER = 4'd0;
-    O_QP_REM = 3'd0;
+    O_QP_PER   = 4'd0;
+    O_QP_REM   = 3'd0;
     O_QP_VALID = I_QP_PRIME <= 7'd75;
     if (I_QP_PRIME >= 7'd72) begin
       O_QP_PER = 4'd12;
@@ -85,16 +87,16 @@ module TQ_DEQUANT_PARAM_CONTROLLER (
   // VTM: transformShift = 15 - 10 - floor((log2W+log2H)/2)
   //                       - needSqrtAdjustment.
   // VTM: rightShift = IQUANT_SHIFT(6) - transformShift - QP_per.
-  assign w_log2_sum = 4'd4 + {2'b00, I_TU_WIDTH_SIZE} + {2'b00, I_TU_HEIGHT_SIZE};
-  assign O_SQRT_ADJUST = w_log2_sum[0];
-  assign w_transform_shift = 4'd5 - (w_log2_sum >> 1) - {3'b000, O_SQRT_ADJUST};
+  assign w_log2_sum         = 4'd4 + {2'b00, I_TU_WIDTH_SIZE} + {2'b00, I_TU_HEIGHT_SIZE};
+  assign O_SQRT_ADJUST      = w_log2_sum[0];
+  assign w_transform_shift  = 4'd5 - (w_log2_sum >> 1) - {3'b000, O_SQRT_ADJUST};
   assign w_right_shift_wide = 7'sd6 - $signed({3'b000, w_transform_shift}) - $signed({3'b000, O_QP_PER});
-  assign O_RIGHT_SHIFT = w_right_shift_wide[5:0];
+  assign O_RIGHT_SHIFT      = w_right_shift_wide[5:0];
 
   // VTM 32-bit Intermediate_Int input pre-clipping:
   // targetInputBitDepth = min(16, 32 + rightShift - (6+1)).
   // For rightShift >= -9 the signed 16-bit input needs no extra clip.
-  assign w_input_bits_wide = 7'sd25 + w_right_shift_wide;
+  assign w_input_bits_wide  = 7'sd25 + w_right_shift_wide;
   always_comb begin
     O_INPUT_CLIP_BITS = 5'd16;
     if (w_right_shift_wide < -7'sd9)

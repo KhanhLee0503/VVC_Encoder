@@ -55,8 +55,8 @@ module CABAC_CONTEXT_DERIVATION_ENGINE
   output logic [2:0]  O_ERROR_CODE
 );
 
-  localparam logic [1:0] PARA_REGULAR = 2'd0;
-  localparam logic [1:0] PARA_BYPASS  = 2'd1;
+  localparam logic [1:0] PARA_REGULAR       = 2'd0;
+  localparam logic [1:0] PARA_BYPASS        = 2'd1;
   localparam logic [2:0] PARA_ERROR_CONTEXT = 3'd1;
   localparam logic [2:0] PARA_ERROR_CORE    = 3'd2;
   localparam logic [2:0] PARA_ERROR_SPATIAL = 3'd3;
@@ -68,24 +68,24 @@ module CABAC_CONTEXT_DERIVATION_ENGINE
 
   state_t r_current_state;
   state_t w_next_state;
-  logic w_map_ready, w_map_busy, w_map_error, w_map_event;
-  logic w_query_valid, w_left_valid, w_above_valid;
+  logic        w_map_ready, w_map_busy, w_map_error, w_map_event;
+  logic        w_query_valid, w_left_valid, w_above_valid;
   logic [13:0] w_left_meta, w_above_meta;
   logic [15:0] w_ctx_inc;
-  logic w_inc_valid, w_registry_valid;
-  logic [8:0] w_ctx_idx;
-  logic w_accept, w_mode_ok, w_context_ok, w_fault;
-  logic r_value;
-  logic [1:0] r_mode;
-  logic [8:0] r_ctx_idx;
-  logic [2:0] r_error_code;
+  logic        w_inc_valid, w_registry_valid;
+  logic [8:0]  w_ctx_idx;
+  logic        w_accept, w_mode_ok, w_context_ok, w_fault;
+  logic        r_value;
+  logic [1:0]  r_mode;
+  logic [8:0]  r_ctx_idx;
+  logic [2:0]  r_error_code;
 
-  assign w_fault = I_CORE_ERROR || w_map_error;
-  assign w_map_event = I_EVENT_VALID && (r_current_state == ST_IDLE) && !I_CORE_ERROR && !I_ABORT;
+  assign w_fault       = I_CORE_ERROR || w_map_error;
+  assign w_map_event   = I_EVENT_VALID && (r_current_state == ST_IDLE) && !I_CORE_ERROR && !I_ABORT;
   assign O_EVENT_READY = (r_current_state == ST_IDLE) && !w_fault && !I_ABORT && w_map_ready;
-  assign w_accept = I_BIN_VALID && O_BIN_READY;
-  assign w_mode_ok = (I_BIN_MODE == PARA_REGULAR) || (I_BIN_MODE == PARA_BYPASS);
-  assign w_context_ok = (I_BIN_MODE == PARA_BYPASS) || (w_inc_valid && w_registry_valid);
+  assign w_accept      = I_BIN_VALID && O_BIN_READY;
+  assign w_mode_ok     = (I_BIN_MODE == PARA_REGULAR) || (I_BIN_MODE == PARA_BYPASS);
+  assign w_context_ok  = (I_BIN_MODE == PARA_BYPASS) || (w_inc_valid && w_registry_valid);
 
   CABAC_SPATIAL_CONTEXT_MEMORY u_spatial (
     .I_CLK         (I_CLK),

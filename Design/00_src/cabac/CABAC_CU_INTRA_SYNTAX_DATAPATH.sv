@@ -38,10 +38,10 @@ module CABAC_CU_INTRA_SYNTAX_DATAPATH
   output logic [3:0]   O_ERROR_CODE
 );
 
-  logic [6:0] w_mpm [0:5];
-  logic [2:0] w_less;
-  logic w_list_ok, w_geometry, w_mode_ok;
-  logic [4:0] w_width, w_height, w_end_x, w_end_y;
+  logic [6:0]  w_mpm [0:5];
+  logic [2:0]  w_less;
+  logic        w_list_ok, w_geometry, w_mode_ok;
+  logic [4:0]  w_width, w_height, w_end_x, w_end_y;
   logic [32:0] w_ordinal_end;
 
   // The list is ordered by MPM index, with index zero occupying the LSBs.
@@ -51,9 +51,9 @@ module CABAC_CU_INTRA_SYNTAX_DATAPATH
 
   // A valid list has six distinct conventional modes and begins with Planar.
   always_comb begin
-    w_list_ok = I_MPM_VALID && (w_mpm[0] == 7'd0) && (I_LUMA_MODE <= 7'd66);
-    w_less = '0;
-    O_MPM_HIT = 1'b0;
+    w_list_ok   = I_MPM_VALID && (w_mpm[0] == 7'd0) && (I_LUMA_MODE <= 7'd66);
+    w_less      = '0;
+    O_MPM_HIT   = 1'b0;
     O_MPM_INDEX = '0;
     for (int i=0; i<6; i=i+1) begin
       if (w_mpm[i] > 7'd66)
@@ -65,7 +65,7 @@ module CABAC_CU_INTRA_SYNTAX_DATAPATH
       if (w_mpm[i] < I_LUMA_MODE)
         w_less = w_less + 3'd1;
       if (w_mpm[i] == I_LUMA_MODE) begin
-        O_MPM_HIT = 1'b1;
+        O_MPM_HIT   = 1'b1;
         O_MPM_INDEX = 3'(i);
       end
     end
@@ -73,26 +73,26 @@ module CABAC_CU_INTRA_SYNTAX_DATAPATH
 
   // The rank is only consumed for a valid non-MPM selection.
   assign O_NON_MPM_RANK = I_LUMA_MODE - {4'd0,w_less};
-  assign w_width = 5'd1 << (I_LOG2_W - 3'd3);
-  assign w_height = 5'd1 << (I_LOG2_H - 3'd3);
-  assign w_end_x = {1'b0,I_NODE_X} + w_width;
-  assign w_end_y = {1'b0,I_NODE_Y} + w_height;
-  assign w_geometry = (I_LOG2_W >= 3'd3) && (I_LOG2_W <= 3'd5) &&
+  assign w_width        = 5'd1 << (I_LOG2_W - 3'd3);
+  assign w_height       = 5'd1 << (I_LOG2_H - 3'd3);
+  assign w_end_x        = {1'b0,I_NODE_X} + w_width;
+  assign w_end_y        = {1'b0,I_NODE_Y} + w_height;
+  assign w_geometry     = (I_LOG2_W >= 3'd3) && (I_LOG2_W <= 3'd5) &&
                       (I_LOG2_H >= 3'd3) && (I_LOG2_H <= 3'd5) &&
                       (w_end_x <= 5'd16) && (w_end_y <= 5'd16) &&
                       (I_QT_DEPTH <= 3'd4) && (I_CTU_ID < 16'd135) &&
                       ((I_CTU_ID < 16'd120) || (w_end_y <= 5'd7));
 
   // Mode type is ALL=0, INTRA=1, INTER=2. The unsupported value is rejected.
-  assign w_mode_ok = (I_MODE_TYPE != 2'd3) &&
-                      (!I_SLICE_IS_I || (I_IS_INTRA && I_MODE_TYPE != 2'd2)) &&
-                      ((I_MODE_TYPE != 2'd1) || I_IS_INTRA) &&
-                      ((I_MODE_TYPE != 2'd2) || !I_IS_INTRA);
+  assign w_mode_ok      = (I_MODE_TYPE != 2'd3) &&
+                           (!I_SLICE_IS_I || (I_IS_INTRA && I_MODE_TYPE != 2'd2)) &&
+                           ((I_MODE_TYPE != 2'd1) || I_IS_INTRA) &&
+                           ((I_MODE_TYPE != 2'd2) || !I_IS_INTRA);
 
   // Presence is derived for the restricted profile; MIP and CCLM zero flags
   // use resolved presence supplied by the upstream header and tree adapter.
   always_comb begin
-    O_PRESENT = '0;
+    O_PRESENT    = '0;
     O_PRESENT[0] = !I_SLICE_IS_I && (I_MODE_TYPE != 2'd1);
     O_PRESENT[1] = !I_SLICE_IS_I && (I_MODE_TYPE == 2'd0);
     if (I_IS_INTRA) begin
@@ -130,15 +130,15 @@ module CABAC_CU_INTRA_SYNTAX_DATAPATH
   end
 
   always_comb begin
-    O_TEMPLATE = '0;
-    O_TEMPLATE[PARA_DESC_NODE_X_LSB +: PARA_DESC_NODE_X_WD] = I_NODE_X;
-    O_TEMPLATE[PARA_DESC_NODE_Y_LSB +: PARA_DESC_NODE_Y_WD] = I_NODE_Y;
-    O_TEMPLATE[PARA_DESC_LOG2_W_LSB +: PARA_DESC_LOG2_W_WD] = I_LOG2_W;
-    O_TEMPLATE[PARA_DESC_LOG2_H_LSB +: PARA_DESC_LOG2_H_WD] = I_LOG2_H;
-    O_TEMPLATE[PARA_DESC_QT_DEPTH_LSB +: PARA_DESC_QT_DEPTH_WD] = I_QT_DEPTH;
-    O_TEMPLATE[PARA_DESC_MT_DEPTH_LSB +: PARA_DESC_MT_DEPTH_WD] = I_MT_DEPTH;
-    O_TEMPLATE[PARA_DESC_CTU_ID_LSB +: PARA_DESC_CTU_ID_WD] = I_CTU_ID;
-    O_TEMPLATE[PARA_DESC_CU_ID_LSB +: PARA_DESC_CU_ID_WD] = I_CU_ID;
+    O_TEMPLATE                                                    = '0;
+    O_TEMPLATE[PARA_DESC_NODE_X_LSB +: PARA_DESC_NODE_X_WD]       = I_NODE_X;
+    O_TEMPLATE[PARA_DESC_NODE_Y_LSB +: PARA_DESC_NODE_Y_WD]       = I_NODE_Y;
+    O_TEMPLATE[PARA_DESC_LOG2_W_LSB +: PARA_DESC_LOG2_W_WD]       = I_LOG2_W;
+    O_TEMPLATE[PARA_DESC_LOG2_H_LSB +: PARA_DESC_LOG2_H_WD]       = I_LOG2_H;
+    O_TEMPLATE[PARA_DESC_QT_DEPTH_LSB +: PARA_DESC_QT_DEPTH_WD]   = I_QT_DEPTH;
+    O_TEMPLATE[PARA_DESC_MT_DEPTH_LSB +: PARA_DESC_MT_DEPTH_WD]   = I_MT_DEPTH;
+    O_TEMPLATE[PARA_DESC_CTU_ID_LSB +: PARA_DESC_CTU_ID_WD]       = I_CTU_ID;
+    O_TEMPLATE[PARA_DESC_CU_ID_LSB +: PARA_DESC_CU_ID_WD]         = I_CU_ID;
     O_TEMPLATE[PARA_DESC_COMPONENT_LSB +: PARA_DESC_COMPONENT_WD] = 2'd3;
   end
 endmodule: CABAC_CU_INTRA_SYNTAX_DATAPATH

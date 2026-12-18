@@ -12,20 +12,22 @@
 // Only one vector is in flight; no DSP/ROM/BRAM is instantiated.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_IDST7_MCM_32 #(
-  parameter PARA_DATA_WD = 16,
+  parameter PARA_DATA_WD   = 16,
   parameter PARA_RESULT_WD = 28
 )(
-  input                                I_CLK,
-  input                                I_RESETN,
-  input                                I_DATA_VALID,
-  output logic                         O_DATA_READY,
-  input        [4*PARA_DATA_WD-1:0]    I_DATA,
-  output logic                         O_DATA_VALID,
-  input                                I_DATA_READY,
-  output logic [4*PARA_RESULT_WD-1:0]  O_DATA,
-  output logic                         O_DATA_LAST
+  input                               I_CLK,
+  input                               I_RESETN,
+  input                               I_DATA_VALID,
+  output logic                        O_DATA_READY,
+  input        [4*PARA_DATA_WD-1:0]   I_DATA,
+  output logic                        O_DATA_VALID,
+  input                               I_DATA_READY,
+  output logic [4*PARA_RESULT_WD-1:0] O_DATA,
+  output logic                        O_DATA_LAST
 );
+
   typedef enum logic [2:0] {
     ST_IDLE,
     ST_CAPTURE,
@@ -36,11 +38,11 @@ module TQ_IDST7_MCM_32 #(
 
   state_t r_current_state;
   state_t w_next_state;
-  logic [2:0] r_capture_group;
-  logic [2:0] r_issue_group;
-  logic [2:0] r_output_beat;
-  logic signed [PARA_DATA_WD-1:0] r_input [0:15];
-  logic signed [PARA_DATA_WD-1:0] w_group_sample [0:3];
+  logic        [2:0]                r_capture_group;
+  logic        [2:0]                r_issue_group;
+  logic        [2:0]                r_output_beat;
+  logic signed [PARA_DATA_WD-1:0]   r_input [0:15];
+  logic signed [PARA_DATA_WD-1:0]   w_group_sample [0:3];
   logic signed [PARA_RESULT_WD-1:0] w_group_ext [0:3];
   logic signed [PARA_RESULT_WD-1:0] r_pre_x [0:3];
   logic signed [PARA_RESULT_WD-1:0] r_base_x [0:3];
@@ -53,33 +55,33 @@ module TQ_IDST7_MCM_32 #(
   logic signed [PARA_RESULT_WD-1:0] r_mul_15 [0:3];
   logic signed [PARA_RESULT_WD-1:0] r_product [0:3][0:30];
   logic signed [PARA_RESULT_WD-1:0] w_route_mag [0:31][0:3];
-  logic w_route_neg [0:31][0:3];
+  logic                             w_route_neg [0:31][0:3];
   logic signed [PARA_RESULT_WD-1:0] r_route_mag [0:31][0:3];
-  logic r_route_neg [0:31][0:3];
+  logic                             r_route_neg [0:31][0:3];
   logic signed [PARA_RESULT_WD-1:0] r_route_signed [0:31][0:3];
   logic signed [PARA_RESULT_WD-1:0] r_pair [0:31][0:1];
   logic signed [PARA_RESULT_WD-1:0] r_partial [0:31];
   logic signed [PARA_RESULT_WD-1:0] r_acc [0:31];
-  logic r_pre_valid;
-  logic r_base_valid;
-  logic r_prod_valid;
-  logic r_route_valid;
-  logic r_sign_valid;
-  logic r_pair_valid;
-  logic r_partial_valid;
-  logic [2:0] r_pre_group;
-  logic [2:0] r_base_group;
-  logic [2:0] r_prod_group;
-  logic [2:0] r_route_group;
-  logic [2:0] r_sign_group;
-  logic [2:0] r_pair_group;
-  logic [2:0] r_partial_group;
+  logic                             r_pre_valid;
+  logic                             r_base_valid;
+  logic                             r_prod_valid;
+  logic                             r_route_valid;
+  logic                             r_sign_valid;
+  logic                             r_pair_valid;
+  logic                             r_partial_valid;
+  logic        [2:0]                r_pre_group;
+  logic        [2:0]                r_base_group;
+  logic        [2:0]                r_prod_group;
+  logic        [2:0]                r_route_group;
+  logic        [2:0]                r_sign_group;
+  logic        [2:0]                r_pair_group;
+  logic        [2:0]                r_partial_group;
 
   // This primitive accepts only the sixteen useful coefficients
   // (four input beats). Its parent core may absorb the full 32 slots.
   assign O_DATA_READY = (r_current_state == ST_IDLE) || (r_current_state == ST_CAPTURE);
   assign O_DATA_VALID = (r_current_state == ST_SEND);
-  assign O_DATA_LAST = (r_current_state == ST_SEND) && (r_output_beat == 3'd7);
+  assign O_DATA_LAST  = (r_current_state == ST_SEND) && (r_output_beat == 3'd7);
 
   // All thirty-two inverse samples are real results, not zero-out.
   always_comb begin
@@ -113,47 +115,47 @@ module TQ_IDST7_MCM_32 #(
     end
     unique casez (r_prod_group)
       3'd0: begin
-        w_route_mag[0][0] = r_product[0][0];
-        w_route_mag[0][1] = r_product[1][2];
-        w_route_mag[0][2] = r_product[2][4];
-        w_route_mag[0][3] = r_product[3][6];
-        w_route_mag[1][0] = r_product[0][1];
-        w_route_mag[1][1] = r_product[1][5];
-        w_route_mag[1][2] = r_product[2][9];
-        w_route_mag[1][3] = r_product[3][13];
-        w_route_mag[2][0] = r_product[0][2];
-        w_route_mag[2][1] = r_product[1][8];
-        w_route_mag[2][2] = r_product[2][14];
-        w_route_mag[2][3] = r_product[3][20];
-        w_route_mag[3][0] = r_product[0][3];
-        w_route_mag[3][1] = r_product[1][11];
-        w_route_mag[3][2] = r_product[2][19];
-        w_route_mag[3][3] = r_product[3][27];
-        w_route_mag[4][0] = r_product[0][4];
-        w_route_mag[4][1] = r_product[1][14];
-        w_route_mag[4][2] = r_product[2][24];
-        w_route_mag[4][3] = r_product[3][29];
-        w_route_mag[5][0] = r_product[0][5];
-        w_route_mag[5][1] = r_product[1][17];
-        w_route_mag[5][2] = r_product[2][29];
-        w_route_mag[5][3] = r_product[3][22];
-        w_route_mag[6][0] = r_product[0][6];
-        w_route_mag[6][1] = r_product[1][20];
-        w_route_mag[6][2] = r_product[2][29];
-        w_route_mag[6][3] = r_product[3][15];
-        w_route_mag[7][0] = r_product[0][7];
-        w_route_mag[7][1] = r_product[1][23];
-        w_route_mag[7][2] = r_product[2][24];
-        w_route_mag[7][3] = r_product[3][8];
-        w_route_mag[8][0] = r_product[0][8];
-        w_route_mag[8][1] = r_product[1][26];
-        w_route_mag[8][2] = r_product[2][19];
-        w_route_mag[8][3] = r_product[3][1];
-        w_route_mag[9][0] = r_product[0][9];
-        w_route_mag[9][1] = r_product[1][29];
-        w_route_mag[9][2] = r_product[2][14];
-        w_route_mag[9][3] = r_product[3][4];
-        w_route_neg[9][3] = 1'b1;
+        w_route_mag[0][0]  = r_product[0][0];
+        w_route_mag[0][1]  = r_product[1][2];
+        w_route_mag[0][2]  = r_product[2][4];
+        w_route_mag[0][3]  = r_product[3][6];
+        w_route_mag[1][0]  = r_product[0][1];
+        w_route_mag[1][1]  = r_product[1][5];
+        w_route_mag[1][2]  = r_product[2][9];
+        w_route_mag[1][3]  = r_product[3][13];
+        w_route_mag[2][0]  = r_product[0][2];
+        w_route_mag[2][1]  = r_product[1][8];
+        w_route_mag[2][2]  = r_product[2][14];
+        w_route_mag[2][3]  = r_product[3][20];
+        w_route_mag[3][0]  = r_product[0][3];
+        w_route_mag[3][1]  = r_product[1][11];
+        w_route_mag[3][2]  = r_product[2][19];
+        w_route_mag[3][3]  = r_product[3][27];
+        w_route_mag[4][0]  = r_product[0][4];
+        w_route_mag[4][1]  = r_product[1][14];
+        w_route_mag[4][2]  = r_product[2][24];
+        w_route_mag[4][3]  = r_product[3][29];
+        w_route_mag[5][0]  = r_product[0][5];
+        w_route_mag[5][1]  = r_product[1][17];
+        w_route_mag[5][2]  = r_product[2][29];
+        w_route_mag[5][3]  = r_product[3][22];
+        w_route_mag[6][0]  = r_product[0][6];
+        w_route_mag[6][1]  = r_product[1][20];
+        w_route_mag[6][2]  = r_product[2][29];
+        w_route_mag[6][3]  = r_product[3][15];
+        w_route_mag[7][0]  = r_product[0][7];
+        w_route_mag[7][1]  = r_product[1][23];
+        w_route_mag[7][2]  = r_product[2][24];
+        w_route_mag[7][3]  = r_product[3][8];
+        w_route_mag[8][0]  = r_product[0][8];
+        w_route_mag[8][1]  = r_product[1][26];
+        w_route_mag[8][2]  = r_product[2][19];
+        w_route_mag[8][3]  = r_product[3][1];
+        w_route_mag[9][0]  = r_product[0][9];
+        w_route_mag[9][1]  = r_product[1][29];
+        w_route_mag[9][2]  = r_product[2][14];
+        w_route_mag[9][3]  = r_product[3][4];
+        w_route_neg[9][3]  = 1'b1;
         w_route_mag[10][0] = r_product[0][10];
         w_route_mag[10][1] = r_product[1][30];
         w_route_mag[10][2] = r_product[2][9];
@@ -278,60 +280,60 @@ module TQ_IDST7_MCM_32 #(
         w_route_neg[31][3] = 1'b1;
       end
       3'd1: begin
-        w_route_mag[0][0] = r_product[0][8];
-        w_route_mag[0][1] = r_product[1][10];
-        w_route_mag[0][2] = r_product[2][12];
-        w_route_mag[0][3] = r_product[3][14];
-        w_route_mag[1][0] = r_product[0][17];
-        w_route_mag[1][1] = r_product[1][21];
-        w_route_mag[1][2] = r_product[2][25];
-        w_route_mag[1][3] = r_product[3][29];
-        w_route_mag[2][0] = r_product[0][26];
-        w_route_mag[2][1] = r_product[1][30];
-        w_route_mag[2][2] = r_product[2][25];
-        w_route_mag[2][3] = r_product[3][19];
-        w_route_mag[3][0] = r_product[0][28];
-        w_route_mag[3][1] = r_product[1][20];
-        w_route_mag[3][2] = r_product[2][12];
-        w_route_mag[3][3] = r_product[3][4];
-        w_route_mag[4][0] = r_product[0][19];
-        w_route_mag[4][1] = r_product[1][9];
-        w_route_mag[4][3] = r_product[3][9];
-        w_route_neg[4][3] = 1'b1;
-        w_route_mag[5][0] = r_product[0][10];
-        w_route_mag[5][1] = r_product[1][0];
-        w_route_neg[5][1] = 1'b1;
-        w_route_mag[5][2] = r_product[2][12];
-        w_route_neg[5][2] = 1'b1;
-        w_route_mag[5][3] = r_product[3][24];
-        w_route_neg[5][3] = 1'b1;
-        w_route_mag[6][0] = r_product[0][1];
-        w_route_mag[6][1] = r_product[1][11];
-        w_route_neg[6][1] = 1'b1;
-        w_route_mag[6][2] = r_product[2][25];
-        w_route_neg[6][2] = 1'b1;
-        w_route_mag[6][3] = r_product[3][24];
-        w_route_neg[6][3] = 1'b1;
-        w_route_mag[7][0] = r_product[0][6];
-        w_route_neg[7][0] = 1'b1;
-        w_route_mag[7][1] = r_product[1][22];
-        w_route_neg[7][1] = 1'b1;
-        w_route_mag[7][2] = r_product[2][25];
-        w_route_neg[7][2] = 1'b1;
-        w_route_mag[7][3] = r_product[3][9];
-        w_route_neg[7][3] = 1'b1;
-        w_route_mag[8][0] = r_product[0][15];
-        w_route_neg[8][0] = 1'b1;
-        w_route_mag[8][1] = r_product[1][30];
-        w_route_neg[8][1] = 1'b1;
-        w_route_mag[8][2] = r_product[2][12];
-        w_route_neg[8][2] = 1'b1;
-        w_route_mag[8][3] = r_product[3][4];
-        w_route_mag[9][0] = r_product[0][24];
-        w_route_neg[9][0] = 1'b1;
-        w_route_mag[9][1] = r_product[1][19];
-        w_route_neg[9][1] = 1'b1;
-        w_route_mag[9][3] = r_product[3][19];
+        w_route_mag[0][0]  = r_product[0][8];
+        w_route_mag[0][1]  = r_product[1][10];
+        w_route_mag[0][2]  = r_product[2][12];
+        w_route_mag[0][3]  = r_product[3][14];
+        w_route_mag[1][0]  = r_product[0][17];
+        w_route_mag[1][1]  = r_product[1][21];
+        w_route_mag[1][2]  = r_product[2][25];
+        w_route_mag[1][3]  = r_product[3][29];
+        w_route_mag[2][0]  = r_product[0][26];
+        w_route_mag[2][1]  = r_product[1][30];
+        w_route_mag[2][2]  = r_product[2][25];
+        w_route_mag[2][3]  = r_product[3][19];
+        w_route_mag[3][0]  = r_product[0][28];
+        w_route_mag[3][1]  = r_product[1][20];
+        w_route_mag[3][2]  = r_product[2][12];
+        w_route_mag[3][3]  = r_product[3][4];
+        w_route_mag[4][0]  = r_product[0][19];
+        w_route_mag[4][1]  = r_product[1][9];
+        w_route_mag[4][3]  = r_product[3][9];
+        w_route_neg[4][3]  = 1'b1;
+        w_route_mag[5][0]  = r_product[0][10];
+        w_route_mag[5][1]  = r_product[1][0];
+        w_route_neg[5][1]  = 1'b1;
+        w_route_mag[5][2]  = r_product[2][12];
+        w_route_neg[5][2]  = 1'b1;
+        w_route_mag[5][3]  = r_product[3][24];
+        w_route_neg[5][3]  = 1'b1;
+        w_route_mag[6][0]  = r_product[0][1];
+        w_route_mag[6][1]  = r_product[1][11];
+        w_route_neg[6][1]  = 1'b1;
+        w_route_mag[6][2]  = r_product[2][25];
+        w_route_neg[6][2]  = 1'b1;
+        w_route_mag[6][3]  = r_product[3][24];
+        w_route_neg[6][3]  = 1'b1;
+        w_route_mag[7][0]  = r_product[0][6];
+        w_route_neg[7][0]  = 1'b1;
+        w_route_mag[7][1]  = r_product[1][22];
+        w_route_neg[7][1]  = 1'b1;
+        w_route_mag[7][2]  = r_product[2][25];
+        w_route_neg[7][2]  = 1'b1;
+        w_route_mag[7][3]  = r_product[3][9];
+        w_route_neg[7][3]  = 1'b1;
+        w_route_mag[8][0]  = r_product[0][15];
+        w_route_neg[8][0]  = 1'b1;
+        w_route_mag[8][1]  = r_product[1][30];
+        w_route_neg[8][1]  = 1'b1;
+        w_route_mag[8][2]  = r_product[2][12];
+        w_route_neg[8][2]  = 1'b1;
+        w_route_mag[8][3]  = r_product[3][4];
+        w_route_mag[9][0]  = r_product[0][24];
+        w_route_neg[9][0]  = 1'b1;
+        w_route_mag[9][1]  = r_product[1][19];
+        w_route_neg[9][1]  = 1'b1;
+        w_route_mag[9][3]  = r_product[3][19];
         w_route_mag[10][0] = r_product[0][30];
         w_route_neg[10][0] = 1'b1;
         w_route_mag[10][1] = r_product[1][8];
@@ -455,62 +457,62 @@ module TQ_IDST7_MCM_32 #(
         w_route_neg[31][3] = 1'b1;
       end
       3'd2: begin
-        w_route_mag[0][0] = r_product[0][16];
-        w_route_mag[0][1] = r_product[1][18];
-        w_route_mag[0][2] = r_product[2][20];
-        w_route_mag[0][3] = r_product[3][22];
-        w_route_mag[1][0] = r_product[0][30];
-        w_route_mag[1][1] = r_product[1][26];
-        w_route_mag[1][2] = r_product[2][22];
-        w_route_mag[1][3] = r_product[3][18];
-        w_route_mag[2][0] = r_product[0][13];
-        w_route_mag[2][1] = r_product[1][7];
-        w_route_mag[2][2] = r_product[2][1];
-        w_route_mag[2][3] = r_product[3][3];
-        w_route_neg[2][3] = 1'b1;
-        w_route_mag[3][0] = r_product[0][2];
-        w_route_neg[3][0] = 1'b1;
-        w_route_mag[3][1] = r_product[1][10];
-        w_route_neg[3][1] = 1'b1;
-        w_route_mag[3][2] = r_product[2][18];
-        w_route_neg[3][2] = 1'b1;
-        w_route_mag[3][3] = r_product[3][26];
-        w_route_neg[3][3] = 1'b1;
-        w_route_mag[4][0] = r_product[0][19];
-        w_route_neg[4][0] = 1'b1;
-        w_route_mag[4][1] = r_product[1][29];
-        w_route_neg[4][1] = 1'b1;
-        w_route_mag[4][2] = r_product[2][24];
-        w_route_neg[4][2] = 1'b1;
-        w_route_mag[4][3] = r_product[3][14];
-        w_route_neg[4][3] = 1'b1;
-        w_route_mag[5][0] = r_product[0][27];
-        w_route_neg[5][0] = 1'b1;
-        w_route_mag[5][1] = r_product[1][15];
-        w_route_neg[5][1] = 1'b1;
-        w_route_mag[5][2] = r_product[2][3];
-        w_route_neg[5][2] = 1'b1;
-        w_route_mag[5][3] = r_product[3][7];
-        w_route_mag[6][0] = r_product[0][10];
-        w_route_neg[6][0] = 1'b1;
-        w_route_mag[6][1] = r_product[1][2];
-        w_route_mag[6][2] = r_product[2][16];
-        w_route_mag[6][3] = r_product[3][30];
-        w_route_mag[7][0] = r_product[0][5];
-        w_route_mag[7][1] = r_product[1][21];
-        w_route_mag[7][2] = r_product[2][26];
-        w_route_mag[7][3] = r_product[3][10];
-        w_route_mag[8][0] = r_product[0][22];
-        w_route_mag[8][1] = r_product[1][23];
-        w_route_mag[8][2] = r_product[2][5];
-        w_route_mag[8][3] = r_product[3][11];
-        w_route_neg[8][3] = 1'b1;
-        w_route_mag[9][0] = r_product[0][24];
-        w_route_mag[9][1] = r_product[1][4];
-        w_route_mag[9][2] = r_product[2][14];
-        w_route_neg[9][2] = 1'b1;
-        w_route_mag[9][3] = r_product[3][29];
-        w_route_neg[9][3] = 1'b1;
+        w_route_mag[0][0]  = r_product[0][16];
+        w_route_mag[0][1]  = r_product[1][18];
+        w_route_mag[0][2]  = r_product[2][20];
+        w_route_mag[0][3]  = r_product[3][22];
+        w_route_mag[1][0]  = r_product[0][30];
+        w_route_mag[1][1]  = r_product[1][26];
+        w_route_mag[1][2]  = r_product[2][22];
+        w_route_mag[1][3]  = r_product[3][18];
+        w_route_mag[2][0]  = r_product[0][13];
+        w_route_mag[2][1]  = r_product[1][7];
+        w_route_mag[2][2]  = r_product[2][1];
+        w_route_mag[2][3]  = r_product[3][3];
+        w_route_neg[2][3]  = 1'b1;
+        w_route_mag[3][0]  = r_product[0][2];
+        w_route_neg[3][0]  = 1'b1;
+        w_route_mag[3][1]  = r_product[1][10];
+        w_route_neg[3][1]  = 1'b1;
+        w_route_mag[3][2]  = r_product[2][18];
+        w_route_neg[3][2]  = 1'b1;
+        w_route_mag[3][3]  = r_product[3][26];
+        w_route_neg[3][3]  = 1'b1;
+        w_route_mag[4][0]  = r_product[0][19];
+        w_route_neg[4][0]  = 1'b1;
+        w_route_mag[4][1]  = r_product[1][29];
+        w_route_neg[4][1]  = 1'b1;
+        w_route_mag[4][2]  = r_product[2][24];
+        w_route_neg[4][2]  = 1'b1;
+        w_route_mag[4][3]  = r_product[3][14];
+        w_route_neg[4][3]  = 1'b1;
+        w_route_mag[5][0]  = r_product[0][27];
+        w_route_neg[5][0]  = 1'b1;
+        w_route_mag[5][1]  = r_product[1][15];
+        w_route_neg[5][1]  = 1'b1;
+        w_route_mag[5][2]  = r_product[2][3];
+        w_route_neg[5][2]  = 1'b1;
+        w_route_mag[5][3]  = r_product[3][7];
+        w_route_mag[6][0]  = r_product[0][10];
+        w_route_neg[6][0]  = 1'b1;
+        w_route_mag[6][1]  = r_product[1][2];
+        w_route_mag[6][2]  = r_product[2][16];
+        w_route_mag[6][3]  = r_product[3][30];
+        w_route_mag[7][0]  = r_product[0][5];
+        w_route_mag[7][1]  = r_product[1][21];
+        w_route_mag[7][2]  = r_product[2][26];
+        w_route_mag[7][3]  = r_product[3][10];
+        w_route_mag[8][0]  = r_product[0][22];
+        w_route_mag[8][1]  = r_product[1][23];
+        w_route_mag[8][2]  = r_product[2][5];
+        w_route_mag[8][3]  = r_product[3][11];
+        w_route_neg[8][3]  = 1'b1;
+        w_route_mag[9][0]  = r_product[0][24];
+        w_route_mag[9][1]  = r_product[1][4];
+        w_route_mag[9][2]  = r_product[2][14];
+        w_route_neg[9][2]  = 1'b1;
+        w_route_mag[9][3]  = r_product[3][29];
+        w_route_neg[9][3]  = 1'b1;
         w_route_mag[10][0] = r_product[0][7];
         w_route_mag[10][1] = r_product[1][13];
         w_route_neg[10][1] = 1'b1;
@@ -645,64 +647,64 @@ module TQ_IDST7_MCM_32 #(
         w_route_neg[31][3] = 1'b1;
       end
       3'd3: begin
-        w_route_mag[0][0] = r_product[0][24];
-        w_route_mag[0][1] = r_product[1][26];
-        w_route_mag[0][2] = r_product[2][28];
-        w_route_mag[0][3] = r_product[3][30];
-        w_route_mag[1][0] = r_product[0][14];
-        w_route_mag[1][1] = r_product[1][10];
-        w_route_mag[1][2] = r_product[2][6];
-        w_route_mag[1][3] = r_product[3][2];
-        w_route_mag[2][0] = r_product[0][9];
-        w_route_neg[2][0] = 1'b1;
-        w_route_mag[2][1] = r_product[1][15];
-        w_route_neg[2][1] = 1'b1;
-        w_route_mag[2][2] = r_product[2][21];
-        w_route_neg[2][2] = 1'b1;
-        w_route_mag[2][3] = r_product[3][27];
-        w_route_neg[2][3] = 1'b1;
-        w_route_mag[3][0] = r_product[0][29];
-        w_route_neg[3][0] = 1'b1;
-        w_route_mag[3][1] = r_product[1][21];
-        w_route_neg[3][1] = 1'b1;
-        w_route_mag[3][2] = r_product[2][13];
-        w_route_neg[3][2] = 1'b1;
-        w_route_mag[3][3] = r_product[3][5];
-        w_route_neg[3][3] = 1'b1;
-        w_route_mag[4][0] = r_product[0][4];
-        w_route_neg[4][0] = 1'b1;
-        w_route_mag[4][1] = r_product[1][4];
-        w_route_mag[4][2] = r_product[2][14];
-        w_route_mag[4][3] = r_product[3][24];
-        w_route_mag[5][0] = r_product[0][19];
-        w_route_mag[5][1] = r_product[1][30];
-        w_route_mag[5][2] = r_product[2][20];
-        w_route_mag[5][3] = r_product[3][8];
-        w_route_mag[6][0] = r_product[0][19];
-        w_route_mag[6][1] = r_product[1][5];
-        w_route_mag[6][2] = r_product[2][7];
-        w_route_neg[6][2] = 1'b1;
-        w_route_mag[6][3] = r_product[3][21];
-        w_route_neg[6][3] = 1'b1;
-        w_route_mag[7][0] = r_product[0][4];
-        w_route_neg[7][0] = 1'b1;
-        w_route_mag[7][1] = r_product[1][20];
-        w_route_neg[7][1] = 1'b1;
-        w_route_mag[7][2] = r_product[2][27];
-        w_route_neg[7][2] = 1'b1;
-        w_route_mag[7][3] = r_product[3][11];
-        w_route_neg[7][3] = 1'b1;
-        w_route_mag[8][0] = r_product[0][29];
-        w_route_neg[8][0] = 1'b1;
-        w_route_mag[8][1] = r_product[1][16];
-        w_route_neg[8][1] = 1'b1;
-        w_route_mag[8][2] = r_product[2][0];
-        w_route_mag[8][3] = r_product[3][18];
-        w_route_mag[9][0] = r_product[0][9];
-        w_route_neg[9][0] = 1'b1;
-        w_route_mag[9][1] = r_product[1][9];
-        w_route_mag[9][2] = r_product[2][29];
-        w_route_mag[9][3] = r_product[3][14];
+        w_route_mag[0][0]  = r_product[0][24];
+        w_route_mag[0][1]  = r_product[1][26];
+        w_route_mag[0][2]  = r_product[2][28];
+        w_route_mag[0][3]  = r_product[3][30];
+        w_route_mag[1][0]  = r_product[0][14];
+        w_route_mag[1][1]  = r_product[1][10];
+        w_route_mag[1][2]  = r_product[2][6];
+        w_route_mag[1][3]  = r_product[3][2];
+        w_route_mag[2][0]  = r_product[0][9];
+        w_route_neg[2][0]  = 1'b1;
+        w_route_mag[2][1]  = r_product[1][15];
+        w_route_neg[2][1]  = 1'b1;
+        w_route_mag[2][2]  = r_product[2][21];
+        w_route_neg[2][2]  = 1'b1;
+        w_route_mag[2][3]  = r_product[3][27];
+        w_route_neg[2][3]  = 1'b1;
+        w_route_mag[3][0]  = r_product[0][29];
+        w_route_neg[3][0]  = 1'b1;
+        w_route_mag[3][1]  = r_product[1][21];
+        w_route_neg[3][1]  = 1'b1;
+        w_route_mag[3][2]  = r_product[2][13];
+        w_route_neg[3][2]  = 1'b1;
+        w_route_mag[3][3]  = r_product[3][5];
+        w_route_neg[3][3]  = 1'b1;
+        w_route_mag[4][0]  = r_product[0][4];
+        w_route_neg[4][0]  = 1'b1;
+        w_route_mag[4][1]  = r_product[1][4];
+        w_route_mag[4][2]  = r_product[2][14];
+        w_route_mag[4][3]  = r_product[3][24];
+        w_route_mag[5][0]  = r_product[0][19];
+        w_route_mag[5][1]  = r_product[1][30];
+        w_route_mag[5][2]  = r_product[2][20];
+        w_route_mag[5][3]  = r_product[3][8];
+        w_route_mag[6][0]  = r_product[0][19];
+        w_route_mag[6][1]  = r_product[1][5];
+        w_route_mag[6][2]  = r_product[2][7];
+        w_route_neg[6][2]  = 1'b1;
+        w_route_mag[6][3]  = r_product[3][21];
+        w_route_neg[6][3]  = 1'b1;
+        w_route_mag[7][0]  = r_product[0][4];
+        w_route_neg[7][0]  = 1'b1;
+        w_route_mag[7][1]  = r_product[1][20];
+        w_route_neg[7][1]  = 1'b1;
+        w_route_mag[7][2]  = r_product[2][27];
+        w_route_neg[7][2]  = 1'b1;
+        w_route_mag[7][3]  = r_product[3][11];
+        w_route_neg[7][3]  = 1'b1;
+        w_route_mag[8][0]  = r_product[0][29];
+        w_route_neg[8][0]  = 1'b1;
+        w_route_mag[8][1]  = r_product[1][16];
+        w_route_neg[8][1]  = 1'b1;
+        w_route_mag[8][2]  = r_product[2][0];
+        w_route_mag[8][3]  = r_product[3][18];
+        w_route_mag[9][0]  = r_product[0][9];
+        w_route_neg[9][0]  = 1'b1;
+        w_route_mag[9][1]  = r_product[1][9];
+        w_route_mag[9][2]  = r_product[2][29];
+        w_route_mag[9][3]  = r_product[3][14];
         w_route_mag[10][0] = r_product[0][14];
         w_route_mag[10][1] = r_product[1][27];
         w_route_mag[10][2] = r_product[2][5];
@@ -875,14 +877,14 @@ module TQ_IDST7_MCM_32 #(
   always_ff @(posedge I_CLK, negedge I_RESETN) begin
     if (!I_RESETN) begin
       r_capture_group <= '0;
-      r_issue_group <= '0;
-      r_output_beat <= '0;
+      r_issue_group   <= '0;
+      r_output_beat   <= '0;
     end
     else begin
       if ((r_current_state == ST_IDLE) && I_DATA_VALID && O_DATA_READY) begin
         r_capture_group <= 3'd1;
-        r_issue_group <= '0;
-        r_output_beat <= '0;
+        r_issue_group   <= '0;
+        r_output_beat   <= '0;
       end
       else if ((r_current_state == ST_CAPTURE) && I_DATA_VALID && O_DATA_READY) begin
         if (r_capture_group != 3'd3)
@@ -910,21 +912,21 @@ module TQ_IDST7_MCM_32 #(
   // Valid control advances alongside independently registered datapath stages.
   always_ff @(posedge I_CLK, negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_pre_valid <= 1'b0;
-      r_base_valid <= 1'b0;
-      r_prod_valid <= 1'b0;
-      r_route_valid <= 1'b0;
-      r_sign_valid <= 1'b0;
-      r_pair_valid <= 1'b0;
+      r_pre_valid     <= 1'b0;
+      r_base_valid    <= 1'b0;
+      r_prod_valid    <= 1'b0;
+      r_route_valid   <= 1'b0;
+      r_sign_valid    <= 1'b0;
+      r_pair_valid    <= 1'b0;
       r_partial_valid <= 1'b0;
     end
     else begin
-      r_pre_valid <= (r_current_state == ST_ISSUE);
-      r_base_valid <= r_pre_valid;
-      r_prod_valid <= r_base_valid;
-      r_route_valid <= r_prod_valid;
-      r_sign_valid <= r_route_valid;
-      r_pair_valid <= r_sign_valid;
+      r_pre_valid     <= (r_current_state == ST_ISSUE);
+      r_base_valid    <= r_pre_valid;
+      r_prod_valid    <= r_base_valid;
+      r_route_valid   <= r_prod_valid;
+      r_sign_valid    <= r_route_valid;
+      r_pair_valid    <= r_sign_valid;
       r_partial_valid <= r_pair_valid;
     end
   end
@@ -944,10 +946,10 @@ module TQ_IDST7_MCM_32 #(
       r_base_group <= r_pre_group;
       for (int mcm_idx = 0; mcm_idx < 4; mcm_idx++) begin
         r_base_x[mcm_idx] <= r_pre_x[mcm_idx];
-        r_mul_3[mcm_idx] <= (r_pre_x[mcm_idx] <<< 1) + r_pre_x[mcm_idx];
-        r_mul_5[mcm_idx] <= (r_pre_x[mcm_idx] <<< 2) + r_pre_x[mcm_idx];
-        r_mul_7[mcm_idx] <= (r_pre_x[mcm_idx] <<< 3) - r_pre_x[mcm_idx];
-        r_mul_9[mcm_idx] <= (r_pre_x[mcm_idx] <<< 3) + r_pre_x[mcm_idx];
+        r_mul_3[mcm_idx]  <= (r_pre_x[mcm_idx] <<< 1) + r_pre_x[mcm_idx];
+        r_mul_5[mcm_idx]  <= (r_pre_x[mcm_idx] <<< 2) + r_pre_x[mcm_idx];
+        r_mul_7[mcm_idx]  <= (r_pre_x[mcm_idx] <<< 3) - r_pre_x[mcm_idx];
+        r_mul_9[mcm_idx]  <= (r_pre_x[mcm_idx] <<< 3) + r_pre_x[mcm_idx];
         r_mul_11[mcm_idx] <= (r_pre_x[mcm_idx] <<< 3) + (r_pre_x[mcm_idx] <<< 1) + r_pre_x[mcm_idx];
         r_mul_13[mcm_idx] <= (r_pre_x[mcm_idx] <<< 3) + (r_pre_x[mcm_idx] <<< 2) + r_pre_x[mcm_idx];
         r_mul_15[mcm_idx] <= (r_pre_x[mcm_idx] <<< 4) - r_pre_x[mcm_idx];
@@ -960,16 +962,16 @@ module TQ_IDST7_MCM_32 #(
     if (r_base_valid) begin
       r_prod_group <= r_base_group;
       for (int mcm_idx = 0; mcm_idx < 4; mcm_idx++) begin
-        r_product[mcm_idx][0] <= r_base_x[mcm_idx] <<< 2;
-        r_product[mcm_idx][1] <= r_mul_9[mcm_idx];
-        r_product[mcm_idx][2] <= r_mul_13[mcm_idx];
-        r_product[mcm_idx][3] <= (r_base_x[mcm_idx] <<< 4) + r_base_x[mcm_idx];
-        r_product[mcm_idx][4] <= (r_mul_5[mcm_idx] <<< 2) + r_base_x[mcm_idx];
-        r_product[mcm_idx][5] <= r_mul_13[mcm_idx] <<< 1;
-        r_product[mcm_idx][6] <= r_mul_15[mcm_idx] <<< 1;
-        r_product[mcm_idx][7] <= (r_base_x[mcm_idx] <<< 5) + (r_base_x[mcm_idx] <<< 1);
-        r_product[mcm_idx][8] <= (r_mul_5[mcm_idx] <<< 3) - (r_base_x[mcm_idx] <<< 1);
-        r_product[mcm_idx][9] <= (r_mul_5[mcm_idx] <<< 3) + (r_base_x[mcm_idx] <<< 1);
+        r_product[mcm_idx][0]  <= r_base_x[mcm_idx] <<< 2;
+        r_product[mcm_idx][1]  <= r_mul_9[mcm_idx];
+        r_product[mcm_idx][2]  <= r_mul_13[mcm_idx];
+        r_product[mcm_idx][3]  <= (r_base_x[mcm_idx] <<< 4) + r_base_x[mcm_idx];
+        r_product[mcm_idx][4]  <= (r_mul_5[mcm_idx] <<< 2) + r_base_x[mcm_idx];
+        r_product[mcm_idx][5]  <= r_mul_13[mcm_idx] <<< 1;
+        r_product[mcm_idx][6]  <= r_mul_15[mcm_idx] <<< 1;
+        r_product[mcm_idx][7]  <= (r_base_x[mcm_idx] <<< 5) + (r_base_x[mcm_idx] <<< 1);
+        r_product[mcm_idx][8]  <= (r_mul_5[mcm_idx] <<< 3) - (r_base_x[mcm_idx] <<< 1);
+        r_product[mcm_idx][9]  <= (r_mul_5[mcm_idx] <<< 3) + (r_base_x[mcm_idx] <<< 1);
         r_product[mcm_idx][10] <= (r_mul_3[mcm_idx] <<< 4) - (r_base_x[mcm_idx] <<< 1);
         r_product[mcm_idx][11] <= (r_mul_3[mcm_idx] <<< 4) + (r_base_x[mcm_idx] <<< 1);
         r_product[mcm_idx][12] <= (r_mul_13[mcm_idx] <<< 2) + r_base_x[mcm_idx];

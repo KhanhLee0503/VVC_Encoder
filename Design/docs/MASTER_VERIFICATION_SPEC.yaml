@@ -1,0 +1,74 @@
+revision: "1.1"
+date: "2026-12-17"
+status: DV01_USER_REPORTED_PASS
+functional_signoff: false
+implementation_signoff: false
+hardware_spec: docs/MASTER_HARDWARE_SPEC.yaml
+verification_authority: docs/MASTER_VERIFICATION_SPEC.md
+baseline:
+  parent_archive: DSP_TRANSFORM_ENCODER.zip
+  parent_archive_sha256: e82b0ae10ff2ea851c8ecb1f89d4b54560ce38b34933d48ac2096af5087b6813
+  rtl_files: 363
+  rtl_changed: 0
+  tb_files: 37
+  runnable_tops: 17
+  tb_helpers: 2
+  tb_reference_fixtures: 18
+  tb_changed_against_archive: [01_tb/TB_TRANSFORM_STREAM_CASE.sv]
+  manifest: docs/verification/FROZEN_INPUT_SHA256.json
+  production_top: VVC_ENCODER_SYSTEM_TOP
+  part: xcku5p-ffvb676-2-i
+  required_xpm_library: XPM_MEMORY
+  forbidden_production_defines: [VVC_CTU_INPUT_BRAM, VVC_RECON_LOCAL_BRAM, VVC_TRANSFORM_LEGACY_MCM]
+picture:
+  width: 1920
+  height: 1080
+  small_picture_in_scope: false
+  bit_depth: 10
+  chroma_format: "420"
+  ctu_size: 128
+  ctus_per_picture: 135
+  full_ctus: 120
+  partial_ctus: 15
+  luma_partial_height: 56
+  qp_by_component: {Y: 22, Cb: 23, Cr: 24}
+  qp_sweep: false
+  mts: false
+  in_loop_filters: false
+decoder:
+  target: VTM-24.0
+  binary_qualified_in_current_workspace: false
+  oracle: actual_RTL_bitstream_decoded_vs_actual_RTL_committed_unfiltered_recon
+  required_mismatches: 0
+  manual_log_and_profile_review: true
+counts_per_picture:
+  y_samples: 2073600
+  cb_samples: 518400
+  cr_samples: 518400
+  total_samples: 3110400
+  compact_yuv_bytes: 6220800
+  raw_information_bits: 31104000
+  final_4x4_blocks: 194400
+  rows: 777600
+  coefficient_words: 777600
+  original_axi_words: 388800
+roadmap:
+  DV-00: {status: PASS_STATIC, scope: freeze_and_audit}
+  DV-01: {status: USER_REPORTED_PASS, scope: targeted_regression, independent_run_logs: false}
+  DV-02: {status: NOT_RUN, scope: FULL_I_synthetic, pictures: 1}
+  DV-03: {status: NOT_RUN, scope: FULL_IPP_synthetic, pictures: 3}
+  DV-04: {status: NOT_RUN, scope: FULL_IPP_natural_and_signoff, pictures: 3}
+debug_prefixes: [FIRST_CTU, MULTI_CTU, ROW_BOUNDARY]
+debug_prefixes_mandatory: false
+mandatory_complete_picture_runs: 3
+mandatory_complete_picture_count: 7
+mandatory_complete_ctus: 945
+required_metrics: [estimated_fps, compression_ratio]
+assumed_clocks_mhz: [100, 150, 200]
+target_fps: 30
+actual_clock_achieved: null
+test_plan: docs/verification/TEST_PLAN.csv
+evidence: docs/verification/EVIDENCE_REGISTER.csv
+
+next_milestone: DV-02
+dv01_report: docs/verification/DV01_REGRESSION_STATUS.md

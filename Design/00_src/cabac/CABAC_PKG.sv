@@ -5,34 +5,34 @@
 `timescale 1ns/1ps
 
 package CABAC_PKG;
-  localparam PARA_RANGE_WD           = 9;
-  localparam PARA_LOW_WD             = 32;
-  localparam PARA_BITS_LEFT_WD       = 5;
-  localparam PARA_LEAD_BYTE_WD       = 9;
-  localparam PARA_BYTE_WD            = 8;
-  localparam PARA_PENDING_COUNT_WD   = 32;
-  localparam PARA_TAIL_WORD_WD       = 16;
-  localparam PARA_STATE_A_WD         = 10;
-  localparam PARA_STATE_B_WD         = 14;
-  localparam PARA_RATE_WD            = 4;
-  localparam PARA_CONTEXT_STATE_WD  = PARA_STATE_A_WD + PARA_STATE_B_WD + 2 * PARA_RATE_WD;
-  localparam PARA_INIT_VALUE_WD      = 6;
-  localparam PARA_WINDOW_WD          = 4;
-  localparam PARA_SLICE_QP_WD        = 8;
-  localparam PARA_CTX_INC_WD         = 16;
-  localparam PARA_RECORD_DATA_WD     = 256;
-  localparam PARA_RECORD_TRANS_WD    = 128;
-  localparam PARA_RECORD_CTU_ID_WD   = 16;
-  localparam PARA_RECORD_CU_ID_WD    = 8;
-  localparam PARA_RECORD_CLASS_WD    = 2;
-  localparam PARA_RECORD_WD          = 411;
+  localparam              PARA_RANGE_WD           = 9;
+  localparam              PARA_LOW_WD             = 32;
+  localparam              PARA_BITS_LEFT_WD       = 5;
+  localparam              PARA_LEAD_BYTE_WD       = 9;
+  localparam              PARA_BYTE_WD            = 8;
+  localparam              PARA_PENDING_COUNT_WD   = 32;
+  localparam              PARA_TAIL_WORD_WD       = 16;
+  localparam              PARA_STATE_A_WD         = 10;
+  localparam              PARA_STATE_B_WD         = 14;
+  localparam              PARA_RATE_WD            = 4;
+  localparam              PARA_CONTEXT_STATE_WD   = PARA_STATE_A_WD + PARA_STATE_B_WD + 2 * PARA_RATE_WD;
+  localparam              PARA_INIT_VALUE_WD      = 6;
+  localparam              PARA_WINDOW_WD          = 4;
+  localparam              PARA_SLICE_QP_WD        = 8;
+  localparam              PARA_CTX_INC_WD         = 16;
+  localparam              PARA_RECORD_DATA_WD     = 256;
+  localparam              PARA_RECORD_TRANS_WD    = 128;
+  localparam              PARA_RECORD_CTU_ID_WD   = 16;
+  localparam              PARA_RECORD_CU_ID_WD    = 8;
+  localparam              PARA_RECORD_CLASS_WD    = 2;
+  localparam              PARA_RECORD_WD          = 411;
   // The descriptor width remains provisional until the frontend audit.
-  localparam PARA_DESCRIPTOR_WD     = 224;
-  localparam logic [8:0]  PARA_RANGE_INIT       = 9'd510;
-  localparam logic [31:0] PARA_LOW_INIT         = 32'd0;
-  localparam logic [4:0]  PARA_BITS_LEFT_INIT   = 5'd23;
-  localparam logic [4:0]  PARA_WRITE_THRESHOLD  = 5'd12;
-  localparam logic [7:0]  PARA_BUFFER_BYTE_INIT = 8'hFF;
+  localparam              PARA_DESCRIPTOR_WD      = 224;
+  localparam logic [8:0]  PARA_RANGE_INIT         = 9'd510;
+  localparam logic [31:0] PARA_LOW_INIT           = 32'd0;
+  localparam logic [4:0]  PARA_BITS_LEFT_INIT     = 5'd23;
+  localparam logic [4:0]  PARA_WRITE_THRESHOLD    = 5'd12;
+  localparam logic [7:0]  PARA_BUFFER_BYTE_INIT   = 8'hFF;
   localparam logic [31:0] PARA_PENDING_COUNT_INIT = 32'd0;
 
   typedef enum logic [1:0] {

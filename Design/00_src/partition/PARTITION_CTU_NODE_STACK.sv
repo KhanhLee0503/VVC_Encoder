@@ -19,24 +19,24 @@ module PARTITION_CTU_NODE_STACK
     (PARA_DEPTH < 1) ? 1 : $clog2(PARA_DEPTH + 1)
 )
 (
-  input                              I_CLK,
-  input                              I_RESETN,
-  input                              I_CLEAR,
+  input                            I_CLK,
+  input                            I_RESETN,
+  input                            I_CLEAR,
 
-  input                              I_PUSH,
-  input      [PARA_NODE_WD-1:0]      I_PUSH_DATA,
+  input                            I_PUSH,
+  input        [PARA_NODE_WD-1:0]  I_PUSH_DATA,
 
-  input                              I_POP,
+  input                            I_POP,
 
-  output logic                       O_POP_VALID,
-  output logic [PARA_NODE_WD-1:0]    O_POP_DATA,
+  output logic                     O_POP_VALID,
+  output logic [PARA_NODE_WD-1:0]  O_POP_DATA,
 
-  output logic                       O_EMPTY,
-  output logic                       O_FULL,
-  output logic [PARA_COUNT_WD-1:0]   O_COUNT
+  output logic                     O_EMPTY,
+  output logic                     O_FULL,
+  output logic [PARA_COUNT_WD-1:0] O_COUNT
 );
 
-logic [PARA_NODE_WD-1:0] r_memory [0:PARA_DEPTH-1];
+logic [PARA_NODE_WD-1:0]  r_memory [0:PARA_DEPTH-1];
 
 logic [PARA_COUNT_WD-1:0] r_count;
 logic [PARA_NODE_WD-1:0]  r_pop_data;
@@ -107,8 +107,8 @@ end
 assign O_POP_VALID = r_pop_valid;
 assign O_POP_DATA  = r_pop_data;
 
-assign O_EMPTY = (r_count == PARA_COUNT_WD'(0));
-assign O_FULL  = (r_count == PARA_COUNT_WD'(PARA_DEPTH));
-assign O_COUNT = r_count;
+assign O_EMPTY     = (r_count == PARA_COUNT_WD'(0));
+assign O_FULL      = (r_count == PARA_COUNT_WD'(PARA_DEPTH));
+assign O_COUNT     = r_count;
 
 endmodule: PARTITION_CTU_NODE_STACK

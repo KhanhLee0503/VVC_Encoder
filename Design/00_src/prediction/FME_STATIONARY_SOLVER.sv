@@ -19,40 +19,41 @@
 module FME_STATIONARY_SOLVER #(
   parameter int PARA_JOB_ID_WD = 16
 )(
-  input                       I_CLK,
-  input                       I_RESETN,
+  input                                    I_CLK,
+  input                                    I_RESETN,
 
-  input                       I_COEFF_VALID,
-  output logic                       O_COEFF_READY,
-  input  [PARA_JOB_ID_WD-1:0] I_COEFF_JOB_ID,
-  input  signed [5:0]         I_COEFF_BEST_MV_X,
-  input  signed [5:0]         I_COEFF_BEST_MV_Y,
-  input  [10:0]               I_COEFF_BEST_ADDR,
-  input  signed [24:0]        I_COEFF_A,
-  input  signed [24:0]        I_COEFF_B,
-  input  signed [24:0]        I_COEFF_C,
-  input  signed [24:0]        I_COEFF_D,
-  input  signed [24:0]        I_COEFF_E,
-  input                       I_COEFF_CAN_SOLVE,
-  input                       I_COEFF_INPUT_ERROR,
-  input                       I_COEFF_MISSING_NEIGHBOR,
+  input                                    I_COEFF_VALID,
+  output logic                             O_COEFF_READY,
+  input               [PARA_JOB_ID_WD-1:0] I_COEFF_JOB_ID,
+  input        signed [5:0]                I_COEFF_BEST_MV_X,
+  input        signed [5:0]                I_COEFF_BEST_MV_Y,
+  input               [10:0]               I_COEFF_BEST_ADDR,
+  input        signed [24:0]               I_COEFF_A,
+  input        signed [24:0]               I_COEFF_B,
+  input        signed [24:0]               I_COEFF_C,
+  input        signed [24:0]               I_COEFF_D,
+  input        signed [24:0]               I_COEFF_E,
+  input                                    I_COEFF_CAN_SOLVE,
+  input                                    I_COEFF_INPUT_ERROR,
+  input                                    I_COEFF_MISSING_NEIGHBOR,
 
-  output logic                       O_SOLVE_VALID,
-  input                       I_SOLVE_READY,
-  output logic [PARA_JOB_ID_WD-1:0] O_SOLVE_JOB_ID,
-  output logic signed [5:0]         O_SOLVE_BEST_MV_X,
-  output logic signed [5:0]         O_SOLVE_BEST_MV_Y,
-  output logic [10:0]               O_SOLVE_BEST_ADDR,
-  output logic signed [63:0]        O_SOLVE_DET,
-  output logic signed [63:0]        O_SOLVE_NX,
-  output logic signed [63:0]        O_SOLVE_NY,
-  output logic                      O_SOLVE_CAN_QUANTIZE,
-  output logic                      O_SOLVE_FALLBACK,
-  output logic                      O_SOLVE_INPUT_ERROR,
-  output logic                      O_SOLVE_MISSING_NEIGHBOR,
-  output logic [2:0]                O_SOLVE_STATUS,
-  output logic                       O_BUSY
+  output logic                             O_SOLVE_VALID,
+  input                                    I_SOLVE_READY,
+  output logic        [PARA_JOB_ID_WD-1:0] O_SOLVE_JOB_ID,
+  output logic signed [5:0]                O_SOLVE_BEST_MV_X,
+  output logic signed [5:0]                O_SOLVE_BEST_MV_Y,
+  output logic        [10:0]               O_SOLVE_BEST_ADDR,
+  output logic signed [63:0]               O_SOLVE_DET,
+  output logic signed [63:0]               O_SOLVE_NX,
+  output logic signed [63:0]               O_SOLVE_NY,
+  output logic                             O_SOLVE_CAN_QUANTIZE,
+  output logic                             O_SOLVE_FALLBACK,
+  output logic                             O_SOLVE_INPUT_ERROR,
+  output logic                             O_SOLVE_MISSING_NEIGHBOR,
+  output logic        [2:0]                O_SOLVE_STATUS,
+  output logic                             O_BUSY
 );
+
   localparam logic [2:0] PARA_STATUS_OK               = 3'd0;
   localparam logic [2:0] PARA_STATUS_INPUT_ERROR      = 3'd1;
   localparam logic [2:0] PARA_STATUS_MISSING_NEIGHBOR = 3'd2;
@@ -79,7 +80,7 @@ module FME_STATIONARY_SOLVER #(
   logic signed [49:0] w_lane0_product, w_lane1_product;
   logic signed [49:0] r_ab, r_cc, r_ce, r_bd, r_cd, r_ae;
   logic signed [63:0] w_det_next, w_nx_next, w_ny_next;
-  logic [63:0] w_abs_nx, w_abs_ny;
+  logic        [63:0] w_abs_nx, w_abs_ny;
 
   // Process 1: Store the current FSM state.
   always_ff @(posedge I_CLK, negedge I_RESETN) begin
@@ -177,21 +178,29 @@ module FME_STATIONARY_SOLVER #(
 
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_a <= '0; r_b <= '0; r_c <= '0; r_d <= '0; r_e <= '0;
-      r_ab <= '0; r_cc <= '0; r_ce <= '0;
-      r_bd <= '0; r_cd <= '0; r_ae <= '0;
-      O_SOLVE_JOB_ID            <= '0;
-      O_SOLVE_BEST_MV_X         <= '0;
-      O_SOLVE_BEST_MV_Y         <= '0;
-      O_SOLVE_BEST_ADDR         <= '0;
-      O_SOLVE_DET               <= '0;
-      O_SOLVE_NX                <= '0;
-      O_SOLVE_NY                <= '0;
-      O_SOLVE_CAN_QUANTIZE      <= 1'b0;
-      O_SOLVE_FALLBACK          <= 1'b0;
-      O_SOLVE_INPUT_ERROR       <= 1'b0;
-      O_SOLVE_MISSING_NEIGHBOR  <= 1'b0;
-      O_SOLVE_STATUS            <= PARA_STATUS_OK;
+      r_a                      <= '0;
+      r_b                      <= '0;
+      r_c                      <= '0;
+      r_d                      <= '0;
+      r_e                      <= '0;
+      r_ab                     <= '0;
+      r_cc                     <= '0;
+      r_ce                     <= '0;
+      r_bd                     <= '0;
+      r_cd                     <= '0;
+      r_ae                     <= '0;
+      O_SOLVE_JOB_ID           <= '0;
+      O_SOLVE_BEST_MV_X        <= '0;
+      O_SOLVE_BEST_MV_Y        <= '0;
+      O_SOLVE_BEST_ADDR        <= '0;
+      O_SOLVE_DET              <= '0;
+      O_SOLVE_NX               <= '0;
+      O_SOLVE_NY               <= '0;
+      O_SOLVE_CAN_QUANTIZE     <= 1'b0;
+      O_SOLVE_FALLBACK         <= 1'b0;
+      O_SOLVE_INPUT_ERROR      <= 1'b0;
+      O_SOLVE_MISSING_NEIGHBOR <= 1'b0;
+      O_SOLVE_STATUS           <= PARA_STATUS_OK;
     end else begin
       unique casez (r_current_state)
         ST_IDLE: begin
@@ -216,9 +225,9 @@ module FME_STATIONARY_SOLVER #(
               O_SOLVE_FALLBACK <= 1'b1;
             end else if (!I_COEFF_CAN_SOLVE) begin
               // Defense against inconsistent upstream flags.
-              O_SOLVE_STATUS       <= PARA_STATUS_INPUT_ERROR;
-              O_SOLVE_INPUT_ERROR  <= 1'b1;
-              O_SOLVE_FALLBACK     <= 1'b1;
+              O_SOLVE_STATUS      <= PARA_STATUS_INPUT_ERROR;
+              O_SOLVE_INPUT_ERROR <= 1'b1;
+              O_SOLVE_FALLBACK    <= 1'b1;
             end else begin
               r_a <= I_COEFF_A;
               r_b <= I_COEFF_B;

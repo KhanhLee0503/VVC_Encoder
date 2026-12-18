@@ -1,9 +1,0 @@
-HOST_CU_INTRA10C_PLAN_PASS cases=1653 legal=1625 invalid=28 descriptors=10736 bin_count=19530
-HOST_MPM_RANK_AND_SLOT_EQUIVALENCE_PASS
-HOST_CU_INTRA10C_INTEGRATION slice_is_i=0 cus=109 descriptors=703 bins=1257 regular=516
-HOST_CU_INTRA10C_INTEGRATION slice_is_i=1 cus=28 descriptors=138 bins=296 regular=84
-HOST_RTL08_ORACLE_PLAN_AND_MANIFEST_CROSSCHECK_PASS descriptors=10736
-BASELINE_HASH_PASS inherited_files=83 previous_rtl=32 contract_package=1
-ORIGINAL_RTL10B_BYTE_COMPARE_PASS inherited_files=83
-PREFLIGHT10C_PASS previous_rtl=32 new_rtl=2 tb=2 named_instances=6
-NOTE: Static source checks only; no HDL compilation or simulation.

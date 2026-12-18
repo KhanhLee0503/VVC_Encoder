@@ -13,14 +13,14 @@ module IME_FULL_COST_RAM #(
   parameter int unsigned PARA_COST_WD = 32,
   parameter int unsigned PARA_DEPTH   = 1089
 )(
-  input                          I_CLK,
-  input                          I_RESETN,
-  input                          I_WRITE_ENABLE,
-  input        [10:0]            I_WRITE_ADDR,
+  input                           I_CLK,
+  input                           I_RESETN,
+  input                           I_WRITE_ENABLE,
+  input        [10:0]             I_WRITE_ADDR,
   input        [PARA_COST_WD-1:0] I_WRITE_DATA,
-  input                          I_READ_ENABLE,
-  input        [10:0]            I_READ_ADDR,
-  output logic                   O_READ_VALID,
+  input                           I_READ_ENABLE,
+  input        [10:0]             I_READ_ADDR,
+  output logic                    O_READ_VALID,
   output logic [PARA_COST_WD-1:0] O_READ_DATA
 );
 

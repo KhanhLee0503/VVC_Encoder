@@ -7,111 +7,111 @@ module CABAC_CODING_CORE
   import CABAC_PKG::*;
   import CABAC_CONTEXT_DATA_PKG::*;
 (
-  input                     I_CLK,
-  input                     I_RESETN,
-  input                     I_ABORT,
-  input                     I_SLICE_START_VALID,
-  output logic              O_SLICE_START_READY,
-  input                     I_SLICE_IS_I,
-  input                     I_CABAC_INIT_SEL,
-  input        signed [7:0] I_SLICE_QP,
-  output logic              O_INIT_DONE,
-  input                     I_BIN_VALID,
-  output logic              O_BIN_READY,
-  input                     I_BIN_VALUE,
-  input        [1:0]        I_BIN_MODE,
-  input        [8:0]        I_BIN_CTX_IDX,
-  output logic              O_BIN_DONE,
-  input                     I_SLICE_END_VALID,
-  output logic              O_SLICE_END_READY,
-  output logic              O_SLICE_DONE,
-  output logic              O_BUSY,
-  output logic              O_ERROR,
-  output logic [3:0]        O_ERROR_CODE,
-  output logic [4:0]        O_CONTROL_STATE,
-  output logic              O_BYTE_VALID,
-  input                     I_BYTE_READY,
-  output logic [7:0]        O_BYTE_DATA,
-  output logic              O_BYTE_LAST,
-  output logic [8:0]        O_STATE_RANGE,
-  output logic [31:0]       O_STATE_LOW,
-  output logic [4:0]        O_STATE_BITS_LEFT,
-  output logic [7:0]        O_BUFFERED_BYTE,
-  output logic [31:0]       O_PENDING_COUNT
+  input                      I_CLK,
+  input                      I_RESETN,
+  input                      I_ABORT,
+  input                      I_SLICE_START_VALID,
+  output logic               O_SLICE_START_READY,
+  input                      I_SLICE_IS_I,
+  input                      I_CABAC_INIT_SEL,
+  input        signed [7:0]  I_SLICE_QP,
+  output logic               O_INIT_DONE,
+  input                      I_BIN_VALID,
+  output logic               O_BIN_READY,
+  input                      I_BIN_VALUE,
+  input               [1:0]  I_BIN_MODE,
+  input               [8:0]  I_BIN_CTX_IDX,
+  output logic               O_BIN_DONE,
+  input                      I_SLICE_END_VALID,
+  output logic               O_SLICE_END_READY,
+  output logic               O_SLICE_DONE,
+  output logic               O_BUSY,
+  output logic               O_ERROR,
+  output logic        [3:0]  O_ERROR_CODE,
+  output logic        [4:0]  O_CONTROL_STATE,
+  output logic               O_BYTE_VALID,
+  input                      I_BYTE_READY,
+  output logic        [7:0]  O_BYTE_DATA,
+  output logic               O_BYTE_LAST,
+  output logic        [8:0]  O_STATE_RANGE,
+  output logic        [31:0] O_STATE_LOW,
+  output logic        [4:0]  O_STATE_BITS_LEFT,
+  output logic        [7:0]  O_BUFFERED_BYTE,
+  output logic        [31:0] O_PENDING_COUNT
 );
 
-  logic           w_sub_abort;
-  logic           w_init_valid;
-  logic           w_ctx_init_ready;
-  logic           w_slice_is_i;
-  logic           w_cabac_init_sel;
-  logic signed [7:0] w_slice_qp;
-  logic           w_ctx_init_done;
-  logic           w_ctx_req_valid;
-  logic           w_ctx_req_ready;
-  logic           w_ctx_req_write;
-  logic [8:0]     w_ctx_req_idx;
-  logic [31:0]    w_ctx_req_state;
-  logic           w_ctx_rsp_valid;
-  logic           w_ctx_rsp_ready;
-  logic           w_ctx_rsp_write;
-  logic [8:0]     w_ctx_rsp_idx;
-  logic [31:0]    w_ctx_rsp_state;
-  logic           w_ctx_rsp_error;
-  logic           w_ctx_error;
-  logic           w_prob_req_valid;
-  logic           w_prob_req_ready;
-  logic [31:0]    w_prob_req_state;
-  logic           w_arith_req_bin;
-  logic           w_prob_rsp_valid;
-  logic           w_prob_rsp_ready;
-  logic           w_prob_rsp_mps;
-  logic [7:0]     w_prob_rsp_range_lps;
-  logic [31:0]    w_prob_rsp_state;
-  logic           w_prob_rsp_error;
-  logic           w_arith_init_ready;
-  logic           w_arith_initialized;
-  logic           w_arith_req_valid;
-  logic           w_arith_req_ready;
-  logic [1:0]     w_arith_req_mode;
-  logic           w_arith_req_mps;
-  logic [7:0]     w_arith_req_range_lps;
-  logic           w_raw_ready;
-  logic           w_raw_valid;
-  logic [8:0]     w_raw_range;
-  logic [31:0]    w_raw_low;
-  logic [4:0]     w_raw_bits_left;
-  logic [1:0]     w_raw_mode;
-  logic           w_raw_terminal;
-  logic           w_raw_error;
-  logic           w_commit_valid;
-  logic           w_commit_ready;
-  logic [8:0]     w_commit_range;
-  logic [31:0]    w_commit_low;
-  logic [4:0]     w_commit_bits_left;
-  logic           w_commit_error;
-  logic           w_terminated;
-  logic           w_norm_ready;
-  logic           w_norm_valid;
-  logic [8:0]     w_norm_range;
-  logic [31:0]    w_norm_low;
-  logic [4:0]     w_norm_bits_left;
-  logic [1:0]     w_norm_mode;
-  logic           w_norm_terminal;
-  logic           w_norm_writeout;
-  logic           w_norm_error;
-  logic           w_byte_init_ready;
-  logic           w_byte_req_valid;
-  logic           w_byte_req_ready;
-  logic [1:0]     w_byte_req_cmd;
-  logic [31:0]    w_byte_req_low;
-  logic [4:0]     w_byte_req_bits_left;
-  logic           w_byte_rsp_valid;
-  logic           w_byte_rsp_ready;
-  logic [31:0]    w_byte_rsp_low;
-  logic [4:0]     w_byte_rsp_bits_left;
-  logic           w_byte_rsp_error;
-  logic           w_byte_finished;
+  logic               w_sub_abort;
+  logic               w_init_valid;
+  logic               w_ctx_init_ready;
+  logic               w_slice_is_i;
+  logic               w_cabac_init_sel;
+  logic signed [7:0]  w_slice_qp;
+  logic               w_ctx_init_done;
+  logic               w_ctx_req_valid;
+  logic               w_ctx_req_ready;
+  logic               w_ctx_req_write;
+  logic        [8:0]  w_ctx_req_idx;
+  logic        [31:0] w_ctx_req_state;
+  logic               w_ctx_rsp_valid;
+  logic               w_ctx_rsp_ready;
+  logic               w_ctx_rsp_write;
+  logic        [8:0]  w_ctx_rsp_idx;
+  logic        [31:0] w_ctx_rsp_state;
+  logic               w_ctx_rsp_error;
+  logic               w_ctx_error;
+  logic               w_prob_req_valid;
+  logic               w_prob_req_ready;
+  logic        [31:0] w_prob_req_state;
+  logic               w_arith_req_bin;
+  logic               w_prob_rsp_valid;
+  logic               w_prob_rsp_ready;
+  logic               w_prob_rsp_mps;
+  logic        [7:0]  w_prob_rsp_range_lps;
+  logic        [31:0] w_prob_rsp_state;
+  logic               w_prob_rsp_error;
+  logic               w_arith_init_ready;
+  logic               w_arith_initialized;
+  logic               w_arith_req_valid;
+  logic               w_arith_req_ready;
+  logic        [1:0]  w_arith_req_mode;
+  logic               w_arith_req_mps;
+  logic        [7:0]  w_arith_req_range_lps;
+  logic               w_raw_ready;
+  logic               w_raw_valid;
+  logic        [8:0]  w_raw_range;
+  logic        [31:0] w_raw_low;
+  logic        [4:0]  w_raw_bits_left;
+  logic        [1:0]  w_raw_mode;
+  logic               w_raw_terminal;
+  logic               w_raw_error;
+  logic               w_commit_valid;
+  logic               w_commit_ready;
+  logic        [8:0]  w_commit_range;
+  logic        [31:0] w_commit_low;
+  logic        [4:0]  w_commit_bits_left;
+  logic               w_commit_error;
+  logic               w_terminated;
+  logic               w_norm_ready;
+  logic               w_norm_valid;
+  logic        [8:0]  w_norm_range;
+  logic        [31:0] w_norm_low;
+  logic        [4:0]  w_norm_bits_left;
+  logic        [1:0]  w_norm_mode;
+  logic               w_norm_terminal;
+  logic               w_norm_writeout;
+  logic               w_norm_error;
+  logic               w_byte_init_ready;
+  logic               w_byte_req_valid;
+  logic               w_byte_req_ready;
+  logic        [1:0]  w_byte_req_cmd;
+  logic        [31:0] w_byte_req_low;
+  logic        [4:0]  w_byte_req_bits_left;
+  logic               w_byte_rsp_valid;
+  logic               w_byte_rsp_ready;
+  logic        [31:0] w_byte_rsp_low;
+  logic        [4:0]  w_byte_rsp_bits_left;
+  logic               w_byte_rsp_error;
+  logic               w_byte_finished;
 
   CABAC_MAIN_CONTROLLER u_main_controller (
     .I_CLK                 (I_CLK),

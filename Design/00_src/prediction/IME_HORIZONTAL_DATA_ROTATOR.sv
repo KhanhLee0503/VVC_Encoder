@@ -11,32 +11,32 @@
 module IME_HORIZONTAL_DATA_ROTATOR #(
   parameter int unsigned PARA_PIXEL_WD = 10
 )(
-  input                                  I_CLK,
-  input                                  I_RESETN,
-  input        [16*PARA_PIXEL_WD-1:0]   I_AC_DATA,
-  input        [32*PARA_PIXEL_WD-1:0]   I_B_DATA,
-  input                                  I_AC_IS_C,
-  input        [5:0]                     I_START_X,
-  input        [5:0]                     I_ROW_Y,
-  input        [5:0]                     I_CU_W,
-  input                                  I_INPUT_VALID,
-  output logic [33*PARA_PIXEL_WD-1:0]   O_ROW_DATA,
-  output logic                           O_ROW_VALID,
-  output logic                           O_EXTRA_VALID,
-  output logic [5:0]                     O_ROW_Y,
-  output logic [5:0]                     O_START_X
+  input                               I_CLK,
+  input                               I_RESETN,
+  input        [16*PARA_PIXEL_WD-1:0] I_AC_DATA,
+  input        [32*PARA_PIXEL_WD-1:0] I_B_DATA,
+  input                               I_AC_IS_C,
+  input        [5:0]                  I_START_X,
+  input        [5:0]                  I_ROW_Y,
+  input        [5:0]                  I_CU_W,
+  input                               I_INPUT_VALID,
+  output logic [33*PARA_PIXEL_WD-1:0] O_ROW_DATA,
+  output logic                        O_ROW_VALID,
+  output logic                        O_EXTRA_VALID,
+  output logic [5:0]                  O_ROW_Y,
+  output logic [5:0]                  O_START_X
 );
 
-logic [48*PARA_PIXEL_WD-1:0] w_combined_row;
-logic [33*PARA_PIXEL_WD-1:0] w_selected_row;
-logic [5:0]                  w_base_offset;
-logic [33*PARA_PIXEL_WD-1:0] r_row_data;
-logic                         r_row_valid;
-logic                         r_extra_valid;
-logic [5:0]                   r_row_y;
-logic [5:0]                   r_start_x;
-integer                       w_lane;
-integer                       w_source_lane;
+logic   [48*PARA_PIXEL_WD-1:0] w_combined_row;
+logic   [33*PARA_PIXEL_WD-1:0] w_selected_row;
+logic   [5:0]                  w_base_offset;
+logic   [33*PARA_PIXEL_WD-1:0] r_row_data;
+logic                          r_row_valid;
+logic                          r_extra_valid;
+logic   [5:0]                  r_row_y;
+logic   [5:0]                  r_start_x;
+integer                        w_lane;
+integer                        w_source_lane;
 
 always_comb begin
   w_combined_row = '0;
@@ -46,11 +46,11 @@ always_comb begin
 
   if (!I_AC_IS_C) begin
     w_combined_row = {I_B_DATA, I_AC_DATA};
-    w_base_offset = I_START_X;
+    w_base_offset  = I_START_X;
   end
   else begin
     w_combined_row = {I_AC_DATA, I_B_DATA};
-    w_base_offset = I_START_X - 6'd16;
+    w_base_offset  = I_START_X - 6'd16;
   end
 
   for (w_lane = 0; w_lane < 33; w_lane++) begin
@@ -81,8 +81,8 @@ always_ff @(posedge I_CLK, negedge I_RESETN) begin
     r_extra_valid <= I_INPUT_VALID && (I_START_X < 6'd32);
 
     if (I_INPUT_VALID) begin
-      r_row_y       <= I_ROW_Y;
-      r_start_x     <= I_START_X;
+      r_row_y   <= I_ROW_Y;
+      r_start_x <= I_START_X;
     end
   end
 end

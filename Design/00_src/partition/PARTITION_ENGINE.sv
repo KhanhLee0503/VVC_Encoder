@@ -26,50 +26,50 @@
 
 module PARTITION_ENGINE
 #(
-  parameter PARA_CTU_ID_WD           = 9,
-  parameter PARA_CTU_X_WD            = 5,
-  parameter PARA_CTU_Y_WD            = 5,
-  parameter PARA_QP_WD               = 6,
+  parameter         PARA_CTU_ID_WD          = 9,
+  parameter         PARA_CTU_X_WD           = 5,
+  parameter         PARA_CTU_Y_WD           = 5,
+  parameter         PARA_QP_WD              = 6,
 
-  parameter PARA_STACK_DEPTH         = 64,
-  parameter PARA_LEAF_FIFO_DEPTH     = 256,
-  parameter PARA_SYNTAX_FIFO_DEPTH   = 256,
+  parameter         PARA_STACK_DEPTH        = 64,
+  parameter         PARA_LEAF_FIFO_DEPTH    = 256,
+  parameter         PARA_SYNTAX_FIFO_DEPTH  = 256,
 
   // 1: semantic FIFO feeds Interpreter and emits coded SE/NODE_DONE.
   // 0: preserve the original semantic event ready/valid interface.
-  parameter PARA_ENABLE_SE_OUTPUT    = 1,
+  parameter         PARA_ENABLE_SE_OUTPUT   = 1,
 
-  parameter PARA_MIN_CB_SIZE         = 4,
-  parameter PARA_MIN_QT_SIZE         = 8,
-  parameter PARA_MIN_BT_SIZE         = 8,
-  parameter PARA_MAX_BT_SIZE_INTRA   = 32,
-  parameter PARA_MAX_BT_SIZE_INTER   = 128,
-  parameter PARA_MIN_TT_SIZE         = 8,
-  parameter PARA_MAX_TT_SIZE_INTRA   = 32,
-  parameter PARA_MAX_TT_SIZE_INTER   = 64,
-  parameter PARA_MAX_MTT_DEPTH       = 3,
-  parameter PARA_MAX_LEAF_SIZE       = 32,
-  parameter PARA_MIN_LEAF_SIZE       = 8,
-  parameter PARA_ENABLE_TT           = 1,
+  parameter         PARA_MIN_CB_SIZE        = 4,
+  parameter         PARA_MIN_QT_SIZE        = 8,
+  parameter         PARA_MIN_BT_SIZE        = 8,
+  parameter         PARA_MAX_BT_SIZE_INTRA  = 32,
+  parameter         PARA_MAX_BT_SIZE_INTER  = 128,
+  parameter         PARA_MIN_TT_SIZE        = 8,
+  parameter         PARA_MAX_TT_SIZE_INTRA  = 32,
+  parameter         PARA_MAX_TT_SIZE_INTER  = 64,
+  parameter         PARA_MAX_MTT_DEPTH      = 3,
+  parameter         PARA_MAX_LEAF_SIZE      = 32,
+  parameter         PARA_MIN_LEAF_SIZE      = 8,
+  parameter         PARA_ENABLE_TT          = 1,
 
-  parameter PARA_USE_VARIANCE        = 0,
-  parameter [15:0] PARA_IDTV_BIAS    = 16'd40,
-  parameter [3:0]  PARA_HIGH_SHIFT   = 4'd1,
+  parameter         PARA_USE_VARIANCE       = 0,
+  parameter  [15:0] PARA_IDTV_BIAS          = 16'd40,
+  parameter  [3:0]  PARA_HIGH_SHIFT         = 4'd1,
 
-  localparam PARA_NODE_WD            = 64,
-  localparam PARA_CU_ID_WD           = 8,
-  localparam PARA_FEATURE_DATA_WD    = 96,
-  localparam PARA_TILE_DATA_WD       = 160,
-  localparam PARA_FEATURE_ADDR_WD    = 9,
-  localparam PARA_CTU_RD_ADDR_WD     = 11,
-  localparam PARA_CTU_RD_DATA_WD     = 128,
+  localparam        PARA_NODE_WD            = 64,
+  localparam        PARA_CU_ID_WD           = 8,
+  localparam        PARA_FEATURE_DATA_WD    = 96,
+  localparam        PARA_TILE_DATA_WD       = 160,
+  localparam        PARA_FEATURE_ADDR_WD    = 9,
+  localparam        PARA_CTU_RD_ADDR_WD     = 11,
+  localparam        PARA_CTU_RD_DATA_WD     = 128,
 
-  localparam PARA_SUM_WD             = 24,
-  localparam PARA_SUM_SQ_WD          = 34,
-  localparam PARA_DV_WD              = 23,
-  localparam PARA_IDTV_WD            = 25,
-  localparam PARA_VAR_WD             = 48,
-  localparam PARA_FEATURE_SUMMARY_WD = 10,
+  localparam        PARA_SUM_WD             = 24,
+  localparam        PARA_SUM_SQ_WD          = 34,
+  localparam        PARA_DV_WD              = 23,
+  localparam        PARA_IDTV_WD            = 25,
+  localparam        PARA_VAR_WD             = 48,
+  localparam        PARA_FEATURE_SUMMARY_WD = 10,
 
   localparam PARA_STACK_COUNT_WD =
     (PARA_STACK_DEPTH < 1) ? 1 :
@@ -94,19 +94,19 @@ module PARTITION_ENGINE
   input                                   I_DONE_ACK,
   input                                   I_CLEAR_ERROR,
 
-  input      [PARA_CTU_ID_WD-1:0]         I_CTU_ID,
-  input      [PARA_CTU_X_WD-1:0]          I_CTU_X,
-  input      [PARA_CTU_Y_WD-1:0]          I_CTU_Y,
-  input      [7:0]                        I_VALID_WIDTH,
-  input      [7:0]                        I_VALID_HEIGHT,
-  input      [PARA_QP_WD-1:0]             I_QP,
-  input      [3:0]                        I_BOUNDARY_FLAGS,
+  input        [PARA_CTU_ID_WD-1:0]       I_CTU_ID,
+  input        [PARA_CTU_X_WD-1:0]        I_CTU_X,
+  input        [PARA_CTU_Y_WD-1:0]        I_CTU_Y,
+  input        [7:0]                      I_VALID_WIDTH,
+  input        [7:0]                      I_VALID_HEIGHT,
+  input        [PARA_QP_WD-1:0]           I_QP,
+  input        [3:0]                      I_BOUNDARY_FLAGS,
 
   // Local CTU luma-buffer read interface.
   output logic                            O_CTU_RD_REQ,
   output logic [PARA_CTU_RD_ADDR_WD-1:0]  O_CTU_RD_ADDR,
   input                                   I_CTU_RD_VALID,
-  input      [PARA_CTU_RD_DATA_WD-1:0]    I_CTU_RD_DATA,
+  input        [PARA_CTU_RD_DATA_WD-1:0]  I_CTU_RD_DATA,
 
   // Leaf-CU output stream for downstream I/P CU mode decision.
   // Final Leaf geometry uses Partition size codes 1..3:
@@ -198,297 +198,297 @@ module PARTITION_ENGINE
 // CTU transaction and metadata.
 //-----------------------------------------------------------
 
-logic w_start_fire;
-logic w_meta_load;
-logic w_meta_clear;
-logic w_meta_valid;
-logic w_meta_feature_ready;
-logic w_meta_feature_done;
+logic                               w_start_fire;
+logic                               w_meta_load;
+logic                               w_meta_clear;
+logic                               w_meta_valid;
+logic                               w_meta_feature_ready;
+logic                               w_meta_feature_done;
 
-logic [PARA_CTU_ID_WD-1:0] w_meta_ctu_id;
-logic [PARA_CTU_X_WD-1:0]  w_meta_ctu_x;
-logic [PARA_CTU_Y_WD-1:0]  w_meta_ctu_y;
-logic [7:0]                 w_meta_valid_width;
-logic [7:0]                 w_meta_valid_height;
-logic [PARA_QP_WD-1:0]      w_meta_qp;
-logic [3:0]                 w_meta_boundary_flags;
-logic [PARA_NODE_WD-1:0]    w_root_node;
+logic [PARA_CTU_ID_WD-1:0]          w_meta_ctu_id;
+logic [PARA_CTU_X_WD-1:0]           w_meta_ctu_x;
+logic [PARA_CTU_Y_WD-1:0]           w_meta_ctu_y;
+logic [7:0]                         w_meta_valid_width;
+logic [7:0]                         w_meta_valid_height;
+logic [PARA_QP_WD-1:0]              w_meta_qp;
+logic [3:0]                         w_meta_boundary_flags;
+logic [PARA_NODE_WD-1:0]            w_root_node;
 
 //-----------------------------------------------------------
 // Feature tile loader.
 //-----------------------------------------------------------
 
-logic                            w_feature_start;
-logic                            w_tile_loader_busy;
-logic                            w_tile_loader_done;
+logic                               w_feature_start;
+logic                               w_tile_loader_busy;
+logic                               w_tile_loader_done;
 
-logic                            w_tile_a_valid;
-logic [4:0]                      w_tile_a_x;
-logic [4:0]                      w_tile_a_y;
-logic [PARA_TILE_DATA_WD-1:0]    w_tile_a_data;
+logic                               w_tile_a_valid;
+logic [4:0]                         w_tile_a_x;
+logic [4:0]                         w_tile_a_y;
+logic [PARA_TILE_DATA_WD-1:0]       w_tile_a_data;
 
-logic                            w_tile_b_valid;
-logic [4:0]                      w_tile_b_x;
-logic [4:0]                      w_tile_b_y;
-logic [PARA_TILE_DATA_WD-1:0]    w_tile_b_data;
+logic                               w_tile_b_valid;
+logic [4:0]                         w_tile_b_x;
+logic [4:0]                         w_tile_b_y;
+logic [PARA_TILE_DATA_WD-1:0]       w_tile_b_data;
 
 //-----------------------------------------------------------
 // Feature extractor pipelines.
 //-----------------------------------------------------------
 
-logic                            w_feature_a_valid;
-logic [PARA_FEATURE_DATA_WD-1:0] w_feature_a_data;
-logic                            w_feature_b_valid;
-logic [PARA_FEATURE_DATA_WD-1:0] w_feature_b_data;
+logic                               w_feature_a_valid;
+logic [PARA_FEATURE_DATA_WD-1:0]    w_feature_a_data;
+logic                               w_feature_b_valid;
+logic [PARA_FEATURE_DATA_WD-1:0]    w_feature_b_data;
 
-logic [4:0] r_tile_a_x_d1;
-logic [4:0] r_tile_a_y_d1;
-logic [4:0] r_tile_a_x_d2;
-logic [4:0] r_tile_a_y_d2;
-logic       r_tile_a_valid_d1;
-logic       r_tile_a_valid_d2;
+logic [4:0]                         r_tile_a_x_d1;
+logic [4:0]                         r_tile_a_y_d1;
+logic [4:0]                         r_tile_a_x_d2;
+logic [4:0]                         r_tile_a_y_d2;
+logic                               r_tile_a_valid_d1;
+logic                               r_tile_a_valid_d2;
 
-logic [4:0] r_tile_b_x_d1;
-logic [4:0] r_tile_b_y_d1;
-logic [4:0] r_tile_b_x_d2;
-logic [4:0] r_tile_b_y_d2;
-logic       r_tile_b_valid_d1;
-logic       r_tile_b_valid_d2;
+logic [4:0]                         r_tile_b_x_d1;
+logic [4:0]                         r_tile_b_y_d1;
+logic [4:0]                         r_tile_b_x_d2;
+logic [4:0]                         r_tile_b_y_d2;
+logic                               r_tile_b_valid_d1;
+logic                               r_tile_b_valid_d2;
 
 //-----------------------------------------------------------
 // Feature-bank write/read interconnect.
 //-----------------------------------------------------------
 
-logic [PARA_FEATURE_ADDR_WD-1:0] w_feature_bank_a_wr_addr;
-logic [PARA_FEATURE_ADDR_WD-1:0] w_feature_bank_b_wr_addr;
-logic                            w_feature_bank_a_wr_en;
-logic                            w_feature_bank_b_wr_en;
+logic [PARA_FEATURE_ADDR_WD-1:0]    w_feature_bank_a_wr_addr;
+logic [PARA_FEATURE_ADDR_WD-1:0]    w_feature_bank_b_wr_addr;
+logic                               w_feature_bank_a_wr_en;
+logic                               w_feature_bank_b_wr_en;
 
-logic                            w_feature_bank_a_rd_en;
-logic [PARA_FEATURE_ADDR_WD-1:0] w_feature_bank_a_rd_addr;
-logic                            w_feature_bank_a_rd_valid;
-logic [PARA_FEATURE_DATA_WD-1:0] w_feature_bank_a_rd_data;
+logic                               w_feature_bank_a_rd_en;
+logic [PARA_FEATURE_ADDR_WD-1:0]    w_feature_bank_a_rd_addr;
+logic                               w_feature_bank_a_rd_valid;
+logic [PARA_FEATURE_DATA_WD-1:0]    w_feature_bank_a_rd_data;
 
-logic                            w_feature_bank_b_rd_en;
-logic [PARA_FEATURE_ADDR_WD-1:0] w_feature_bank_b_rd_addr;
-logic                            w_feature_bank_b_rd_valid;
-logic [PARA_FEATURE_DATA_WD-1:0] w_feature_bank_b_rd_data;
+logic                               w_feature_bank_b_rd_en;
+logic [PARA_FEATURE_ADDR_WD-1:0]    w_feature_bank_b_rd_addr;
+logic                               w_feature_bank_b_rd_valid;
+logic [PARA_FEATURE_DATA_WD-1:0]    w_feature_bank_b_rd_data;
 
 //-----------------------------------------------------------
 // DFS node stack.
 //-----------------------------------------------------------
 
-logic                         w_stack_clear;
-logic                         w_stack_push;
-logic [PARA_NODE_WD-1:0]      w_stack_push_data;
-logic                         w_stack_pop;
-logic                         w_stack_pop_valid;
-logic [PARA_NODE_WD-1:0]      w_stack_pop_data;
-logic                         w_stack_empty;
-logic                         w_stack_full;
-logic [PARA_STACK_COUNT_WD-1:0] w_stack_count;
+logic                               w_stack_clear;
+logic                               w_stack_push;
+logic [PARA_NODE_WD-1:0]            w_stack_push_data;
+logic                               w_stack_pop;
+logic                               w_stack_pop_valid;
+logic [PARA_NODE_WD-1:0]            w_stack_pop_data;
+logic                               w_stack_empty;
+logic                               w_stack_full;
+logic [PARA_STACK_COUNT_WD-1:0]     w_stack_count;
 
 //-----------------------------------------------------------
 // Current node.
 //-----------------------------------------------------------
 
-logic                         w_node_clear;
-logic                         w_node_load;
-logic [PARA_NODE_WD-1:0]      w_node_load_data;
+logic                               w_node_clear;
+logic                               w_node_load;
+logic [PARA_NODE_WD-1:0]            w_node_load_data;
 
-logic                         w_node_valid;
-logic [PARA_NODE_WD-1:0]      w_node_data;
-logic [10:0]                  w_node_id;
-logic [4:0]                   w_node_x_unit;
-logic [4:0]                   w_node_y_unit;
-logic [6:0]                   w_node_x;
-logic [6:0]                   w_node_y;
-logic [2:0]                   w_node_width_code;
-logic [2:0]                   w_node_height_code;
-logic [7:0]                   w_node_width;
-logic [7:0]                   w_node_height;
-logic [7:0]                   w_node_valid_width;
-logic [7:0]                   w_node_valid_height;
-logic [2:0]                   w_node_qt_depth;
-logic [2:0]                   w_node_mtt_depth;
-logic [2:0]                   w_node_depth_offset;
-logic                         w_node_tree_phase;
-logic [1:0]                   w_node_tree_type;
-logic [2:0]                   w_node_parent_split_type;
-logic [3:0]                   w_node_boundary_flags;
-logic [1:0]                   w_node_part_idx;
+logic                               w_node_valid;
+logic [PARA_NODE_WD-1:0]            w_node_data;
+logic [10:0]                        w_node_id;
+logic [4:0]                         w_node_x_unit;
+logic [4:0]                         w_node_y_unit;
+logic [6:0]                         w_node_x;
+logic [6:0]                         w_node_y;
+logic [2:0]                         w_node_width_code;
+logic [2:0]                         w_node_height_code;
+logic [7:0]                         w_node_width;
+logic [7:0]                         w_node_height;
+logic [7:0]                         w_node_valid_width;
+logic [7:0]                         w_node_valid_height;
+logic [2:0]                         w_node_qt_depth;
+logic [2:0]                         w_node_mtt_depth;
+logic [2:0]                         w_node_depth_offset;
+logic                               w_node_tree_phase;
+logic [1:0]                         w_node_tree_type;
+logic [2:0]                         w_node_parent_split_type;
+logic [3:0]                         w_node_boundary_flags;
+logic [1:0]                         w_node_part_idx;
 
 //-----------------------------------------------------------
 // Constraint checker.
 //-----------------------------------------------------------
 
-logic       w_legal_none;
-logic       w_legal_qt;
-logic       w_legal_hbt;
-logic       w_legal_vbt;
-logic       w_legal_htt;
-logic       w_legal_vtt;
-logic [5:0] w_legal_mask;
-logic [5:0] w_normative_mask;
-logic       w_split_geometry_error;
-logic       w_split_unsupported_node;
+logic                               w_legal_none;
+logic                               w_legal_qt;
+logic                               w_legal_hbt;
+logic                               w_legal_vbt;
+logic                               w_legal_htt;
+logic                               w_legal_vtt;
+logic [5:0]                         w_legal_mask;
+logic [5:0]                         w_normative_mask;
+logic                               w_split_geometry_error;
+logic                               w_split_unsupported_node;
 
 //-----------------------------------------------------------
 // Region-feature query.
 //-----------------------------------------------------------
 
-logic                     w_query_start;
-logic                     w_query_busy;
-logic                     w_query_done;
+logic                               w_query_start;
+logic                               w_query_busy;
+logic                               w_query_done;
 
-logic [PARA_SUM_WD-1:0]    w_region_sum;
-logic [PARA_SUM_SQ_WD-1:0] w_region_sum_sq;
-logic [PARA_DV_WD-1:0]     w_region_dv_h;
-logic [PARA_DV_WD-1:0]     w_region_dv_v;
-logic [PARA_DV_WD-1:0]     w_region_dv_dl;
-logic [PARA_DV_WD-1:0]     w_region_dv_dr;
+logic [PARA_SUM_WD-1:0]             w_region_sum;
+logic [PARA_SUM_SQ_WD-1:0]          w_region_sum_sq;
+logic [PARA_DV_WD-1:0]              w_region_dv_h;
+logic [PARA_DV_WD-1:0]              w_region_dv_v;
+logic [PARA_DV_WD-1:0]              w_region_dv_dl;
+logic [PARA_DV_WD-1:0]              w_region_dv_dr;
 
 //-----------------------------------------------------------
 // Activity and direction classifiers.
 //-----------------------------------------------------------
 
-logic                      w_classify_valid;
+logic                               w_classify_valid;
 
-logic                      w_activity_valid;
-logic [1:0]                w_activity;
-logic                      w_activity_low;
-logic                      w_activity_medium;
-logic                      w_activity_high;
-logic [PARA_IDTV_WD-1:0]   w_idtv;
-logic [PARA_IDTV_WD-1:0]   w_idtv_low_threshold;
-logic [PARA_IDTV_WD-1:0]   w_idtv_high_threshold;
-logic [PARA_VAR_WD-1:0]    w_var_num;
+logic                               w_activity_valid;
+logic [1:0]                         w_activity;
+logic                               w_activity_low;
+logic                               w_activity_medium;
+logic                               w_activity_high;
+logic [PARA_IDTV_WD-1:0]            w_idtv;
+logic [PARA_IDTV_WD-1:0]            w_idtv_low_threshold;
+logic [PARA_IDTV_WD-1:0]            w_idtv_high_threshold;
+logic [PARA_VAR_WD-1:0]             w_var_num;
 
-logic                      w_direction_valid;
-logic                      w_dominant;
-logic                      w_strong_dominant;
-logic [2:0]                w_direction;
-logic [2:0]                w_second_direction;
-logic                      w_horizontal_dominant;
-logic                      w_vertical_dominant;
-logic                      w_diagonal_dominant;
-logic [PARA_DV_WD-1:0]     w_m1;
-logic [PARA_DV_WD-1:0]     w_m2;
+logic                               w_direction_valid;
+logic                               w_dominant;
+logic                               w_strong_dominant;
+logic [2:0]                         w_direction;
+logic [2:0]                         w_second_direction;
+logic                               w_horizontal_dominant;
+logic                               w_vertical_dominant;
+logic                               w_diagonal_dominant;
+logic [PARA_DV_WD-1:0]              w_m1;
+logic [PARA_DV_WD-1:0]              w_m2;
 
 //-----------------------------------------------------------
 // Direct split decision.
 //-----------------------------------------------------------
 
-logic       w_decision_input_valid;
-logic       w_decision_valid;
-logic [2:0] w_selected_split_type;
-logic       w_fallback_used;
+logic                               w_decision_input_valid;
+logic                               w_decision_valid;
+logic [2:0]                         w_selected_split_type;
+logic                               w_fallback_used;
 
 //-----------------------------------------------------------
 // Child-node generator.
 //-----------------------------------------------------------
 
-logic                      w_child_gen_valid;
-logic [PARA_NODE_WD-1:0]   w_child_parent_node;
-logic [2:0]                w_child_split_type;
-logic [10:0]               w_child_node_id_base;
+logic                               w_child_gen_valid;
+logic [PARA_NODE_WD-1:0]            w_child_parent_node;
+logic [2:0]                         w_child_split_type;
+logic [10:0]                        w_child_node_id_base;
 
-logic                      w_child_valid;
-logic [2:0]                w_child_count;
-logic [PARA_NODE_WD-1:0]   w_child_0;
-logic [PARA_NODE_WD-1:0]   w_child_1;
-logic [PARA_NODE_WD-1:0]   w_child_2;
-logic [PARA_NODE_WD-1:0]   w_child_3;
+logic                               w_child_valid;
+logic [2:0]                         w_child_count;
+logic [PARA_NODE_WD-1:0]            w_child_0;
+logic [PARA_NODE_WD-1:0]            w_child_1;
+logic [PARA_NODE_WD-1:0]            w_child_2;
+logic [PARA_NODE_WD-1:0]            w_child_3;
 
 //-----------------------------------------------------------
 // Leaf FIFO.
 //-----------------------------------------------------------
 
-logic                         w_leaf_clear;
-logic                         w_leaf_wr_valid;
-logic                         w_leaf_wr_ready;
-logic [PARA_CU_ID_WD-1:0]     w_leaf_wr_cu_id;
-logic [PARA_NODE_WD-1:0]      w_leaf_wr_node_data;
+logic                               w_leaf_clear;
+logic                               w_leaf_wr_valid;
+logic                               w_leaf_wr_ready;
+logic [PARA_CU_ID_WD-1:0]           w_leaf_wr_cu_id;
+logic [PARA_NODE_WD-1:0]            w_leaf_wr_node_data;
 logic [PARA_FEATURE_SUMMARY_WD-1:0] r_leaf_feature_summary;
 
-logic                         w_leaf_rd_valid;
-logic [PARA_CU_ID_WD-1:0]     w_leaf_rd_cu_id;
-logic [PARA_NODE_WD-1:0]      w_leaf_rd_node_data;
+logic                               w_leaf_rd_valid;
+logic [PARA_CU_ID_WD-1:0]           w_leaf_rd_cu_id;
+logic [PARA_NODE_WD-1:0]            w_leaf_rd_node_data;
 logic [PARA_FEATURE_SUMMARY_WD-1:0] w_leaf_rd_feature_summary;
-logic                         w_leaf_empty;
-logic                         w_leaf_full;
-logic [PARA_LEAF_COUNT_WD-1:0] w_leaf_fifo_count;
+logic                               w_leaf_empty;
+logic                               w_leaf_full;
+logic [PARA_LEAF_COUNT_WD-1:0]      w_leaf_fifo_count;
 
 //-----------------------------------------------------------
 // Syntax FIFO.
 //-----------------------------------------------------------
 
-logic                          w_syntax_clear;
-logic                          w_syntax_wr_valid;
-logic                          w_syntax_wr_ready;
+logic                               w_syntax_clear;
+logic                               w_syntax_wr_valid;
+logic                               w_syntax_wr_ready;
 
-logic [PARA_CTU_ID_WD-1:0]     w_syntax_wr_ctu_id;
-logic [4:0]                    w_syntax_wr_x_unit;
-logic [4:0]                    w_syntax_wr_y_unit;
-logic [2:0]                    w_syntax_wr_width_code;
-logic [2:0]                    w_syntax_wr_height_code;
-logic [7:0]                    w_syntax_wr_node_valid_width;
-logic [7:0]                    w_syntax_wr_node_valid_height;
-logic [2:0]                    w_syntax_wr_qt_depth;
-logic [2:0]                    w_syntax_wr_mtt_depth;
-logic [1:0]                    w_syntax_wr_part_idx;
-logic [5:0]                    w_syntax_wr_legal_mask;
-logic [5:0]                    w_syntax_wr_normative_mask;
-logic [2:0]                    w_syntax_wr_split_type;
-logic                          w_syntax_wr_is_leaf;
-logic [PARA_CU_ID_WD-1:0]     w_syntax_wr_cu_id;
+logic [PARA_CTU_ID_WD-1:0]          w_syntax_wr_ctu_id;
+logic [4:0]                         w_syntax_wr_x_unit;
+logic [4:0]                         w_syntax_wr_y_unit;
+logic [2:0]                         w_syntax_wr_width_code;
+logic [2:0]                         w_syntax_wr_height_code;
+logic [7:0]                         w_syntax_wr_node_valid_width;
+logic [7:0]                         w_syntax_wr_node_valid_height;
+logic [2:0]                         w_syntax_wr_qt_depth;
+logic [2:0]                         w_syntax_wr_mtt_depth;
+logic [1:0]                         w_syntax_wr_part_idx;
+logic [5:0]                         w_syntax_wr_legal_mask;
+logic [5:0]                         w_syntax_wr_normative_mask;
+logic [2:0]                         w_syntax_wr_split_type;
+logic                               w_syntax_wr_is_leaf;
+logic [PARA_CU_ID_WD-1:0]           w_syntax_wr_cu_id;
 
-logic                          w_syntax_rd_valid;
-logic [PARA_CTU_ID_WD-1:0]     w_syntax_rd_ctu_id;
-logic [4:0]                    w_syntax_rd_x_unit;
-logic [4:0]                    w_syntax_rd_y_unit;
-logic [2:0]                    w_syntax_rd_width_code;
-logic [2:0]                    w_syntax_rd_height_code;
-logic [7:0]                    w_syntax_rd_node_valid_width;
-logic [7:0]                    w_syntax_rd_node_valid_height;
-logic [2:0]                    w_syntax_rd_qt_depth;
-logic [2:0]                    w_syntax_rd_mtt_depth;
-logic [1:0]                    w_syntax_rd_part_idx;
-logic [5:0]                    w_syntax_rd_legal_mask;
-logic [5:0]                    w_syntax_rd_normative_mask;
-logic [2:0]                    w_syntax_rd_split_type;
-logic                          w_syntax_rd_is_leaf;
-logic [PARA_CU_ID_WD-1:0]     w_syntax_rd_cu_id;
+logic                               w_syntax_rd_valid;
+logic [PARA_CTU_ID_WD-1:0]          w_syntax_rd_ctu_id;
+logic [4:0]                         w_syntax_rd_x_unit;
+logic [4:0]                         w_syntax_rd_y_unit;
+logic [2:0]                         w_syntax_rd_width_code;
+logic [2:0]                         w_syntax_rd_height_code;
+logic [7:0]                         w_syntax_rd_node_valid_width;
+logic [7:0]                         w_syntax_rd_node_valid_height;
+logic [2:0]                         w_syntax_rd_qt_depth;
+logic [2:0]                         w_syntax_rd_mtt_depth;
+logic [1:0]                         w_syntax_rd_part_idx;
+logic [5:0]                         w_syntax_rd_legal_mask;
+logic [5:0]                         w_syntax_rd_normative_mask;
+logic [2:0]                         w_syntax_rd_split_type;
+logic                               w_syntax_rd_is_leaf;
+logic [PARA_CU_ID_WD-1:0]           w_syntax_rd_cu_id;
 
-logic                          w_syntax_fifo_rd_ready;
-logic                          w_interp_event_ready;
-logic                          w_interp_output_valid;
-logic                          w_interp_output_ready;
-logic [1:0]                    w_interp_token_type;
-logic [1:0]                    w_interp_syntax_id;
-logic                          w_interp_syntax_value;
-logic                          w_interp_busy;
-logic                          w_interp_error;
-logic [3:0]                    w_interp_error_code;
+logic                               w_syntax_fifo_rd_ready;
+logic                               w_interp_event_ready;
+logic                               w_interp_output_valid;
+logic                               w_interp_output_ready;
+logic [1:0]                         w_interp_token_type;
+logic [1:0]                         w_interp_syntax_id;
+logic                               w_interp_syntax_value;
+logic                               w_interp_busy;
+logic                               w_interp_error;
+logic [3:0]                         w_interp_error_code;
 
-logic                          w_syntax_empty;
-logic                          w_syntax_full;
-logic [PARA_SYNTAX_COUNT_WD-1:0] w_syntax_fifo_count;
+logic                               w_syntax_empty;
+logic                               w_syntax_full;
+logic [PARA_SYNTAX_COUNT_WD-1:0]    w_syntax_fifo_count;
 
 //-----------------------------------------------------------
 // Control FSM status.
 //-----------------------------------------------------------
 
-logic                         w_fsm_start_ready;
-logic                         w_fsm_busy;
-logic                         w_fsm_done;
-logic                         w_fsm_error;
-logic [2:0]                   w_fsm_selected_split_type;
-logic [8:0]                   w_fsm_leaf_count;
-logic [11:0]                  w_fsm_next_node_id;
+logic                               w_fsm_start_ready;
+logic                               w_fsm_busy;
+logic                               w_fsm_done;
+logic                               w_fsm_error;
+logic [2:0]                         w_fsm_selected_split_type;
+logic [8:0]                         w_fsm_leaf_count;
+logic [11:0]                        w_fsm_next_node_id;
 
-logic                         w_engine_done;
-logic                         r_intra_slice;
+logic                               w_engine_done;
+logic                               r_intra_slice;
 
 // Capture the slice type at CTU acceptance; do not let a later
 // external metadata change affect any node in the current CTU.
@@ -639,66 +639,66 @@ assign w_decision_input_valid =
 // External output assignments.
 //-----------------------------------------------------------
 
-assign O_START_READY = w_fsm_start_ready;
+assign O_START_READY              = w_fsm_start_ready;
 
 // A Leaf CU is accepted exactly once on O_LEAF_VALID && I_LEAF_READY.
 // The Leaf FIFO holds its payload stable while I_LEAF_READY is low.
-assign O_LEAF_VALID             = w_leaf_rd_valid;
-assign O_LEAF_CTU_ID            = w_meta_ctu_id;
-assign O_LEAF_CU_ID             = w_leaf_rd_cu_id;
-assign O_LEAF_NODE_DATA         = w_leaf_rd_node_data;
-assign O_LEAF_X_UNIT            = w_leaf_rd_node_data[52:48];
-assign O_LEAF_Y_UNIT            = w_leaf_rd_node_data[47:43];
-assign O_LEAF_WIDTH_CODE        = w_leaf_rd_node_data[42:40];
-assign O_LEAF_HEIGHT_CODE       = w_leaf_rd_node_data[39:37];
-assign O_LEAF_ACTIVITY          = w_leaf_rd_feature_summary[9:8];
-assign O_LEAF_DOMINANT          = w_leaf_rd_feature_summary[7];
-assign O_LEAF_STRONG_DOMINANT   = w_leaf_rd_feature_summary[6];
-assign O_LEAF_DIRECTION         = w_leaf_rd_feature_summary[5:3];
-assign O_LEAF_SECOND_DIRECTION  = w_leaf_rd_feature_summary[2:0];
+assign O_LEAF_VALID               = w_leaf_rd_valid;
+assign O_LEAF_CTU_ID              = w_meta_ctu_id;
+assign O_LEAF_CU_ID               = w_leaf_rd_cu_id;
+assign O_LEAF_NODE_DATA           = w_leaf_rd_node_data;
+assign O_LEAF_X_UNIT              = w_leaf_rd_node_data[52:48];
+assign O_LEAF_Y_UNIT              = w_leaf_rd_node_data[47:43];
+assign O_LEAF_WIDTH_CODE          = w_leaf_rd_node_data[42:40];
+assign O_LEAF_HEIGHT_CODE         = w_leaf_rd_node_data[39:37];
+assign O_LEAF_ACTIVITY            = w_leaf_rd_feature_summary[9:8];
+assign O_LEAF_DOMINANT            = w_leaf_rd_feature_summary[7];
+assign O_LEAF_STRONG_DOMINANT     = w_leaf_rd_feature_summary[6];
+assign O_LEAF_DIRECTION           = w_leaf_rd_feature_summary[5:3];
+assign O_LEAF_SECOND_DIRECTION    = w_leaf_rd_feature_summary[2:0];
 
 // The original semantic interface is active only in legacy mode.
 // The semantic FIFO is never consumed by two independent readers.
-assign O_SYNTAX_VALID = (PARA_ENABLE_SE_OUTPUT == 0) ?
+assign O_SYNTAX_VALID             = (PARA_ENABLE_SE_OUTPUT == 0) ?
   w_syntax_rd_valid : 1'b0;
-assign w_syntax_fifo_rd_ready = (PARA_ENABLE_SE_OUTPUT != 0) ?
+assign w_syntax_fifo_rd_ready     = (PARA_ENABLE_SE_OUTPUT != 0) ?
   w_interp_event_ready : I_SYNTAX_READY;
 
-assign w_interp_output_ready = (PARA_ENABLE_SE_OUTPUT != 0) ?
+assign w_interp_output_ready      = (PARA_ENABLE_SE_OUTPUT != 0) ?
   ((w_interp_token_type == 2'd0) ?
     I_PART_SE_READY : I_PART_NODE_DONE_READY) : 1'b1;
-assign O_PART_SE_VALID = (PARA_ENABLE_SE_OUTPUT != 0) &&
+assign O_PART_SE_VALID            = (PARA_ENABLE_SE_OUTPUT != 0) &&
   w_interp_output_valid && (w_interp_token_type == 2'd0);
-assign O_PART_NODE_DONE_VALID = (PARA_ENABLE_SE_OUTPUT != 0) &&
+assign O_PART_NODE_DONE_VALID     = (PARA_ENABLE_SE_OUTPUT != 0) &&
   w_interp_output_valid && (w_interp_token_type == 2'd1);
-assign O_PART_SE_ID = w_interp_syntax_id;
-assign O_PART_SE_VALUE = w_interp_syntax_value;
-assign O_PART_SE_CTX_FAMILY = w_interp_syntax_id;
-assign O_INTERPRETER_BUSY = (PARA_ENABLE_SE_OUTPUT != 0) && w_interp_busy;
-assign O_INTERPRETER_ERROR = (PARA_ENABLE_SE_OUTPUT != 0) && w_interp_error;
-assign O_INTERPRETER_ERROR_CODE = w_interp_error_code;
-assign O_SYNTAX_CTU_ID      = w_syntax_rd_ctu_id;
-assign O_SYNTAX_X_UNIT      = w_syntax_rd_x_unit;
-assign O_SYNTAX_Y_UNIT      = w_syntax_rd_y_unit;
-assign O_SYNTAX_WIDTH_CODE  = w_syntax_rd_width_code;
-assign O_SYNTAX_HEIGHT_CODE = w_syntax_rd_height_code;
-assign O_SYNTAX_NODE_VALID_WIDTH = w_syntax_rd_node_valid_width;
+assign O_PART_SE_ID               = w_interp_syntax_id;
+assign O_PART_SE_VALUE            = w_interp_syntax_value;
+assign O_PART_SE_CTX_FAMILY       = w_interp_syntax_id;
+assign O_INTERPRETER_BUSY         = (PARA_ENABLE_SE_OUTPUT != 0) && w_interp_busy;
+assign O_INTERPRETER_ERROR        = (PARA_ENABLE_SE_OUTPUT != 0) && w_interp_error;
+assign O_INTERPRETER_ERROR_CODE   = w_interp_error_code;
+assign O_SYNTAX_CTU_ID            = w_syntax_rd_ctu_id;
+assign O_SYNTAX_X_UNIT            = w_syntax_rd_x_unit;
+assign O_SYNTAX_Y_UNIT            = w_syntax_rd_y_unit;
+assign O_SYNTAX_WIDTH_CODE        = w_syntax_rd_width_code;
+assign O_SYNTAX_HEIGHT_CODE       = w_syntax_rd_height_code;
+assign O_SYNTAX_NODE_VALID_WIDTH  = w_syntax_rd_node_valid_width;
 assign O_SYNTAX_NODE_VALID_HEIGHT = w_syntax_rd_node_valid_height;
-assign O_SYNTAX_QT_DEPTH    = w_syntax_rd_qt_depth;
-assign O_SYNTAX_MTT_DEPTH   = w_syntax_rd_mtt_depth;
-assign O_SYNTAX_PART_IDX    = w_syntax_rd_part_idx;
-assign O_SYNTAX_LEGAL_MASK  = w_syntax_rd_legal_mask;
-assign O_SYNTAX_NORMATIVE_MASK = w_syntax_rd_normative_mask;
-assign O_SYNTAX_SPLIT_TYPE  = w_syntax_rd_split_type;
-assign O_SYNTAX_IS_LEAF     = w_syntax_rd_is_leaf;
-assign O_SYNTAX_CU_ID       = w_syntax_rd_cu_id;
+assign O_SYNTAX_QT_DEPTH          = w_syntax_rd_qt_depth;
+assign O_SYNTAX_MTT_DEPTH         = w_syntax_rd_mtt_depth;
+assign O_SYNTAX_PART_IDX          = w_syntax_rd_part_idx;
+assign O_SYNTAX_LEGAL_MASK        = w_syntax_rd_legal_mask;
+assign O_SYNTAX_NORMATIVE_MASK    = w_syntax_rd_normative_mask;
+assign O_SYNTAX_SPLIT_TYPE        = w_syntax_rd_split_type;
+assign O_SYNTAX_IS_LEAF           = w_syntax_rd_is_leaf;
+assign O_SYNTAX_CU_ID             = w_syntax_rd_cu_id;
 
 assign O_BUSY =
   w_fsm_busy ||
   (w_fsm_done && !w_engine_done);
 
-assign O_DONE  = w_engine_done;
-assign O_ERROR = w_fsm_error ||
+assign O_DONE               = w_engine_done;
+assign O_ERROR              = w_fsm_error ||
   ((PARA_ENABLE_SE_OUTPUT != 0) && w_interp_error);
 assign O_FEATURE_READY      = w_meta_feature_ready;
 assign O_CURRENT_LEGAL_MASK = w_legal_mask;
@@ -879,19 +879,19 @@ PARTITION_CTU_NODE_STACK
 )
 U_CTU_NODE_STACK
 (
-  .I_CLK        (I_CLK),
-  .I_RESETN     (I_RESETN),
-  .I_CLEAR      (w_stack_clear),
+  .I_CLK       (I_CLK),
+  .I_RESETN    (I_RESETN),
+  .I_CLEAR     (w_stack_clear),
 
-  .I_PUSH       (w_stack_push),
-  .I_PUSH_DATA  (w_stack_push_data),
-  .I_POP        (w_stack_pop),
+  .I_PUSH      (w_stack_push),
+  .I_PUSH_DATA (w_stack_push_data),
+  .I_POP       (w_stack_pop),
 
-  .O_POP_VALID  (w_stack_pop_valid),
-  .O_POP_DATA   (w_stack_pop_data),
-  .O_EMPTY      (w_stack_empty),
-  .O_FULL       (w_stack_full),
-  .O_COUNT      (w_stack_count)
+  .O_POP_VALID (w_stack_pop_valid),
+  .O_POP_DATA  (w_stack_pop_data),
+  .O_EMPTY     (w_stack_empty),
+  .O_FULL      (w_stack_full),
+  .O_COUNT     (w_stack_count)
 );
 
 PARTITION_NODE_REG
@@ -936,18 +936,18 @@ U_NODE_REG
 
 PARTITION_CONSTRAINT_CHECKER
 #(
-  .PARA_MIN_CB_SIZE   (PARA_MIN_CB_SIZE),
-  .PARA_MIN_QT_SIZE   (PARA_MIN_QT_SIZE),
-  .PARA_MIN_BT_SIZE   (PARA_MIN_BT_SIZE),
+  .PARA_MIN_CB_SIZE       (PARA_MIN_CB_SIZE),
+  .PARA_MIN_QT_SIZE       (PARA_MIN_QT_SIZE),
+  .PARA_MIN_BT_SIZE       (PARA_MIN_BT_SIZE),
   .PARA_MAX_BT_SIZE_INTRA (PARA_MAX_BT_SIZE_INTRA),
   .PARA_MAX_BT_SIZE_INTER (PARA_MAX_BT_SIZE_INTER),
-  .PARA_MIN_TT_SIZE   (PARA_MIN_TT_SIZE),
+  .PARA_MIN_TT_SIZE       (PARA_MIN_TT_SIZE),
   .PARA_MAX_TT_SIZE_INTRA (PARA_MAX_TT_SIZE_INTRA),
   .PARA_MAX_TT_SIZE_INTER (PARA_MAX_TT_SIZE_INTER),
-  .PARA_MAX_MTT_DEPTH (PARA_MAX_MTT_DEPTH),
-  .PARA_MAX_LEAF_SIZE (PARA_MAX_LEAF_SIZE),
-  .PARA_MIN_LEAF_SIZE (PARA_MIN_LEAF_SIZE),
-  .PARA_ENABLE_TT     (PARA_ENABLE_TT)
+  .PARA_MAX_MTT_DEPTH     (PARA_MAX_MTT_DEPTH),
+  .PARA_MAX_LEAF_SIZE     (PARA_MAX_LEAF_SIZE),
+  .PARA_MIN_LEAF_SIZE     (PARA_MIN_LEAF_SIZE),
+  .PARA_ENABLE_TT         (PARA_ENABLE_TT)
 )
 U_CONSTRAINT_CHECKER
 (
@@ -988,34 +988,34 @@ PARTITION_REGION_FEATURE_QUERY
 )
 U_REGION_FEATURE_QUERY
 (
-  .I_CLK                 (I_CLK),
-  .I_RESETN              (I_RESETN),
-  .I_START               (w_query_start),
+  .I_CLK             (I_CLK),
+  .I_RESETN          (I_RESETN),
+  .I_START           (w_query_start),
 
-  .I_X_UNIT              (w_node_x_unit),
-  .I_Y_UNIT              (w_node_y_unit),
-  .I_WIDTH               (w_node_width),
-  .I_HEIGHT              (w_node_height),
+  .I_X_UNIT          (w_node_x_unit),
+  .I_Y_UNIT          (w_node_y_unit),
+  .I_WIDTH           (w_node_width),
+  .I_HEIGHT          (w_node_height),
 
-  .O_BANK_A_RD_EN        (w_feature_bank_a_rd_en),
-  .O_BANK_A_RD_ADDR      (w_feature_bank_a_rd_addr),
-  .I_BANK_A_RD_VALID     (w_feature_bank_a_rd_valid),
-  .I_BANK_A_RD_DATA      (w_feature_bank_a_rd_data),
+  .O_BANK_A_RD_EN    (w_feature_bank_a_rd_en),
+  .O_BANK_A_RD_ADDR  (w_feature_bank_a_rd_addr),
+  .I_BANK_A_RD_VALID (w_feature_bank_a_rd_valid),
+  .I_BANK_A_RD_DATA  (w_feature_bank_a_rd_data),
 
-  .O_BANK_B_RD_EN        (w_feature_bank_b_rd_en),
-  .O_BANK_B_RD_ADDR      (w_feature_bank_b_rd_addr),
-  .I_BANK_B_RD_VALID     (w_feature_bank_b_rd_valid),
-  .I_BANK_B_RD_DATA      (w_feature_bank_b_rd_data),
+  .O_BANK_B_RD_EN    (w_feature_bank_b_rd_en),
+  .O_BANK_B_RD_ADDR  (w_feature_bank_b_rd_addr),
+  .I_BANK_B_RD_VALID (w_feature_bank_b_rd_valid),
+  .I_BANK_B_RD_DATA  (w_feature_bank_b_rd_data),
 
-  .O_BUSY                (w_query_busy),
-  .O_DONE                (w_query_done),
+  .O_BUSY            (w_query_busy),
+  .O_DONE            (w_query_done),
 
-  .O_SUM                 (w_region_sum),
-  .O_SUM_SQ              (w_region_sum_sq),
-  .O_DV_H                (w_region_dv_h),
-  .O_DV_V                (w_region_dv_v),
-  .O_DV_DL               (w_region_dv_dl),
-  .O_DV_DR               (w_region_dv_dr)
+  .O_SUM             (w_region_sum),
+  .O_SUM_SQ          (w_region_sum_sq),
+  .O_DV_H            (w_region_dv_h),
+  .O_DV_V            (w_region_dv_v),
+  .O_DV_DL           (w_region_dv_dl),
+  .O_DV_DR           (w_region_dv_dr)
 );
 
 //-----------------------------------------------------------
@@ -1024,15 +1024,15 @@ U_REGION_FEATURE_QUERY
 
 PARTITION_ACTIVITY_CLASSIFIER
 #(
-  .PARA_SUM_WD        (PARA_SUM_WD),
-  .PARA_SUM_SQ_WD     (PARA_SUM_SQ_WD),
-  .PARA_DV_WD         (PARA_DV_WD),
-  .PARA_IDTV_WD       (PARA_IDTV_WD),
-  .PARA_VAR_WD        (PARA_VAR_WD),
-  .PARA_QP_WD         (PARA_QP_WD),
-  .PARA_USE_VARIANCE  (PARA_USE_VARIANCE),
-  .PARA_IDTV_BIAS     (PARA_IDTV_BIAS),
-  .PARA_HIGH_SHIFT    (PARA_HIGH_SHIFT)
+  .PARA_SUM_WD       (PARA_SUM_WD),
+  .PARA_SUM_SQ_WD    (PARA_SUM_SQ_WD),
+  .PARA_DV_WD        (PARA_DV_WD),
+  .PARA_IDTV_WD      (PARA_IDTV_WD),
+  .PARA_VAR_WD       (PARA_VAR_WD),
+  .PARA_QP_WD        (PARA_QP_WD),
+  .PARA_USE_VARIANCE (PARA_USE_VARIANCE),
+  .PARA_IDTV_BIAS    (PARA_IDTV_BIAS),
+  .PARA_HIGH_SHIFT   (PARA_HIGH_SHIFT)
 )
 U_ACTIVITY_CLASSIFIER
 (
@@ -1140,12 +1140,12 @@ PARTITION_CTU_CU_LEAF_FIFO
 )
 U_CTU_CU_LEAF_FIFO
 (
-  .I_CLK        (I_CLK),
-  .I_RESETN     (I_RESETN),
-  .I_CLEAR      (w_leaf_clear),
+  .I_CLK             (I_CLK),
+  .I_RESETN          (I_RESETN),
+  .I_CLEAR           (w_leaf_clear),
 
-  .I_WR_VALID   (w_leaf_wr_valid),
-  .O_WR_READY   (w_leaf_wr_ready),
+  .I_WR_VALID        (w_leaf_wr_valid),
+  .O_WR_READY        (w_leaf_wr_ready),
   .I_CU_ID           (w_leaf_wr_cu_id),
   .I_NODE_DATA       (w_leaf_wr_node_data),
   .I_FEATURE_SUMMARY (r_leaf_feature_summary),
@@ -1156,9 +1156,9 @@ U_CTU_CU_LEAF_FIFO
   .O_NODE_DATA       (w_leaf_rd_node_data),
   .O_FEATURE_SUMMARY (w_leaf_rd_feature_summary),
 
-  .O_EMPTY      (w_leaf_empty),
-  .O_FULL       (w_leaf_full),
-  .O_COUNT      (w_leaf_fifo_count)
+  .O_EMPTY           (w_leaf_empty),
+  .O_FULL            (w_leaf_full),
+  .O_COUNT           (w_leaf_fifo_count)
 );
 
 //-----------------------------------------------------------
@@ -1173,51 +1173,51 @@ PARTITION_SYNTAX_FIFO
 )
 U_SYNTAX_FIFO
 (
-  .I_CLK         (I_CLK),
-  .I_RESETN      (I_RESETN),
-  .I_CLEAR       (w_syntax_clear),
+  .I_CLK               (I_CLK),
+  .I_RESETN            (I_RESETN),
+  .I_CLEAR             (w_syntax_clear),
 
-  .I_WR_VALID    (w_syntax_wr_valid),
-  .O_WR_READY    (w_syntax_wr_ready),
+  .I_WR_VALID          (w_syntax_wr_valid),
+  .O_WR_READY          (w_syntax_wr_ready),
 
-  .I_CTU_ID      (w_syntax_wr_ctu_id),
-  .I_X_UNIT      (w_syntax_wr_x_unit),
-  .I_Y_UNIT      (w_syntax_wr_y_unit),
-  .I_WIDTH_CODE  (w_syntax_wr_width_code),
-  .I_HEIGHT_CODE (w_syntax_wr_height_code),
-  .I_NODE_VALID_WIDTH (w_syntax_wr_node_valid_width),
+  .I_CTU_ID            (w_syntax_wr_ctu_id),
+  .I_X_UNIT            (w_syntax_wr_x_unit),
+  .I_Y_UNIT            (w_syntax_wr_y_unit),
+  .I_WIDTH_CODE        (w_syntax_wr_width_code),
+  .I_HEIGHT_CODE       (w_syntax_wr_height_code),
+  .I_NODE_VALID_WIDTH  (w_syntax_wr_node_valid_width),
   .I_NODE_VALID_HEIGHT (w_syntax_wr_node_valid_height),
-  .I_QT_DEPTH    (w_syntax_wr_qt_depth),
-  .I_MTT_DEPTH   (w_syntax_wr_mtt_depth),
-  .I_PART_IDX    (w_syntax_wr_part_idx),
-  .I_LEGAL_MASK  (w_syntax_wr_legal_mask),
-  .I_NORMATIVE_MASK (w_syntax_wr_normative_mask),
-  .I_SPLIT_TYPE  (w_syntax_wr_split_type),
-  .I_IS_LEAF     (w_syntax_wr_is_leaf),
-  .I_CU_ID       (w_syntax_wr_cu_id),
+  .I_QT_DEPTH          (w_syntax_wr_qt_depth),
+  .I_MTT_DEPTH         (w_syntax_wr_mtt_depth),
+  .I_PART_IDX          (w_syntax_wr_part_idx),
+  .I_LEGAL_MASK        (w_syntax_wr_legal_mask),
+  .I_NORMATIVE_MASK    (w_syntax_wr_normative_mask),
+  .I_SPLIT_TYPE        (w_syntax_wr_split_type),
+  .I_IS_LEAF           (w_syntax_wr_is_leaf),
+  .I_CU_ID             (w_syntax_wr_cu_id),
 
-  .O_RD_VALID    (w_syntax_rd_valid),
-  .I_RD_READY    (w_syntax_fifo_rd_ready),
+  .O_RD_VALID          (w_syntax_rd_valid),
+  .I_RD_READY          (w_syntax_fifo_rd_ready),
 
-  .O_CTU_ID      (w_syntax_rd_ctu_id),
-  .O_X_UNIT      (w_syntax_rd_x_unit),
-  .O_Y_UNIT      (w_syntax_rd_y_unit),
-  .O_WIDTH_CODE  (w_syntax_rd_width_code),
-  .O_HEIGHT_CODE (w_syntax_rd_height_code),
-  .O_NODE_VALID_WIDTH (w_syntax_rd_node_valid_width),
+  .O_CTU_ID            (w_syntax_rd_ctu_id),
+  .O_X_UNIT            (w_syntax_rd_x_unit),
+  .O_Y_UNIT            (w_syntax_rd_y_unit),
+  .O_WIDTH_CODE        (w_syntax_rd_width_code),
+  .O_HEIGHT_CODE       (w_syntax_rd_height_code),
+  .O_NODE_VALID_WIDTH  (w_syntax_rd_node_valid_width),
   .O_NODE_VALID_HEIGHT (w_syntax_rd_node_valid_height),
-  .O_QT_DEPTH    (w_syntax_rd_qt_depth),
-  .O_MTT_DEPTH   (w_syntax_rd_mtt_depth),
-  .O_PART_IDX    (w_syntax_rd_part_idx),
-  .O_LEGAL_MASK  (w_syntax_rd_legal_mask),
-  .O_NORMATIVE_MASK (w_syntax_rd_normative_mask),
-  .O_SPLIT_TYPE  (w_syntax_rd_split_type),
-  .O_IS_LEAF     (w_syntax_rd_is_leaf),
-  .O_CU_ID       (w_syntax_rd_cu_id),
+  .O_QT_DEPTH          (w_syntax_rd_qt_depth),
+  .O_MTT_DEPTH         (w_syntax_rd_mtt_depth),
+  .O_PART_IDX          (w_syntax_rd_part_idx),
+  .O_LEGAL_MASK        (w_syntax_rd_legal_mask),
+  .O_NORMATIVE_MASK    (w_syntax_rd_normative_mask),
+  .O_SPLIT_TYPE        (w_syntax_rd_split_type),
+  .O_IS_LEAF           (w_syntax_rd_is_leaf),
+  .O_CU_ID             (w_syntax_rd_cu_id),
 
-  .O_EMPTY       (w_syntax_empty),
-  .O_FULL        (w_syntax_full),
-  .O_COUNT       (w_syntax_fifo_count)
+  .O_EMPTY             (w_syntax_empty),
+  .O_FULL              (w_syntax_full),
+  .O_COUNT             (w_syntax_fifo_count)
 );
 
 //-----------------------------------------------------------
@@ -1232,95 +1232,95 @@ PARTITION_CONTROL_FSM
 )
 U_CONTROL_FSM
 (
-  .I_CLK                     (I_CLK),
-  .I_RESETN                  (I_RESETN),
+  .I_CLK             (I_CLK),
+  .I_RESETN          (I_RESETN),
 
-  .I_START                   (I_START),
-  .O_START_READY             (w_fsm_start_ready),
-  .I_DONE_ACK                (I_DONE_ACK && w_engine_done),
-  .I_CLEAR_ERROR             (I_CLEAR_ERROR),
+  .I_START           (I_START),
+  .O_START_READY     (w_fsm_start_ready),
+  .I_DONE_ACK        (I_DONE_ACK && w_engine_done),
+  .I_CLEAR_ERROR     (I_CLEAR_ERROR),
 
-  .I_META_VALID              (w_meta_valid),
-  .I_FEATURE_READY           (w_meta_feature_ready),
-  .I_CTU_ID                  (w_meta_ctu_id),
-  .I_ROOT_NODE               (w_root_node),
+  .I_META_VALID      (w_meta_valid),
+  .I_FEATURE_READY   (w_meta_feature_ready),
+  .I_CTU_ID          (w_meta_ctu_id),
+  .I_ROOT_NODE       (w_root_node),
 
-  .O_FEATURE_START           (w_feature_start),
+  .O_FEATURE_START   (w_feature_start),
 
-  .O_STACK_CLEAR             (w_stack_clear),
-  .O_STACK_PUSH              (w_stack_push),
-  .O_STACK_PUSH_DATA         (w_stack_push_data),
-  .O_STACK_POP               (w_stack_pop),
-  .I_STACK_POP_VALID         (w_stack_pop_valid),
-  .I_STACK_POP_DATA          (w_stack_pop_data),
-  .I_STACK_EMPTY             (w_stack_empty),
-  .I_STACK_FULL              (w_stack_full),
+  .O_STACK_CLEAR     (w_stack_clear),
+  .O_STACK_PUSH      (w_stack_push),
+  .O_STACK_PUSH_DATA (w_stack_push_data),
+  .O_STACK_POP       (w_stack_pop),
+  .I_STACK_POP_VALID (w_stack_pop_valid),
+  .I_STACK_POP_DATA  (w_stack_pop_data),
+  .I_STACK_EMPTY     (w_stack_empty),
+  .I_STACK_FULL      (w_stack_full),
 
-  .O_NODE_CLEAR              (w_node_clear),
-  .O_NODE_LOAD               (w_node_load),
-  .O_NODE_LOAD_DATA          (w_node_load_data),
-  .I_NODE_VALID              (w_node_valid),
-  .I_NODE_DATA               (w_node_data),
+  .O_NODE_CLEAR      (w_node_clear),
+  .O_NODE_LOAD       (w_node_load),
+  .O_NODE_LOAD_DATA  (w_node_load_data),
+  .I_NODE_VALID      (w_node_valid),
+  .I_NODE_DATA       (w_node_data),
 
-  .I_LEGAL_MASK              (w_legal_mask),
-  .I_NORMATIVE_MASK          (w_normative_mask),
-  .I_CHECKER_ERROR           (w_split_geometry_error |
+  .I_LEGAL_MASK      (w_legal_mask),
+  .I_NORMATIVE_MASK  (w_normative_mask),
+  .I_CHECKER_ERROR   (w_split_geometry_error |
                               w_split_unsupported_node),
 
-  .O_QUERY_START             (w_query_start),
-  .I_QUERY_BUSY              (w_query_busy),
-  .I_QUERY_DONE              (w_query_done),
+  .O_QUERY_START              (w_query_start),
+  .I_QUERY_BUSY               (w_query_busy),
+  .I_QUERY_DONE               (w_query_done),
 
-  .O_CLASSIFY_VALID          (w_classify_valid),
+  .O_CLASSIFY_VALID           (w_classify_valid),
 
-  .I_DECISION_VALID          (w_decision_valid),
-  .I_SELECTED_SPLIT_TYPE     (w_selected_split_type),
+  .I_DECISION_VALID           (w_decision_valid),
+  .I_SELECTED_SPLIT_TYPE      (w_selected_split_type),
 
-  .O_CHILD_GEN_VALID         (w_child_gen_valid),
-  .O_CHILD_PARENT_NODE       (w_child_parent_node),
-  .O_CHILD_SPLIT_TYPE        (w_child_split_type),
-  .O_CHILD_NODE_ID_BASE      (w_child_node_id_base),
-  .I_CHILD_VALID             (w_child_valid),
-  .I_CHILD_COUNT             (w_child_count),
-  .I_CHILD_0                 (w_child_0),
-  .I_CHILD_1                 (w_child_1),
-  .I_CHILD_2                 (w_child_2),
-  .I_CHILD_3                 (w_child_3),
+  .O_CHILD_GEN_VALID          (w_child_gen_valid),
+  .O_CHILD_PARENT_NODE        (w_child_parent_node),
+  .O_CHILD_SPLIT_TYPE         (w_child_split_type),
+  .O_CHILD_NODE_ID_BASE       (w_child_node_id_base),
+  .I_CHILD_VALID              (w_child_valid),
+  .I_CHILD_COUNT              (w_child_count),
+  .I_CHILD_0                  (w_child_0),
+  .I_CHILD_1                  (w_child_1),
+  .I_CHILD_2                  (w_child_2),
+  .I_CHILD_3                  (w_child_3),
 
-  .O_LEAF_CLEAR              (w_leaf_clear),
-  .O_LEAF_WR_VALID           (w_leaf_wr_valid),
-  .I_LEAF_WR_READY           (w_leaf_wr_ready),
-  .I_LEAF_EMPTY              (w_leaf_empty),
-  .O_LEAF_CU_ID              (w_leaf_wr_cu_id),
-  .O_LEAF_NODE_DATA          (w_leaf_wr_node_data),
+  .O_LEAF_CLEAR               (w_leaf_clear),
+  .O_LEAF_WR_VALID            (w_leaf_wr_valid),
+  .I_LEAF_WR_READY            (w_leaf_wr_ready),
+  .I_LEAF_EMPTY               (w_leaf_empty),
+  .O_LEAF_CU_ID               (w_leaf_wr_cu_id),
+  .O_LEAF_NODE_DATA           (w_leaf_wr_node_data),
 
-  .O_SYNTAX_CLEAR            (w_syntax_clear),
-  .O_SYNTAX_WR_VALID         (w_syntax_wr_valid),
-  .I_SYNTAX_WR_READY         (w_syntax_wr_ready),
-  .I_SYNTAX_EMPTY            (w_syntax_empty),
+  .O_SYNTAX_CLEAR             (w_syntax_clear),
+  .O_SYNTAX_WR_VALID          (w_syntax_wr_valid),
+  .I_SYNTAX_WR_READY          (w_syntax_wr_ready),
+  .I_SYNTAX_EMPTY             (w_syntax_empty),
 
-  .O_SYNTAX_CTU_ID           (w_syntax_wr_ctu_id),
-  .O_SYNTAX_X_UNIT           (w_syntax_wr_x_unit),
-  .O_SYNTAX_Y_UNIT           (w_syntax_wr_y_unit),
-  .O_SYNTAX_WIDTH_CODE       (w_syntax_wr_width_code),
-  .O_SYNTAX_HEIGHT_CODE      (w_syntax_wr_height_code),
-  .O_SYNTAX_NODE_VALID_WIDTH (w_syntax_wr_node_valid_width),
+  .O_SYNTAX_CTU_ID            (w_syntax_wr_ctu_id),
+  .O_SYNTAX_X_UNIT            (w_syntax_wr_x_unit),
+  .O_SYNTAX_Y_UNIT            (w_syntax_wr_y_unit),
+  .O_SYNTAX_WIDTH_CODE        (w_syntax_wr_width_code),
+  .O_SYNTAX_HEIGHT_CODE       (w_syntax_wr_height_code),
+  .O_SYNTAX_NODE_VALID_WIDTH  (w_syntax_wr_node_valid_width),
   .O_SYNTAX_NODE_VALID_HEIGHT (w_syntax_wr_node_valid_height),
-  .O_SYNTAX_QT_DEPTH         (w_syntax_wr_qt_depth),
-  .O_SYNTAX_MTT_DEPTH        (w_syntax_wr_mtt_depth),
-  .O_SYNTAX_PART_IDX         (w_syntax_wr_part_idx),
-  .O_SYNTAX_LEGAL_MASK       (w_syntax_wr_legal_mask),
-  .O_SYNTAX_NORMATIVE_MASK   (w_syntax_wr_normative_mask),
-  .O_SYNTAX_SPLIT_TYPE       (w_syntax_wr_split_type),
-  .O_SYNTAX_IS_LEAF          (w_syntax_wr_is_leaf),
-  .O_SYNTAX_CU_ID            (w_syntax_wr_cu_id),
+  .O_SYNTAX_QT_DEPTH          (w_syntax_wr_qt_depth),
+  .O_SYNTAX_MTT_DEPTH         (w_syntax_wr_mtt_depth),
+  .O_SYNTAX_PART_IDX          (w_syntax_wr_part_idx),
+  .O_SYNTAX_LEGAL_MASK        (w_syntax_wr_legal_mask),
+  .O_SYNTAX_NORMATIVE_MASK    (w_syntax_wr_normative_mask),
+  .O_SYNTAX_SPLIT_TYPE        (w_syntax_wr_split_type),
+  .O_SYNTAX_IS_LEAF           (w_syntax_wr_is_leaf),
+  .O_SYNTAX_CU_ID             (w_syntax_wr_cu_id),
 
-  .O_BUSY                    (w_fsm_busy),
-  .O_DONE                    (w_fsm_done),
-  .O_ERROR                   (w_fsm_error),
-  .O_SELECTED_SPLIT_TYPE     (w_fsm_selected_split_type),
-  .O_LEAF_COUNT              (w_fsm_leaf_count),
-  .O_NEXT_NODE_ID            (w_fsm_next_node_id)
+  .O_BUSY                     (w_fsm_busy),
+  .O_DONE                     (w_fsm_done),
+  .O_ERROR                    (w_fsm_error),
+  .O_SELECTED_SPLIT_TYPE      (w_fsm_selected_split_type),
+  .O_LEAF_COUNT               (w_fsm_leaf_count),
+  .O_NEXT_NODE_ID             (w_fsm_next_node_id)
 );
 
 // Single semantic event consumer in SE-output mode.
@@ -1332,47 +1332,47 @@ PARTITION_SYNTAX_INTERPRETER
 )
 U_SYNTAX_INTERPRETER
 (
-  .I_CLK                 (I_CLK),
-  .I_RESETN              (I_RESETN),
-  .I_CLEAR               (w_syntax_clear),
-  .I_CLEAR_ERROR         (I_CLEAR_ERROR),
-  .I_EVENT_VALID         ((PARA_ENABLE_SE_OUTPUT != 0) ? w_syntax_rd_valid : 1'b0),
-  .O_EVENT_READY         (w_interp_event_ready),
-  .I_CTU_ID              (w_syntax_rd_ctu_id),
-  .I_CU_ID               (w_syntax_rd_cu_id),
-  .I_X_UNIT              (w_syntax_rd_x_unit),
-  .I_Y_UNIT              (w_syntax_rd_y_unit),
-  .I_WIDTH_CODE          (w_syntax_rd_width_code),
-  .I_HEIGHT_CODE         (w_syntax_rd_height_code),
-  .I_NODE_VALID_WIDTH    (w_syntax_rd_node_valid_width),
-  .I_NODE_VALID_HEIGHT   (w_syntax_rd_node_valid_height),
-  .I_QT_DEPTH            (w_syntax_rd_qt_depth),
-  .I_MTT_DEPTH           (w_syntax_rd_mtt_depth),
-  .I_PART_IDX            (w_syntax_rd_part_idx),
-  .I_ENCODER_LEGAL_MASK  (w_syntax_rd_legal_mask),
-  .I_NORMATIVE_MASK      (w_syntax_rd_normative_mask),
-  .I_SPLIT_TYPE          (w_syntax_rd_split_type),
-  .I_IS_LEAF             (w_syntax_rd_is_leaf),
-  .O_OUTPUT_VALID        (w_interp_output_valid),
-  .I_OUTPUT_READY        (w_interp_output_ready),
-  .O_TOKEN_TYPE          (w_interp_token_type),
-  .O_SYNTAX_ID           (w_interp_syntax_id),
-  .O_SYNTAX_VALUE        (w_interp_syntax_value),
-  .O_CTU_ID              (O_PART_TOKEN_CTU_ID),
-  .O_CU_ID               (O_PART_TOKEN_CU_ID),
-  .O_X_UNIT              (O_PART_TOKEN_X_UNIT),
-  .O_Y_UNIT              (O_PART_TOKEN_Y_UNIT),
-  .O_WIDTH_CODE          (O_PART_TOKEN_WIDTH_CODE),
-  .O_HEIGHT_CODE         (O_PART_TOKEN_HEIGHT_CODE),
-  .O_QT_DEPTH            (O_PART_TOKEN_QT_DEPTH),
-  .O_MTT_DEPTH           (O_PART_TOKEN_MTT_DEPTH),
-  .O_PART_IDX            (O_PART_TOKEN_PART_IDX),
-  .O_SPLIT_TYPE          (O_PART_TOKEN_SPLIT_TYPE),
-  .O_NODE_IS_LEAF        (O_PART_TOKEN_IS_LEAF),
+  .I_CLK                  (I_CLK),
+  .I_RESETN               (I_RESETN),
+  .I_CLEAR                (w_syntax_clear),
+  .I_CLEAR_ERROR          (I_CLEAR_ERROR),
+  .I_EVENT_VALID          ((PARA_ENABLE_SE_OUTPUT != 0) ? w_syntax_rd_valid : 1'b0),
+  .O_EVENT_READY          (w_interp_event_ready),
+  .I_CTU_ID               (w_syntax_rd_ctu_id),
+  .I_CU_ID                (w_syntax_rd_cu_id),
+  .I_X_UNIT               (w_syntax_rd_x_unit),
+  .I_Y_UNIT               (w_syntax_rd_y_unit),
+  .I_WIDTH_CODE           (w_syntax_rd_width_code),
+  .I_HEIGHT_CODE          (w_syntax_rd_height_code),
+  .I_NODE_VALID_WIDTH     (w_syntax_rd_node_valid_width),
+  .I_NODE_VALID_HEIGHT    (w_syntax_rd_node_valid_height),
+  .I_QT_DEPTH             (w_syntax_rd_qt_depth),
+  .I_MTT_DEPTH            (w_syntax_rd_mtt_depth),
+  .I_PART_IDX             (w_syntax_rd_part_idx),
+  .I_ENCODER_LEGAL_MASK   (w_syntax_rd_legal_mask),
+  .I_NORMATIVE_MASK       (w_syntax_rd_normative_mask),
+  .I_SPLIT_TYPE           (w_syntax_rd_split_type),
+  .I_IS_LEAF              (w_syntax_rd_is_leaf),
+  .O_OUTPUT_VALID         (w_interp_output_valid),
+  .I_OUTPUT_READY         (w_interp_output_ready),
+  .O_TOKEN_TYPE           (w_interp_token_type),
+  .O_SYNTAX_ID            (w_interp_syntax_id),
+  .O_SYNTAX_VALUE         (w_interp_syntax_value),
+  .O_CTU_ID               (O_PART_TOKEN_CTU_ID),
+  .O_CU_ID                (O_PART_TOKEN_CU_ID),
+  .O_X_UNIT               (O_PART_TOKEN_X_UNIT),
+  .O_Y_UNIT               (O_PART_TOKEN_Y_UNIT),
+  .O_WIDTH_CODE           (O_PART_TOKEN_WIDTH_CODE),
+  .O_HEIGHT_CODE          (O_PART_TOKEN_HEIGHT_CODE),
+  .O_QT_DEPTH             (O_PART_TOKEN_QT_DEPTH),
+  .O_MTT_DEPTH            (O_PART_TOKEN_MTT_DEPTH),
+  .O_PART_IDX             (O_PART_TOKEN_PART_IDX),
+  .O_SPLIT_TYPE           (O_PART_TOKEN_SPLIT_TYPE),
+  .O_NODE_IS_LEAF         (O_PART_TOKEN_IS_LEAF),
   .O_TOKEN_NORMATIVE_MASK (O_PART_TOKEN_NORMATIVE_MASK),
-  .O_BUSY                (w_interp_busy),
-  .O_ERROR               (w_interp_error),
-  .O_ERROR_CODE          (w_interp_error_code)
+  .O_BUSY                 (w_interp_busy),
+  .O_ERROR                (w_interp_error),
+  .O_ERROR_CODE           (w_interp_error_code)
 );
 
 endmodule: PARTITION_ENGINE

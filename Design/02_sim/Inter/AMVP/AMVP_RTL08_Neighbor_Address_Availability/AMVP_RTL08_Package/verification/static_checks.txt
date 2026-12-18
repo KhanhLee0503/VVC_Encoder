@@ -1,4 +1,0 @@
-Inherited RTL files byte-identical: 14/14
-New testbench instance named ports: 99/99
-No negedge-driven TB event controls.
-No HDL compile or elaboration performed.

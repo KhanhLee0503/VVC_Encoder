@@ -49,19 +49,19 @@ logic [79:0]  w_data;
 logic [100:0] w_fifo_in, w_fifo_out;
 
 // Both component widths are scaled with lane count, so groups/row are shared.
-assign w_groups     = 3'(I_CU_W>>3);
-assign w_height     = (r_comp == 0) ? I_CU_H : (I_CU_H>>1);
-assign w_x          = (r_comp == 0) ? (5'(r_group)<<3) : (5'(r_group)<<2);
-assign w_last_issue = (3'(r_group)+3'd1 == w_groups) && (6'(r_row)+6'd1 == w_height);
-assign w_issue      = (r_current_state == ST_ISSUE) && (r_reserved < 3'd4);
-assign w_pop        = O_VALID && I_READY;
-assign w_push       = I_Y_RD_VALID || I_CB_RD_VALID || I_CR_RD_VALID;
-assign O_RD_ROW     = r_row;
-assign O_RD_GROUP   = r_group;
-assign w_data       = (r_comp == 0) ? I_Y_RD_DATA :
+assign w_groups                                   = 3'(I_CU_W>>3);
+assign w_height                                   = (r_comp == 0) ? I_CU_H : (I_CU_H>>1);
+assign w_x                                        = (r_comp == 0) ? (5'(r_group)<<3) : (5'(r_group)<<2);
+assign w_last_issue                               = (3'(r_group)+3'd1 == w_groups) && (6'(r_row)+6'd1 == w_height);
+assign w_issue                                    = (r_current_state == ST_ISSUE) && (r_reserved < 3'd4);
+assign w_pop                                      = O_VALID && I_READY;
+assign w_push                                     = I_Y_RD_VALID || I_CB_RD_VALID || I_CR_RD_VALID;
+assign O_RD_ROW                                   = r_row;
+assign O_RD_GROUP                                 = r_group;
+assign w_data                                     = (r_comp == 0) ? I_Y_RD_DATA :
   (r_comp == 1) ? {40'b0, I_CB_RD_DATA} : {40'b0, I_CR_RD_DATA};
 // FIFO stores component, X/Y, last, lane mask, and vector data.
-assign w_fifo_in = {r_comp, r_meta_2, (r_comp == 0 ? 8'hff : 8'h0f), w_data};
+assign w_fifo_in                                  = {r_comp, r_meta_2, (r_comp == 0 ? 8'hff : 8'h0f), w_data};
 assign {O_COMP, O_X, O_Y, O_LAST, O_MASK, O_DATA} = w_fifo_out;
 
 MC_PRED_OUTPUT_FIFO #(.PARA_DATA_WD(101)) u_fifo (

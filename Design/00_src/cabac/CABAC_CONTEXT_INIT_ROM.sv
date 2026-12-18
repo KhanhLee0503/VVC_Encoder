@@ -429,7 +429,7 @@ module CABAC_CONTEXT_INIT_ROM
     endcase
   end
 
-  assign O_VALID = (PARA_CONTEXT_DATA_VERIFIED || PARA_ALLOW_TEST_DATA)
+  assign O_VALID      = (PARA_CONTEXT_DATA_VERIFIED || PARA_ALLOW_TEST_DATA)
                 && w_index_valid && w_type_valid;
   assign O_INIT_VALUE = O_VALID ? w_init_value : '0;
   assign O_WINDOW     = O_VALID ? w_table_row[3:0] : '0;

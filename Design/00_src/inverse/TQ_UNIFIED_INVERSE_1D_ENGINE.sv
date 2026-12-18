@@ -12,22 +12,24 @@
 // not-ready and cannot be dispatched to either child core.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_UNIFIED_INVERSE_1D_ENGINE #(
   parameter PARA_DATA_WD   = 16,
   parameter PARA_RESULT_WD = 28
 )(
-  input                                   I_CLK,
-  input                                   I_RESETN,
-  input        [1:0]                      I_TRANSFORM_TYPE,
-  input        [1:0]                      I_TRANSFORM_SIZE,
-  input        [4*PARA_DATA_WD-1:0]       I_DATA,
-  input                                   I_DATA_VALID,
-  output logic                            I_DATA_READY,
-  output logic [4*PARA_RESULT_WD-1:0]     O_DATA,
-  output logic                            O_DATA_VALID,
-  input                                   O_DATA_READY,
-  output logic                            O_DATA_LAST
+  input                               I_CLK,
+  input                               I_RESETN,
+  input        [1:0]                  I_TRANSFORM_TYPE,
+  input        [1:0]                  I_TRANSFORM_SIZE,
+  input        [4*PARA_DATA_WD-1:0]   I_DATA,
+  input                               I_DATA_VALID,
+  output logic                        I_DATA_READY,
+  output logic [4*PARA_RESULT_WD-1:0] O_DATA,
+  output logic                        O_DATA_VALID,
+  input                               O_DATA_READY,
+  output logic                        O_DATA_LAST
 );
+
   localparam [1:0] PARA_TYPE_IDCT2 = 2'b00;
   localparam [1:0] PARA_TYPE_IDST7 = 2'b01;
   localparam [1:0] PARA_TYPE_IDCT8 = 2'b10;
@@ -41,50 +43,50 @@ module TQ_UNIFIED_INVERSE_1D_ENGINE #(
   state_t r_current_state;
   state_t w_next_state;
 
-  logic [1:0] r_transform_type;
-  logic [1:0] r_transform_size;
-  logic [3:0] r_input_beat_count;
-  logic [1:0] w_active_type;
-  logic [1:0] w_active_size;
-  logic [3:0] w_expected_beats;
-  logic w_type_legal;
-  logic w_input_enable;
-  logic w_input_fire;
-  logic w_output_fire;
-  logic w_dct2_input_valid;
-  logic w_dct2_input_ready;
-  logic w_dct2_output_valid;
-  logic w_dct2_output_ready;
-  logic w_dct2_output_last;
+  logic [1:0]                  r_transform_type;
+  logic [1:0]                  r_transform_size;
+  logic [3:0]                  r_input_beat_count;
+  logic [1:0]                  w_active_type;
+  logic [1:0]                  w_active_size;
+  logic [3:0]                  w_expected_beats;
+  logic                        w_type_legal;
+  logic                        w_input_enable;
+  logic                        w_input_fire;
+  logic                        w_output_fire;
+  logic                        w_dct2_input_valid;
+  logic                        w_dct2_input_ready;
+  logic                        w_dct2_output_valid;
+  logic                        w_dct2_output_ready;
+  logic                        w_dct2_output_last;
   logic [4*PARA_RESULT_WD-1:0] w_dct2_output_data;
-  logic w_mts_input_valid;
-  logic w_mts_input_ready;
-  logic w_mts_output_valid;
-  logic w_mts_output_ready;
-  logic w_mts_output_last;
-  logic w_mts_mode;
+  logic                        w_mts_input_valid;
+  logic                        w_mts_input_ready;
+  logic                        w_mts_output_valid;
+  logic                        w_mts_output_ready;
+  logic                        w_mts_output_last;
+  logic                        w_mts_mode;
   logic [4*PARA_RESULT_WD-1:0] w_mts_output_data;
 
   // Capture the configuration only on the first successful input beat.
-  assign w_active_type = (r_current_state == ST_IDLE) ? I_TRANSFORM_TYPE : r_transform_type;
-  assign w_active_size = (r_current_state == ST_IDLE) ? I_TRANSFORM_SIZE : r_transform_size;
-  assign w_expected_beats = 4'd1 << w_active_size;
-  assign w_type_legal = (w_active_type == PARA_TYPE_IDCT2) ||
+  assign w_active_type      = (r_current_state == ST_IDLE) ? I_TRANSFORM_TYPE : r_transform_type;
+  assign w_active_size      = (r_current_state == ST_IDLE) ? I_TRANSFORM_SIZE : r_transform_size;
+  assign w_expected_beats   = 4'd1 << w_active_size;
+  assign w_type_legal       = (w_active_type == PARA_TYPE_IDCT2) ||
                         (w_active_type == PARA_TYPE_IDST7) ||
                         (w_active_type == PARA_TYPE_IDCT8);
-  assign w_input_enable = ((r_current_state == ST_IDLE) ||
-                           (r_current_state == ST_LOAD)) &&
-                          (r_input_beat_count < w_expected_beats) && w_type_legal;
-  assign w_input_fire = I_DATA_VALID && I_DATA_READY;
-  assign w_output_fire = O_DATA_VALID && O_DATA_READY;
-  assign w_mts_mode = (w_active_type == PARA_TYPE_IDCT8);
+  assign w_input_enable     = ((r_current_state == ST_IDLE) ||
+                               (r_current_state == ST_LOAD)) &&
+                              (r_input_beat_count < w_expected_beats) && w_type_legal;
+  assign w_input_fire       = I_DATA_VALID && I_DATA_READY;
+  assign w_output_fire      = O_DATA_VALID && O_DATA_READY;
+  assign w_mts_mode         = (w_active_type == PARA_TYPE_IDCT8);
 
   // Route every input handshake to exactly one selected child.
   assign w_dct2_input_valid = I_DATA_VALID && w_input_enable &&
                               (w_active_type == PARA_TYPE_IDCT2);
-  assign w_mts_input_valid = I_DATA_VALID && w_input_enable &&
-                             ((w_active_type == PARA_TYPE_IDST7) ||
-                              (w_active_type == PARA_TYPE_IDCT8));
+  assign w_mts_input_valid  = I_DATA_VALID && w_input_enable &&
+                              ((w_active_type == PARA_TYPE_IDST7) ||
+                               (w_active_type == PARA_TYPE_IDCT8));
 
   // Decode input readiness from the selected child; reserved types stall.
   always_comb begin
@@ -102,25 +104,25 @@ module TQ_UNIFIED_INVERSE_1D_ENGINE #(
   // Forward output only after input reception is complete. Each child
   // owns its output registers and must hold VALID/DATA/LAST on stalls.
   always_comb begin
-    O_DATA = '0;
-    O_DATA_VALID = 1'b0;
-    O_DATA_LAST = 1'b0;
+    O_DATA              = '0;
+    O_DATA_VALID        = 1'b0;
+    O_DATA_LAST         = 1'b0;
     w_dct2_output_ready = 1'b0;
-    w_mts_output_ready = 1'b0;
+    w_mts_output_ready  = 1'b0;
 
     if (r_current_state == ST_WAIT_OUTPUT) begin
       unique casez (r_transform_type)
         PARA_TYPE_IDCT2: begin
-          O_DATA = w_dct2_output_data;
-          O_DATA_VALID = w_dct2_output_valid;
-          O_DATA_LAST = w_dct2_output_valid && w_dct2_output_last;
+          O_DATA              = w_dct2_output_data;
+          O_DATA_VALID        = w_dct2_output_valid;
+          O_DATA_LAST         = w_dct2_output_valid && w_dct2_output_last;
           w_dct2_output_ready = O_DATA_READY;
         end
         PARA_TYPE_IDST7,
         PARA_TYPE_IDCT8: begin
-          O_DATA = w_mts_output_data;
-          O_DATA_VALID = w_mts_output_valid;
-          O_DATA_LAST = w_mts_output_valid && w_mts_output_last;
+          O_DATA             = w_mts_output_data;
+          O_DATA_VALID       = w_mts_output_valid;
+          O_DATA_LAST        = w_mts_output_valid && w_mts_output_last;
           w_mts_output_ready = O_DATA_READY;
         end
         default: begin
@@ -164,14 +166,14 @@ module TQ_UNIFIED_INVERSE_1D_ENGINE #(
   // No datapath payload registers are duplicated in this wrapper.
   always_ff @(posedge I_CLK, negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_transform_type <= PARA_TYPE_IDCT2;
-      r_transform_size <= 2'b00;
+      r_transform_type   <= PARA_TYPE_IDCT2;
+      r_transform_size   <= 2'b00;
       r_input_beat_count <= '0;
     end
     else begin
       if ((r_current_state == ST_IDLE) && w_input_fire) begin
-        r_transform_type <= I_TRANSFORM_TYPE;
-        r_transform_size <= I_TRANSFORM_SIZE;
+        r_transform_type   <= I_TRANSFORM_TYPE;
+        r_transform_size   <= I_TRANSFORM_SIZE;
         r_input_beat_count <= 4'd1;
       end
       else if ((r_current_state == ST_LOAD) && w_input_fire)
@@ -183,38 +185,38 @@ module TQ_UNIFIED_INVERSE_1D_ENGINE #(
 
   // Inverse DCT2 follows the standard READY port naming.
   TQ_IDCT2_CORE #(
-    .PARA_DATA_WD(PARA_DATA_WD),
-    .PARA_RESULT_WD(PARA_RESULT_WD)
+    .PARA_DATA_WD   (PARA_DATA_WD),
+    .PARA_RESULT_WD (PARA_RESULT_WD)
   ) u_idct2_core (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_TRANSFORM_SIZE(w_active_size),
-    .I_DATA(I_DATA),
-    .I_DATA_VALID(w_dct2_input_valid),
-    .I_DATA_READY(w_dct2_input_ready),
-    .O_DATA(w_dct2_output_data),
-    .O_DATA_VALID(w_dct2_output_valid),
-    .O_DATA_READY(w_dct2_output_ready),
-    .O_DATA_LAST(w_dct2_output_last)
+    .I_CLK            (I_CLK),
+    .I_RESETN         (I_RESETN),
+    .I_TRANSFORM_SIZE (w_active_size),
+    .I_DATA           (I_DATA),
+    .I_DATA_VALID     (w_dct2_input_valid),
+    .I_DATA_READY     (w_dct2_input_ready),
+    .O_DATA           (w_dct2_output_data),
+    .O_DATA_VALID     (w_dct2_output_valid),
+    .O_DATA_READY     (w_dct2_output_ready),
+    .O_DATA_LAST      (w_dct2_output_last)
   );
 
   // The existing DST7/DCT8 core uses opposite names for its READY
   // ports. Port directions are intentionally mapped without changing
   // that legacy core's interface.
   TQ_IDST7_IDCT8_CORE #(
-    .PARA_DATA_WD(PARA_DATA_WD),
-    .PARA_RESULT_WD(PARA_RESULT_WD)
+    .PARA_DATA_WD   (PARA_DATA_WD),
+    .PARA_RESULT_WD (PARA_RESULT_WD)
   ) u_idst7_idct8_core (
-    .I_CLK(I_CLK),
-    .I_RESETN(I_RESETN),
-    .I_TRANSFORM_SIZE(w_active_size),
-    .I_TRANSFORM_MODE(w_mts_mode),
-    .I_DATA_VALID(w_mts_input_valid),
-    .O_DATA_READY(w_mts_input_ready),
-    .I_DATA(I_DATA),
-    .O_DATA_VALID(w_mts_output_valid),
-    .I_DATA_READY(w_mts_output_ready),
-    .O_DATA(w_mts_output_data),
-    .O_DATA_LAST(w_mts_output_last)
+    .I_CLK            (I_CLK),
+    .I_RESETN         (I_RESETN),
+    .I_TRANSFORM_SIZE (w_active_size),
+    .I_TRANSFORM_MODE (w_mts_mode),
+    .I_DATA_VALID     (w_mts_input_valid),
+    .O_DATA_READY     (w_mts_input_ready),
+    .I_DATA           (I_DATA),
+    .O_DATA_VALID     (w_mts_output_valid),
+    .I_DATA_READY     (w_mts_output_ready),
+    .O_DATA           (w_mts_output_data),
+    .O_DATA_LAST      (w_mts_output_last)
   );
 endmodule: TQ_UNIFIED_INVERSE_1D_ENGINE

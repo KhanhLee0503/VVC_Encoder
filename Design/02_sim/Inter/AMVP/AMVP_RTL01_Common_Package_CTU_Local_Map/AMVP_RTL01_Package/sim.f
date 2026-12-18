@@ -1,2 +1,0 @@
--f rtl.f
-tb/TB_SPATIAL_MV_LOCAL_MEM_TOP.sv

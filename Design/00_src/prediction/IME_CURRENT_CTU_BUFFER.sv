@@ -13,31 +13,31 @@
 module IME_CURRENT_CTU_BUFFER #(
   parameter int unsigned PARA_PIXEL_WD = 10
 )(
-  input                                   I_CLK,
-  input                                   I_RESETN,
-  input                                   I_WRITE_REQ,
-  input        [6:0]                      I_WRITE_X,
-  input        [6:0]                      I_WRITE_Y,
-  input        [8*PARA_PIXEL_WD-1:0]     I_WRITE_DATA,
-  input                                   I_READ_REQ,
-  input        [6:0]                      I_READ_X,
-  input        [6:0]                      I_READ_Y,
-  output logic                            O_READ_VALID,
-  output logic [32*PARA_PIXEL_WD-1:0]    O_READ_ROW_DATA
+  input                               I_CLK,
+  input                               I_RESETN,
+  input                               I_WRITE_REQ,
+  input        [6:0]                  I_WRITE_X,
+  input        [6:0]                  I_WRITE_Y,
+  input        [8*PARA_PIXEL_WD-1:0]  I_WRITE_DATA,
+  input                               I_READ_REQ,
+  input        [6:0]                  I_READ_X,
+  input        [6:0]                  I_READ_Y,
+  output logic                        O_READ_VALID,
+  output logic [32*PARA_PIXEL_WD-1:0] O_READ_ROW_DATA
 );
 
 localparam int unsigned PARA_BANK_DEPTH = 512;
 localparam int unsigned PARA_WORD_WD    = 8*PARA_PIXEL_WD;
 
-logic [PARA_WORD_WD-1:0] r_bank_data [0:3];
-logic [1:0]              r_base_bank;
-logic                    r_read_valid;
-logic [1:0]              w_write_bank;
-logic [8:0]              w_write_address;
-logic [8:0]              w_read_address [0:3];
-logic [3:0]              w_base_group;
-logic [4:0]              w_group_index [0:3];
-logic [1:0]              w_group_delta [0:3];
+logic [PARA_WORD_WD-1:0]     r_bank_data [0:3];
+logic [1:0]                  r_base_bank;
+logic                        r_read_valid;
+logic [1:0]                  w_write_bank;
+logic [8:0]                  w_write_address;
+logic [8:0]                  w_read_address [0:3];
+logic [3:0]                  w_base_group;
+logic [4:0]                  w_group_index [0:3];
+logic [1:0]                  w_group_delta [0:3];
 logic [32*PARA_PIXEL_WD-1:0] w_rotated_pixels;
 
 assign w_write_bank    = I_WRITE_X[4:3];
@@ -73,7 +73,7 @@ endgenerate
 always_ff @(posedge I_CLK or negedge I_RESETN) begin
   if (!I_RESETN) begin
     r_read_valid <= 1'b0;
-    r_base_bank <= '0;
+    r_base_bank  <= '0;
   end
   else begin
     r_read_valid <= I_READ_REQ;

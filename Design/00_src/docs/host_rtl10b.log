@@ -1,9 +1,0 @@
-Layout fields: 30
-HOST_PARTITION10B_VECTORS cases=718 valid=515 invalid=203 zero=8 descriptors=1357
-HOST_PARTITION10B_INTEGRATION nodes=512 descriptors=1353
-HOST_RTL10A_MASK_CROSSCHECK_PASS cases=384
-HOST_PARTITION10B_PLAN_EQUIVALENCE_PASS cases=718 family_counts={0: 272, 1: 283, 2: 289, 3: 193, 4: 320}
-BASELINE_HASH_PASS rtl=30 contract_package=1
-ORIGINAL_RTL10A_BYTE_COMPARE_PASS all_inherited_files=70 rtl=30
-PREFLIGHT10B_PASS baseline=30 new_rtl=2 tb=2 named_instances=6
-NOTE: Static source checks only; no HDL compilation or simulation.

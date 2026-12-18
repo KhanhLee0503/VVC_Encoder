@@ -18,114 +18,114 @@
 
 module PARTITION_CONTROL_FSM
 #(
-  parameter PARA_CTU_ID_WD = 9,
-  parameter PARA_CU_ID_WD  = 8,
-  parameter PARA_NODE_WD   = 64,
+  parameter  PARA_CTU_ID_WD   = 9,
+  parameter  PARA_CU_ID_WD    = 8,
+  parameter  PARA_NODE_WD     = 64,
 
   localparam PARA_CU_COUNT_WD = PARA_CU_ID_WD + 1
 )
 (
-  input                              I_CLK,
-  input                              I_RESETN,
+  input                               I_CLK,
+  input                               I_RESETN,
 
   // Partition transaction control.
-  input                              I_START,
-  output logic                       O_START_READY,
-  input                              I_DONE_ACK,
-  input                              I_CLEAR_ERROR,
+  input                               I_START,
+  output logic                        O_START_READY,
+  input                               I_DONE_ACK,
+  input                               I_CLEAR_ERROR,
 
   // Current CTU metadata.
-  input                              I_META_VALID,
-  input                              I_FEATURE_READY,
-  input      [PARA_CTU_ID_WD-1:0]    I_CTU_ID,
-  input      [PARA_NODE_WD-1:0]      I_ROOT_NODE,
+  input                               I_META_VALID,
+  input                               I_FEATURE_READY,
+  input        [PARA_CTU_ID_WD-1:0]   I_CTU_ID,
+  input        [PARA_NODE_WD-1:0]     I_ROOT_NODE,
 
   // Feature pre-analysis control.
-  output logic                       O_FEATURE_START,
+  output logic                        O_FEATURE_START,
 
   // CTU node stack control.
-  output logic                       O_STACK_CLEAR,
-  output logic                       O_STACK_PUSH,
-  output logic [PARA_NODE_WD-1:0]    O_STACK_PUSH_DATA,
-  output logic                       O_STACK_POP,
-  input                              I_STACK_POP_VALID,
-  input      [PARA_NODE_WD-1:0]      I_STACK_POP_DATA,
-  input                              I_STACK_EMPTY,
-  input                              I_STACK_FULL,
+  output logic                        O_STACK_CLEAR,
+  output logic                        O_STACK_PUSH,
+  output logic [PARA_NODE_WD-1:0]     O_STACK_PUSH_DATA,
+  output logic                        O_STACK_POP,
+  input                               I_STACK_POP_VALID,
+  input        [PARA_NODE_WD-1:0]     I_STACK_POP_DATA,
+  input                               I_STACK_EMPTY,
+  input                               I_STACK_FULL,
 
   // Current-node register control.
-  output logic                       O_NODE_CLEAR,
-  output logic                       O_NODE_LOAD,
-  output logic [PARA_NODE_WD-1:0]    O_NODE_LOAD_DATA,
-  input                              I_NODE_VALID,
-  input      [PARA_NODE_WD-1:0]      I_NODE_DATA,
+  output logic                        O_NODE_CLEAR,
+  output logic                        O_NODE_LOAD,
+  output logic [PARA_NODE_WD-1:0]     O_NODE_LOAD_DATA,
+  input                               I_NODE_VALID,
+  input        [PARA_NODE_WD-1:0]     I_NODE_DATA,
 
   // Constraint checker result for the current node.
-  input      [5:0]                   I_LEGAL_MASK,
-  input      [5:0]                   I_NORMATIVE_MASK,
-  input                              I_CHECKER_ERROR,
+  input        [5:0]                  I_LEGAL_MASK,
+  input        [5:0]                  I_NORMATIVE_MASK,
+  input                               I_CHECKER_ERROR,
 
   // Region feature query control.
-  output logic                       O_QUERY_START,
-  input                              I_QUERY_BUSY,
-  input                              I_QUERY_DONE,
+  output logic                        O_QUERY_START,
+  input                               I_QUERY_BUSY,
+  input                               I_QUERY_DONE,
 
   // Activity/direction classifier valid qualifier.
-  output logic                       O_CLASSIFY_VALID,
+  output logic                        O_CLASSIFY_VALID,
 
   // Direct split decision result.
-  input                              I_DECISION_VALID,
-  input      [2:0]                   I_SELECTED_SPLIT_TYPE,
+  input                               I_DECISION_VALID,
+  input        [2:0]                  I_SELECTED_SPLIT_TYPE,
 
   // Child-node generator control and result.
-  output logic                       O_CHILD_GEN_VALID,
-  output logic [PARA_NODE_WD-1:0]    O_CHILD_PARENT_NODE,
-  output logic [2:0]                 O_CHILD_SPLIT_TYPE,
-  output logic [10:0]                O_CHILD_NODE_ID_BASE,
-  input                              I_CHILD_VALID,
-  input      [2:0]                   I_CHILD_COUNT,
-  input      [PARA_NODE_WD-1:0]      I_CHILD_0,
-  input      [PARA_NODE_WD-1:0]      I_CHILD_1,
-  input      [PARA_NODE_WD-1:0]      I_CHILD_2,
-  input      [PARA_NODE_WD-1:0]      I_CHILD_3,
+  output logic                        O_CHILD_GEN_VALID,
+  output logic [PARA_NODE_WD-1:0]     O_CHILD_PARENT_NODE,
+  output logic [2:0]                  O_CHILD_SPLIT_TYPE,
+  output logic [10:0]                 O_CHILD_NODE_ID_BASE,
+  input                               I_CHILD_VALID,
+  input        [2:0]                  I_CHILD_COUNT,
+  input        [PARA_NODE_WD-1:0]     I_CHILD_0,
+  input        [PARA_NODE_WD-1:0]     I_CHILD_1,
+  input        [PARA_NODE_WD-1:0]     I_CHILD_2,
+  input        [PARA_NODE_WD-1:0]     I_CHILD_3,
 
   // Leaf-CU FIFO write interface.
-  output logic                       O_LEAF_CLEAR,
-  output logic                       O_LEAF_WR_VALID,
-  input                              I_LEAF_WR_READY,
-  input                              I_LEAF_EMPTY,
-  output logic [PARA_CU_ID_WD-1:0]   O_LEAF_CU_ID,
-  output logic [PARA_NODE_WD-1:0]    O_LEAF_NODE_DATA,
+  output logic                        O_LEAF_CLEAR,
+  output logic                        O_LEAF_WR_VALID,
+  input                               I_LEAF_WR_READY,
+  input                               I_LEAF_EMPTY,
+  output logic [PARA_CU_ID_WD-1:0]    O_LEAF_CU_ID,
+  output logic [PARA_NODE_WD-1:0]     O_LEAF_NODE_DATA,
 
   // Semantic partition-syntax FIFO write interface.
-  output logic                       O_SYNTAX_CLEAR,
-  output logic                       O_SYNTAX_WR_VALID,
-  input                              I_SYNTAX_WR_READY,
-  input                              I_SYNTAX_EMPTY,
+  output logic                        O_SYNTAX_CLEAR,
+  output logic                        O_SYNTAX_WR_VALID,
+  input                               I_SYNTAX_WR_READY,
+  input                               I_SYNTAX_EMPTY,
 
-  output logic [PARA_CTU_ID_WD-1:0]  O_SYNTAX_CTU_ID,
-  output logic [4:0]                 O_SYNTAX_X_UNIT,
-  output logic [4:0]                 O_SYNTAX_Y_UNIT,
-  output logic [2:0]                 O_SYNTAX_WIDTH_CODE,
-  output logic [2:0]                 O_SYNTAX_HEIGHT_CODE,
-  output logic [7:0]                 O_SYNTAX_NODE_VALID_WIDTH,
-  output logic [7:0]                 O_SYNTAX_NODE_VALID_HEIGHT,
-  output logic [2:0]                 O_SYNTAX_QT_DEPTH,
-  output logic [2:0]                 O_SYNTAX_MTT_DEPTH,
-  output logic [1:0]                 O_SYNTAX_PART_IDX,
-  output logic [5:0]                 O_SYNTAX_LEGAL_MASK,
-  output logic [5:0]                 O_SYNTAX_NORMATIVE_MASK,
-  output logic [2:0]                 O_SYNTAX_SPLIT_TYPE,
-  output logic                       O_SYNTAX_IS_LEAF,
-  output logic [PARA_CU_ID_WD-1:0]   O_SYNTAX_CU_ID,
+  output logic [PARA_CTU_ID_WD-1:0]   O_SYNTAX_CTU_ID,
+  output logic [4:0]                  O_SYNTAX_X_UNIT,
+  output logic [4:0]                  O_SYNTAX_Y_UNIT,
+  output logic [2:0]                  O_SYNTAX_WIDTH_CODE,
+  output logic [2:0]                  O_SYNTAX_HEIGHT_CODE,
+  output logic [7:0]                  O_SYNTAX_NODE_VALID_WIDTH,
+  output logic [7:0]                  O_SYNTAX_NODE_VALID_HEIGHT,
+  output logic [2:0]                  O_SYNTAX_QT_DEPTH,
+  output logic [2:0]                  O_SYNTAX_MTT_DEPTH,
+  output logic [1:0]                  O_SYNTAX_PART_IDX,
+  output logic [5:0]                  O_SYNTAX_LEGAL_MASK,
+  output logic [5:0]                  O_SYNTAX_NORMATIVE_MASK,
+  output logic [2:0]                  O_SYNTAX_SPLIT_TYPE,
+  output logic                        O_SYNTAX_IS_LEAF,
+  output logic [PARA_CU_ID_WD-1:0]    O_SYNTAX_CU_ID,
 
   // Partition status and useful debug counters.
-  output logic                       O_BUSY,
-  output logic                       O_DONE,
-  output logic                       O_ERROR,
-  output logic [2:0]                 O_SELECTED_SPLIT_TYPE,
+  output logic                        O_BUSY,
+  output logic                        O_DONE,
+  output logic                        O_ERROR,
+  output logic [2:0]                  O_SELECTED_SPLIT_TYPE,
   output logic [PARA_CU_COUNT_WD-1:0] O_LEAF_COUNT,
-  output logic [11:0]                O_NEXT_NODE_ID
+  output logic [11:0]                 O_NEXT_NODE_ID
 );
 
 localparam PARA_SPLIT_NONE = 3'd0;
@@ -163,33 +163,33 @@ typedef enum logic [4:0] {
 state_t r_current_state;
 state_t w_next_state;
 
-logic [PARA_NODE_WD-1:0] r_popped_node;
+logic [PARA_NODE_WD-1:0]     r_popped_node;
 
-logic [2:0] r_selected_split_type;
-logic [5:0] r_selected_legal_mask;
-logic [5:0] r_selected_normative_mask;
+logic [2:0]                  r_selected_split_type;
+logic [5:0]                  r_selected_legal_mask;
+logic [5:0]                  r_selected_normative_mask;
 
 logic [PARA_CU_ID_WD-1:0]    r_next_cu_id;
 logic [PARA_CU_COUNT_WD-1:0] r_leaf_count;
 
 // Twelve bits are used internally so 2048 can represent the
 // one-past-the-last value after allocating NODE_ID 2047.
-logic [11:0] r_next_node_id;
+logic [11:0]                 r_next_node_id;
 
-logic [2:0] r_child_count;
-logic [1:0] r_child_push_index;
+logic [2:0]                  r_child_count;
+logic [1:0]                  r_child_push_index;
 
-logic [PARA_NODE_WD-1:0] w_selected_child;
+logic [PARA_NODE_WD-1:0]     w_selected_child;
 
-logic                     w_selected_split_legal;
-logic                     w_leaf_capacity_available;
-logic                     w_child_count_valid;
-logic [11:0]              w_child_last_id;
-logic                     w_child_id_capacity_available;
+logic                        w_selected_split_legal;
+logic                        w_leaf_capacity_available;
+logic                        w_child_count_valid;
+logic [11:0]                 w_child_last_id;
+logic                        w_child_id_capacity_available;
 
-logic                     w_syntax_write_fire;
-logic                     w_leaf_write_fire;
-logic                     w_stack_push_fire;
+logic                        w_syntax_write_fire;
+logic                        w_leaf_write_fire;
+logic                        w_stack_push_fire;
 
 // Selected child data is taken in reverse order. The child generator
 // itself emits children in normal coding-tree order.
@@ -446,21 +446,21 @@ always_comb begin
   O_LEAF_CU_ID     = r_next_cu_id;
   O_LEAF_NODE_DATA = I_NODE_DATA;
 
-  O_SYNTAX_CLEAR       = 1'b0;
-  O_SYNTAX_WR_VALID    = 1'b0;
-  O_SYNTAX_CTU_ID      = I_CTU_ID;
-  O_SYNTAX_X_UNIT      = I_NODE_DATA[52:48];
-  O_SYNTAX_Y_UNIT      = I_NODE_DATA[47:43];
-  O_SYNTAX_WIDTH_CODE  = I_NODE_DATA[42:40];
-  O_SYNTAX_HEIGHT_CODE = I_NODE_DATA[39:37];
-  O_SYNTAX_NODE_VALID_WIDTH = I_NODE_DATA[36:29];
+  O_SYNTAX_CLEAR             = 1'b0;
+  O_SYNTAX_WR_VALID          = 1'b0;
+  O_SYNTAX_CTU_ID            = I_CTU_ID;
+  O_SYNTAX_X_UNIT            = I_NODE_DATA[52:48];
+  O_SYNTAX_Y_UNIT            = I_NODE_DATA[47:43];
+  O_SYNTAX_WIDTH_CODE        = I_NODE_DATA[42:40];
+  O_SYNTAX_HEIGHT_CODE       = I_NODE_DATA[39:37];
+  O_SYNTAX_NODE_VALID_WIDTH  = I_NODE_DATA[36:29];
   O_SYNTAX_NODE_VALID_HEIGHT = I_NODE_DATA[28:21];
-  O_SYNTAX_QT_DEPTH    = I_NODE_DATA[20:18];
-  O_SYNTAX_MTT_DEPTH   = I_NODE_DATA[17:15];
-  O_SYNTAX_PART_IDX    = I_NODE_DATA[4:3];
-  O_SYNTAX_LEGAL_MASK  = r_selected_legal_mask;
-  O_SYNTAX_NORMATIVE_MASK = r_selected_normative_mask;
-  O_SYNTAX_SPLIT_TYPE  = r_selected_split_type;
+  O_SYNTAX_QT_DEPTH          = I_NODE_DATA[20:18];
+  O_SYNTAX_MTT_DEPTH         = I_NODE_DATA[17:15];
+  O_SYNTAX_PART_IDX          = I_NODE_DATA[4:3];
+  O_SYNTAX_LEGAL_MASK        = r_selected_legal_mask;
+  O_SYNTAX_NORMATIVE_MASK    = r_selected_normative_mask;
+  O_SYNTAX_SPLIT_TYPE        = r_selected_split_type;
   O_SYNTAX_IS_LEAF     =
     (r_selected_split_type == PARA_SPLIT_NONE);
   O_SYNTAX_CU_ID =
@@ -607,20 +607,20 @@ end
 // syntax FIFO or leaf FIFO applies backpressure.
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
-    r_selected_split_type <= PARA_SPLIT_NONE;
-    r_selected_legal_mask <= 6'b000000;
+    r_selected_split_type     <= PARA_SPLIT_NONE;
+    r_selected_legal_mask     <= 6'b000000;
     r_selected_normative_mask <= 6'b000000;
   end
   else if (r_current_state == ST_CLEAR) begin
-    r_selected_split_type <= PARA_SPLIT_NONE;
-    r_selected_legal_mask <= 6'b000000;
+    r_selected_split_type     <= PARA_SPLIT_NONE;
+    r_selected_legal_mask     <= 6'b000000;
     r_selected_normative_mask <= 6'b000000;
   end
   else if ((r_current_state == ST_DECIDE) &&
            I_DECISION_VALID &&
            w_selected_split_legal) begin
-    r_selected_split_type <= I_SELECTED_SPLIT_TYPE;
-    r_selected_legal_mask <= I_LEGAL_MASK;
+    r_selected_split_type     <= I_SELECTED_SPLIT_TYPE;
+    r_selected_legal_mask     <= I_LEGAL_MASK;
     r_selected_normative_mask <= I_NORMATIVE_MASK;
   end
 end

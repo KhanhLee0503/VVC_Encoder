@@ -16,61 +16,61 @@ module INTRA_REF_FILTER #(
   parameter integer PARA_CONTAINER_WD = 16
 )
 (
-  input                                         I_CLK,
-  input                                         I_RESETN,
+  input                                     I_CLK,
+  input                                     I_RESETN,
 
-  input                                         I_FILTER_START,
-  input [2:0]                                   I_TU_WIDTH_CODE,
-  input [2:0]                                   I_TU_HEIGHT_CODE,
+  input                                     I_FILTER_START,
+  input        [2:0]                        I_TU_WIDTH_CODE,
+  input        [2:0]                        I_TU_HEIGHT_CODE,
 
-  input [(64*PARA_CONTAINER_WD)-1:0]            I_UNFILT_TOP_REF,
-  input [(64*PARA_CONTAINER_WD)-1:0]            I_UNFILT_LEFT_REF,
-  input [PARA_CONTAINER_WD-1:0]                 I_UNFILT_TL_REF,
+  input        [(64*PARA_CONTAINER_WD)-1:0] I_UNFILT_TOP_REF,
+  input        [(64*PARA_CONTAINER_WD)-1:0] I_UNFILT_LEFT_REF,
+  input        [PARA_CONTAINER_WD-1:0]      I_UNFILT_TL_REF,
 
-  output logic                                  O_FILTER_DONE,
-  output logic [(64*PARA_CONTAINER_WD)-1:0]     O_FILTERED_TOP_REF,
-  output logic [(64*PARA_CONTAINER_WD)-1:0]     O_FILTERED_LEFT_REF,
-  output logic [PARA_CONTAINER_WD-1:0]          O_FILTERED_TL_REF
+  output logic                              O_FILTER_DONE,
+  output logic [(64*PARA_CONTAINER_WD)-1:0] O_FILTERED_TOP_REF,
+  output logic [(64*PARA_CONTAINER_WD)-1:0] O_FILTERED_LEFT_REF,
+  output logic [PARA_CONTAINER_WD-1:0]      O_FILTERED_TL_REF
 );
 
-localparam integer PARA_MAX_REF_SAMPLES  = 64;
+localparam integer PARA_MAX_REF_SAMPLES   = 64;
 localparam integer PARA_FILTER_UNITS_SIDE = 63;
 
-logic [6:0]                            w_top_filter_count;
-logic [6:0]                            w_left_filter_count;
-logic                                  w_width_supported;
-logic                                  w_height_supported;
-logic                                  w_filter_launch_valid;
+logic [6:0]                        w_top_filter_count;
+logic [6:0]                        w_left_filter_count;
+logic                              w_width_supported;
+logic                              w_height_supported;
+logic                              w_filter_launch_valid;
 
-logic [PARA_CONTAINER_WD-1:0]          w_top_endpoint_sample;
-logic [PARA_CONTAINER_WD-1:0]          w_left_endpoint_sample;
+logic [PARA_CONTAINER_WD-1:0]      w_top_endpoint_sample;
+logic [PARA_CONTAINER_WD-1:0]      w_left_endpoint_sample;
 
-logic [6:0]                            r_top_filter_count;
-logic [6:0]                            r_left_filter_count;
+logic [6:0]                        r_top_filter_count;
+logic [6:0]                        r_left_filter_count;
 
-logic [PARA_CONTAINER_WD-1:0]          r_top_endpoint_stage1;
-logic [PARA_CONTAINER_WD-1:0]          r_top_endpoint_stage2;
-logic [PARA_CONTAINER_WD-1:0]          r_left_endpoint_stage1;
-logic [PARA_CONTAINER_WD-1:0]          r_left_endpoint_stage2;
+logic [PARA_CONTAINER_WD-1:0]      r_top_endpoint_stage1;
+logic [PARA_CONTAINER_WD-1:0]      r_top_endpoint_stage2;
+logic [PARA_CONTAINER_WD-1:0]      r_left_endpoint_stage1;
+logic [PARA_CONTAINER_WD-1:0]      r_left_endpoint_stage2;
 
-logic                                  r_bypass_stage1_valid;
-logic                                  r_bypass_stage2_valid;
+logic                              r_bypass_stage1_valid;
+logic                              r_bypass_stage2_valid;
 
-logic [PARA_PIXEL_WD-1:0]              w_left_filtered_sample [0:PARA_FILTER_UNITS_SIDE-1];
-logic                                  w_left_filtered_valid  [0:PARA_FILTER_UNITS_SIDE-1];
+logic [PARA_PIXEL_WD-1:0]          w_left_filtered_sample [0:PARA_FILTER_UNITS_SIDE-1];
+logic                              w_left_filtered_valid  [0:PARA_FILTER_UNITS_SIDE-1];
 
-logic [PARA_PIXEL_WD-1:0]              w_top_filtered_sample [0:PARA_FILTER_UNITS_SIDE-1];
-logic                                  w_top_filtered_valid  [0:PARA_FILTER_UNITS_SIDE-1];
+logic [PARA_PIXEL_WD-1:0]          w_top_filtered_sample [0:PARA_FILTER_UNITS_SIDE-1];
+logic                              w_top_filtered_valid  [0:PARA_FILTER_UNITS_SIDE-1];
 
-logic [PARA_PIXEL_WD-1:0]              w_tl_filtered_sample;
-logic                                  w_tl_filtered_valid;
+logic [PARA_PIXEL_WD-1:0]          w_tl_filtered_sample;
+logic                              w_tl_filtered_valid;
 
-logic [(64*PARA_CONTAINER_WD)-1:0]     w_left_filtered_bus;
-logic [(64*PARA_CONTAINER_WD)-1:0]     w_top_filtered_bus;
+logic [(64*PARA_CONTAINER_WD)-1:0] w_left_filtered_bus;
+logic [(64*PARA_CONTAINER_WD)-1:0] w_top_filtered_bus;
 
 always_comb begin
   w_top_filter_count = 7'd0;
-  w_width_supported = 1'b1;
+  w_width_supported  = 1'b1;
 
   unique casez (I_TU_WIDTH_CODE)
     3'd2: begin
@@ -87,14 +87,14 @@ always_comb begin
     end
     default: begin
       w_top_filter_count = 7'd0;
-      w_width_supported = 1'b0;
+      w_width_supported  = 1'b0;
     end
   endcase
 end
 
 always_comb begin
   w_left_filter_count = 7'd0;
-  w_height_supported = 1'b1;
+  w_height_supported  = 1'b1;
 
   unique casez (I_TU_HEIGHT_CODE)
     3'd2: begin
@@ -111,7 +111,7 @@ always_comb begin
     end
     default: begin
       w_left_filter_count = 7'd0;
-      w_height_supported = 1'b0;
+      w_height_supported  = 1'b0;
     end
   endcase
 end
@@ -175,35 +175,35 @@ end
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
-    r_top_filter_count <= 7'd0;
+    r_top_filter_count  <= 7'd0;
     r_left_filter_count <= 7'd0;
   end
   else if (w_filter_launch_valid) begin
-    r_top_filter_count <= w_top_filter_count;
+    r_top_filter_count  <= w_top_filter_count;
     r_left_filter_count <= w_left_filter_count;
   end
 end
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
   if (!I_RESETN) begin
-    r_top_endpoint_stage1 <= '0;
-    r_top_endpoint_stage2 <= '0;
+    r_top_endpoint_stage1  <= '0;
+    r_top_endpoint_stage2  <= '0;
     r_left_endpoint_stage1 <= '0;
     r_left_endpoint_stage2 <= '0;
-    r_bypass_stage1_valid <= 1'b0;
-    r_bypass_stage2_valid <= 1'b0;
+    r_bypass_stage1_valid  <= 1'b0;
+    r_bypass_stage2_valid  <= 1'b0;
   end
   else begin
     r_bypass_stage1_valid <= w_filter_launch_valid;
     r_bypass_stage2_valid <= r_bypass_stage1_valid;
 
     if (w_filter_launch_valid) begin
-      r_top_endpoint_stage1 <= w_top_endpoint_sample;
+      r_top_endpoint_stage1  <= w_top_endpoint_sample;
       r_left_endpoint_stage1 <= w_left_endpoint_sample;
     end
 
     if (r_bypass_stage1_valid) begin
-      r_top_endpoint_stage2 <= r_top_endpoint_stage1;
+      r_top_endpoint_stage2  <= r_top_endpoint_stage1;
       r_left_endpoint_stage2 <= r_left_endpoint_stage1;
     end
   end
@@ -213,7 +213,7 @@ genvar g_left;
 generate
   for (g_left = 0; g_left < PARA_FILTER_UNITS_SIDE; g_left = g_left + 1) begin: GEN_LEFT_FILTER_ARRAY
 
-    logic w_unit_active;
+    logic                     w_unit_active;
 
     logic [PARA_PIXEL_WD-1:0] w_ref_a;
     logic [PARA_PIXEL_WD-1:0] w_ref_b;
@@ -247,53 +247,53 @@ generate
     end
 
     INTRA_REF_FILTER_UNIT #(
-      .PARA_PIXEL_WD(PARA_PIXEL_WD)
+      .PARA_PIXEL_WD (PARA_PIXEL_WD)
     )
     u_intra_ref_filter_unit_left (
-      .I_CLK(I_CLK),
-      .I_RST_N(I_RESETN),
-      .I_VALID(w_unit_active),
-      .I_REF_A(w_ref_a),
-      .I_REF_B(w_ref_b),
-      .I_REF_C(w_ref_c),
-      .O_VALID(w_left_filtered_valid[g_left]),
-      .O_FILTERED_SAMPLE(w_left_filtered_sample[g_left])
+      .I_CLK             (I_CLK),
+      .I_RST_N           (I_RESETN),
+      .I_VALID           (w_unit_active),
+      .I_REF_A           (w_ref_a),
+      .I_REF_B           (w_ref_b),
+      .I_REF_C           (w_ref_c),
+      .O_VALID           (w_left_filtered_valid[g_left]),
+      .O_FILTERED_SAMPLE (w_left_filtered_sample[g_left])
     );
 
   end
 endgenerate
 
 INTRA_REF_FILTER_UNIT #(
-  .PARA_PIXEL_WD(PARA_PIXEL_WD)
+  .PARA_PIXEL_WD (PARA_PIXEL_WD)
 )
 u_intra_ref_filter_unit_tl (
-  .I_CLK(I_CLK),
-  .I_RST_N(I_RESETN),
-  .I_VALID(w_filter_launch_valid),
-  .I_REF_A(
+  .I_CLK   (I_CLK),
+  .I_RST_N (I_RESETN),
+  .I_VALID (w_filter_launch_valid),
+  .I_REF_A (
     w_filter_launch_valid
     ? I_UNFILT_LEFT_REF[0 +: PARA_PIXEL_WD]
     : '0
   ),
-  .I_REF_B(
+  .I_REF_B (
     w_filter_launch_valid
     ? I_UNFILT_TL_REF[PARA_PIXEL_WD-1:0]
     : '0
   ),
-  .I_REF_C(
+  .I_REF_C (
     w_filter_launch_valid
     ? I_UNFILT_TOP_REF[0 +: PARA_PIXEL_WD]
     : '0
   ),
-  .O_VALID(w_tl_filtered_valid),
-  .O_FILTERED_SAMPLE(w_tl_filtered_sample)
+  .O_VALID           (w_tl_filtered_valid),
+  .O_FILTERED_SAMPLE (w_tl_filtered_sample)
 );
 
 genvar g_top;
 generate
   for (g_top = 0; g_top < PARA_FILTER_UNITS_SIDE; g_top = g_top + 1) begin: GEN_TOP_FILTER_ARRAY
 
-    logic w_unit_active;
+    logic                     w_unit_active;
 
     logic [PARA_PIXEL_WD-1:0] w_ref_a;
     logic [PARA_PIXEL_WD-1:0] w_ref_b;
@@ -327,17 +327,17 @@ generate
       : '0;
 
     INTRA_REF_FILTER_UNIT #(
-      .PARA_PIXEL_WD(PARA_PIXEL_WD)
+      .PARA_PIXEL_WD (PARA_PIXEL_WD)
     )
     u_intra_ref_filter_unit_top (
-      .I_CLK(I_CLK),
-      .I_RST_N(I_RESETN),
-      .I_VALID(w_unit_active),
-      .I_REF_A(w_ref_a),
-      .I_REF_B(w_ref_b),
-      .I_REF_C(w_ref_c),
-      .O_VALID(w_top_filtered_valid[g_top]),
-      .O_FILTERED_SAMPLE(w_top_filtered_sample[g_top])
+      .I_CLK             (I_CLK),
+      .I_RST_N           (I_RESETN),
+      .I_VALID           (w_unit_active),
+      .I_REF_A           (w_ref_a),
+      .I_REF_B           (w_ref_b),
+      .I_REF_C           (w_ref_c),
+      .O_VALID           (w_top_filtered_valid[g_top]),
+      .O_FILTERED_SAMPLE (w_top_filtered_sample[g_top])
     );
 
   end

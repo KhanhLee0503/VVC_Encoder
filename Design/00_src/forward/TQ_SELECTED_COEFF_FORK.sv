@@ -11,73 +11,75 @@
 // ABORT clears buffered data and the current transaction.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_SELECTED_COEFF_FORK #(
   parameter PARA_DATA_WD  = 16,
   parameter PARA_TU_ID_WD = 16
 )(
-  input                                   I_CLK,
-  input                                   I_RESETN,
+  input                             I_CLK,
+  input                             I_RESETN,
 
   // Transaction control.
-  input                                   I_ABORT,
-  input                                   I_RELEASE,
+  input                             I_ABORT,
+  input                             I_RELEASE,
 
   // Selected quantized-coefficient stream from Branch Buffer.
-  input        [4*PARA_DATA_WD-1:0]       I_DATA,
-  input                                   I_DATA_VALID,
-  output logic                            O_DATA_READY,
-  input                                   I_DATA_LAST,
-  input                                   I_TU_START,
-  input                                   I_TU_LAST,
-  input        [PARA_TU_ID_WD-1:0]        I_TU_ID,
-  input        [1:0]                      I_TU_WIDTH_SIZE,
-  input        [1:0]                      I_TU_HEIGHT_SIZE,
-  input        [1:0]                      I_ROW_TRANSFORM_MODE,
-  input        [1:0]                      I_COLUMN_TRANSFORM_MODE,
-  input        [6:0]                      I_QP_PRIME,
-  input                                   I_IS_IRAP,
-  input                                   I_CLIPPED_ANY,
+  input        [4*PARA_DATA_WD-1:0] I_DATA,
+  input                             I_DATA_VALID,
+  output logic                      O_DATA_READY,
+  input                             I_DATA_LAST,
+  input                             I_TU_START,
+  input                             I_TU_LAST,
+  input        [PARA_TU_ID_WD-1:0]  I_TU_ID,
+  input        [1:0]                I_TU_WIDTH_SIZE,
+  input        [1:0]                I_TU_HEIGHT_SIZE,
+  input        [1:0]                I_ROW_TRANSFORM_MODE,
+  input        [1:0]                I_COLUMN_TRANSFORM_MODE,
+  input        [6:0]                I_QP_PRIME,
+  input                             I_IS_IRAP,
+  input                             I_CLIPPED_ANY,
 
   // Independent output stream to Inverse T/Q.
-  output logic [4*PARA_DATA_WD-1:0]       O_INV_DATA,
-  output logic                            O_INV_DATA_VALID,
-  input                                   I_INV_DATA_READY,
-  output logic                            O_INV_DATA_LAST,
-  output logic                            O_INV_TU_START,
-  output logic                            O_INV_TU_LAST,
-  output logic [PARA_TU_ID_WD-1:0]        O_INV_TU_ID,
-  output logic [1:0]                      O_INV_TU_WIDTH_SIZE,
-  output logic [1:0]                      O_INV_TU_HEIGHT_SIZE,
-  output logic [1:0]                      O_INV_ROW_TRANSFORM_MODE,
-  output logic [1:0]                      O_INV_COLUMN_TRANSFORM_MODE,
-  output logic [6:0]                      O_INV_QP_PRIME,
-  output logic                            O_INV_IS_IRAP,
-  output logic                            O_INV_CLIPPED_ANY,
+  output logic [4*PARA_DATA_WD-1:0] O_INV_DATA,
+  output logic                      O_INV_DATA_VALID,
+  input                             I_INV_DATA_READY,
+  output logic                      O_INV_DATA_LAST,
+  output logic                      O_INV_TU_START,
+  output logic                      O_INV_TU_LAST,
+  output logic [PARA_TU_ID_WD-1:0]  O_INV_TU_ID,
+  output logic [1:0]                O_INV_TU_WIDTH_SIZE,
+  output logic [1:0]                O_INV_TU_HEIGHT_SIZE,
+  output logic [1:0]                O_INV_ROW_TRANSFORM_MODE,
+  output logic [1:0]                O_INV_COLUMN_TRANSFORM_MODE,
+  output logic [6:0]                O_INV_QP_PRIME,
+  output logic                      O_INV_IS_IRAP,
+  output logic                      O_INV_CLIPPED_ANY,
 
   // Independent output stream to the CABAC Coefficient Store.
-  output logic [4*PARA_DATA_WD-1:0]       O_STORE_DATA,
-  output logic                            O_STORE_DATA_VALID,
-  input                                   I_STORE_DATA_READY,
-  output logic                            O_STORE_DATA_LAST,
-  output logic                            O_STORE_TU_START,
-  output logic                            O_STORE_TU_LAST,
-  output logic [PARA_TU_ID_WD-1:0]        O_STORE_TU_ID,
-  output logic [1:0]                      O_STORE_TU_WIDTH_SIZE,
-  output logic [1:0]                      O_STORE_TU_HEIGHT_SIZE,
-  output logic [1:0]                      O_STORE_ROW_TRANSFORM_MODE,
-  output logic [1:0]                      O_STORE_COLUMN_TRANSFORM_MODE,
-  output logic [6:0]                      O_STORE_QP_PRIME,
-  output logic                            O_STORE_IS_IRAP,
-  output logic                            O_STORE_CLIPPED_ANY,
+  output logic [4*PARA_DATA_WD-1:0] O_STORE_DATA,
+  output logic                      O_STORE_DATA_VALID,
+  input                             I_STORE_DATA_READY,
+  output logic                      O_STORE_DATA_LAST,
+  output logic                      O_STORE_TU_START,
+  output logic                      O_STORE_TU_LAST,
+  output logic [PARA_TU_ID_WD-1:0]  O_STORE_TU_ID,
+  output logic [1:0]                O_STORE_TU_WIDTH_SIZE,
+  output logic [1:0]                O_STORE_TU_HEIGHT_SIZE,
+  output logic [1:0]                O_STORE_ROW_TRANSFORM_MODE,
+  output logic [1:0]                O_STORE_COLUMN_TRANSFORM_MODE,
+  output logic [6:0]                O_STORE_QP_PRIME,
+  output logic                      O_STORE_IS_IRAP,
+  output logic                      O_STORE_CLIPPED_ANY,
 
   // Transaction status. Completion is a level until RELEASE.
-  output logic                            O_FORK_EMPTY,
-  output logic                            O_FORK_TU_COMPLETE,
-  output logic                            O_ERROR
+  output logic                      O_FORK_EMPTY,
+  output logic                      O_FORK_TU_COMPLETE,
+  output logic                      O_ERROR
 );
-  localparam PARA_STREAM_WD = 4 * PARA_DATA_WD;
+
+  localparam PARA_STREAM_WD   = 4 * PARA_DATA_WD;
   localparam PARA_BEAT_CNT_WD = 9;
-  localparam PARA_PAYLOAD_WD = PARA_STREAM_WD + PARA_TU_ID_WD + 20;
+  localparam PARA_PAYLOAD_WD  = PARA_STREAM_WD + PARA_TU_ID_WD + 20;
 
   typedef enum logic [2:0] {
     ST_IDLE,
@@ -91,41 +93,41 @@ module TQ_SELECTED_COEFF_FORK #(
   state_t                                w_next_state;
 
   // Every output register holds both data and its sidebands.
-  logic [PARA_PAYLOAD_WD-1:0]            r_inv_payload;
-  logic [PARA_PAYLOAD_WD-1:0]            r_store_payload;
-  logic [PARA_PAYLOAD_WD-1:0]            w_input_payload;
-  logic                                  r_inv_valid;
-  logic                                  r_store_valid;
+  logic [PARA_PAYLOAD_WD-1:0]  r_inv_payload;
+  logic [PARA_PAYLOAD_WD-1:0]  r_store_payload;
+  logic [PARA_PAYLOAD_WD-1:0]  w_input_payload;
+  logic                        r_inv_valid;
+  logic                        r_store_valid;
 
   // One accepted TU is in flight. TU identity and metadata
   // remain unchanged for the duration of its input stream.
-  logic [PARA_TU_ID_WD-1:0]              r_tu_id;
-  logic [1:0]                            r_width_size;
-  logic [1:0]                            r_height_size;
-  logic [1:0]                            r_row_mode;
-  logic [1:0]                            r_column_mode;
-  logic [6:0]                            r_qp_prime;
-  logic                                  r_is_irap;
-  logic                                  r_clipped_any;
-  logic [PARA_BEAT_CNT_WD-1:0]           r_expected_beats;
-  logic [PARA_BEAT_CNT_WD-1:0]           r_input_count;
-  logic                                  r_inv_last_seen;
-  logic                                  r_store_last_seen;
+  logic [PARA_TU_ID_WD-1:0]    r_tu_id;
+  logic [1:0]                  r_width_size;
+  logic [1:0]                  r_height_size;
+  logic [1:0]                  r_row_mode;
+  logic [1:0]                  r_column_mode;
+  logic [6:0]                  r_qp_prime;
+  logic                        r_is_irap;
+  logic                        r_clipped_any;
+  logic [PARA_BEAT_CNT_WD-1:0] r_expected_beats;
+  logic [PARA_BEAT_CNT_WD-1:0] r_input_count;
+  logic                        r_inv_last_seen;
+  logic                        r_store_last_seen;
 
-  logic [2:0]                            w_size_sum;
-  logic [PARA_BEAT_CNT_WD-1:0]           w_first_expected_beats;
-  logic                                  w_inv_slot_ready;
-  logic                                  w_store_slot_ready;
-  logic                                  w_input_fire;
-  logic                                  w_input_error;
-  logic                                  w_context_match;
-  logic                                  w_expected_last;
-  logic                                  w_valid_input_fire;
-  logic                                  w_inv_fire;
-  logic                                  w_store_fire;
-  logic                                  w_inv_last_fire;
-  logic                                  w_store_last_fire;
-  logic                                  w_both_last_done;
+  logic [2:0]                  w_size_sum;
+  logic [PARA_BEAT_CNT_WD-1:0] w_first_expected_beats;
+  logic                        w_inv_slot_ready;
+  logic                        w_store_slot_ready;
+  logic                        w_input_fire;
+  logic                        w_input_error;
+  logic                        w_context_match;
+  logic                        w_expected_last;
+  logic                        w_valid_input_fire;
+  logic                        w_inv_fire;
+  logic                        w_store_fire;
+  logic                        w_inv_last_fire;
+  logic                        w_store_last_fire;
+  logic                        w_both_last_done;
 
   // A maximum 32 x 32 TU consists of 256 beats of 4 samples.
   assign w_size_sum = {1'b0, I_TU_WIDTH_SIZE} +
@@ -170,26 +172,26 @@ module TQ_SELECTED_COEFF_FORK #(
 
   // Every input beat is copied into both registers only when
   // neither branch would overwrite a still-unconsumed beat.
-  assign w_inv_slot_ready = !r_inv_valid || I_INV_DATA_READY;
+  assign w_inv_slot_ready   = !r_inv_valid || I_INV_DATA_READY;
   assign w_store_slot_ready = !r_store_valid || I_STORE_DATA_READY;
-  assign O_DATA_READY = !I_ABORT && !I_RELEASE &&
+  assign O_DATA_READY       = !I_ABORT && !I_RELEASE &&
     ((r_current_state == ST_IDLE) ||
      (r_current_state == ST_TRANSFER)) &&
     w_inv_slot_ready && w_store_slot_ready;
 
-  assign w_input_fire = I_DATA_VALID && O_DATA_READY;
+  assign w_input_fire       = I_DATA_VALID && O_DATA_READY;
   assign w_valid_input_fire = w_input_fire && !w_input_error;
 
   // The output valid signals do not depend on the other
   // consumer's READY signal, avoiding duplicate transactions.
-  assign O_INV_DATA_VALID = r_inv_valid && !I_ABORT &&
+  assign O_INV_DATA_VALID   = r_inv_valid && !I_ABORT &&
                             (r_current_state != ST_ERROR);
   assign O_STORE_DATA_VALID = r_store_valid && !I_ABORT &&
                               (r_current_state != ST_ERROR);
-  assign w_inv_fire = O_INV_DATA_VALID && I_INV_DATA_READY;
-  assign w_store_fire = O_STORE_DATA_VALID && I_STORE_DATA_READY;
-  assign w_inv_last_fire = w_inv_fire && O_INV_TU_LAST;
-  assign w_store_last_fire = w_store_fire && O_STORE_TU_LAST;
+  assign w_inv_fire         = O_INV_DATA_VALID && I_INV_DATA_READY;
+  assign w_store_fire       = O_STORE_DATA_VALID && I_STORE_DATA_READY;
+  assign w_inv_last_fire    = w_inv_fire && O_INV_TU_LAST;
+  assign w_store_last_fire  = w_store_fire && O_STORE_TU_LAST;
   assign w_both_last_done =
     (r_inv_last_seen || w_inv_last_fire) &&
     (r_store_last_seen || w_store_last_fire);
@@ -270,7 +272,7 @@ module TQ_SELECTED_COEFF_FORK #(
   // Process 3: Decode status outputs from FSM state.
   always_comb begin
     O_FORK_TU_COMPLETE = 1'b0;
-    O_ERROR = 1'b0;
+    O_ERROR            = 1'b0;
 
     unique case (r_current_state)
       ST_COMPLETE: begin
@@ -281,7 +283,7 @@ module TQ_SELECTED_COEFF_FORK #(
       end
       default: begin
         O_FORK_TU_COMPLETE = 1'b0;
-        O_ERROR = 1'b0;
+        O_ERROR            = 1'b0;
       end
     endcase
   end
@@ -320,17 +322,17 @@ module TQ_SELECTED_COEFF_FORK #(
   // Input beat counter, TU context and per-consumer last flags.
   always_ff @(posedge I_CLK, negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_tu_id          <= '0;
-      r_width_size     <= '0;
-      r_height_size    <= '0;
-      r_row_mode       <= '0;
-      r_column_mode    <= '0;
-      r_qp_prime       <= '0;
-      r_is_irap        <= 1'b0;
-      r_clipped_any    <= 1'b0;
-      r_expected_beats <= '0;
-      r_input_count    <= '0;
-      r_inv_last_seen  <= 1'b0;
+      r_tu_id           <= '0;
+      r_width_size      <= '0;
+      r_height_size     <= '0;
+      r_row_mode        <= '0;
+      r_column_mode     <= '0;
+      r_qp_prime        <= '0;
+      r_is_irap         <= 1'b0;
+      r_clipped_any     <= 1'b0;
+      r_expected_beats  <= '0;
+      r_input_count     <= '0;
+      r_inv_last_seen   <= 1'b0;
       r_store_last_seen <= 1'b0;
     end
     else if (I_ABORT ||

@@ -31,17 +31,17 @@
 
 module PARTITION_ACTIVITY_CLASSIFIER
 #(
-  parameter PARA_SUM_WD        = 24,
-  parameter PARA_SUM_SQ_WD     = 34,
-  parameter PARA_DV_WD         = 23,
-  parameter PARA_IDTV_WD       = 25,
-  parameter PARA_VAR_WD        = 48,
-  parameter PARA_QP_WD         = 6,
+  parameter        PARA_SUM_WD       = 24,
+  parameter        PARA_SUM_SQ_WD    = 34,
+  parameter        PARA_DV_WD        = 23,
+  parameter        PARA_IDTV_WD      = 25,
+  parameter        PARA_VAR_WD       = 48,
+  parameter        PARA_QP_WD        = 6,
 
-  parameter PARA_USE_VARIANCE  = 0,
+  parameter        PARA_USE_VARIANCE = 0,
 
-  parameter [15:0] PARA_IDTV_BIAS = 16'd40,
-  parameter [3:0]  PARA_HIGH_SHIFT = 4'd1,
+  parameter [15:0] PARA_IDTV_BIAS    = 16'd40,
+  parameter [3:0]  PARA_HIGH_SHIFT   = 4'd1,
 
   parameter [PARA_VAR_WD-1:0] PARA_VAR_LOW_BASE  =
     {PARA_VAR_WD{1'b0}},
@@ -49,32 +49,32 @@ module PARTITION_ACTIVITY_CLASSIFIER
     {PARA_VAR_WD{1'b1}}
 )
 (
-  input                               I_VALID,
+  input                             I_VALID,
 
-  input      [PARA_SUM_WD-1:0]        I_SUM,
-  input      [PARA_SUM_SQ_WD-1:0]     I_SUM_SQ,
+  input        [PARA_SUM_WD-1:0]    I_SUM,
+  input        [PARA_SUM_SQ_WD-1:0] I_SUM_SQ,
 
-  input      [PARA_DV_WD-1:0]         I_DV_H,
-  input      [PARA_DV_WD-1:0]         I_DV_V,
-  input      [PARA_DV_WD-1:0]         I_DV_DL,
-  input      [PARA_DV_WD-1:0]         I_DV_DR,
+  input        [PARA_DV_WD-1:0]     I_DV_H,
+  input        [PARA_DV_WD-1:0]     I_DV_V,
+  input        [PARA_DV_WD-1:0]     I_DV_DL,
+  input        [PARA_DV_WD-1:0]     I_DV_DR,
 
-  input      [PARA_QP_WD-1:0]         I_QP,
+  input        [PARA_QP_WD-1:0]     I_QP,
 
-  input      [2:0]                    I_WIDTH_CODE,
-  input      [2:0]                    I_HEIGHT_CODE,
+  input        [2:0]                I_WIDTH_CODE,
+  input        [2:0]                I_HEIGHT_CODE,
 
-  output logic                        O_VALID,
-  output logic [1:0]                  O_ACTIVITY,
-  output logic                        O_ACTIVITY_LOW,
-  output logic                        O_ACTIVITY_MEDIUM,
-  output logic                        O_ACTIVITY_HIGH,
+  output logic                      O_VALID,
+  output logic [1:0]                O_ACTIVITY,
+  output logic                      O_ACTIVITY_LOW,
+  output logic                      O_ACTIVITY_MEDIUM,
+  output logic                      O_ACTIVITY_HIGH,
 
-  output logic [PARA_IDTV_WD-1:0]     O_IDTV,
-  output logic [PARA_IDTV_WD-1:0]     O_IDTV_LOW_THRESHOLD,
-  output logic [PARA_IDTV_WD-1:0]     O_IDTV_HIGH_THRESHOLD,
+  output logic [PARA_IDTV_WD-1:0]   O_IDTV,
+  output logic [PARA_IDTV_WD-1:0]   O_IDTV_LOW_THRESHOLD,
+  output logic [PARA_IDTV_WD-1:0]   O_IDTV_HIGH_THRESHOLD,
 
-  output logic [PARA_VAR_WD-1:0]      O_VAR_NUM
+  output logic [PARA_VAR_WD-1:0]    O_VAR_NUM
 );
 
 localparam PARA_ACTIVITY_LOW    = 2'd0;
@@ -85,27 +85,27 @@ logic [PARA_DV_WD:0]     w_idtv_pair_0;
 logic [PARA_DV_WD:0]     w_idtv_pair_1;
 logic [PARA_IDTV_WD-1:0] w_idtv;
 
-logic [3:0]               w_size_code_sum;
-logic [3:0]               w_area_shift;
+logic [3:0]              w_size_code_sum;
+logic [3:0]              w_area_shift;
 
-logic [15:0]              w_qp_extended;
-logic [15:0]              w_base_threshold;
+logic [15:0]             w_qp_extended;
+logic [15:0]             w_base_threshold;
 
-logic [31:0]              w_idtv_low_threshold_ext;
-logic [31:0]              w_idtv_high_threshold_ext;
+logic [31:0]             w_idtv_low_threshold_ext;
+logic [31:0]             w_idtv_high_threshold_ext;
 
-logic [PARA_IDTV_WD-1:0]  w_idtv_low_threshold;
-logic [PARA_IDTV_WD-1:0]  w_idtv_high_threshold;
+logic [PARA_IDTV_WD-1:0] w_idtv_low_threshold;
+logic [PARA_IDTV_WD-1:0] w_idtv_high_threshold;
 
-logic                      w_low_idtv;
-logic                      w_high_idtv;
+logic                    w_low_idtv;
+logic                    w_high_idtv;
 
-logic [PARA_VAR_WD-1:0]    w_var_num;
-logic                      w_low_var;
-logic                      w_high_var;
+logic [PARA_VAR_WD-1:0]  w_var_num;
+logic                    w_low_var;
+logic                    w_high_var;
 
-logic                      w_activity_low;
-logic                      w_activity_high;
+logic                    w_activity_low;
+logic                    w_activity_high;
 
 //-----------------------------------------------------------
 // IDTV generation.
@@ -139,7 +139,7 @@ always_comb begin
 end
 
 always_comb begin
-  w_qp_extended = 16'd0;
+  w_qp_extended                 = 16'd0;
   w_qp_extended[PARA_QP_WD-1:0] = I_QP;
 end
 

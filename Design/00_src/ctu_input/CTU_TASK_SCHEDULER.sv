@@ -11,44 +11,44 @@ module CTU_TASK_SCHEDULER
     parameter int PARA_CTU_SIZE_LOG2 = $clog2(PARA_CTU_SIZE),
     parameter int PARA_CTU_TASK_WD   = 136)
   (
-    input I_CLK,
-    input I_RST_N,
+    input                                 I_CLK,
+    input                                 I_RST_N,
 
-    input        I_FRAME_START,
-    input [15:0] I_FRAME_WIDTH,
-    input [15:0] I_FRAME_HEIGHT,
+    input                                 I_FRAME_START,
+    input        [15:0]                   I_FRAME_WIDTH,
+    input        [15:0]                   I_FRAME_HEIGHT,
 
     output logic                          O_SCHE_TASK_VALID,
     input                                 I_SCHE_TASK_READY,
     output logic [PARA_CTU_TASK_WD - 1:0] O_SCHE_TASK_PAYLOAD,
 
-    output logic O_FRAME_ISSUE_DONE,
+    output logic                          O_FRAME_ISSUE_DONE,
     output logic O_SCHEDULER_BUSY);
 
-  localparam int PARA_TASK_CTU_X_LSB           = 0;
-  localparam int PARA_TASK_CTU_X_MSB           = 15;
-  localparam int PARA_TASK_CTU_Y_LSB           = 16;
-  localparam int PARA_TASK_CTU_Y_MSB           = 31;
-  localparam int PARA_TASK_CTU_ADDR_LSB        = 32;
-  localparam int PARA_TASK_CTU_ADDR_MSB        = 63;
-  localparam int PARA_TASK_ORIGIN_X_LSB        = 64;
-  localparam int PARA_TASK_ORIGIN_X_MSB        = 79;
-  localparam int PARA_TASK_ORIGIN_Y_LSB        = 80;
-  localparam int PARA_TASK_ORIGIN_Y_MSB        = 95;
-  localparam int PARA_TASK_VALID_WIDTH_Y_LSB   = 96;
-  localparam int PARA_TASK_VALID_WIDTH_Y_MSB   = 111;
-  localparam int PARA_TASK_VALID_HEIGHT_Y_LSB  = 112;
-  localparam int PARA_TASK_VALID_HEIGHT_Y_MSB  = 127;
-  localparam int PARA_TASK_LEFT_BOUNDARY_BIT   = 128;
-  localparam int PARA_TASK_RIGHT_BOUNDARY_BIT  = 129;
-  localparam int PARA_TASK_TOP_BOUNDARY_BIT    = 130;
-  localparam int PARA_TASK_BOTTOM_BOUNDARY_BIT = 131;
-  localparam int PARA_TASK_ROW_FIRST_BIT       = 132;
-  localparam int PARA_TASK_ROW_LAST_BIT        = 133;
-  localparam int PARA_TASK_FRAME_FIRST_BIT     = 134;
-  localparam int PARA_TASK_FRAME_LAST_BIT      = 135;
+  localparam int          PARA_TASK_CTU_X_LSB           = 0;
+  localparam int          PARA_TASK_CTU_X_MSB           = 15;
+  localparam int          PARA_TASK_CTU_Y_LSB           = 16;
+  localparam int          PARA_TASK_CTU_Y_MSB           = 31;
+  localparam int          PARA_TASK_CTU_ADDR_LSB        = 32;
+  localparam int          PARA_TASK_CTU_ADDR_MSB        = 63;
+  localparam int          PARA_TASK_ORIGIN_X_LSB        = 64;
+  localparam int          PARA_TASK_ORIGIN_X_MSB        = 79;
+  localparam int          PARA_TASK_ORIGIN_Y_LSB        = 80;
+  localparam int          PARA_TASK_ORIGIN_Y_MSB        = 95;
+  localparam int          PARA_TASK_VALID_WIDTH_Y_LSB   = 96;
+  localparam int          PARA_TASK_VALID_WIDTH_Y_MSB   = 111;
+  localparam int          PARA_TASK_VALID_HEIGHT_Y_LSB  = 112;
+  localparam int          PARA_TASK_VALID_HEIGHT_Y_MSB  = 127;
+  localparam int          PARA_TASK_LEFT_BOUNDARY_BIT   = 128;
+  localparam int          PARA_TASK_RIGHT_BOUNDARY_BIT  = 129;
+  localparam int          PARA_TASK_TOP_BOUNDARY_BIT    = 130;
+  localparam int          PARA_TASK_BOTTOM_BOUNDARY_BIT = 131;
+  localparam int          PARA_TASK_ROW_FIRST_BIT       = 132;
+  localparam int          PARA_TASK_ROW_LAST_BIT        = 133;
+  localparam int          PARA_TASK_FRAME_FIRST_BIT     = 134;
+  localparam int          PARA_TASK_FRAME_LAST_BIT      = 135;
 
-  localparam logic [15:0] PARA_CTU_SIZE_16 = 16'(PARA_CTU_SIZE);
+  localparam logic [15:0] PARA_CTU_SIZE_16              = 16'(PARA_CTU_SIZE);
 
   enum logic [1:0] {
     ST_IDLE = 2'b00,
@@ -65,8 +65,8 @@ module CTU_TASK_SCHEDULER
   logic [15:0] w_valid_width_y;
   logic [15:0] w_valid_height_y;
 
-  logic w_task_fire;
-  logic w_frame_last_cur;
+  logic        w_task_fire;
+  logic        w_frame_last_cur;
 
   logic [15:0] r_num_ctu_x;
   logic [15:0] r_num_ctu_y;
@@ -74,15 +74,15 @@ module CTU_TASK_SCHEDULER
   logic [15:0] r_ctu_y;
   logic [31:0] r_ctu_addr;
 
-  assign w_task_fire = O_SCHE_TASK_VALID & I_SCHE_TASK_READY;
+  assign w_task_fire      = O_SCHE_TASK_VALID & I_SCHE_TASK_READY;
 
-  assign w_origin_x = r_ctu_x << PARA_CTU_SIZE_LOG2;
-  assign w_origin_y = r_ctu_y << PARA_CTU_SIZE_LOG2;
+  assign w_origin_x       = r_ctu_x << PARA_CTU_SIZE_LOG2;
+  assign w_origin_y       = r_ctu_y << PARA_CTU_SIZE_LOG2;
 
-  assign w_remain_w = I_FRAME_WIDTH - w_origin_x;
-  assign w_remain_h = I_FRAME_HEIGHT - w_origin_y;
+  assign w_remain_w       = I_FRAME_WIDTH - w_origin_x;
+  assign w_remain_h       = I_FRAME_HEIGHT - w_origin_y;
 
-  assign w_valid_width_y = (w_remain_w >= PARA_CTU_SIZE_16) ? PARA_CTU_SIZE_16 : w_remain_w;
+  assign w_valid_width_y  = (w_remain_w >= PARA_CTU_SIZE_16) ? PARA_CTU_SIZE_16 : w_remain_w;
 
   assign w_valid_height_y = (w_remain_h >= PARA_CTU_SIZE_16) ? PARA_CTU_SIZE_16 : w_remain_h;
 

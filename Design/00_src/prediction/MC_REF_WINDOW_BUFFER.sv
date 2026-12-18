@@ -4,7 +4,7 @@
 `timescale 1ns/1ps
 
 module MC_REF_WINDOW_BUFFER #(
-  parameter int  PARA_BANKS    = 16,
+  parameter  int PARA_BANKS    = 16,
   localparam int PARA_BANK_WD  = $clog2(PARA_BANKS),
   localparam int PARA_COORD_WD = $clog2(5*PARA_BANKS/2-1),
   localparam int PARA_DEPTH    = 3*(5*PARA_BANKS/2-1),

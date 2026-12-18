@@ -2,19 +2,22 @@
 `timescale 1ns/1ps
 
 module CABAC_RESIDUAL_SCAN_MAP (
-  input [2:0] I_LOG2_W,
-  input [2:0] I_LOG2_H,
-  input [5:0] I_GROUP,
-  input [3:0] I_LOCAL,
+  input        [2:0] I_LOG2_W,
+  input        [2:0] I_LOG2_H,
+  input        [5:0] I_GROUP,
+  input        [3:0] I_LOCAL,
   output logic [2:0] O_GROUP_X,
   output logic [2:0] O_GROUP_Y,
   output logic [4:0] O_X,
   output logic [4:0] O_Y,
-  output logic O_VALID
+  output logic       O_VALID
 );
+
   logic [1:0] w_local_x, w_local_y;
   always_comb begin
-    O_GROUP_X = 0; O_GROUP_Y = 0; O_VALID = 1;
+    O_GROUP_X = 0;
+    O_GROUP_Y = 0;
+    O_VALID   = 1;
     unique casez ({I_LOG2_W,I_LOG2_H,I_GROUP})
       12'h480: begin O_GROUP_X = 3'd0; O_GROUP_Y = 3'd0; end
       12'h4c0: begin O_GROUP_X = 3'd0; O_GROUP_Y = 3'd0; end
@@ -245,7 +248,8 @@ module CABAC_RESIDUAL_SCAN_MAP (
     endcase
   end
   always_comb begin
-    w_local_x = 0; w_local_y = 0;
+    w_local_x = 0;
+    w_local_y = 0;
     unique casez (I_LOCAL)
       4'd0: begin w_local_x = 2'd0; w_local_y = 2'd0; end
       4'd1: begin w_local_x = 2'd0; w_local_y = 2'd1; end

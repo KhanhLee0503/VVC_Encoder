@@ -13,58 +13,60 @@
 // is performed here.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module TQ_COEFF_BRANCH_BUFFER #(
   parameter PARA_DATA_WD  = 16,
   parameter PARA_TU_ID_WD = 16
 )(
-  input                                    I_CLK,
-  input                                    I_RESETN,
+  input                             I_CLK,
+  input                             I_RESETN,
 
   // Quantization output stream (input to this buffer).
-  input         [4*PARA_DATA_WD-1:0]       I_DATA,
-  input                                    I_DATA_VALID,
-  output logic                             O_DATA_READY,
-  input                                    I_DATA_LAST,
-  input                                    I_TU_START,
-  input                                    I_TU_LAST,
-  input         [1:0]                      I_TU_WIDTH_SIZE,
-  input         [1:0]                      I_TU_HEIGHT_SIZE,
-  input         [1:0]                      I_ROW_TRANSFORM_MODE,
-  input         [1:0]                      I_COLUMN_TRANSFORM_MODE,
-  input         [PARA_TU_ID_WD-1:0]        I_TU_ID,
-  input         [6:0]                      I_QP_PRIME,
-  input                                    I_IS_IRAP,
-  input         [3:0]                      I_CLIPPED,
+  input        [4*PARA_DATA_WD-1:0] I_DATA,
+  input                             I_DATA_VALID,
+  output logic                      O_DATA_READY,
+  input                             I_DATA_LAST,
+  input                             I_TU_START,
+  input                             I_TU_LAST,
+  input        [1:0]                I_TU_WIDTH_SIZE,
+  input        [1:0]                I_TU_HEIGHT_SIZE,
+  input        [1:0]                I_ROW_TRANSFORM_MODE,
+  input        [1:0]                I_COLUMN_TRANSFORM_MODE,
+  input        [PARA_TU_ID_WD-1:0]  I_TU_ID,
+  input        [6:0]                I_QP_PRIME,
+  input                             I_IS_IRAP,
+  input        [3:0]                I_CLIPPED,
 
   // Commands from the dual-transform controller.
-  input                                    I_READ_START,
-  input                                    I_DISCARD,
-  input                                    I_ABORT,
+  input                             I_READ_START,
+  input                             I_DISCARD,
+  input                             I_ABORT,
 
   // TU lifecycle and protocol status.
-  output logic                             O_BUFFER_EMPTY,
-  output logic                             O_BUFFER_FULL,
-  output logic                             O_WRITE_ACCEPT,
-  output logic                             O_WRITE_DONE,
-  output logic                             O_READ_DONE,
-  output logic                             O_ERROR,
+  output logic                      O_BUFFER_EMPTY,
+  output logic                      O_BUFFER_FULL,
+  output logic                      O_WRITE_ACCEPT,
+  output logic                      O_WRITE_DONE,
+  output logic                      O_READ_DONE,
+  output logic                      O_ERROR,
 
   // Replayed selected-coefficient stream.
-  output logic  [4*PARA_DATA_WD-1:0]       O_DATA,
-  output logic                             O_DATA_VALID,
-  input                                    I_DATA_READY,
-  output logic                             O_DATA_LAST,
-  output logic                             O_TU_START,
-  output logic                             O_TU_LAST,
-  output logic  [1:0]                      O_TU_WIDTH_SIZE,
-  output logic  [1:0]                      O_TU_HEIGHT_SIZE,
-  output logic  [1:0]                      O_ROW_TRANSFORM_MODE,
-  output logic  [1:0]                      O_COLUMN_TRANSFORM_MODE,
-  output logic  [PARA_TU_ID_WD-1:0]        O_TU_ID,
-  output logic  [6:0]                      O_QP_PRIME,
-  output logic                             O_IS_IRAP,
-  output logic                             O_CLIPPED_ANY
+  output logic [4*PARA_DATA_WD-1:0] O_DATA,
+  output logic                      O_DATA_VALID,
+  input                             I_DATA_READY,
+  output logic                      O_DATA_LAST,
+  output logic                      O_TU_START,
+  output logic                      O_TU_LAST,
+  output logic [1:0]                O_TU_WIDTH_SIZE,
+  output logic [1:0]                O_TU_HEIGHT_SIZE,
+  output logic [1:0]                O_ROW_TRANSFORM_MODE,
+  output logic [1:0]                O_COLUMN_TRANSFORM_MODE,
+  output logic [PARA_TU_ID_WD-1:0]  O_TU_ID,
+  output logic [6:0]                O_QP_PRIME,
+  output logic                      O_IS_IRAP,
+  output logic                      O_CLIPPED_ANY
 );
+
   localparam PARA_COEFF_RAM_DEPTH = 256;
   localparam PARA_COEFF_RAM_AW    = $clog2(PARA_COEFF_RAM_DEPTH);
   localparam PARA_BEAT_COUNT_WD   = $clog2(PARA_COEFF_RAM_DEPTH + 1);
@@ -83,57 +85,57 @@ module TQ_COEFF_BRANCH_BUFFER #(
 
   // Coefficients and vector-last sidebands are deliberately
   // not reset, allowing FPGA RAM inference.
-  logic [PARA_STREAM_WD-1:0]            r_coeff_ram [0:PARA_COEFF_RAM_DEPTH-1];
-  logic                                 r_data_last_ram [0:PARA_COEFF_RAM_DEPTH-1];
+  logic [PARA_STREAM_WD-1:0]     r_coeff_ram [0:PARA_COEFF_RAM_DEPTH-1];
+  logic                          r_data_last_ram [0:PARA_COEFF_RAM_DEPTH-1];
 
-  logic [PARA_COEFF_RAM_AW-1:0]          r_write_addr;
-  logic [PARA_BEAT_COUNT_WD-1:0]        r_write_count;
-  logic [PARA_BEAT_COUNT_WD-1:0]        r_expected_beats;
-  logic [PARA_BEAT_COUNT_WD-1:0]        r_reads_issued;
+  logic [PARA_COEFF_RAM_AW-1:0]  r_write_addr;
+  logic [PARA_BEAT_COUNT_WD-1:0] r_write_count;
+  logic [PARA_BEAT_COUNT_WD-1:0] r_expected_beats;
+  logic [PARA_BEAT_COUNT_WD-1:0] r_reads_issued;
 
-  logic [1:0]                           r_tu_width_size;
-  logic [1:0]                           r_tu_height_size;
-  logic [1:0]                           r_row_transform_mode;
-  logic [1:0]                           r_column_transform_mode;
-  logic [PARA_TU_ID_WD-1:0]             r_tu_id;
-  logic [6:0]                           r_qp_prime;
-  logic                                 r_is_irap;
-  logic                                 r_clipped_any;
+  logic [1:0]                    r_tu_width_size;
+  logic [1:0]                    r_tu_height_size;
+  logic [1:0]                    r_row_transform_mode;
+  logic [1:0]                    r_column_transform_mode;
+  logic [PARA_TU_ID_WD-1:0]      r_tu_id;
+  logic [6:0]                    r_qp_prime;
+  logic                          r_is_irap;
+  logic                          r_clipped_any;
 
-  logic                                 r_write_done;
-  logic                                 r_read_done;
-  logic                                 r_error;
+  logic                          r_write_done;
+  logic                          r_read_done;
+  logic                          r_error;
 
   // The RAM output register is the first elastic stage.
-  logic [PARA_STREAM_WD-1:0]            r_pipe_data;
-  logic                                 r_pipe_data_last;
-  logic [PARA_BEAT_COUNT_WD-1:0]        r_pipe_index;
-  logic                                 r_pipe_valid;
+  logic [PARA_STREAM_WD-1:0]     r_pipe_data;
+  logic                          r_pipe_data_last;
+  logic [PARA_BEAT_COUNT_WD-1:0] r_pipe_index;
+  logic                          r_pipe_valid;
 
   // This register is the downstream-facing elastic stage.
-  logic [PARA_STREAM_WD-1:0]            r_output_data;
-  logic                                 r_output_data_last;
-  logic [PARA_BEAT_COUNT_WD-1:0]        r_output_index;
-  logic                                 r_output_valid;
+  logic [PARA_STREAM_WD-1:0]     r_output_data;
+  logic                          r_output_data_last;
+  logic [PARA_BEAT_COUNT_WD-1:0] r_output_index;
+  logic                          r_output_valid;
 
-  logic [2:0]                           w_size_sum;
-  logic [PARA_BEAT_COUNT_WD-1:0]        w_first_expected_beats;
-  logic [PARA_BEAT_COUNT_WD-1:0]        w_active_expected_beats;
-  logic [PARA_BEAT_COUNT_WD-1:0]        w_active_write_count;
-  logic                                 w_first_beat;
-  logic                                 w_input_fire;
-  logic                                 w_input_error;
-  logic                                 w_meta_match;
-  logic                                 w_expected_last;
-  logic                                 w_write_enable;
-  logic                                 w_write_complete;
-  logic                                 w_read_start;
-  logic                                 w_discard;
-  logic                                 w_output_accept;
-  logic                                 w_pipe_accept;
-  logic                                 w_read_issue;
-  logic                                 w_output_last_fire;
-  logic [PARA_COEFF_RAM_AW-1:0]          w_read_addr;
+  logic [2:0]                    w_size_sum;
+  logic [PARA_BEAT_COUNT_WD-1:0] w_first_expected_beats;
+  logic [PARA_BEAT_COUNT_WD-1:0] w_active_expected_beats;
+  logic [PARA_BEAT_COUNT_WD-1:0] w_active_write_count;
+  logic                          w_first_beat;
+  logic                          w_input_fire;
+  logic                          w_input_error;
+  logic                          w_meta_match;
+  logic                          w_expected_last;
+  logic                          w_write_enable;
+  logic                          w_write_complete;
+  logic                          w_read_start;
+  logic                          w_discard;
+  logic                          w_output_accept;
+  logic                          w_pipe_accept;
+  logic                          w_read_issue;
+  logic                          w_output_last_fire;
+  logic [PARA_COEFF_RAM_AW-1:0]  w_read_addr;
 
   // Width codes 0, 1, 2, 3 represent 4, 8, 16, 32 samples.
   // Thus a TU contains 4 << (width_code + height_code)
@@ -143,10 +145,10 @@ module TQ_COEFF_BRANCH_BUFFER #(
   assign w_first_expected_beats =
     PARA_BEAT_COUNT_WD'(4) << w_size_sum;
 
-  assign w_first_beat = (r_current_state == ST_EMPTY);
+  assign w_first_beat            = (r_current_state == ST_EMPTY);
   assign w_active_expected_beats = w_first_beat ?
     w_first_expected_beats : r_expected_beats;
-  assign w_active_write_count = w_first_beat ?
+  assign w_active_write_count    = w_first_beat ?
     '0 : r_write_count;
 
   // Quantization metadata must remain unchanged within a TU.
@@ -173,15 +175,15 @@ module TQ_COEFF_BRANCH_BUFFER #(
     (I_TU_LAST && !I_DATA_LAST)                        ||
     (w_active_write_count >= w_active_expected_beats);
 
-  assign w_input_fire = I_DATA_VALID && O_DATA_READY;
-  assign w_write_enable = w_input_fire && !w_input_error && !I_ABORT;
+  assign w_input_fire     = I_DATA_VALID && O_DATA_READY;
+  assign w_write_enable   = w_input_fire && !w_input_error && !I_ABORT;
   assign w_write_complete = w_write_enable && I_TU_LAST;
 
   // The two read registers accept independently under
   // backpressure, so neither an outstanding RAM read nor
   // an output word can be overwritten while stalled.
-  assign w_output_accept = !r_output_valid || I_DATA_READY;
-  assign w_pipe_accept = !r_pipe_valid || w_output_accept;
+  assign w_output_accept  = !r_output_valid || I_DATA_READY;
+  assign w_pipe_accept    = !r_pipe_valid || w_output_accept;
   assign w_read_issue =
     (r_current_state == ST_READING) &&
     (r_reads_issued < r_expected_beats) &&
@@ -292,29 +294,29 @@ module TQ_COEFF_BRANCH_BUFFER #(
   // Write-side control and TU descriptor storage.
   always_ff @(posedge I_CLK, negedge I_RESETN) begin
     if (!I_RESETN) begin
-      r_write_addr           <= '0;
-      r_write_count          <= '0;
-      r_expected_beats       <= '0;
-      r_tu_width_size        <= '0;
-      r_tu_height_size       <= '0;
-      r_row_transform_mode   <= '0;
+      r_write_addr            <= '0;
+      r_write_count           <= '0;
+      r_expected_beats        <= '0;
+      r_tu_width_size         <= '0;
+      r_tu_height_size        <= '0;
+      r_row_transform_mode    <= '0;
       r_column_transform_mode <= '0;
-      r_tu_id                <= '0;
-      r_qp_prime             <= '0;
-      r_is_irap              <= 1'b0;
-      r_clipped_any          <= 1'b0;
-      r_write_done           <= 1'b0;
-      r_read_done            <= 1'b0;
-      r_error                <= 1'b0;
+      r_tu_id                 <= '0;
+      r_qp_prime              <= '0;
+      r_is_irap               <= 1'b0;
+      r_clipped_any           <= 1'b0;
+      r_write_done            <= 1'b0;
+      r_read_done             <= 1'b0;
+      r_error                 <= 1'b0;
     end
     else if (I_ABORT) begin
-      r_write_addr           <= '0;
-      r_write_count          <= '0;
-      r_expected_beats       <= '0;
-      r_clipped_any          <= 1'b0;
-      r_write_done           <= 1'b0;
-      r_read_done            <= 1'b0;
-      r_error                <= 1'b0;
+      r_write_addr     <= '0;
+      r_write_count    <= '0;
+      r_expected_beats <= '0;
+      r_clipped_any    <= 1'b0;
+      r_write_done     <= 1'b0;
+      r_read_done      <= 1'b0;
+      r_error          <= 1'b0;
     end
     else begin
       // DONE is a one-cycle event, not a persistent full flag.
@@ -332,17 +334,17 @@ module TQ_COEFF_BRANCH_BUFFER #(
           r_error <= 1'b1;
         else begin
           if (w_first_beat) begin
-            r_expected_beats         <= w_first_expected_beats;
-            r_tu_width_size          <= I_TU_WIDTH_SIZE;
-            r_tu_height_size         <= I_TU_HEIGHT_SIZE;
-            r_row_transform_mode     <= I_ROW_TRANSFORM_MODE;
-            r_column_transform_mode  <= I_COLUMN_TRANSFORM_MODE;
-            r_tu_id                  <= I_TU_ID;
-            r_qp_prime               <= I_QP_PRIME;
-            r_is_irap                <= I_IS_IRAP;
-            r_clipped_any            <= |I_CLIPPED;
-            r_write_addr             <= PARA_COEFF_RAM_AW'(1);
-            r_write_count            <= PARA_BEAT_COUNT_WD'(1);
+            r_expected_beats        <= w_first_expected_beats;
+            r_tu_width_size         <= I_TU_WIDTH_SIZE;
+            r_tu_height_size        <= I_TU_HEIGHT_SIZE;
+            r_row_transform_mode    <= I_ROW_TRANSFORM_MODE;
+            r_column_transform_mode <= I_COLUMN_TRANSFORM_MODE;
+            r_tu_id                 <= I_TU_ID;
+            r_qp_prime              <= I_QP_PRIME;
+            r_is_irap               <= I_IS_IRAP;
+            r_clipped_any           <= |I_CLIPPED;
+            r_write_addr            <= PARA_COEFF_RAM_AW'(1);
+            r_write_count           <= PARA_BEAT_COUNT_WD'(1);
           end
           else begin
             r_clipped_any <= r_clipped_any || (|I_CLIPPED);
@@ -419,26 +421,26 @@ module TQ_COEFF_BRANCH_BUFFER #(
 
   // The external MTS analyzer may use WRITE_ACCEPT to inspect
   // precisely the coefficient beats committed to this buffer.
-  assign O_WRITE_ACCEPT = w_write_enable;
-  assign O_WRITE_DONE   = r_write_done;
-  assign O_READ_DONE  = r_read_done;
-  assign O_ERROR      = r_error;
+  assign O_WRITE_ACCEPT          = w_write_enable;
+  assign O_WRITE_DONE            = r_write_done;
+  assign O_READ_DONE             = r_read_done;
+  assign O_ERROR                 = r_error;
 
-  assign O_DATA       = r_output_data;
-  assign O_DATA_VALID = r_output_valid && !I_ABORT;
-  assign O_DATA_LAST  = r_output_data_last;
-  assign O_TU_START   = O_DATA_VALID &&
+  assign O_DATA                  = r_output_data;
+  assign O_DATA_VALID            = r_output_valid && !I_ABORT;
+  assign O_DATA_LAST             = r_output_data_last;
+  assign O_TU_START              = O_DATA_VALID &&
                         (r_output_index == PARA_BEAT_COUNT_WD'(0));
-  assign O_TU_LAST    = O_DATA_VALID &&
-                        (r_output_index ==
-                         (r_expected_beats - PARA_BEAT_COUNT_WD'(1)));
+  assign O_TU_LAST               = O_DATA_VALID &&
+                                      (r_output_index ==
+                                       (r_expected_beats - PARA_BEAT_COUNT_WD'(1)));
 
-  assign O_TU_WIDTH_SIZE       = r_tu_width_size;
-  assign O_TU_HEIGHT_SIZE      = r_tu_height_size;
-  assign O_ROW_TRANSFORM_MODE  = r_row_transform_mode;
+  assign O_TU_WIDTH_SIZE         = r_tu_width_size;
+  assign O_TU_HEIGHT_SIZE        = r_tu_height_size;
+  assign O_ROW_TRANSFORM_MODE    = r_row_transform_mode;
   assign O_COLUMN_TRANSFORM_MODE = r_column_transform_mode;
-  assign O_TU_ID               = r_tu_id;
-  assign O_QP_PRIME            = r_qp_prime;
-  assign O_IS_IRAP             = r_is_irap;
-  assign O_CLIPPED_ANY         = r_clipped_any;
+  assign O_TU_ID                 = r_tu_id;
+  assign O_QP_PRIME              = r_qp_prime;
+  assign O_IS_IRAP               = r_is_irap;
+  assign O_CLIPPED_ANY           = r_clipped_any;
 endmodule: TQ_COEFF_BRANCH_BUFFER

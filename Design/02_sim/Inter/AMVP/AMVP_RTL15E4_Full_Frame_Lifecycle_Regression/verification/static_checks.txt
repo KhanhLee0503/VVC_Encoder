@@ -1,9 +1,0 @@
-77/77 baseline RTL SHA256 PASS
-104/104 TB named ports PASS
-ctus 405 records PASS
-jobs 8100 records PASS
-original_words 518400 records PASS
-prediction_words 173760 records PASS
-Three picture scalar replay / geometry / prediction checksum PASS
-HDL compile/elaboration/simulation: NOT RUN
-77/77 direct byte equality with RTL-15E3 package PASS

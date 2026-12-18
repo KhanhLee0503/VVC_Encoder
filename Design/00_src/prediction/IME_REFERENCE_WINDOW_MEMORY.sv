@@ -17,43 +17,43 @@
 module IME_REFERENCE_WINDOW_MEMORY #(
   parameter int unsigned PARA_PIXEL_WD = 10
 )(
-  input                                    I_CLK,
-  input                                    I_RESETN,
-  input                                    I_WRITE_REQ,
-  input        [5:0]                       I_WRITE_X,
-  input        [5:0]                       I_WRITE_Y,
-  input        [8*PARA_PIXEL_WD-1:0]      I_WRITE_DATA,
-  input                                    I_READ_REQ,
-  input        [5:0]                       I_READ_X,
-  input        [5:0]                       I_READ_Y,
-  input        [5:0]                       I_CU_W,
-  input        [5:0]                       I_CU_H,
-  output logic [16*PARA_PIXEL_WD-1:0]     O_AC_DATA,
-  output logic [32*PARA_PIXEL_WD-1:0]     O_B_DATA,
-  output logic                            O_READ_VALID,
-  output logic                            O_READ_AC_IS_C,
-  output logic [5:0]                      O_READ_X,
-  output logic [5:0]                      O_READ_Y,
-  output logic [5:0]                      O_READ_CU_W
+  input                               I_CLK,
+  input                               I_RESETN,
+  input                               I_WRITE_REQ,
+  input        [5:0]                  I_WRITE_X,
+  input        [5:0]                  I_WRITE_Y,
+  input        [8*PARA_PIXEL_WD-1:0]  I_WRITE_DATA,
+  input                               I_READ_REQ,
+  input        [5:0]                  I_READ_X,
+  input        [5:0]                  I_READ_Y,
+  input        [5:0]                  I_CU_W,
+  input        [5:0]                  I_CU_H,
+  output logic [16*PARA_PIXEL_WD-1:0] O_AC_DATA,
+  output logic [32*PARA_PIXEL_WD-1:0] O_B_DATA,
+  output logic                        O_READ_VALID,
+  output logic                        O_READ_AC_IS_C,
+  output logic [5:0]                  O_READ_X,
+  output logic [5:0]                  O_READ_Y,
+  output logic [5:0]                  O_READ_CU_W
 );
 
-logic                               w_geometry_valid;
-logic                               w_write_accept;
-logic                               w_read_accept;
-logic                               w_read_ac_is_c;
-logic [6:0]                         w_ac_read_addr;
-logic [5:0]                         w_b_read_addr;
-logic [1:0]                         w_ac_write_en;
-logic [3:0]                         w_b_write_en;
-logic [6:0]                         w_ac_write_addr;
-logic [5:0]                         w_b_write_addr;
-logic [8*PARA_PIXEL_WD-1:0]         w_ac_words [0:1];
-logic [8*PARA_PIXEL_WD-1:0]         w_b_words  [0:3];
-logic                               r_read_valid;
-logic                               r_read_ac_is_c;
-logic [5:0]                         r_read_x;
-logic [5:0]                         r_read_y;
-logic [5:0]                         r_read_cu_w;
+logic                       w_geometry_valid;
+logic                       w_write_accept;
+logic                       w_read_accept;
+logic                       w_read_ac_is_c;
+logic [6:0]                 w_ac_read_addr;
+logic [5:0]                 w_b_read_addr;
+logic [1:0]                 w_ac_write_en;
+logic [3:0]                 w_b_write_en;
+logic [6:0]                 w_ac_write_addr;
+logic [5:0]                 w_b_write_addr;
+logic [8*PARA_PIXEL_WD-1:0] w_ac_words [0:1];
+logic [8*PARA_PIXEL_WD-1:0] w_b_words  [0:3];
+logic                       r_read_valid;
+logic                       r_read_ac_is_c;
+logic [5:0]                 r_read_x;
+logic [5:0]                 r_read_y;
+logic [5:0]                 r_read_cu_w;
 
 genvar bank_idx;
 
@@ -61,20 +61,20 @@ assign w_geometry_valid =
   ((I_CU_W == 6'd8) || (I_CU_W == 6'd16) || (I_CU_W == 6'd32)) &&
   ((I_CU_H == 6'd8) || (I_CU_H == 6'd16) || (I_CU_H == 6'd32));
 
-assign w_write_accept = I_RESETN && I_WRITE_REQ && !I_READ_REQ &&
+assign w_write_accept  = I_RESETN && I_WRITE_REQ && !I_READ_REQ &&
   w_geometry_valid && (I_WRITE_X[2:0] == 3'b000) &&
   (({1'b0, I_WRITE_X} + 7'd8) <= ({1'b0, I_CU_W} + 7'd32)) &&
   ({1'b0, I_WRITE_Y} < ({1'b0, I_CU_H} + 7'd32));
 
-assign w_read_accept = I_RESETN && I_READ_REQ && !I_WRITE_REQ &&
+assign w_read_accept   = I_RESETN && I_READ_REQ && !I_WRITE_REQ &&
   w_geometry_valid && (I_READ_X <= 6'd32) &&
   ({1'b0, I_READ_Y} < ({1'b0, I_CU_H} + 7'd32));
 
-assign w_read_ac_is_c = (I_READ_X >= 6'd16);
-assign w_ac_read_addr = {w_read_ac_is_c, I_READ_Y};
-assign w_b_read_addr = I_READ_Y;
+assign w_read_ac_is_c  = (I_READ_X >= 6'd16);
+assign w_ac_read_addr  = {w_read_ac_is_c, I_READ_Y};
+assign w_b_read_addr   = I_READ_Y;
 assign w_ac_write_addr = {I_WRITE_X >= 6'd48, I_WRITE_Y};
-assign w_b_write_addr = I_WRITE_Y;
+assign w_b_write_addr  = I_WRITE_Y;
 
 always_comb begin
   w_ac_write_en = '0;

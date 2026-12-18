@@ -5,6 +5,7 @@
 // The registered output uses a one-entry ready/valid interface.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
+
 module INTRA_MPM_LIST_GENERATOR
 #(
   parameter PARA_CTU_ID_WD = 9,
@@ -16,12 +17,12 @@ module INTRA_MPM_LIST_GENERATOR
   input                             I_RESETN,
   input                             I_VALID,
   output logic                      O_READY,
-  input      [PARA_CTU_ID_WD-1:0]   I_CTU_ID,
-  input      [PARA_CU_ID_WD-1:0]    I_CU_ID,
+  input        [PARA_CTU_ID_WD-1:0] I_CTU_ID,
+  input        [PARA_CU_ID_WD-1:0]  I_CU_ID,
   input                             I_LEFT_VALID,
-  input      [PARA_MODE_WD-1:0]     I_LEFT_MODE,
+  input        [PARA_MODE_WD-1:0]   I_LEFT_MODE,
   input                             I_ABOVE_VALID,
-  input      [PARA_MODE_WD-1:0]     I_ABOVE_MODE,
+  input        [PARA_MODE_WD-1:0]   I_ABOVE_MODE,
   output logic                      O_VALID,
   input                             I_READY,
   output logic [PARA_CTU_ID_WD-1:0] O_CTU_ID,
@@ -35,48 +36,48 @@ module INTRA_MPM_LIST_GENERATOR
 );
 
 localparam [PARA_MODE_WD-1:0] PARA_PLANAR_MODE = PARA_MODE_WD'(0);
-localparam [PARA_MODE_WD-1:0] PARA_DC_MODE = PARA_MODE_WD'(1);
-localparam [PARA_MODE_WD-1:0] PARA_MAX_MODE = PARA_MODE_WD'(66);
+localparam [PARA_MODE_WD-1:0] PARA_DC_MODE     = PARA_MODE_WD'(1);
+localparam [PARA_MODE_WD-1:0] PARA_MAX_MODE    = PARA_MODE_WD'(66);
 
-logic r_valid;
-logic r_error;
+logic                      r_valid;
+logic                      r_error;
 logic [PARA_CTU_ID_WD-1:0] r_ctu_id;
-logic [PARA_CU_ID_WD-1:0] r_cu_id;
-logic [PARA_MODE_WD-1:0] r_mpm_0;
-logic [PARA_MODE_WD-1:0] r_mpm_1;
-logic [PARA_MODE_WD-1:0] r_mpm_2;
-logic [PARA_MODE_WD-1:0] r_mpm_3;
-logic [PARA_MODE_WD-1:0] r_mpm_4;
-logic [PARA_MODE_WD-1:0] w_mode_a;
-logic [PARA_MODE_WD-1:0] w_mode_b;
-logic [PARA_MODE_WD-1:0] w_min_ab;
-logic [PARA_MODE_WD-1:0] w_max_ab;
-logic [PARA_MODE_WD-1:0] w_mode_diff;
-logic [PARA_MODE_WD-1:0] w_mpm_0;
-logic [PARA_MODE_WD-1:0] w_mpm_1;
-logic [PARA_MODE_WD-1:0] w_mpm_2;
-logic [PARA_MODE_WD-1:0] w_mpm_3;
-logic [PARA_MODE_WD-1:0] w_mpm_4;
-logic w_input_error;
-logic w_accept;
+logic [PARA_CU_ID_WD-1:0]  r_cu_id;
+logic [PARA_MODE_WD-1:0]   r_mpm_0;
+logic [PARA_MODE_WD-1:0]   r_mpm_1;
+logic [PARA_MODE_WD-1:0]   r_mpm_2;
+logic [PARA_MODE_WD-1:0]   r_mpm_3;
+logic [PARA_MODE_WD-1:0]   r_mpm_4;
+logic [PARA_MODE_WD-1:0]   w_mode_a;
+logic [PARA_MODE_WD-1:0]   w_mode_b;
+logic [PARA_MODE_WD-1:0]   w_min_ab;
+logic [PARA_MODE_WD-1:0]   w_max_ab;
+logic [PARA_MODE_WD-1:0]   w_mode_diff;
+logic [PARA_MODE_WD-1:0]   w_mpm_0;
+logic [PARA_MODE_WD-1:0]   w_mpm_1;
+logic [PARA_MODE_WD-1:0]   w_mpm_2;
+logic [PARA_MODE_WD-1:0]   w_mpm_3;
+logic [PARA_MODE_WD-1:0]   w_mpm_4;
+logic                      w_input_error;
+logic                      w_accept;
 
-assign w_mode_a = I_LEFT_VALID ? I_LEFT_MODE : PARA_PLANAR_MODE;
-assign w_mode_b = I_ABOVE_VALID ? I_ABOVE_MODE : PARA_PLANAR_MODE;
-assign w_min_ab = (w_mode_a < w_mode_b) ? w_mode_a : w_mode_b;
-assign w_max_ab = (w_mode_a > w_mode_b) ? w_mode_a : w_mode_b;
-assign w_mode_diff = w_max_ab - w_min_ab;
+assign w_mode_a      = I_LEFT_VALID ? I_LEFT_MODE : PARA_PLANAR_MODE;
+assign w_mode_b      = I_ABOVE_VALID ? I_ABOVE_MODE : PARA_PLANAR_MODE;
+assign w_min_ab      = (w_mode_a < w_mode_b) ? w_mode_a : w_mode_b;
+assign w_max_ab      = (w_mode_a > w_mode_b) ? w_mode_a : w_mode_b;
+assign w_mode_diff   = w_max_ab - w_min_ab;
 assign w_input_error = (I_LEFT_VALID && (I_LEFT_MODE > PARA_MAX_MODE)) || (I_ABOVE_VALID && (I_ABOVE_MODE > PARA_MAX_MODE));
-assign w_accept = !r_valid || I_READY;
-assign O_READY = w_accept;
-assign O_VALID = r_valid;
-assign O_CTU_ID = r_ctu_id;
-assign O_CU_ID = r_cu_id;
-assign O_MPM_0 = r_mpm_0;
-assign O_MPM_1 = r_mpm_1;
-assign O_MPM_2 = r_mpm_2;
-assign O_MPM_3 = r_mpm_3;
-assign O_MPM_4 = r_mpm_4;
-assign O_ERROR = r_error;
+assign w_accept      = !r_valid || I_READY;
+assign O_READY       = w_accept;
+assign O_VALID       = r_valid;
+assign O_CTU_ID      = r_ctu_id;
+assign O_CU_ID       = r_cu_id;
+assign O_MPM_0       = r_mpm_0;
+assign O_MPM_1       = r_mpm_1;
+assign O_MPM_2       = r_mpm_2;
+assign O_MPM_3       = r_mpm_3;
+assign O_MPM_4       = r_mpm_4;
+assign O_ERROR       = r_error;
 
 // Each wrapped angular expression is explicitly reduced modulo 64.
 // The extra offset of two maps the wrapped value to regular angular modes.
@@ -147,12 +148,12 @@ end
 always_ff @ (posedge I_CLK) begin
   if (I_RESETN && w_accept && I_VALID) begin
     r_ctu_id <= I_CTU_ID;
-    r_cu_id <= I_CU_ID;
-    r_mpm_0 <= w_input_error ? PARA_DC_MODE : w_mpm_0;
-    r_mpm_1 <= w_input_error ? PARA_MODE_WD'(50) : w_mpm_1;
-    r_mpm_2 <= w_input_error ? PARA_MODE_WD'(18) : w_mpm_2;
-    r_mpm_3 <= w_input_error ? PARA_MODE_WD'(46) : w_mpm_3;
-    r_mpm_4 <= w_input_error ? PARA_MODE_WD'(54) : w_mpm_4;
+    r_cu_id  <= I_CU_ID;
+    r_mpm_0  <= w_input_error ? PARA_DC_MODE : w_mpm_0;
+    r_mpm_1  <= w_input_error ? PARA_MODE_WD'(50) : w_mpm_1;
+    r_mpm_2  <= w_input_error ? PARA_MODE_WD'(18) : w_mpm_2;
+    r_mpm_3  <= w_input_error ? PARA_MODE_WD'(46) : w_mpm_3;
+    r_mpm_4  <= w_input_error ? PARA_MODE_WD'(54) : w_mpm_4;
   end
 end
 
