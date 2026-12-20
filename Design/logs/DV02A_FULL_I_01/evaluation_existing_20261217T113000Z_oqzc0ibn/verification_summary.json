@@ -1,0 +1,76 @@
+{
+  "status": "FAIL",
+  "scope": "DV02_FULL_I_EXISTING_CAPTURE",
+  "existing_capture_directory": "/mnt/c/SystemVerilog/H266_VVC/Design/logs/DV02A_FULL_I_01",
+  "evaluation_directory": "/mnt/c/SystemVerilog/H266_VVC/Design/logs/DV02A_FULL_I_01/evaluation_existing_20261217T113000Z_oqzc0ibn",
+  "manual_review_required": true,
+  "full_signoff": false,
+  "provenance_status": "POST_RUN_ONLY_NOT_QUALIFIED",
+  "provenance_files_present": {
+    "run_manifest.json": false,
+    "registered_sources.tsv": false,
+    "run_settings.txt": false
+  },
+  "checker_sha256": "547f3df3e4416463e7fff3109d867ecf4749fe95e882c6bf0413c0e40801c68f",
+  "artifacts_sha256": {
+    "simulate.log": "e53671b1c33696b7441f66b1e8c5fb8db1c1c816ad3d0917c41364c197d15c9f",
+    "encoded.266": "1272a3952e3b4a9c464aec800a115fe9c525f2a24076983b8a5696588fb1dd20",
+    "rtl_recon.yuv": "1a2cc9b38ef13a6ae42fd1232ef92fae85eb03ffebe80426dfcf5c8007c61fd5",
+    "picture_statistics.csv": "c95fbcc741e93ec0ab7deb341dc0c98abdf784a157002bd9415c153728b252e9"
+  },
+  "existing_provenance_sha256": {},
+  "cap_bytes": 8388608,
+  "cycles": 43725776,
+  "au_bytes": 50796,
+  "nal_sizes_bytes": [
+    34,
+    18,
+    50744
+  ],
+  "start_cycle": 3,
+  "end_cycle": 43725779,
+  "slot": 0,
+  "base_hex": "0x4000000",
+  "ctus": 135,
+  "decoder_command": [
+    "/home/meowkhanh/H266_VVC/VTM_trace/bin/DecoderAppStatic",
+    "-b",
+    "/mnt/c/SystemVerilog/H266_VVC/Design/logs/DV02A_FULL_I_01/encoded.266",
+    "-o",
+    "/mnt/c/SystemVerilog/H266_VVC/Design/logs/DV02A_FULL_I_01/evaluation_existing_20261217T113000Z_oqzc0ibn/decoder_recon.yuv",
+    "--OutputBitDepth=10"
+  ],
+  "decoder_binary_sha256": "a4a4dad9d55f9fd875602789a58d9cf68717febd53a7cd9e5ebefdb069f7debb",
+  "decoder_source_revision_user_declared": null,
+  "decoder_checkout_observed": {
+    "head": "ca331de230f27e0489df9d2fa6c006e2dcd2ed89",
+    "describe": "VTM-24.0-dirty",
+    "working_tree_status": "M source/Lib/CommonLib/TypeDef.h\n?? build_trace/"
+  },
+  "decoder_exit": 0,
+  "decoder_log_sha256": "46b3d465c4fa84405a381db335b017b9e1360e663712cc0a015970f179fa1713",
+  "plane_results": {
+    "Y": {
+      "samples": 2073600,
+      "mismatches": 72422
+    },
+    "Cb": {
+      "samples": 518400,
+      "mismatches": 0
+    },
+    "Cr": {
+      "samples": 518400,
+      "mismatches": 0
+    }
+  },
+  "first_mismatch": {
+    "plane": "Y",
+    "x": 128,
+    "y": 1,
+    "rtl": 353,
+    "decoder": 354
+  },
+  "recon_mismatches": 72422,
+  "decoder_recon_sha256": "b63dff26a67ad6b22e69d40004f6ef2c256cc1e3f0c6819463fdd8f515037c3f",
+  "failure": "Reconstructed samples differ: {'plane': 'Y', 'x': 128, 'y': 1, 'rtl': 353, 'decoder': 354}"
+}

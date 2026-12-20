@@ -95,6 +95,7 @@ module CABAC_COEFFICIENT_GROUP_READER (
   logic [5:0]  w_sum;
   logic        w_fire,w_last_word,w_desc_bad,w_rsp_bad;
   logic [3:0]  w_fault;
+  logic        w_hold_fault;
   always_comb begin
     w_luma_lw = 0;
     w_luma_lh = 0;
@@ -235,7 +236,14 @@ module CABAC_COEFFICIENT_GROUP_READER (
       O_COEFF_RSP_READY = r_current_state == ST_WORD;
     end
   end
-  assign O_GROUP_RSP_VALID     = I_RESETN && !I_CANCEL && (r_current_state == ST_HOLD) && w_fault == 0;
+  // While HOLD, no new group request is accepted and no coefficient word
+  // is outstanding. Only faults possible in HOLD may suppress the response.
+  // Do not feed request validation back into response VALID through w_fault.
+  assign w_hold_fault          = I_STORE_ERROR || !I_OWNER_VALID ||
+                                  I_OWNER_BANK != r_bank || I_OWNER_CTU != r_ctu ||
+                                  I_COEFF_RSP_VALID;
+  assign O_GROUP_RSP_VALID     = I_RESETN && !I_CANCEL &&
+                                  (r_current_state == ST_HOLD) && !w_hold_fault;
   assign O_IDLE                = r_current_state == ST_IDLE;
   assign O_ERROR               = r_current_state == ST_ERROR;
   assign O_ERROR_CODE          = r_error;

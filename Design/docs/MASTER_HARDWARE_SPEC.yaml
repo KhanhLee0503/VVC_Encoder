@@ -1,17 +1,17 @@
 document:
   title: H.266/VVC Encoder Master Hardware Specification
   schema_version: 1
-  revision: '1.6-filterless-dsp-transform-candidate'
-  date: '2026-12-17'
-  status: DSP_TRANSFORM_RTL_CANDIDATE_PENDING_VERIFICATION
+  revision: '1.7-tu-id-lifecycle-candidate'
+  date: '2026-12-18'
+  status: TU_ID_REPAIR_CANDIDATE_PENDING_XSIM
   authority: Current production scope; supersedes contradictory historical feature proposals. Exact RTL behavior
     is determined by the source and discrepancies must be reported.
 baseline:
-  source_count: 363
+  source_count: 346
   production_top: VVC_ENCODER_SYSTEM_TOP
-  rtl_snapshot: DSP_TRANSFORM_ENCODER.zip
-  parent_source_archive: RECON_REFERENCE_MEMORY_ENCODER.zip
-  parent_source_sha256: 59959bde34874367fd6435be1c338064ee8408f799c2439928257357c3cfec41
+  rtl_snapshot: VVC_ENCODER_TU_ID_REPAIR.zip
+  parent_source_archive: VVC_ENCODER_CLEAN02.zip
+  parent_source_manifest: docs/CLEAN02_SOURCE_SHA256.json
   filelist: 00_src/encoder.f
   source_hashes: docs/SOURCE_SHA256.json
   verification_status: docs/VERIFICATION_MATRIX.csv
@@ -415,3 +415,21 @@ dsp_transform_optimization:
   throughput_verified: false
   rtl_status: implemented_candidate_pending_xsim
   reference: docs/DSP_TRANSFORM_IMPLEMENTATION.md
+
+tu_id_lifecycle:
+  tag_width: 16
+  use: bounded_transaction_tag
+  component_order: [Y, Cb, Cr]
+  base_stride: 3
+  first_base: 0
+  last_base: 65532
+  max_component_tag: 65534
+  reserved_unallocated_tag: 65535
+  cu_tags_per_cycle: 21845
+  advance: successful_CU_retire
+  wrap: last_base_to_zero
+  reset_at_picture_start: false
+  reset_at_ctu_start: false
+  downstream_overflow_guards_unchanged: true
+  source: 00_src/prediction/PARTITION_COMPONENT_JOB_GENERATOR.sv
+  verification: XSIM_PENDING

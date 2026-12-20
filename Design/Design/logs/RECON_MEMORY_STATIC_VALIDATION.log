@@ -1,0 +1,4 @@
+CANDIDATE_SOURCE_IDENTITY_PASS rtl=362
+RECON_MEMORY_STATIC_PASS source=362 replaced=4 added=1 unchanged=357 legacy=5 macro_instances=5 testbenches=4
+LIMIT: source checks only, no HDL parsing, compilation, elaboration or simulation.
+TCL_SYNTAX_STRUCTURE_PASS (not Vivado execution)

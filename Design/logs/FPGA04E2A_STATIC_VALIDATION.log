@@ -1,0 +1,5 @@
+FPGA04E2A_SOURCE_DELTA_PASS rtl=350 modified=1 unchanged=349 filelist=identical
+FPGA04E2A_PORT_MAP_PASS mapped=118 missing=0
+FPGA04E2A_MODEL_PASS cases=64 nonoverlap_transfers=48 old_ambiguous=1
+FPGA04E2A_XSIM_NOT_RUN; SYNTHESIS_NOT_RUN; no functional/physical signoff
+CANDIDATE_SOURCE_IDENTITY_PASS rtl=350

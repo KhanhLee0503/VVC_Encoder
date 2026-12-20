@@ -1,0 +1,328 @@
+document:
+  id: FPGA-04B
+  revision: '1.0'
+  date: '2026-12-18'
+  status: WRAPPER_ABI_FREEZE_CANDIDATE
+  approval: pending user confirmation; board and DV gates remain open
+  scope: Wrapper and host ABI only; no codec, memory layout, or production RTL changes
+baseline:
+  archive: Design(1).zip
+  archive_sha256: 4d0dce1a2d08fb04c7379a0779946bf0dbbde1d7b3a026b0f01cc78aa75b7cee
+  production_top: VVC_ENCODER_SYSTEM_TOP
+  rtl_files: 346
+  filelist_sha256: 88cf5bae3013ca53e68d8b43d5a54888ff7ee2911f053b9c66fee60c333d0580
+  top_sha256: d051b365dcf5b43395141f260f53b003a7a1f2ce3ddb8bbf140df6eba83c8ebf
+  system_controller_sha256: e3d687092771cc13c878495fea18e697bb38a39bae43c3c49259dae7fa6e52b8
+  hardware_spec_revision: 1.7-tu-id-lifecycle-candidate
+  production_static_identity: PASS 346 RTL
+  verification_manifest: 'FAIL: missing root import_vivado.tcl; extra historical 01_tb/TB_TU_ID_EXHAUSTION.sv'
+  moved_importer: 02_sim/scripts/import_vivado.tcl; identical hash to expected old path
+  functional_signoff: 'OPEN: TU ID repair XSIM and FULL_IPP rerun, DV02 reconstruction mismatch'
+profile:
+  width: 1920
+  height: 1080
+  chroma: '420'
+  bit_depth: 10
+  storage_bits: 16
+  ctu_size: 128
+  ctus: 135
+  QP_Y_Cb_Cr:
+  - 22
+  - 23
+  - 24
+  loop_filters: 'OFF'
+  MTS_LFNST: 'OFF'
+  sequence: first ID0 I then sequential P through ID65535 inclusive; no wrap or midstream I, fresh epoch only after
+    coordinated reset
+top:
+  name: VVC_ENCODER_IP_TOP
+  reuse: VVC_ENCODER_SYSTEM_TOP unchanged; no duplicate system controller, DPB or masters
+  clock: I_CLK
+  reset: I_RESETN active low
+  mem_ready_port: I_MEMORY_READY (synchronized in board integration to I_CLK)
+  host_irq: not required; polling
+  debug: optional internal ILA, not required external pins
+  interfaces:
+  - name: S_AXI_CTRL
+    protocol: AXI4-Lite
+    role: slave
+    data_width: 32
+    local_address_width: 16
+  - name: M_AXI_ORIGINAL
+    role: read_master
+    source_prefix: ORIGINAL_AXI
+    data_width: 128
+    address_width: 32
+    id_width: 4
+  - name: M_AXI_REF_RECON
+    role: read_write_master
+    source_prefix: AXI
+    data_width: 256
+    address_width: 32
+    id_width: 4
+  - name: M_AXI_BITSTREAM
+    role: write_master
+    source_prefix: BITSTREAM_AXI
+    data_width: 128
+    address_width: 64
+    id_width: 1
+control:
+  provisional_host_base: '0xA0000000'
+  aperture_bytes: 65536
+  address_map_status: 'Board open: choose nonoverlapping AXI aperture; local offsets fixed'
+  protocol:
+    outstanding_read: 1
+    outstanding_write: 1
+    AW_W: Capture independently; pair exactly once; no extra request until response accepted
+    read: AR acceptance snapshots response and RDATA; hold until RREADY
+    write: commit once after AW and W; B response stable until BREADY
+    alignment_bytes: 4
+    undefined_misaligned_wrong_access: SLVERR in slave; external decode may DECERR
+    WSTRB: Byte merge; reserved bits written as nonzero in strobed bytes -> SLVERR. Zero strobed bytes no-op for
+      legal mapped RW/WO; RO writes and WO reads return SLVERR
+    commands: Exactly one strobed command bit (or zero no-op); multi-bit or reserved bits -> SLVERR; OKAY means
+      queued not completed; rejected software requests no side effects and no core fatal
+    PROT: accept and ignore, no security isolation claimed
+  registers:
+  - offset_hex: '0x0000'
+    name: IP_VERSION
+    access: RO
+    reset: '0x00010000'
+    bit_fields: '[31:16] ABI major=1; [15:0] minor=0'
+    semantics: Constant
+  - offset_hex: '0x0004'
+    name: CONTROL
+    access: WO
+    reset: '0x00000000'
+    bit_fields: '[0] START; [1] RELEASE; [2] ABORT; [31:3] reserved-zero'
+    semantics: Single command; read SLVERR; zero command no-op
+  - offset_hex: '0x0008'
+    name: STATUS
+    access: RO
+    reset: dynamic
+    bit_fields: '[0] READY; [1] BUSY; [2] DONE; [3] ERROR; [4] MEM_READY; [5] START_PENDING; [6] RELEASE_PENDING;
+      [7] REF_VALID; [11:8] CORE_STATE; [12] CORE_BUSY; [13] BUFFER_FULL; [14] OUTPUT_QUIESCENT; [15] SEQUENCE_EXHAUSTED;
+      [31:16] zero'
+    semantics: Live; DONE means valid captured result
+  - offset_hex: '0x000C'
+    name: ERROR_CODE
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[3:0] original O_ERROR_CODE; [7:4] zero; [15:8] sticky first fatal cause (0 none,1 core,2 host
+      abort,3 calibration loss,4 wrapper invariant); [31:16] zero'
+    semantics: Original core code retained; wrapper cause reset-only
+  - offset_hex: '0x0010'
+    name: PICTURE_ID
+    access: RW
+    reset: '0x00000000'
+    bit_fields: '[15:0] requested picture ID; [31:16] zero'
+    semantics: Writable only when inactive, mailbox empty, no fatal
+  - offset_hex: '0x0014'
+    name: PICTURE_TYPE
+    access: RW
+    reset: '0x00000001'
+    bit_fields: '[0] 1=I/0=P; [31:1] zero'
+    semantics: Same write gate as PICTURE_ID
+  - offset_hex: '0x0018'
+    name: DESC_BASE_LO
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[31:0] captured O_DESC_BASE[31:0]'
+    semantics: Stable while DONE; zero otherwise
+  - offset_hex: '0x001C'
+    name: DESC_BASE_HI
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[31:0] captured O_DESC_BASE[63:32]'
+    semantics: Stable while DONE; zero otherwise
+  - offset_hex: '0x0020'
+    name: DESC_BYTE_COUNT
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[31:0] captured O_DESC_BYTE_COUNT'
+    semantics: Exact bytes; stable while DONE; zero otherwise
+  - offset_hex: '0x0024'
+    name: DESC_NAL_COUNT
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[31:0] captured O_DESC_NAL_COUNT'
+    semantics: Stable while DONE; zero otherwise
+  - offset_hex: '0x0028'
+    name: DESC_PICTURE_ID
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[15:0] captured O_DESC_PICTURE_ID; [31:16] zero'
+    semantics: Stable while DONE; zero otherwise
+  - offset_hex: '0x002C'
+    name: DESC_SLOT
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[0] captured O_DESC_SLOT; [31:1] zero'
+    semantics: Stable while DONE; zero otherwise
+  - offset_hex: '0x0030'
+    name: RELEASE_SLOT
+    access: RW
+    reset: '0x00000000'
+    bit_fields: '[0] slot requested for release; [31:1] zero'
+    semantics: Writable only with DONE and no release pending/fatal
+  - offset_hex: '0x0034'
+    name: OWNED_SLOTS
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[1:0] O_OWNED_SLOTS; [31:2] zero'
+    semantics: Live core ownership; not inferred from parity
+  - offset_hex: '0x0038'
+    name: REFERENCE_BASE
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[31:0] O_REFERENCE_BASE_Y sampled at public descriptor handshake'
+    semantics: Committed recon Y base for result; stable while DONE; zero otherwise
+  - offset_hex: '0x003C'
+    name: PICTURE_CYCLES
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[31:0] O_PICTURE_CYCLES'
+    semantics: Live while in-flight; captured on descriptor; zero otherwise
+  - offset_hex: '0x0040'
+    name: COMPLETED_CTUS
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[8:0] O_COMPLETED_CTUS; [31:9] zero'
+    semantics: Live while in-flight; captured on descriptor; zero otherwise
+  - offset_hex: '0x0044'
+    name: SUBSYSTEM_ERRORS
+    access: RO
+    reset: '0x00000000'
+    bit_fields: '[0] O_INPUT_ERROR; [1] O_REFERENCE_AXI_ERROR; [2] O_LOOP_ERROR; [3] O_PARTITION_ERROR; [4] O_PARTITION_INTERPRETER_ERROR;
+      [5] O_SYNTAX_ERROR; [6] O_ENCODER_ERROR; [7] O_OUTPUT_ERROR; [8] O_CABAC_SLICE_INVALID; [9] O_CABAC_RESET_REQUIRED;
+      [31:10] zero'
+    semantics: Sticky OR, reset-only diagnostic flags
+lifecycle:
+  policy: One outstanding picture and one committed descriptor; no next START until prior RELEASE completes; existing
+    two output slots and automatic DPB unchanged
+  ready: I_MEMORY_READY && !fatal && !exhausted && !START_PENDING && !inflight && !mailbox_valid && !RELEASE_PENDING
+    && O_PICTURE_START_READY && O_OWNED_SLOTS==0
+  busy: START_PENDING || inflight || RELEASE_PENDING; not mailbox wait, core startup or error by itself
+  start: validate READY, expected_id/type, copy shadow ID/type. Command OKAY on queue; assert I_PICTURE_START_VALID
+    and hold payload until ready at rising edge, then inflight. No automatic retrigger. Config frozen until release.
+    Expected first ID0 I, later P; advance on public descriptor handshake; mark exhausted after ID65535. Reject
+    wrong ID/type with SLVERR before core sees it
+  descriptor: I_DESC_READY = inflight && !mailbox_valid && memory_ready && !fatal && !O_ERROR. On public handshake
+    capture base, count, NAL count, picture ID, slot, reference Y base, cycles, CTUs. Set DONE and clear inflight.
+    Single mailbox stays immutable until release/reset, even on later fatal for diagnostics. Core controller already
+    validates commit and reference ID; no second commit authority. A descriptor accepted before a same-edge requested
+    ABORT wins; reject ABORT with SLVERR on that edge
+  release: Legal only when DONE && !fatal && memory_ready && !RELEASE_PENDING && RELEASE_SLOT==DESC_SLOT && owned
+    slot bit set. Copy slot, hold I_RELEASE_VALID until O_RELEASE_READY; successful handshake clears mailbox/DONE
+    and pending. Host confirms complete readback before command. No next picture until release; no writeback to
+    owned output or reference
+  abort: Legal only while START_PENDING or inflight, not when descriptor handshake succeeds same edge. Queue/register
+    abort latch, assert I_ABORT until reset, block publication/commands, invalidate pending work; core sticky ST_ERROR.
+    A same-edge start accepted before abort reaches core is aborted. Already published results retained for diagnostics;
+    if ERROR set never consume as valid output. No soft reset or same-epoch retry
+  fatal: first cause sticky; priority memory-ready loss after first ready, observed core O_ERROR, accepted ABORT,
+    then detected wrapper invariant. Initial calibration low only blocks START. On loss after ready, block admissions/publication,
+    register abort. Clear only coordinated external reset. Outstanding AXI transactions must drain on all 3 buses
+    or reset coordinated across affected fabric and memory controller; output quiescent alone insufficient
+  host_timeout: Bounded software poll. Inspect status, may request legal ABORT; no implicit reset or retry. Recovery
+    via coordinated reset then re-upload and restart I0
+memory:
+  address_basis: actual core AXI byte addresses, DDR segment must include 0x00000000..0x0BFFFFFF visible with identity
+    mapping for all masters and host. 192 MiB minimum span, not capacity proven on board
+  regions:
+  - region: REF0
+    base_hex: '0x00000000'
+    end_exclusive_hex: '0x00800000'
+    capacity_bytes: '8388608'
+    status: implemented_pixel_layout
+  - region: REF1
+    base_hex: '0x00800000'
+    end_exclusive_hex: '0x01000000'
+    capacity_bytes: '8388608'
+    status: implemented_pixel_layout
+  - region: ORIGINAL
+    base_hex: '0x01000000'
+    end_exclusive_hex: '0x01800000'
+    capacity_bytes: '8388608'
+    status: implemented_pixel_layout
+  - region: RESERVED
+    base_hex: '0x01800000'
+    end_exclusive_hex: '0x04000000'
+    capacity_bytes: '41943040'
+    status: unassigned
+  - region: BITSTREAM0
+    base_hex: '0x04000000'
+    end_exclusive_hex: '0x08000000'
+    capacity_bytes: '67108864'
+    status: implemented_candidate_board_unverified
+  - region: BITSTREAM1
+    base_hex: '0x08000000'
+    end_exclusive_hex: '0x0C000000'
+    capacity_bytes: '67108864'
+    status: implemented_candidate_board_unverified
+  planes:
+  - plane: Y
+    offset_hex: '0x00000000'
+    offset_bytes: '0'
+    stride_bytes: '3840'
+    rows: '1080'
+    valid_bytes: '4147200'
+  - plane: Cb
+    offset_hex: '0x003F5000'
+    offset_bytes: '4149248'
+    stride_bytes: '1920'
+    rows: '540'
+    valid_bytes: '1036800'
+  - plane: Cr
+    offset_hex: '0x004F3000'
+    offset_bytes: '5189632'
+    stride_bytes: '1920'
+    rows: '540'
+    valid_bytes: '1036800'
+  raw_picture_bytes: 6220800
+  occupied_span_bytes: 6226432
+  sample_format: little endian uint16, low 10 bits valid, high 6 zero
+  upload: complete all original plane writes before START; do not modify original until public descriptor accepted;
+    prototype serializes host upload/readback and encoding
+  readback: read descriptor base and exactly byte_count; concatenate picture AUs in order. For partial JTAG read
+    use aligned final word wholly inside slot, trim on host. Capture compact recon from committed Y base + offsets,
+    prior to next START/reuse. No host writes to REF or BITSTREAM while encoder owns memory
+  slot_capacity: 64 MiB each, existing overflow fail-closed, no worst-case bound implied
+clock_reset:
+  encoder_clock_mhz_candidate: 200
+  encoder_domain: AXI-Lite, host JTAG AXI, adapter and 3 master source interfaces share I_CLK in proposed BD
+  memory_domain: DDR4 UI clock from actual configured IP; use AXI CDC/width/ID adaptation at board boundary, no
+    direct asynchronous AXI wires
+  calibration: Synchronize stable calibration-ready level to I_CLK, e.g. two-flop synchronizer; no direct async
+    reset from calibration
+  reset: synchronized deassertion per domain; DDR4 PHY reset separate as required by configured IP, no standalone
+    AXI master reset while outstanding
+  board_open:
+  - DDR4 chip and width/rank/speed
+  - board clock/ref clock/reset polarity/XDC
+  - DDR4 capacity and legal address aperture
+  - AXI converter constraints and ID routing
+  - routed fmax and routed utilization
+integration:
+  metadata: Declare exact bus role/width/ID/clock/reset association; missing ORIGINAL ARLOCK/ARCACHE/ARPROT/ARQOS
+    optional sidebands use AXI-compatible fixed values 0 in wrapper or supported default mapping, validate in BD.
+    No fabricated read ports on write-only or write ports on read-only. Preserve all existing master handshakes
+    and sidebands. If address width conversion reduces BITSTREAM 64-bit, prove upper bits zero for actual requests
+    and reject illegal high addresses, never silent truncation. No local mux/arbiter required unless implementation
+    evidence dictates
+  routing: Host master connects to control slave and DDR4; encoder masters reach DDR4 only; a single multi-interface
+    SmartConnect conceptually sufficient, configure actual supported topology/CDC after MIG selection
+  modules:
+  - VVC_ENCODER_IP_TOP
+  - VVC_AXI_LITE_SLAVE
+  - VVC_CONTROL_REG_BANK
+  - VVC_HOST_COMMAND_ADAPTER (including descriptor mailbox; may implement in register bank if same semantics)
+  verification:
+  - AXI-Lite reset, read/write, AW before W, W before AW, simultaneous, stalled B/R, WSTRB, address and access errors
+  - START pending handshake, stable ID/type, invalid order, no START before memory ready or during active/mailbox,
+    ID65535 exhaustion, no duplicate command
+  - Descriptor stall/capture, stable fields and count, release only matching owned slot, release backpressure, both
+    bitstream slots through real core, no DONE on failure
+  - ABORT and calibration loss collisions, first fault, coordinated drain/reset on all masters, no same-epoch retry
+  - Actual core I0/P1/P2, same compact YUV as VTM decoder, exact descriptor byte count and no golden substitution;
+    hardware DDR calibration/readback and timing closure

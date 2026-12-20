@@ -85,6 +85,7 @@ module CABAC_TOP (
   logic        w_sys_start_ready, w_sys_busy, w_sys_error, w_sys_invalid;
   logic        w_sys_abort_all, w_sys_group_req_valid, w_sys_group_rsp_ready;
   logic [7:0]  w_sys_error_code;
+  logic        w_sys_slice_done_valid;
 
   // No new picture may start until the external reader has drained or cancelled.
   // A response has minimum one-cycle latency. The producer must hold it until READY.
@@ -95,11 +96,17 @@ module CABAC_TOP (
   assign w_done              = O_SLICE_DONE_VALID && I_SLICE_DONE_READY;
   assign w_unsolicited       = I_RESETN && r_slice_active && !r_read_pending &&
                          I_GROUP_RSP_VALID && !I_ABORT && !r_flush_wait && !w_sys_error;
-  assign w_sys_abort         = I_ABORT || w_unsolicited;
+  // Capture the unsolicited response at the clock edge. The registered
+  // local error drives the coordinated abort, not the raw response VALID
+  // (which depends on lifecycle health and therefore on O_ERROR).
+  assign w_sys_abort         = I_ABORT || r_local_error;
   assign O_ABORT_ALL         = w_sys_abort_all;
   assign O_BUSY              = w_sys_busy || r_flush_wait;
-  assign O_ERROR             = w_sys_error || r_local_error || w_unsolicited;
-  assign O_ERROR_CODE        = (r_local_error || w_unsolicited) ? 8'hA1 : w_sys_error_code;
+  assign O_ERROR             = w_sys_error || r_local_error;
+  assign O_ERROR_CODE        = r_local_error ? 8'hA1 : w_sys_error_code;
+  // Never advertise a successful slice completion on the malformed edge.
+  // This local completion guard does not drive child error/abort.
+  assign O_SLICE_DONE_VALID  = w_sys_slice_done_valid && !w_unsolicited;
   assign O_SLICE_ACTIVE      = r_slice_active;
   assign O_SLICE_INVALID     = r_slice_invalid || w_sys_invalid;
   assign O_SLICE_INVALID_ID  = r_slice_id;
@@ -138,17 +145,17 @@ module CABAC_TOP (
         r_slice_invalid <= 1'b0;
         r_slice_id      <= I_SLICE_ID;
       end
-      else if (r_slice_active && w_sys_abort_all) begin
+      else if (r_slice_active && (w_sys_abort_all || w_unsolicited)) begin
         r_slice_active  <= 1'b0;
         r_slice_invalid <= 1'b1;
       end
       else if (w_done) r_slice_active <= 1'b0;
 
-      if (r_slice_active && w_sys_abort_all) r_flush_wait <= 1'b1;
+      if (r_slice_active && (w_sys_abort_all || w_unsolicited)) r_flush_wait <= 1'b1;
       else if (r_flush_wait && I_FLUSH_DONE && !I_GROUP_RSP_VALID && !I_ABORT)
         r_flush_wait <= 1'b0;
 
-      if (w_sys_abort_all || w_start) r_read_pending <= 1'b0;
+      if (w_sys_abort_all || w_unsolicited || w_start) r_read_pending <= 1'b0;
       else if (w_req) begin
         r_read_pending <= 1'b1;
         r_read_tag     <= {r_slice_id, O_GROUP_CTU_ID, O_GROUP_CU_ID,
@@ -168,7 +175,7 @@ module CABAC_TOP (
     .I_SLICE_IS_I          (I_SLICE_IS_I),
     .I_CABAC_INIT_SEL      (I_CABAC_INIT_SEL),
     .I_CMD_VALID           (I_CMD_VALID),
-    .I_SLICE_DONE_READY    (I_SLICE_DONE_READY),
+    .I_SLICE_DONE_READY    (I_SLICE_DONE_READY && !w_unsolicited),
     .I_BYTE_READY          (I_BYTE_READY),
     .I_SLICE_ID            (I_SLICE_ID),
     .I_CMD                 (I_CMD),
@@ -242,7 +249,7 @@ module CABAC_TOP (
     .O_INIT_DONE           (O_INIT_DONE),
     .O_CMD_READY           (O_CMD_READY),
     .O_CMD_DONE            (O_CMD_DONE),
-    .O_SLICE_DONE_VALID    (O_SLICE_DONE_VALID),
+    .O_SLICE_DONE_VALID    (w_sys_slice_done_valid),
     .O_SLICE_DONE_ID       (O_SLICE_DONE_ID),
     .O_SLICE_INVALID       (w_sys_invalid),
     .O_ABORT_ALL           (w_sys_abort_all),

@@ -1,0 +1,9 @@
+CANDIDATE_SOURCE_IDENTITY_PASS rtl=350
+FPGA04E2B_SOURCE_DELTA_PASS rtl=350 modified=6 unchanged=344 recon=identical filelist=identical
+FPGA04E2B_PORT_SIGNATURE_PASS modules=6 unchanged=6
+FPGA04E2B_TARGETED_GUARD_PASS (text checks, not whole-netlist acyclicity)
+FPGA04E2B_CONTROL_MODEL_PASS local_equivalence=768 close_ready_cases=1600 publication_cases=8
+FPGA04E2B_TB_PORT_MAP_PASS ports=337 actual_duts=6
+FPGA04E2B_XSIM_NOT_RUN; SYNTHESIS_NOT_RUN; LUTLP1_NOT_VERIFIED
+TCL_SCRIPT_TEXT_COMPLETE 02_sim/scripts/fpga04e2b/report_fpga04e2b.tcl (not executed in Vivado)
+TCL_SCRIPT_TEXT_COMPLETE 02_sim/scripts/fpga04e2b/setup_fpga04e2b.tcl (not executed in Vivado)

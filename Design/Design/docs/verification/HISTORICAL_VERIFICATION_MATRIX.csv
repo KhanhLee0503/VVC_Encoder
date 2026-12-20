@@ -1,0 +1,31 @@
+id,test_or_gate,status,coverage_or_observed_result,evidence,limitation
+VTM_BASELINE,VTM original vs instrumented,PASS_REPORTED,128x128 I/P/P; equivalence 73728 samples,Prior user/session report,Original and instrumented binary/source lock and complete logs not packaged
+PARTITION_A2_BQT,Partition masks and syntax,PASS_REPORTED,1334 vectors; 8004 checks; standalone I/P each 135 CTUs,Historical project regression,Not full pixel encoder
+INTER_STANDALONE,IME/FME/MC/AMVP/AXI,PASS_REPORTED,RTL-15E/F directed and lifecycle regressions,Historical project regression,Not full integrated RTL decoder
+DBF_STANDALONE,DBF RTL,PASS_REPORTED,Standalone/system architecture regressions as previously reported,Historical project regression,VTM bit-exact full path still required
+OTHER_SUBSYSTEMS,CTU/Intra/TQ/ITQ/Recon,HISTORICAL_PARTIAL,Existing RTL/subsystem regressions; exact coverage per historical logs,Historical project report,No blanket proof; source files present
+CABAC_CORE,CABAC arithmetic and syntax,PASS_REPORTED,"RTL-08..12C selected regression, records and bins",Historical project regression,Normative full-pixel CABAC pending
+OUT_STATS,TB_OUT05_STATS,PASS_REPORTED,Final DEBUG-01 user confirmation,User confirmation,No raw final log attached here
+OUT_HLS,TB_HLS_DEBUG01,PASS_REPORTED,12 profiles / 84 header transactions expected; user confirms pass,User confirmation,Final raw log not packaged
+OUT_PAYLOAD,TB_OUT05_PAYLOAD,PASS_REPORTED,Final DEBUG-01 user confirmation; header compatibility qualified,User confirmation,No raw final log attached here
+OUT_PINGPONG,TB_OUT05_PINGPONG,PASS_REPORTED,Final DEBUG-01 user confirmation,User confirmation,No raw final log attached here
+OUT_CORE,TB_OUT05_CORE,PASS_REPORTED,"Actual CABAC core integration, user confirms final pass",User confirmation,Does not prove normative full encoder bitstream
+OUT_HEADER_GATE,5 raw header comparisons,PASS_SCREENSHOT,headers=5; replay ready aus=3 bytes=933 bins=7469,docs/evidence/golden_header_gate.webp,Small output-only MTS OFF fixture
+OUT_GOLDEN,TB_OUT05_GOLDEN,PASS_SCREENSHOT,"3 AUs, 5 NALs, 933 bytes, 7469 bins, 2 fault cases, 93676 ns",docs/evidence/golden_replay.png,Raw VTM payload replay; not RTL CABAC arithmetic oracle
+OUT_DECODER,VTM decoder / DDR readback,PASS_SCREENSHOT,"3 frames, Y49152 Cb12288 Cr12288; 73728 samples; zero mismatch",docs/evidence/golden_decoder.webp,128x128 output chain only; physical DDR pending
+SYS_CONTROLLER,TB_SYS01_CONTROLLER,PASS_SCREENSHOT_AND_REPORTED,9 fault cases; 2466 ns in SYS-01B; SYS-01D pass confirmed,docs/evidence/system_controller.png + user,"Interface models, not full pixels"
+SYS_MODE1_PROFILE,TB_SYS01_PROFILE,PASS_HISTORICAL_SCREENSHOT,"Mode1: 5 intra indices, 1 inter default, 1 invalid, 176 ns",docs/evidence/system_profile_mode1.png,"Historical MTS ON, no production claim"
+SYS_MODE1_SMOKE,TB_SYS01_TOP_SMOKE,PASS_HISTORICAL_SCREENSHOT,starts=1 nal_bytes=6 ar_seen=1; 236 ns,docs/evidence/system_smoke_mode1.png,Historical startup only
+SYS_OFF_PROFILE,TB_SYS01D_PROFILE,PASS_REPORTED,54 legal / 18 rejected / recovery=1 are expected test coverage,User confirms PASS,Raw output counters not independently available
+SYS_OFF_SYNTAX,TB_SYS01D_NO_MTS_SYNTAX V2,PASS_REPORTED,10 OFF cases + positive control + 4 rejection cases expected,User confirms PASS after testbench-only fix,V1 failure superseded; residual completion model not full CABAC
+SYS_OFF_SMOKE,TB_SYS01D_TOP_SMOKE,PASS_REPORTED,Production Mode0 hierarchy startup,User confirms PASS,No full picture or AXI drain
+BASELINE_IDENTITY,Source/hash/filelist check,PASS_HOST,402/402 source hashes match archive and manifest; 402 unique filelist entries,tools/check_baseline.py; docs/BASELINE_MANIFEST.yaml,Does not prove active Vivado bindings
+PIXEL_FIRST_CU,SYS-02A,PENDING,Actual source AXI -> first CU -> recon and CABAC observation,New test required,No decoder claim for partial picture
+PIXEL_FIRST_CTU,SYS-02B,PENDING,CTU0 complete; coverage and record lifecycle,New test required,DBF may be delayed
+PIXEL_SHORT,SYS-02C/D,PENDING,"Multi-CTU, boundary, P/inter, stall/fault/reset",New tests required,Not full picture acceptance
+PIXEL_FULL_I,SYS-03,PENDING,"135 CTUs, 194400 blocks, 3 NALs, 3110400 decoded samples, zero mismatch",Actual full RTL + VTM,Not tested
+PIXEL_FULL_IPP,SYS-04,PENDING,"405 CTUs, 583200 blocks, 5 NALs, 9331200 samples, zero mismatch; selected Inter CUs",Actual full RTL + VTM,Not tested
+FUNCTIONAL_SIGNOFF,SYS-05,PENDING,"Full decoder/recon and affected regressions, coverage and evidence",Acceptance review,Feature freeze is not sign-off
+REVIEW,Design review,PENDING,"Lint, arithmetic, FSM, protocol, memory, timing readiness",Future review,No exhaustive clean lint claim
+PERFORMANCE,1080p30,PENDING,"Measured cycles and Fmax, DDR stalls, resource/quality analysis",Future measurement,200 MHz candidate only
+BOARD,FPGA implementation,PENDING,"Synthesis, implementation, timing, DDR4 and real HW",Future board work,Physical memory map unverified

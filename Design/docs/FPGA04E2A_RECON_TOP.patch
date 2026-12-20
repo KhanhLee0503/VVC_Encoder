@@ -1,0 +1,31 @@
+--- a/00_src/recon/RECON_TOP.sv
++++ b/00_src/recon/RECON_TOP.sv
+@@ -147,10 +147,14 @@
+ 
+   logic        w_engine_desc_ready;
+   logic        w_store_ctu_finish_ready;
++  logic        w_store_cu_ready;
+ 
+   // Do not admit TU work before CTU reference-store initialization.
+   assign O_DESC_READY       = w_engine_desc_ready && O_CTU_INIT_DONE && !O_ERROR &&
+                               !I_CTU_FINISH_VALID;
++  // A pending CTU finish has priority over new CU admission.
++  // Keep the finish request independent of the store's READY response.
++  assign O_CU_READY         = w_store_cu_ready && !I_CTU_FINISH_VALID;
+   assign O_CTU_FINISH_READY = w_store_ctu_finish_ready && !w_engine_busy;
+   assign O_BUSY             = w_engine_busy | w_store_busy;
+   assign O_ERROR            = w_engine_error | w_store_error;
+@@ -215,10 +219,10 @@
+     .I_CTU_VALID_WIDTH                (I_CTU_VALID_WIDTH),
+     .I_CTU_VALID_HEIGHT               (I_CTU_VALID_HEIGHT),
+     .O_CTU_INIT_DONE                  (O_CTU_INIT_DONE),
+-    .I_CTU_FINISH_VALID               ((I_CTU_FINISH_VALID && O_CTU_FINISH_READY)),
++    .I_CTU_FINISH_VALID               (I_CTU_FINISH_VALID && !w_engine_busy),
+     .O_CTU_FINISH_READY               (w_store_ctu_finish_ready),
+-    .I_CU_VALID                       (I_CU_VALID),
+-    .O_CU_READY                       (O_CU_READY),
++    .I_CU_VALID                       (I_CU_VALID && !I_CTU_FINISH_VALID),
++    .O_CU_READY                       (w_store_cu_ready),
+     .I_CU_X                           (I_CU_X),
+     .I_CU_Y                           (I_CU_Y),
+     .I_CU_WIDTH                       (I_CU_WIDTH),

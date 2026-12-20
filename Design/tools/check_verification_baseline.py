@@ -17,5 +17,5 @@ for folder in ('00_src','01_tb'):
 if fail:
     print('VERIFICATION_BASELINE_FAIL\n'+'\n'.join(fail),file=sys.stderr)
     sys.exit(1)
-print('VERIFICATION_BASELINE_STATIC_PASS rtl=346 tb_files=42 frozen_inputs='+str(len(expected)))
+print('VERIFICATION_BASELINE_STATIC_PASS rtl='+str(sum(n.startswith('00_src/') and n.endswith('.sv') for n in expected))+' tb_files='+str(sum(n.startswith('01_tb/') for n in expected))+' frozen_inputs='+str(len(expected)))
 print('Static identity only; check actual Vivado bindings and execute tests.')

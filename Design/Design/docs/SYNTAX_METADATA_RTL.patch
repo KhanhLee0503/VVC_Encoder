@@ -1,0 +1,642 @@
+--- a/00_src/cabac/CABAC_ENCODER_BRIDGE.sv
++++ b/00_src/cabac/CABAC_ENCODER_BRIDGE.sv
+@@ -18,17 +18,30 @@
+   input                I_PROFILE_VERIFIED,
+   input                I_BYTE_READY,
+   input                I_METADATA_READY,
+-  input                I_CU_VALID,
+-  input                I_CU_INTRA_VALID,
+   input        [15:0]  I_SLICE_ID,
+   input        [15:0]  I_METADATA_CTU_ID,
+   input        [15:0]  I_METADATA_CTU_ORDER,
+   input        [11:0]  I_TOKEN_COUNT,
+-  input        [63:0]  I_TOKEN_DATA,
+-  input        [255:0] I_CU_HEADER,
+-  input        [127:0] I_CU_TRANSFORM,
+-  input        [44:0]  I_CU_INTRA_DATA,
+-  input        [9:0]   I_CU_PROFILE,
++  input        [7:0]   I_METADATA_EPOCH,
++  input                I_METADATA_RAM_IDLE,
++  input                I_METADATA_RAM_ERROR,
++  output logic         O_METADATA_OWNER_VALID,
++  output logic [40:0]  O_METADATA_READ_TAG,
++  output logic         O_TOKEN_REQ_VALID,
++  input                I_TOKEN_REQ_READY,
++  input                I_TOKEN_RSP_VALID,
++  output logic         O_TOKEN_RSP_READY,
++  input        [11:0]  I_TOKEN_RSP_INDEX,
++  input        [40:0]  I_TOKEN_RSP_TAG,
++  input        [63:0]  I_TOKEN_RSP_DATA,
++  output logic         O_CU_REQ_VALID,
++  input                I_CU_REQ_READY,
++  input                I_CU_RSP_VALID,
++  output logic         O_CU_RSP_READY,
++  input        [7:0]   I_CU_RSP_INDEX,
++  input        [40:0]  I_CU_RSP_TAG,
++  input        [438:0] I_CU_RSP_DATA,
++  input                I_CU_RSP_INTRA_VALID,
+   output logic         O_SLICE_START_READY,
+   output logic         O_SLICE_FINISHED,
+   output logic         O_SLICE_INVALID,
+@@ -166,13 +179,38 @@
+   logic         r_failed, r_finished, r_is_i, r_profile_verified;
+   logic [15:0]  r_slice_id, r_error_code;
+   logic         w_start, w_abort, w_child_fault;
+-  assign w_child_fault       = w_export_error || w_record_error || w_core_error;
++  logic r_metadata_owner_valid;
++  logic [40:0] r_metadata_tag;
++  logic w_cache_valid, w_metadata_idle;
++  logic [255:0] w_cache_header;
++  logic [127:0] w_cache_transform;
++  assign O_METADATA_OWNER_VALID = r_metadata_owner_valid && !w_abort &&
++    I_STORE_READ_BANK_VALID && I_STORE_READ_BANK_ID == r_metadata_tag[40];
++  assign O_METADATA_READ_TAG = r_metadata_tag;
++  assign w_child_fault       = w_export_error || w_record_error || w_core_error ||
++                               I_METADATA_RAM_ERROR;
++
++  // Capture the exact same ownership transaction as the coefficient lifecycle.
++  // The pre-acquire metadata bank is only a candidate; it must never address RAM.
++  always_ff @(posedge I_CLK or negedge I_RESETN) begin
++    if (!I_RESETN) begin
++      r_metadata_owner_valid <= 1'b0;
++      r_metadata_tag <= '0;
++    end else if (w_abort || I_STORE_CTU_RETIRED) begin
++      r_metadata_owner_valid <= 1'b0;
++    end else if (I_STORE_READ_CTU_VALID && O_STORE_READ_CTU_READY) begin
++      r_metadata_owner_valid <= 1'b1;
++      r_metadata_tag <= {I_STORE_READ_CTU_BANK_ID,I_METADATA_CTU_ID,
++                         I_METADATA_CTU_ORDER,I_METADATA_EPOCH};
++    end
++  end
+   // Registered fault aggregation avoids an abort/error combinational loop.
+   assign w_abort             = I_ABORT || r_failed;
+   assign O_SLICE_START_READY = I_RESETN && !w_abort && I_PROFILE_VERIFIED &&
+     PARA_QP_Y_PRIME >= 12 && PARA_QP_Y_PRIME <= 75 &&
+     PARA_QP_CB_PRIME <= 75 && PARA_QP_CR_PRIME <= 75 &&
+-    w_core_ready && !w_export_busy && !w_record_busy && !w_coeff_busy;
++    w_core_ready && !w_export_busy && !w_record_busy && !w_coeff_busy &&
++    I_METADATA_RAM_IDLE && !I_METADATA_RAM_ERROR && !r_metadata_owner_valid;
+   assign w_start             = I_SLICE_START_VALID && O_SLICE_START_READY;
+   assign O_RESET_REQUIRED    = r_failed || I_ABORT;
+   assign O_ERROR             = r_failed;
+@@ -216,6 +254,7 @@
+           else if (w_core_error) r_error_code <= {8'h02,w_core_error_code};
+           else if (w_record_error) r_error_code <= {12'h030,w_record_error_code};
+           else if (w_export_error) r_error_code <= 16'h0400;
++          else if (I_METADATA_RAM_ERROR) r_error_code <= 16'h0900;
+           else if (w_reader_error) r_error_code <= {12'h050,w_reader_error_code};
+           else if (w_coeff_error) r_error_code <= {12'h060,w_coeff_error_code};
+           else if (I_STORE_ERROR) r_error_code <= 16'h0700;
+@@ -227,9 +266,9 @@
+   CABAC_COEFFICIENT_ADAPTER U_COEFFICIENT_ADAPTER (
+     .I_CLK                       (I_CLK),
+     .I_RESETN                    (I_RESETN),
+-    .I_CU_VALID                  (I_CU_VALID),
+-    .I_CU_HEADER                 (I_CU_HEADER),
+-    .I_CU_TRANSFORM              (I_CU_TRANSFORM),
++    .I_CU_VALID                  (w_cache_valid),
++    .I_CU_HEADER                 (w_cache_header),
++    .I_CU_TRANSFORM              (w_cache_transform),
+     .I_GROUP_REQ_VALID           (w_group_req_valid),
+     .O_GROUP_REQ_READY           (w_group_req_ready),
+     .I_GROUP_SLICE_ID            (w_group_slice_id),
+@@ -295,7 +334,8 @@
+     .O_OWNER_CTU                 (),
+     .I_STORE_READ_BANK_VALID     (I_STORE_READ_BANK_VALID),
+     .I_STORE_READ_BANK_ID        (I_STORE_READ_BANK_ID),
+-    .I_STORE_READ_PATH_DRAINED   (I_STORE_READ_PATH_DRAINED),
++    .I_STORE_READ_PATH_DRAINED   (I_STORE_READ_PATH_DRAINED &&
++                                 w_metadata_idle && I_METADATA_RAM_IDLE),
+     .I_CABAC_GROUP_PENDING       (w_group_pending),
+     .I_RELEASE_VALID             (w_release_valid),
+     .I_RELEASE_ID                (w_release_id),
+@@ -325,14 +365,29 @@
+     .O_CTU_READY         (w_ctu_ready),
+     .I_CTU_ID            (w_ctu_id),
+     .I_TOKEN_COUNT       (I_TOKEN_COUNT),
++    .I_OWNER_VALID       (O_METADATA_OWNER_VALID),
++    .I_OWNER_TAG         (O_METADATA_READ_TAG),
++    .O_TOKEN_REQ_VALID   (O_TOKEN_REQ_VALID),
++    .I_TOKEN_REQ_READY   (I_TOKEN_REQ_READY),
+     .O_TOKEN_INDEX       (O_TOKEN_INDEX),
+-    .I_TOKEN_DATA        (I_TOKEN_DATA),
++    .I_TOKEN_RSP_VALID   (I_TOKEN_RSP_VALID),
++    .O_TOKEN_RSP_READY   (O_TOKEN_RSP_READY),
++    .I_TOKEN_RSP_INDEX   (I_TOKEN_RSP_INDEX),
++    .I_TOKEN_RSP_TAG     (I_TOKEN_RSP_TAG),
++    .I_TOKEN_RSP_DATA    (I_TOKEN_RSP_DATA),
++    .O_CU_REQ_VALID      (O_CU_REQ_VALID),
++    .I_CU_REQ_READY      (I_CU_REQ_READY),
+     .O_CU_INDEX          (O_CU_INDEX),
+-    .I_CU_HEADER         (I_CU_HEADER),
+-    .I_CU_TRANSFORM      (I_CU_TRANSFORM),
+-    .I_CU_INTRA_VALID    (I_CU_INTRA_VALID),
+-    .I_CU_INTRA_DATA     (I_CU_INTRA_DATA),
+-    .I_CU_PROFILE        (I_CU_PROFILE),
++    .I_CU_RSP_VALID      (I_CU_RSP_VALID),
++    .O_CU_RSP_READY      (O_CU_RSP_READY),
++    .I_CU_RSP_INDEX      (I_CU_RSP_INDEX),
++    .I_CU_RSP_TAG        (I_CU_RSP_TAG),
++    .I_CU_RSP_DATA       (I_CU_RSP_DATA),
++    .I_CU_RSP_INTRA_VALID (I_CU_RSP_INTRA_VALID),
++    .O_CACHE_VALID       (w_cache_valid),
++    .O_CACHE_HEADER      (w_cache_header),
++    .O_CACHE_TRANSFORM   (w_cache_transform),
++    .O_METADATA_IDLE     (w_metadata_idle),
+     .I_COEFF_DRAINED     (w_drained),
+     .O_CTU_RELEASE       (w_release_valid),
+     .I_CTU_RELEASE_READY (w_release_ready),
+@@ -349,7 +404,7 @@
+     .O_RECORD_CU_ID      (w_record_cu_id),
+     .O_RECORD_TRANSFORM  (w_record_transform),
+     .I_RECORD_DONE       (w_record_done),
+-    .I_ADAPTER_ERROR     (w_record_error),
++    .I_ADAPTER_ERROR     (w_record_error || I_METADATA_RAM_ERROR),
+     .O_ERROR             (w_export_error),
+     .O_BUSY              (w_export_busy)
+   );
+--- a/00_src/cabac/CABAC_SEMANTIC_EXPORT.sv
++++ b/00_src/cabac/CABAC_SEMANTIC_EXPORT.sv
+@@ -14,15 +14,29 @@
+   output logic         O_CTU_READY,
+   input        [15:0]  I_CTU_ID,
+   input        [11:0]  I_TOKEN_COUNT,
++  input                I_OWNER_VALID,
++  input        [40:0]  I_OWNER_TAG,
++  output logic         O_TOKEN_REQ_VALID,
++  input                I_TOKEN_REQ_READY,
+   output logic [11:0]  O_TOKEN_INDEX,
+-  // Existing r_token_mem, extended with mask/valid and resolved mode constraint.
+-  input        [63:0]  I_TOKEN_DATA,
++  input                I_TOKEN_RSP_VALID,
++  output logic         O_TOKEN_RSP_READY,
++  input        [11:0]  I_TOKEN_RSP_INDEX,
++  input        [40:0]  I_TOKEN_RSP_TAG,
++  input        [63:0]  I_TOKEN_RSP_DATA,
++  output logic         O_CU_REQ_VALID,
++  input                I_CU_REQ_READY,
+   output logic [7:0]   O_CU_INDEX,
+-  input        [255:0] I_CU_HEADER,
+-  input        [127:0] I_CU_TRANSFORM,
+-  input                I_CU_INTRA_VALID,
+-  input        [44:0]  I_CU_INTRA_DATA,
+-  input        [9:0]   I_CU_PROFILE,
++  input                I_CU_RSP_VALID,
++  output logic         O_CU_RSP_READY,
++  input        [7:0]   I_CU_RSP_INDEX,
++  input        [40:0]  I_CU_RSP_TAG,
++  input        [438:0] I_CU_RSP_DATA,
++  input                I_CU_RSP_INTRA_VALID,
++  output logic         O_CACHE_VALID,
++  output logic [255:0] O_CACHE_HEADER,
++  output logic [127:0] O_CACHE_TRANSFORM,
++  output logic         O_METADATA_IDLE,
+   input                I_COEFF_DRAINED,
+   output logic         O_CTU_RELEASE,
+   input                I_CTU_RELEASE_READY,
+@@ -46,14 +60,38 @@
+ 
+   typedef enum logic [3:0] {ST_IDLE,ST_CTU_BEGIN,ST_SCAN,ST_NODE,ST_INTRA,
+     ST_CU_BEGIN,ST_CU_END,ST_CTU_END,ST_DRAIN,ST_RELEASE,ST_SLICE_END,
+-    ST_SLICE_DONE,ST_ERROR} state_t;
++    ST_SLICE_DONE,ST_ERROR,ST_TOKEN_WAIT,ST_CU_REQ,ST_CU_WAIT} state_t;
+   state_t r_current_state,w_next_state;
+   logic        r_slice,r_wait;
+   logic [15:0] r_ctu;
+   logic [11:0] r_count,r_pos;
+   logic [7:0]  r_cu;
+   logic [63:0] r_token;
+-  logic        w_emit,w_fire,w_done,w_fault;
++  logic [438:0] r_cache_payload;
++  logic [40:0] r_cache_tag;
++  logic r_cache_valid, r_cache_intra;
++  logic w_emit,w_fire,w_done,w_fault;
++  logic w_token_fire,w_cu_fire,w_owner_needed;
++  assign w_owner_needed = r_current_state != ST_IDLE &&
++    r_current_state != ST_SLICE_END && r_current_state != ST_SLICE_DONE &&
++    r_current_state != ST_ERROR;
++  assign O_TOKEN_REQ_VALID = I_RESETN && !I_ABORT && !w_fault &&
++                             r_current_state == ST_SCAN && r_pos < r_count;
++  assign O_TOKEN_RSP_READY = I_RESETN && !I_ABORT && !w_fault &&
++                             r_current_state == ST_TOKEN_WAIT;
++  assign O_CU_REQ_VALID = I_RESETN && !I_ABORT && !w_fault &&
++                          r_current_state == ST_CU_REQ;
++  assign O_CU_RSP_READY = I_RESETN && !I_ABORT && !w_fault &&
++                          r_current_state == ST_CU_WAIT;
++  assign w_token_fire = I_TOKEN_RSP_VALID && O_TOKEN_RSP_READY;
++  assign w_cu_fire = I_CU_RSP_VALID && O_CU_RSP_READY;
++  assign O_CACHE_VALID = r_cache_valid && I_OWNER_VALID &&
++                         r_cache_tag == I_OWNER_TAG && !I_ABORT && !w_fault;
++  assign O_CACHE_HEADER = r_cache_payload[438:183];
++  assign O_CACHE_TRANSFORM = r_cache_payload[182:55];
++  assign O_METADATA_IDLE = !r_cache_valid &&
++    r_current_state != ST_SCAN && r_current_state != ST_TOKEN_WAIT && r_current_state != ST_CU_WAIT &&
++    r_current_state != ST_CU_REQ && !I_TOKEN_RSP_VALID && !I_CU_RSP_VALID;
+   assign O_TOKEN_INDEX = r_pos;
+   assign O_CU_INDEX    = r_cu;
+   assign O_CTU_READY   = I_RESETN && !I_ABORT && !I_ADAPTER_ERROR && r_slice &&
+@@ -67,7 +105,19 @@
+   assign w_fault       = I_ADAPTER_ERROR || (I_SLICE_START && (r_slice || r_current_state != ST_IDLE)) ||
+                          (I_RECORD_DONE && (!w_emit || !r_wait)) ||
+                          (I_CTU_VALID && O_CTU_READY && (I_CTU_ID != r_ctu || I_TOKEN_COUNT == 0 || I_TOKEN_COUNT > 2555)) ||
+-                         (r_current_state == ST_INTRA && !I_CU_INTRA_VALID);
++                         (w_owner_needed && (!I_OWNER_VALID || I_OWNER_TAG[39:24] != r_ctu)) ||
++                         (I_TOKEN_RSP_VALID && (r_current_state != ST_TOKEN_WAIT ||
++                          I_TOKEN_RSP_TAG != I_OWNER_TAG || I_TOKEN_RSP_INDEX != r_pos)) ||
++                         (I_CU_RSP_VALID && (r_current_state != ST_CU_WAIT ||
++                          I_CU_RSP_TAG != I_OWNER_TAG || I_CU_RSP_INDEX != r_cu ||
++                          {7'd0,I_CU_RSP_DATA[268:260]} != r_ctu ||
++                          I_CU_RSP_DATA[259:252] != r_cu ||
++                          I_CU_RSP_DATA[276:269] != I_OWNER_TAG[7:0] ||
++                          I_CU_RSP_INTRA_VALID == I_CU_RSP_DATA[208])) ||
++                         ((r_current_state == ST_INTRA || r_current_state == ST_CU_BEGIN ||
++                           r_current_state == ST_CU_END) &&
++                          (!r_cache_valid || r_cache_tag != I_OWNER_TAG)) ||
++                         (r_current_state == ST_INTRA && !r_cache_intra);
+   assign w_fire        = O_RECORD_VALID && I_RECORD_READY;
+   assign w_done        = w_emit && r_wait && I_RECORD_DONE && !w_fault && !I_ABORT;
+   // Process 1: state register.
+@@ -89,12 +139,17 @@
+         ST_CTU_BEGIN: if (w_done) w_next_state = ST_SCAN;
+         ST_SCAN: begin
+           if (r_pos == r_count) w_next_state = ST_CTU_END;
+-          else if (I_TOKEN_DATA[41]) w_next_state = ST_NODE;
++          else if (O_TOKEN_REQ_VALID && I_TOKEN_REQ_READY) w_next_state = ST_TOKEN_WAIT;
+         end
++        ST_TOKEN_WAIT: if (w_token_fire)
++          w_next_state = I_TOKEN_RSP_DATA[41] ? ST_NODE : ST_SCAN;
+         ST_NODE: if (w_done) begin
+           if (!r_token[40]) w_next_state = ST_SCAN;
+-          else w_next_state = I_CU_HEADER[25] ? ST_CU_BEGIN : ST_INTRA;
++          else w_next_state = ST_CU_REQ;
+         end
++        ST_CU_REQ: if (O_CU_REQ_VALID && I_CU_REQ_READY) w_next_state = ST_CU_WAIT;
++        ST_CU_WAIT: if (w_cu_fire)
++          w_next_state = I_CU_RSP_DATA[208] ? ST_CU_BEGIN : ST_INTRA;
+         ST_INTRA: if (w_done) w_next_state = ST_CU_BEGIN;
+         ST_CU_BEGIN: if (w_done) w_next_state = ST_CU_END;
+         ST_CU_END: if (w_done) w_next_state = ST_SCAN;
+@@ -130,15 +185,15 @@
+         O_RECORD_IS_EVENT    = 1'b0;
+         O_RECORD_CLASS       = 2'd2;
+         O_RECORD_DATA[47:45] = 3'b101;
+-        O_RECORD_DATA[44:0]  = I_CU_INTRA_DATA;
++        O_RECORD_DATA[44:0]  = r_cache_payload[54:10];
+         O_RECORD_CU_ID       = r_cu;
+       end
+       ST_CU_BEGIN: begin
+-        O_RECORD_DATA[255:19] = I_CU_HEADER[255:19];
+-        O_RECORD_DATA[12:3]   = I_CU_PROFILE;
++        O_RECORD_DATA[255:19] = r_cache_payload[438:202];
++        O_RECORD_DATA[12:3]   = r_cache_payload[9:0];
+         O_RECORD_DATA[2:0]    = 3'd2;
+         O_RECORD_CU_ID        = r_cu;
+-        O_RECORD_TRANSFORM    = I_CU_TRANSFORM;
++        O_RECORD_TRANSFORM    = O_CACHE_TRANSFORM;
+       end
+       ST_CU_END: begin O_RECORD_DATA[2:0] = 3'd3; O_RECORD_CU_ID = r_cu; end
+       ST_CTU_END: O_RECORD_DATA[2:0] = 3'd4;
+@@ -174,8 +229,8 @@
+       if (I_CTU_VALID && O_CTU_READY) begin r_count <= I_TOKEN_COUNT; r_pos <= 0; end
+       if (w_fire) r_wait <= 1;
+       else if (w_done) r_wait <= 0;
+-      if (r_current_state == ST_SCAN && r_pos < r_count) begin
+-        if (I_TOKEN_DATA[41]) begin r_token <= I_TOKEN_DATA; r_cu <= I_TOKEN_DATA[39:32]; end
++      if (w_token_fire) begin
++        if (I_TOKEN_RSP_DATA[41]) begin r_token <= I_TOKEN_RSP_DATA; r_cu <= I_TOKEN_RSP_DATA[39:32]; end
+         else r_pos <= r_pos + 12'd1;
+       end
+       if ((r_current_state == ST_NODE && w_done && !r_token[40]) ||
+@@ -184,4 +239,25 @@
+       if (O_SLICE_RECORD_DONE) r_slice <= 0;
+     end
+   end
++  // Payload retained across reset; only the cache authorization is reset.
++  always_ff @(posedge I_CLK) begin
++    if (w_cu_fire) r_cache_payload <= I_CU_RSP_DATA;
++  end
++  always_ff @(posedge I_CLK or negedge I_RESETN) begin
++    if (!I_RESETN) begin
++      r_cache_valid <= 1'b0;
++      r_cache_intra <= 1'b0;
++      r_cache_tag <= '0;
++    end else if (I_ABORT || w_fault) begin
++      r_cache_valid <= 1'b0;
++      r_cache_intra <= 1'b0;
++    end else if (w_cu_fire) begin
++      r_cache_valid <= 1'b1;
++      r_cache_intra <= I_CU_RSP_INTRA_VALID;
++      r_cache_tag <= I_CU_RSP_TAG;
++    end else if (r_current_state == ST_CU_END && w_done) begin
++      r_cache_valid <= 1'b0;
++      r_cache_intra <= 1'b0;
++    end
++  end
+ endmodule: CABAC_SEMANTIC_EXPORT
+--- a/00_src/syntax/VVC_SYNTAX_PREPARATION_TOP.sv
++++ b/00_src/syntax/VVC_SYNTAX_PREPARATION_TOP.sv
+@@ -228,23 +228,27 @@
+   logic [7:0]    r_bank_epoch [0:1];
+   logic [15:0]   r_bank_order [0:1];
+   logic [11:0]   r_token_count [0:1];
+-  // Raw DFS tokens: worst case 511 nodes * (4 SE + NODE_DONE).
+-  logic [63:0]   r_token_mem [0:1][0:2554];
+-  logic [255:0]  r_cu_mem [0:1][0:255];
+-  logic [127:0]  r_transform_mem [0:1][0:255];
+   logic [255:0]  r_cu_valid [0:1], r_leaf_seen [0:1];
+   logic [63:0]   w_token;
+   logic          w_part_fire,w_node_fire,w_safe,w_retire,w_commit_metadata,w_commit_candidate;
+   logic [255:0]  w_header;
+   logic          r_semantic_valid;
+   logic [44:0]   r_semantic_data;
+-  logic [44:0]   r_semantic_mem [0:1][0:255];
+-  logic [9:0]    r_profile_mem [0:1][0:255];
+   logic [255:0]  r_semantic_map [0:1];
+   logic          w_bridge_error,w_store_flush,w_metadata_bank;
+   logic [11:0]   w_token_index;
+   logic [7:0]    w_cu_index;
+   logic          w_read_retire_valid;
++  logic          w_metadata_owner_valid, w_meta_read_allowed, w_meta_write_allowed;
++  logic [40:0]   w_metadata_tag, w_token_rsp_tag, w_cu_rsp_tag;
++  logic          w_meta_idle, w_meta_error;
++  logic          w_token_req_valid, w_token_req_ready, w_token_rsp_valid, w_token_rsp_ready;
++  logic          w_cu_req_valid, w_cu_req_ready, w_cu_rsp_valid, w_cu_rsp_ready;
++  logic [11:0]   w_token_rsp_index;
++  logic [7:0]    w_cu_rsp_index;
++  logic [63:0]   w_token_rsp_data;
++  logic [438:0]  w_cu_rsp_data;
++  logic          w_cu_rsp_intra_valid;
+   logic          w_store_tu_load_valid,w_store_tu_load_ready,w_store_tu_context_valid;
+   logic [10:0]   w_store_tu_desc_index;
+   logic [159:0]  w_store_tu_descriptor;
+@@ -257,7 +261,7 @@
+   logic [15:0]   w_store_coeff_rsp_tu_id;
+   logic          w_store_coeff_rsp_bank_id,w_store_read_bank_valid,w_store_read_bank_id,w_store_busy;
+ 
+-  assign O_ERROR                        = r_error || w_join_error || w_store_error || w_bridge_error || I_ABORT;
++  assign O_ERROR                        = r_error || w_join_error || w_store_error || w_bridge_error || w_meta_error || I_ABORT;
+   assign O_OPEN_READY                   = w_open_ready && !r_open_pending && !r_write_active && !O_ERROR;
+   assign O_ADMISSION_READY              = r_write_active && !r_cu_active && !O_ERROR && r_admitted<9'd256;
+   assign O_PART_SE_READY                = r_write_active && r_token_count[r_bank]<12'd2555 && !O_ERROR;
+@@ -498,21 +502,55 @@
+ 
+     end
+   end
+-  // The large memories retain their contents across reset. Valid maps and counts
+-  // are reset in the control process and prevent stale entries from being replayed.
+-  always_ff @(posedge I_CLK) begin
+-    if (I_RESETN && !I_ABORT && !O_ERROR) begin
+-      if (w_node_fire)
+-        r_token_mem[r_bank][r_token_count[r_bank]] <= w_token;
++  // The existing store lifecycle is authoritative. The tag was latched by
++  // the bridge at acquire, and the live bank state must still authorize it.
++  assign w_meta_read_allowed = w_metadata_owner_valid && w_store_read_bank_valid &&
++    w_metadata_tag == {w_store_read_bank_id,7'd0,r_bank_ctu[w_store_read_bank_id],
++                      r_bank_order[w_store_read_bank_id],r_bank_epoch[w_store_read_bank_id]} &&
++    r_bank_valid[w_store_read_bank_id] && r_bank_sealed[w_store_read_bank_id] &&
++    (!r_write_active || r_bank != w_store_read_bank_id);
++  assign w_meta_write_allowed = r_write_active && w_store_write_bank_valid &&
++    r_bank == w_store_write_bank_id && r_bank_valid[r_bank] && !r_bank_sealed[r_bank] &&
++    (!w_store_read_bank_valid || r_bank != w_store_read_bank_id);
+ 
+-      if (w_commit_metadata) begin
+-        r_cu_mem[r_bank][r_cu]        <= w_header;
+-        r_transform_mem[r_bank][r_cu] <= {11'd0, r_transform[2], r_transform[1], r_transform[0]};
+-        r_semantic_mem[r_bank][r_cu]  <= r_semantic_data;
+-        r_profile_mem[r_bank][r_cu]   <= I_CABAC_CU_PROFILE;
+-      end
+-    end
+-  end
++  SYNTAX_METADATA_RAM U_METADATA_RAM (
++    .I_CLK                  (I_CLK),
++    .I_RESETN               (I_RESETN),
++    .I_FLUSH                (I_ABORT || w_store_flush),
++    .I_WRITE_BANK           (r_bank),
++    .I_WRITE_ALLOWED        (w_meta_write_allowed),
++    .I_TOKEN_WR_VALID       (w_node_fire),
++    .I_TOKEN_WR_INDEX       (r_token_count[r_bank]),
++    .I_TOKEN_WR_DATA        (w_token),
++    .I_CU_WR_VALID          (w_commit_metadata),
++    .I_CU_WR_INDEX          (r_cu),
++    .I_CU_WR_DATA           ({w_header,11'd0,r_transform[2],r_transform[1],r_transform[0],
++                              r_semantic_data,I_CABAC_CU_PROFILE}),
++    .I_READ_TAG             (w_metadata_tag),
++    .I_READ_ALLOWED         (w_meta_read_allowed),
++    .I_TOKEN_LIMIT          (r_token_count[w_store_read_bank_id]),
++    .I_CU_PRESENT           (r_cu_valid[w_store_read_bank_id][w_cu_index]),
++    .I_CU_INTRA_PRESENT     (r_semantic_map[w_store_read_bank_id][w_cu_index]),
++    .I_TOKEN_REQ_VALID      (w_token_req_valid),
++    .O_TOKEN_REQ_READY      (w_token_req_ready),
++    .I_TOKEN_REQ_INDEX      (w_token_index),
++    .O_TOKEN_RSP_VALID      (w_token_rsp_valid),
++    .I_TOKEN_RSP_READY      (w_token_rsp_ready),
++    .O_TOKEN_RSP_INDEX      (w_token_rsp_index),
++    .O_TOKEN_RSP_TAG        (w_token_rsp_tag),
++    .O_TOKEN_RSP_DATA       (w_token_rsp_data),
++    .I_CU_REQ_VALID         (w_cu_req_valid),
++    .O_CU_REQ_READY         (w_cu_req_ready),
++    .I_CU_REQ_INDEX         (w_cu_index),
++    .O_CU_RSP_VALID         (w_cu_rsp_valid),
++    .I_CU_RSP_READY         (w_cu_rsp_ready),
++    .O_CU_RSP_INDEX         (w_cu_rsp_index),
++    .O_CU_RSP_TAG           (w_cu_rsp_tag),
++    .O_CU_RSP_DATA          (w_cu_rsp_data),
++    .O_CU_RSP_INTRA_VALID   (w_cu_rsp_intra_valid),
++    .O_IDLE                 (w_meta_idle),
++    .O_ERROR                (w_meta_error)
++  );
+ 
+   TU_DESCRIPTOR_JOIN u_join (
+     .I_DECISION_VALID              (I_DECISION_VALID),
+@@ -697,17 +735,30 @@
+     .I_PROFILE_VERIFIED          (I_CABAC_PROFILE_VERIFIED),
+     .I_BYTE_READY                (I_CABAC_BYTE_READY),
+     .I_METADATA_READY            (r_bank_sealed[w_metadata_bank]),
+-    .I_CU_VALID                  (r_cu_valid[w_metadata_bank][w_cu_index]),
+-    .I_CU_INTRA_VALID            (r_semantic_map[w_metadata_bank][w_cu_index]),
+     .I_SLICE_ID                  (I_CABAC_SLICE_ID),
+     .I_METADATA_CTU_ID           ({7'd0,r_bank_ctu[w_metadata_bank]}),
+     .I_METADATA_CTU_ORDER        (r_bank_order[w_metadata_bank]),
+     .I_TOKEN_COUNT               (r_token_count[w_metadata_bank]),
+-    .I_TOKEN_DATA                (w_token_index < 2555 ? r_token_mem[w_metadata_bank][w_token_index] : 64'd0),
+-    .I_CU_HEADER                 (r_cu_mem[w_metadata_bank][w_cu_index]),
+-    .I_CU_TRANSFORM              (r_transform_mem[w_metadata_bank][w_cu_index]),
+-    .I_CU_INTRA_DATA             (r_semantic_mem[w_metadata_bank][w_cu_index]),
+-    .I_CU_PROFILE                (r_profile_mem[w_metadata_bank][w_cu_index]),
++    .I_METADATA_EPOCH            (r_bank_epoch[w_metadata_bank]),
++    .I_METADATA_RAM_IDLE         (w_meta_idle),
++    .I_METADATA_RAM_ERROR        (w_meta_error),
++    .O_METADATA_OWNER_VALID      (w_metadata_owner_valid),
++    .O_METADATA_READ_TAG         (w_metadata_tag),
++    .O_TOKEN_REQ_VALID           (w_token_req_valid),
++    .I_TOKEN_REQ_READY           (w_token_req_ready),
++    .I_TOKEN_RSP_VALID           (w_token_rsp_valid),
++    .O_TOKEN_RSP_READY           (w_token_rsp_ready),
++    .I_TOKEN_RSP_INDEX           (w_token_rsp_index),
++    .I_TOKEN_RSP_TAG             (w_token_rsp_tag),
++    .I_TOKEN_RSP_DATA            (w_token_rsp_data),
++    .O_CU_REQ_VALID              (w_cu_req_valid),
++    .I_CU_REQ_READY              (w_cu_req_ready),
++    .I_CU_RSP_VALID              (w_cu_rsp_valid),
++    .O_CU_RSP_READY              (w_cu_rsp_ready),
++    .I_CU_RSP_INDEX              (w_cu_rsp_index),
++    .I_CU_RSP_TAG                (w_cu_rsp_tag),
++    .I_CU_RSP_DATA               (w_cu_rsp_data),
++    .I_CU_RSP_INTRA_VALID        (w_cu_rsp_intra_valid),
+     .O_SLICE_START_READY         (O_CABAC_SLICE_START_READY),
+     .O_SLICE_FINISHED            (O_CABAC_SLICE_FINISHED),
+     .O_SLICE_INVALID             (O_CABAC_SLICE_INVALID),
+--- /dev/null
++++ b/00_src/syntax/SYNTAX_METADATA_RAM.sv
+@@ -0,0 +1,141 @@
++//-----------------------------------------------------------
++// Description: Two-bank syntax metadata store. One synchronous read and
++// one full-word write per memory; payload is never reset. An accepted read
++// occupies a held response slot until consumed. The parent owns CTU maps.
++//-----------------------------------------------------------
++`timescale 1ns/1ps
++module SYNTAX_METADATA_RAM (
++  input                I_CLK,
++  input                I_RESETN,
++  input                I_FLUSH,
++  input                I_WRITE_BANK,
++  input                I_WRITE_ALLOWED,
++  input                I_TOKEN_WR_VALID,
++  input        [11:0]  I_TOKEN_WR_INDEX,
++  input        [63:0]  I_TOKEN_WR_DATA,
++  input                I_CU_WR_VALID,
++  input        [7:0]   I_CU_WR_INDEX,
++  input        [438:0] I_CU_WR_DATA,
++
++  // Tag = {bank, CTU ID[15:0], order[15:0], epoch[7:0]}.
++  input        [40:0]  I_READ_TAG,
++  input                I_READ_ALLOWED,
++  input        [11:0]  I_TOKEN_LIMIT,
++  input                I_CU_PRESENT,
++  input                I_CU_INTRA_PRESENT,
++  input                I_TOKEN_REQ_VALID,
++  output logic         O_TOKEN_REQ_READY,
++  input        [11:0]  I_TOKEN_REQ_INDEX,
++  output logic         O_TOKEN_RSP_VALID,
++  input                I_TOKEN_RSP_READY,
++  output logic [11:0]  O_TOKEN_RSP_INDEX,
++  output logic [40:0]  O_TOKEN_RSP_TAG,
++  output logic [63:0]  O_TOKEN_RSP_DATA,
++  input                I_CU_REQ_VALID,
++  output logic         O_CU_REQ_READY,
++  input        [7:0]   I_CU_REQ_INDEX,
++  output logic         O_CU_RSP_VALID,
++  input                I_CU_RSP_READY,
++  output logic [7:0]   O_CU_RSP_INDEX,
++  output logic [40:0]  O_CU_RSP_TAG,
++  output logic [438:0] O_CU_RSP_DATA,
++  output logic         O_CU_RSP_INTRA_VALID,
++  output logic         O_IDLE,
++  output logic         O_ERROR
++);
++  localparam integer PARA_TOKEN_DEPTH = 2555;
++  logic [63:0] r_token_word [0:1];
++  logic r_token_valid, r_cu_valid, r_error;
++  logic w_active, w_token_req, w_cu_req, w_fault;
++  logic w_token_read, w_cu_read, w_token_write, w_cu_write;
++
++  assign w_active = I_RESETN && !I_FLUSH && !r_error;
++  // No bypass/replacement: the response slot must be empty at the request edge.
++  assign O_TOKEN_REQ_READY = w_active && !r_token_valid;
++  assign O_CU_REQ_READY    = w_active && !r_cu_valid;
++  assign w_token_req = I_TOKEN_REQ_VALID && O_TOKEN_REQ_READY;
++  assign w_cu_req    = I_CU_REQ_VALID && O_CU_REQ_READY;
++  // Invalid accepted requests fail closed. No same-bank read/write even if
++  // the two operations target different addresses or different payload types.
++  assign w_fault = w_active &&
++    (((I_TOKEN_WR_VALID || I_CU_WR_VALID) && !I_WRITE_ALLOWED) ||
++     (I_TOKEN_WR_VALID && I_TOKEN_WR_INDEX >= 12'd2555) ||
++     ((w_token_req || w_cu_req) && !I_READ_ALLOWED) ||
++     (w_token_req && (I_TOKEN_REQ_INDEX >= 12'd2555 ||
++                      I_TOKEN_REQ_INDEX >= I_TOKEN_LIMIT ||
++                      I_TOKEN_LIMIT > 12'd2555)) ||
++     (w_cu_req && !I_CU_PRESENT) ||
++     ((I_TOKEN_WR_VALID || I_CU_WR_VALID) && (w_token_req || w_cu_req) &&
++       I_WRITE_BANK == I_READ_TAG[40]));
++  assign w_token_read  = w_token_req && !w_fault;
++  assign w_cu_read     = w_cu_req && !w_fault;
++  assign w_token_write = w_active && !w_fault && I_TOKEN_WR_VALID;
++  assign w_cu_write    = w_active && !w_fault && I_CU_WR_VALID;
++
++  // Physically separate token banks preserve the 2555-depth capacity without
++  // rounding each logical bank to a 4096-address stride.
++  for (genvar g = 0; g < 2; g++) begin : GEN_TOKEN_BANK
++    (* ram_style = "block" *) logic [63:0] r_token_ram [0:PARA_TOKEN_DEPTH-1];
++    always_ff @(posedge I_CLK) begin
++      if (w_token_write && I_WRITE_BANK == 1'(g))
++        r_token_ram[I_TOKEN_WR_INDEX] <= I_TOKEN_WR_DATA;
++    end
++    always_ff @(posedge I_CLK) begin
++      if (w_token_read && I_READ_TAG[40] == 1'(g))
++        r_token_word[g] <= r_token_ram[I_TOKEN_REQ_INDEX];
++    end
++  end
++
++  // All four CU fields are committed together, with the bank as MSB.
++  // A flat 512 x 439 SDP memory is deliberately used for width packing.
++  (* ram_style = "block" *) logic [438:0] r_cu_ram [0:511];
++  always_ff @(posedge I_CLK) begin
++    if (w_cu_write)
++      r_cu_ram[{I_WRITE_BANK,I_CU_WR_INDEX}] <= I_CU_WR_DATA;
++  end
++  always_ff @(posedge I_CLK) begin
++    if (w_cu_read)
++      O_CU_RSP_DATA <= r_cu_ram[{I_READ_TAG[40],I_CU_REQ_INDEX}];
++  end
++
++  // The bank in the held response tag, not the current read selector,
++  // selects the registered token output. Payload is irrelevant when invalid.
++  assign O_TOKEN_RSP_DATA = r_token_word[O_TOKEN_RSP_TAG[40]];
++  assign O_TOKEN_RSP_VALID = w_active && r_token_valid;
++  assign O_CU_RSP_VALID = w_active && r_cu_valid;
++  assign O_IDLE = !r_token_valid && !r_cu_valid;
++  assign O_ERROR = r_error;
++
++  // Control-only reset/flush. Fault is sticky until external reset.
++  always_ff @(posedge I_CLK or negedge I_RESETN) begin
++    if (!I_RESETN) begin
++      r_token_valid <= 1'b0;
++      r_cu_valid <= 1'b0;
++      r_error <= 1'b0;
++      O_TOKEN_RSP_INDEX <= '0;
++      O_TOKEN_RSP_TAG <= '0;
++      O_CU_RSP_INDEX <= '0;
++      O_CU_RSP_TAG <= '0;
++      O_CU_RSP_INTRA_VALID <= 1'b0;
++    end else if (I_FLUSH || r_error || w_fault) begin
++      r_token_valid <= 1'b0;
++      r_cu_valid <= 1'b0;
++      O_CU_RSP_INTRA_VALID <= 1'b0;
++      if (w_fault) r_error <= 1'b1;
++    end else begin
++      if (w_token_read) begin
++        r_token_valid <= 1'b1;
++        O_TOKEN_RSP_INDEX <= I_TOKEN_REQ_INDEX;
++        O_TOKEN_RSP_TAG <= I_READ_TAG;
++      end else if (O_TOKEN_RSP_VALID && I_TOKEN_RSP_READY)
++        r_token_valid <= 1'b0;
++      if (w_cu_read) begin
++        r_cu_valid <= 1'b1;
++        O_CU_RSP_INDEX <= I_CU_REQ_INDEX;
++        O_CU_RSP_TAG <= I_READ_TAG;
++        O_CU_RSP_INTRA_VALID <= I_CU_INTRA_PRESENT;
++      end else if (O_CU_RSP_VALID && I_CU_RSP_READY)
++        r_cu_valid <= 1'b0;
++    end
++  end
++endmodule: SYNTAX_METADATA_RAM
+--- a/00_src/encoder.f
++++ b/00_src/encoder.f
+@@ -328,6 +328,7 @@
+ 00_src/syntax/TU_DESCRIPTOR_JOIN.sv
+ 00_src/syntax/VVC_PARTITION_SYNTAX_TOP.sv
+ 00_src/syntax/VVC_PREDICTION_SYNTAX_TOP.sv
++00_src/syntax/SYNTAX_METADATA_RAM.sv
+ 00_src/syntax/VVC_SYNTAX_PREPARATION_TOP.sv
+ 00_src/system/CTU_ORIGINAL_SOURCE.sv
+ 00_src/system/ENCODER_MAIN_CONTROLLER.sv

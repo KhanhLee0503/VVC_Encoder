@@ -340,7 +340,13 @@ always_ff @(posedge I_CLK, negedge I_RESETN) begin
 
     if ((r_current_state == ST_WAIT_CU_RETIRE) &&
         I_CU_RETIRE_DONE && !w_error_event) begin
-      r_next_tu_base_id <= r_next_tu_base_id + 16'd3;
+      // TU IDs are transaction tags, not a global ordinal. Wrap only at
+      // the retired CU boundary so Y/Cb/Cr remain a contiguous triplet.
+      // 0xFFFF is never allocated as a component (last triplet FFFC..FFFE).
+      if (r_next_tu_base_id == 16'hfffc)
+        r_next_tu_base_id <= 16'h0000;
+      else
+        r_next_tu_base_id <= r_next_tu_base_id + 16'd3;
       r_cu_retired      <= 1'b1;
     end
 

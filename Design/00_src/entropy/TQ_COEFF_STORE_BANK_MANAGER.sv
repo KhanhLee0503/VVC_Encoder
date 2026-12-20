@@ -133,6 +133,7 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
   logic                         w_protocol_error;
   logic [3:0]                   w_protocol_error_code;
   logic                         w_healthy;
+  logic                         w_close_only_error;
   logic                         w_abort_match0;
   logic                         w_abort_match1;
   logic                         w_abort_fire;
@@ -218,12 +219,20 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
     end
   end
 
-  // Do not gate READY through w_protocol_error: reserve/commit FIRE
-  // depends on READY downstream, and such gating forms a combinational
-  // feedback loop. The independent CLOSE payload check may still
-  // suppress transfers on a malformed CLOSE cycle.
-  assign w_healthy = I_RESETN && !I_GLOBAL_FLUSH && !r_error &&
-                     !w_close_payload_bad;
+  // A CLOSE payload check must not revoke either bank's ownership or
+  // retire handshake combinationally: RETIRED feeds the producer of CLOSE.
+  // Illegal CLOSE cannot handshake because w_close_legal checks its payload.
+  // Record the error at the edge and quiesce all ports on the next cycle.
+  assign w_healthy = I_RESETN && !I_GLOBAL_FLUSH && !r_error;
+
+  // When CLOSE alone is malformed, concurrent legal transfers are still
+  // accepted at this edge. Honor those transfers in the bank bookkeeping;
+  // the registered fatal error prevents future access until GLOBAL_FLUSH.
+  // Preserve the original error priority and freeze on other protocol errors.
+  assign w_close_only_error = w_close_payload_bad &&
+      !(I_TU_RESERVE_FIRE && !w_reserve_legal) &&
+      !(I_TU_COMMIT_FIRE && !w_commit_legal) &&
+      !I_WRITE_ERROR && !I_READ_ERROR;
 
   // Process 1: Store only current bank FSM states.
   always_ff @(posedge I_CLK or negedge I_RESETN) begin
@@ -236,7 +245,7 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
     end else if (w_abort_fire) begin
       // No RAM clearing is required: the bank is inaccessible in FREE.
       r_current_state[w_abort_bank] <= ST_BANK_FREE;
-    end else if (!r_error && !w_protocol_error) begin
+    end else if (!r_error && (!w_protocol_error || w_close_only_error)) begin
       r_current_state[0] <= w_next_state[0];
       r_current_state[1] <= w_next_state[1];
     end
@@ -450,7 +459,8 @@ module TQ_COEFF_STORE_BANK_MANAGER #(
         if (w_protocol_error) begin
           r_error      <= 1'b1;
           r_error_code <= w_protocol_error_code;
-        end else begin
+        end
+        if (!w_protocol_error || w_close_only_error) begin
           if (w_open_fire) begin
             r_write_owner_valid                 <= 1'b1;
             r_write_owner_bank                  <= r_write_bank_sel;

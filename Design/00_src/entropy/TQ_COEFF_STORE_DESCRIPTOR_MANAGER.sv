@@ -307,7 +307,10 @@ module TQ_COEFF_STORE_DESCRIPTOR_MANAGER #(
     O_TU_RESERVE_FIRE       = 1'b0;
     O_TU_COMMIT_FIRE        = 1'b0;
     O_DESC_WRITE_IDLE       = 1'b0;
-    O_ACTIVE_VALID          = 1'b0;
+    // A live reservation is registered ownership, not commit preflight.
+    // In particular, COMMIT_VALID from the writer must not revoke it.
+    O_ACTIVE_VALID          = I_RESETN && !I_GLOBAL_FLUSH && !r_error &&
+                              !w_abort_active && (r_current_state == ST_RESERVED);
     O_ACTIVE_BANK_ID        = r_active_bank;
     O_ACTIVE_CTU_ID         = r_active_ctu_id;
     O_ACTIVE_TU_ID          = r_active_tu_id;
@@ -333,7 +336,6 @@ module TQ_COEFF_STORE_DESCRIPTOR_MANAGER #(
                        w_context_ok && w_geometry_ok && w_sequence_ok;
       end
       if (r_current_state == ST_RESERVED) begin
-        O_ACTIVE_VALID = 1'b1;
         O_COMMIT_READY = I_TU_COMMIT_ALLOW && w_commit_match &&
                          I_WRITE_BANK_VALID &&
                          (I_WRITE_BANK_ID == r_active_bank) &&
@@ -351,10 +353,13 @@ module TQ_COEFF_STORE_DESCRIPTOR_MANAGER #(
     // READY indicates capacity/ownership, not whether the offered
     // payload is valid. A malformed index can handshake, then be
     // rejected by w_bad_read without issuing a BRAM access.
-    // Do NOT gate this READY with w_bad_read (which uses FIRE).
+    // Do not gate read admission with the write-side preflight checks:
+    // READ_IDLE participates in bank retirement and upstream CTU admission.
+    // A concurrent fatal write/init fault still prevents RAM access and
+    // requires coordinated flush; no response is fabricated for that case.
     O_DESC_RD_READY    = I_RESETN && !I_GLOBAL_FLUSH && !r_error &&
-                         !w_bad_init && !w_bad_reserve && !w_bad_commit &&
-                         I_READ_BANK_VALID &&
+                         I_READ_BANK_VALID && !w_abort_response &&
+                         !(I_BANK_ABORT && I_BANK_ABORT_ID == I_READ_BANK_ID) &&
                          (!r_rsp_valid || I_DESC_RSP_READY);
     O_DESC_RSP_VALID   = r_rsp_valid && I_RESETN && !I_GLOBAL_FLUSH &&
                          !r_error && !w_abort_response;

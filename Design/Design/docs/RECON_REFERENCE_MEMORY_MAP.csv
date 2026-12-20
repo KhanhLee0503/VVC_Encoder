@@ -1,0 +1,7 @@
+logical_memory,instances,logical_words_per_instance,logical_width,physical_mapping,backend,estimated_URAM288,estimated_RAMB36,BRAM_fallback_RAMB36
+CTU_Local_Y,2,4096,64,Y[0..4095] per bank,URAM,2,0,16
+CTU_Local_CbCr,2,2048,64,Cb[0..1023];Cr[1024..2047] per bank,URAM,2,0,8
+H_edge,1,1536,64,Y[0..1023];Cb[1024..1279];Cr[1280..1535],BRAM depth2048,0,4,4
+V_edge,1,1536,64,Y[0..1023];Cb[1024..1279];Cr[1280..1535],BRAM depth2048,0,4,4
+Above_row_pingpong,1,4096,64,"slot*2048 + Y[0..1023];Cb[1024..1535];Cr[1536..2047]",BRAM depth4096,0,8,8
+Left_boundary,2,64,64,unchanged,LUTRAM,0,0,0

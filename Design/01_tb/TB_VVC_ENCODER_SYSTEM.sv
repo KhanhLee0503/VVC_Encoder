@@ -688,6 +688,40 @@ module TB_VVC_ENCODER_SYSTEM;
       if (k!=16) $fatal(1,"local scan count");
     end
   endtask
+  // Track the production admission/descriptor lifecycle across picture starts.
+  // Zero-based CU ordinal, independent of the hardware's 16-bit tag.
+  integer tu_global_cus, tu_desc_components;
+  logic [15:0] tu_expected_base;
+  logic [8:0] tu_expected_ctu;
+  logic [7:0] tu_expected_cu;
+  always @(posedge i_clk) begin
+    if (!i_resetn) begin
+      tu_global_cus=0; tu_desc_components=3;
+      tu_expected_base=0; tu_expected_ctu=0; tu_expected_cu=0;
+    end else if (scenario=="FULL_IPP") begin
+      if (`CLOSURE_PREP.I_CU_ADMIT_VALID && `CLOSURE_PREP.O_ADMISSION_READY) begin
+        if (tu_desc_components!=3 || `CLOSURE_PREP.I_CU_ADMIT_TU_BASE !== 16'(3*(tu_global_cus%21845)))
+          $fatal(1,"DV TU base mismatch ordinal=%0d actual=%h",tu_global_cus,`CLOSURE_PREP.I_CU_ADMIT_TU_BASE);
+        tu_expected_base=16'(3*(tu_global_cus%21845));
+        tu_expected_ctu=`CLOSURE_PREP.I_CU_ADMIT_CTU_ID;
+        tu_expected_cu=`CLOSURE_PREP.I_CU_ADMIT_CU_ID;
+        tu_desc_components=0;
+        if(tu_global_cus>0 && tu_global_cus%21845==0)
+          $display("DV_TU_ID_WRAP_PASS ordinal=%0d pic=%0d ctu=%0d base=0000",tu_global_cus,pic,tu_expected_ctu);
+        tu_global_cus=tu_global_cus+1;
+      end
+      if (`CLOSURE_PREP.w_join_desc_valid && `CLOSURE_PREP.w_join_desc_ready) begin
+        if(tu_desc_components>=3 ||
+           `CLOSURE_PREP.w_join_desc_component !== 2'(tu_desc_components) ||
+           `CLOSURE_PREP.w_join_desc_tu_id !== (tu_expected_base+16'(tu_desc_components)) ||
+           `CLOSURE_PREP.w_join_desc_ctu_id !== {7'd0,tu_expected_ctu} ||
+           `CLOSURE_PREP.w_join_desc_cu_id !== {8'd0,tu_expected_cu})
+          $fatal(1,"DV TU descriptor identity ordinal=%0d comp=%0d",tu_global_cus-1,tu_desc_components);
+        tu_desc_components=tu_desc_components+1;
+      end
+      if(o_ctu_retired && tu_desc_components!=3) $fatal(1,"DV TU retirement incomplete");
+    end
+  end
   // Compare real producer metadata against the semantic replay. The
   // controller processes one CTU at a time; only one CTU is buffered here.
   always @(posedge i_clk) begin

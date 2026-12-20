@@ -1,0 +1,214 @@
+{
+  "status": "DIAGNOSTIC_RECON_FAIL",
+  "scenario": "FULL_IPP",
+  "manual_review_required": true,
+  "full_signoff": false,
+  "provenance_status": "POST_RUN_ONLY_NOT_QUALIFIED",
+  "known_dv02_reconstruction_failure": true,
+  "artifacts_sha256": {
+    "simulate.log": "ae009d6205d1e5640e5b4864a710a1dc92941cd89ff7718b036503db082928a3",
+    "encoded.266": "b47eefe9f5c6564e0f4521746a65016cdbb6164f3ac92a2f974e334255d34bb3",
+    "rtl_recon.yuv": "e79eca41ad24f0dcd9df06119e48d494c25c0039c8ce28fc983b59b57038c859",
+    "picture_statistics.csv": "dfd4c1a2e9572ec250e43714dae332d7eb1699ff652510cc573d4cb03dc97dd2"
+  },
+  "pictures": [
+    {
+      "picture_id": 0,
+      "picture_type": "I",
+      "cycles": 43725776,
+      "gap_before_cycles": 0,
+      "start_cycle": 3,
+      "end_cycle": 43725779,
+      "au_bytes": 50796,
+      "nal_sizes_bytes": [
+        34,
+        18,
+        50744
+      ],
+      "ctus": 135,
+      "inter_cus": 0,
+      "integer_mv_cus": 0,
+      "fractional_mv_cus": 0,
+      "cus": 2340,
+      "bins": 642341
+    },
+    {
+      "picture_id": 1,
+      "picture_type": "P",
+      "cycles": 118018682,
+      "gap_before_cycles": 4,
+      "start_cycle": 43725783,
+      "end_cycle": 161744465,
+      "au_bytes": 25483,
+      "nal_sizes_bytes": [
+        25483
+      ],
+      "ctus": 135,
+      "inter_cus": 16812,
+      "integer_mv_cus": 4470,
+      "fractional_mv_cus": 12342,
+      "cus": 17498,
+      "bins": 424232
+    },
+    {
+      "picture_id": 2,
+      "picture_type": "P",
+      "cycles": 117770155,
+      "gap_before_cycles": 4,
+      "start_cycle": 161744469,
+      "end_cycle": 279514624,
+      "au_bytes": 28875,
+      "nal_sizes_bytes": [
+        28875
+      ],
+      "ctus": 135,
+      "inter_cus": 16775,
+      "integer_mv_cus": 3341,
+      "fractional_mv_cus": 13434,
+      "cus": 17310,
+      "bins": 462741
+    }
+  ],
+  "ctus": 405,
+  "cap_bytes": 8388608,
+  "capture_gate": "PASS",
+  "decoder_command": [
+    "/home/meowkhanh/H266_VVC/VTM_trace/bin/DecoderAppStatic",
+    "-b",
+    "/mnt/c/SystemVerilog/H266_VVC/Design/logs/DV03A_FULL_IPP_01/encoded.266",
+    "-o",
+    "/mnt/c/SystemVerilog/H266_VVC/Design/logs/DV03A_FULL_IPP_01/evaluation_ipp__14y7kr8/decoder_recon.yuv",
+    "--OutputBitDepth=10"
+  ],
+  "decoder_binary_sha256": "a4a4dad9d55f9fd875602789a58d9cf68717febd53a7cd9e5ebefdb069f7debb",
+  "decoder_revision_user_declared": null,
+  "decoder_exit": 0,
+  "decoder_log_sha256": "8af2a17a5f23ecb5127b68e02a2f6be6c37adea9f3490add06b4881f7d371a8f",
+  "decoder_gate": "PASS",
+  "reconstruction_gate": "FAIL",
+  "plane_results": [
+    {
+      "picture_id": 0,
+      "plane": "Y",
+      "samples": 2073600,
+      "mismatches": 72422,
+      "mismatch_percent": 3.4925733024691357,
+      "mae": 0.044502314814814814,
+      "rmse": 0.3243746952233398,
+      "max_abs_error": 94,
+      "first_mismatch": {
+        "picture": 0,
+        "plane": "Y",
+        "x": 128,
+        "y": 1,
+        "rtl": 353,
+        "decoder": 354
+      }
+    },
+    {
+      "picture_id": 0,
+      "plane": "Cb",
+      "samples": 518400,
+      "mismatches": 0,
+      "mismatch_percent": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0,
+      "first_mismatch": null
+    },
+    {
+      "picture_id": 0,
+      "plane": "Cr",
+      "samples": 518400,
+      "mismatches": 0,
+      "mismatch_percent": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0,
+      "first_mismatch": null
+    },
+    {
+      "picture_id": 1,
+      "plane": "Y",
+      "samples": 2073600,
+      "mismatches": 71022,
+      "mismatch_percent": 3.4250578703703702,
+      "mae": 0.04297550154320988,
+      "rmse": 0.2558931194468638,
+      "max_abs_error": 14,
+      "first_mismatch": {
+        "picture": 1,
+        "plane": "Y",
+        "x": 1504,
+        "y": 0,
+        "rtl": 619,
+        "decoder": 620
+      }
+    },
+    {
+      "picture_id": 1,
+      "plane": "Cb",
+      "samples": 518400,
+      "mismatches": 0,
+      "mismatch_percent": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0,
+      "first_mismatch": null
+    },
+    {
+      "picture_id": 1,
+      "plane": "Cr",
+      "samples": 518400,
+      "mismatches": 0,
+      "mismatch_percent": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0,
+      "first_mismatch": null
+    },
+    {
+      "picture_id": 2,
+      "plane": "Y",
+      "samples": 2073600,
+      "mismatches": 73711,
+      "mismatch_percent": 3.554735725308642,
+      "mae": 0.04461950231481481,
+      "rmse": 0.26313213862343615,
+      "max_abs_error": 11,
+      "first_mismatch": {
+        "picture": 2,
+        "plane": "Y",
+        "x": 1500,
+        "y": 0,
+        "rtl": 619,
+        "decoder": 620
+      }
+    },
+    {
+      "picture_id": 2,
+      "plane": "Cb",
+      "samples": 518400,
+      "mismatches": 0,
+      "mismatch_percent": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0,
+      "first_mismatch": null
+    },
+    {
+      "picture_id": 2,
+      "plane": "Cr",
+      "samples": 518400,
+      "mismatches": 0,
+      "mismatch_percent": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0,
+      "first_mismatch": null
+    }
+  ],
+  "recon_samples": 9331200,
+  "recon_mismatches": 217155,
+  "decoder_recon_sha256": "a16053d189659b3d56c22706c3dccc773fe852ab5d105ca793752eaba5d0e44e"
+}

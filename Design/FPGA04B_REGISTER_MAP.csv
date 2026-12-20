@@ -1,0 +1,19 @@
+﻿offset_hex,name,access,reset,bit_fields,semantics
+0x0000,IP_VERSION,RO,0x00010000,[31:16] ABI major=1; [15:0] minor=0,Constant
+0x0004,CONTROL,WO,0x00000000,[0] START; [1] RELEASE; [2] ABORT; [31:3] reserved-zero,Single command; read SLVERR; zero command no-op
+0x0008,STATUS,RO,dynamic,[0] READY; [1] BUSY; [2] DONE; [3] ERROR; [4] MEM_READY; [5] START_PENDING; [6] RELEASE_PENDING; [7] REF_VALID; [11:8] CORE_STATE; [12] CORE_BUSY; [13] BUFFER_FULL; [14] OUTPUT_QUIESCENT; [15] SEQUENCE_EXHAUSTED; [31:16] zero,Live; DONE means valid captured result
+0x000C,ERROR_CODE,RO,0x00000000,"[3:0] original O_ERROR_CODE; [7:4] zero; [15:8] sticky first fatal cause (0 none,1 core,2 host abort,3 calibration loss,4 wrapper invariant); [31:16] zero",Original core code retained; wrapper cause reset-only
+0x0010,PICTURE_ID,RW,0x00000000,[15:0] requested picture ID; [31:16] zero,"Writable only when inactive, mailbox empty, no fatal"
+0x0014,PICTURE_TYPE,RW,0x00000001,[0] 1=I/0=P; [31:1] zero,Same write gate as PICTURE_ID
+0x0018,DESC_BASE_LO,RO,0x00000000,[31:0] captured O_DESC_BASE[31:0],Stable while DONE; zero otherwise
+0x001C,DESC_BASE_HI,RO,0x00000000,[31:0] captured O_DESC_BASE[63:32],Stable while DONE; zero otherwise
+0x0020,DESC_BYTE_COUNT,RO,0x00000000,[31:0] captured O_DESC_BYTE_COUNT,Exact bytes; stable while DONE; zero otherwise
+0x0024,DESC_NAL_COUNT,RO,0x00000000,[31:0] captured O_DESC_NAL_COUNT,Stable while DONE; zero otherwise
+0x0028,DESC_PICTURE_ID,RO,0x00000000,[15:0] captured O_DESC_PICTURE_ID; [31:16] zero,Stable while DONE; zero otherwise
+0x002C,DESC_SLOT,RO,0x00000000,[0] captured O_DESC_SLOT; [31:1] zero,Stable while DONE; zero otherwise
+0x0030,RELEASE_SLOT,RW,0x00000000,[0] slot requested for release; [31:1] zero,Writable only with DONE and no release pending/fatal
+0x0034,OWNED_SLOTS,RO,0x00000000,[1:0] O_OWNED_SLOTS; [31:2] zero,Live core ownership; not inferred from parity
+0x0038,REFERENCE_BASE,RO,0x00000000,[31:0] O_REFERENCE_BASE_Y sampled at public descriptor handshake,Committed recon Y base for result; stable while DONE; zero otherwise
+0x003C,PICTURE_CYCLES,RO,0x00000000,[31:0] O_PICTURE_CYCLES,Live while in-flight; captured on descriptor; zero otherwise
+0x0040,COMPLETED_CTUS,RO,0x00000000,[8:0] O_COMPLETED_CTUS; [31:9] zero,Live while in-flight; captured on descriptor; zero otherwise
+0x0044,SUBSYSTEM_ERRORS,RO,0x00000000,[0] O_INPUT_ERROR; [1] O_REFERENCE_AXI_ERROR; [2] O_LOOP_ERROR; [3] O_PARTITION_ERROR; [4] O_PARTITION_INTERPRETER_ERROR; [5] O_SYNTAX_ERROR; [6] O_ENCODER_ERROR; [7] O_OUTPUT_ERROR; [8] O_CABAC_SLICE_INVALID; [9] O_CABAC_RESET_REQUIRED; [31:10] zero,"Sticky OR, reset-only diagnostic flags"

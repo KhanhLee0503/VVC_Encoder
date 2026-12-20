@@ -1,0 +1,7 @@
+region,base_hex,end_exclusive_hex,capacity_bytes,status
+REF0,0x00000000,0x00800000,8388608,implemented_pixel_layout
+REF1,0x00800000,0x01000000,8388608,implemented_pixel_layout
+ORIGINAL,0x01000000,0x01800000,8388608,implemented_pixel_layout
+RESERVED,0x01800000,0x04000000,41943040,unassigned
+BITSTREAM0,0x04000000,0x08000000,67108864,implemented_candidate_board_unverified
+BITSTREAM1,0x08000000,0x0C000000,67108864,implemented_candidate_board_unverified

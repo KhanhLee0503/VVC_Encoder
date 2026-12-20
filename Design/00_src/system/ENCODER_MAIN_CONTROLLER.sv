@@ -113,6 +113,8 @@ module ENCODER_MAIN_CONTROLLER (
   logic        w_ctu_active;
   logic        w_descriptor_ok;
   logic        w_event_error;
+  logic        w_retire_error;
+  logic        w_issue_fault;
   logic        w_fault;
 
   assign w_start         = I_PICTURE_START_VALID && O_PICTURE_START_READY;
@@ -122,9 +124,13 @@ module ENCODER_MAIN_CONTROLLER (
                            (I_INPUT_CTU_META[63:32] == {23'd0, r_ctu_count});
 
   // Done pulses may arrive in different cycles. Never require coincidence.
+  // RETIRED comes from a combinational store retirement handshake, which
+  // depends on CABAC request quiescence and CTU admission. Do not feed its
+  // diagnostic result back into command admission in the same cycle.
+  assign w_retire_error =
+    I_CTU_RETIRED && (!w_ctu_active || r_syntax_done ||
+      (I_CTU_RETIRED_ID != {7'd0, r_ctu_count}));
   assign w_event_error =
-    (I_CTU_RETIRED && (!w_ctu_active || r_syntax_done ||
-      (I_CTU_RETIRED_ID != {7'd0, r_ctu_count}))) ||
     (I_FILTER_CTU_DONE && (!w_ctu_active || r_filter_done ||
       (I_NEXT_FILTER_CTU_ID != r_ctu_count))) ||
     ((r_current_state == ST_OPEN) && !w_descriptor_ok) ||
@@ -132,7 +138,8 @@ module ENCODER_MAIN_CONTROLLER (
       (I_INTER_LAST_CTU != (r_ctu_count == 9'd134))) ||
     ((r_current_state == ST_DRAIN) && I_FILTER_PICTURE_DONE_VALID &&
       (I_FILTERED_BLOCK_COUNT != 18'd194400));
-  assign w_fault               = I_SUBSYSTEM_ERROR || w_event_error;
+  assign w_issue_fault         = I_SUBSYSTEM_ERROR || w_event_error;
+  assign w_fault               = w_issue_fault || w_retire_error;
 
   assign O_ACTIVE_PICTURE_ID   = r_picture_id;
   assign O_ACTIVE_PICTURE_IS_I = r_picture_is_i;
@@ -249,7 +256,10 @@ module ENCODER_MAIN_CONTROLLER (
   end
 
   // Process 3: Command decode. Each request is held until accepted.
-  // A fault stops new commands; the system requires a coordinated reset.
+  // A malformed RETIRED event still enters ST_ERROR on this edge and
+  // blocks picture/DPB completion immediately. Other commands already
+  // offered on that fatal edge may transfer; the picture is discarded.
+  // All admission is stopped by ST_ERROR / the registered system failure.
   always_comb begin
     O_PICTURE_START_READY        = 1'b0;
     O_PICTURE_DONE_VALID         = 1'b0;
@@ -269,7 +279,7 @@ module ENCODER_MAIN_CONTROLLER (
     O_CTU_DONE_READY             = 1'b0;
     O_INPUT_CTU_RELEASE_VALID    = 1'b0;
     O_FILTER_PICTURE_DONE_READY  = 1'b0;
-    if (I_RESETN && !w_fault) begin
+    if (I_RESETN && !w_issue_fault) begin
       unique casez (r_current_state)
         ST_IDLE: O_PICTURE_START_READY = 1'b1;
         ST_FILTER_START: O_FILTER_PICTURE_START_VALID = 1'b1;
@@ -290,10 +300,10 @@ module ENCODER_MAIN_CONTROLLER (
         ST_INTER_DONE: O_CTU_DONE_READY = 1'b1;
         ST_RELEASE: O_INPUT_CTU_RELEASE_VALID = !I_PARTITION_BUSY;
         ST_DRAIN: begin
-          O_FILTER_PICTURE_DONE_READY = r_issue_done && I_INPUT_FRAME_IDLE &&
+          O_FILTER_PICTURE_DONE_READY = !w_retire_error && r_issue_done && I_INPUT_FRAME_IDLE &&
                                         (r_ctu_count == 9'd135);
         end
-        ST_DONE: O_PICTURE_DONE_VALID = 1'b1;
+        ST_DONE: O_PICTURE_DONE_VALID = !w_retire_error;
         default: begin end
       endcase
     end
@@ -307,7 +317,7 @@ module ENCODER_MAIN_CONTROLLER (
       r_reference_id   <= '0;
       r_picture_cycles <= '0;
     end
-    else if (w_start) begin
+    else if (w_start && !w_fault) begin
       r_picture_id     <= I_PICTURE_ID;
       r_picture_is_i   <= I_PICTURE_IS_I;
       r_reference_id   <= I_REFERENCE_ID;
@@ -327,7 +337,7 @@ module ENCODER_MAIN_CONTROLLER (
       r_filter_done  <= 1'b0;
       r_issue_done   <= 1'b0;
     end
-    else if (w_start) begin
+    else if (w_start && !w_fault) begin
       r_ctu_count    <= '0;
       r_preload_done <= 1'b0;
       r_syntax_done  <= 1'b0;

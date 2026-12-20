@@ -57,6 +57,7 @@ module CABAC_RECORD_ADAPTER #(
   logic         w_intra_record, w_node_leaf, w_fire, w_retire, w_legal, w_start_ok;
   logic [44:0]  w_intra_data;
   logic [3:0]   w_parse_error, w_fault;
+  logic         w_issue_ack_ok;
   assign w_start_ok = !r_slice && r_current_state == ST_IDLE && I_PROFILE_VERIFIED &&
                       PARA_QP_Y_PRIME >= 12 && PARA_QP_Y_PRIME <= 75 &&
                       PARA_QP_CB_PRIME <= 75 && PARA_QP_CR_PRIME <= 75 &&
@@ -136,14 +137,19 @@ module CABAC_RECORD_ADAPTER #(
       endcase
     end
   end
+  // ISSUE and ACK cannot receive a new record. Their fault guard contains
+  // exactly the faults possible in those states; parse/fire faults belong
+  // to IDLE and must not feed back into the upstream record VALID.
+  assign w_issue_ack_ok = I_RESETN && !I_ABORT && !I_CABAC_ERROR &&
+                          !I_SLICE_START && !I_CMD_DONE;
   // Process 3: handshake and held payload.
   always_comb begin
-    O_CMD_VALID     = I_RESETN && !I_ABORT && w_fault == 0 && r_current_state == ST_ISSUE;
+    O_CMD_VALID     = w_issue_ack_ok && r_current_state == ST_ISSUE;
     O_CMD           = r_cmd;
     O_CMD_DATA      = r_cmd_data;
     O_CTU_ID        = r_cmd_ctu;
     O_CU_ID         = r_cmd_cu;
-    O_RECORD_DONE   = I_RESETN && !I_ABORT && w_fault == 0 && r_current_state == ST_ACK;
+    O_RECORD_DONE   = w_issue_ack_ok && r_current_state == ST_ACK;
     O_BUSY          = r_slice || r_current_state != ST_IDLE;
     O_ERROR         = r_current_state == ST_ERROR;
     O_ERROR_CODE    = r_error;

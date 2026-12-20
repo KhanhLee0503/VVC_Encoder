@@ -1,0 +1,2 @@
+picture_id,picture_type,start_cycle,end_cycle,cycles,gap_before_cycles,au_bytes,nal_count,integer_mv_cus,fractional_mv_cus,desc_base_hex,desc_slot
+0,I,3,43725779,43725776,0,50796,3,0,0,4000000,0

@@ -1,0 +1,10 @@
+DV03A host preparation, not RTL simulation
+VERIFICATION_BASELINE_STATIC_PASS rtl=346 tb_files=42 frozen_inputs=411
+Generated original_ipp.yuv bytes=18662400 SHA256=ebfb086a84a63fdb6a327832332d6df1a7166bb9cdd62922348ec2452c2175b9
+Real prior DV02 I Annex B header check: PASS (NAL byte counts 34,18,50744).
+Python syntax checks: PASS
+Unit tests (synthetic): 6/6 PASS: capture/metrics, missing CTU, XSim fatal, wrong P header, decoder version/POC/warning, exact/mismatch comparator.
+Strict manifest provenance roundtrip (synthetic registration): PASS.
+Synthetic evaluator integration: exact reconstruction produces automated pending review; one P2 Cr mismatch produces diagnostic failure; unique output folders preserved. PASS.
+No Vivado/XSIM execution; no real I/P/P VTM decode; no new RTL functional result.
+Tcl syntax parse: PASS (not Vivado command execution)

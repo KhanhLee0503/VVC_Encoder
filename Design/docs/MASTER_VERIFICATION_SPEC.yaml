@@ -1,37 +1,39 @@
-revision: "1.1"
-date: "2026-12-17"
-status: DV01_USER_REPORTED_PASS
+revision: 1.2-tu-id-repair
+date: '2026-12-18'
+status: TU_ID_REPAIR_CANDIDATE_PENDING_XSIM
 functional_signoff: false
 implementation_signoff: false
 hardware_spec: docs/MASTER_HARDWARE_SPEC.yaml
 verification_authority: docs/MASTER_VERIFICATION_SPEC.md
 baseline:
-  parent_archive: DSP_TRANSFORM_ENCODER.zip
-  parent_archive_sha256: e82b0ae10ff2ea851c8ecb1f89d4b54560ce38b34933d48ac2096af5087b6813
-  rtl_files: 363
-  rtl_changed: 0
-  tb_files: 37
-  runnable_tops: 17
-  tb_helpers: 2
-  tb_reference_fixtures: 18
-  tb_changed_against_archive: [01_tb/TB_TRANSFORM_STREAM_CASE.sv]
+  parent_archive: VVC_ENCODER_CLEAN02.zip
+  rtl_files: 346
+  rtl_changed: 1
+  tb_files: 45
   manifest: docs/verification/FROZEN_INPUT_SHA256.json
   production_top: VVC_ENCODER_SYSTEM_TOP
   part: xcku5p-ffvb676-2-i
   required_xpm_library: XPM_MEMORY
-  forbidden_production_defines: [VVC_CTU_INPUT_BRAM, VVC_RECON_LOCAL_BRAM, VVC_TRANSFORM_LEGACY_MCM]
+  forbidden_production_defines:
+  - VVC_CTU_INPUT_BRAM
+  - VVC_RECON_LOCAL_BRAM
+  - VVC_TRANSFORM_LEGACY_MCM
+  parent_source_manifest: docs/CLEAN02_SOURCE_SHA256.json
 picture:
   width: 1920
   height: 1080
   small_picture_in_scope: false
   bit_depth: 10
-  chroma_format: "420"
+  chroma_format: '420'
   ctu_size: 128
   ctus_per_picture: 135
   full_ctus: 120
   partial_ctus: 15
   luma_partial_height: 56
-  qp_by_component: {Y: 22, Cb: 23, Cr: 24}
+  qp_by_component:
+    Y: 22
+    Cb: 23
+    Cr: 24
   qp_sweep: false
   mts: false
   in_loop_filters: false
@@ -53,22 +55,46 @@ counts_per_picture:
   coefficient_words: 777600
   original_axi_words: 388800
 roadmap:
-  DV-00: {status: PASS_STATIC, scope: freeze_and_audit}
-  DV-01: {status: USER_REPORTED_PASS, scope: targeted_regression, independent_run_logs: false}
-  DV-02: {status: NOT_RUN, scope: FULL_I_synthetic, pictures: 1}
-  DV-03: {status: NOT_RUN, scope: FULL_IPP_synthetic, pictures: 3}
-  DV-04: {status: NOT_RUN, scope: FULL_IPP_natural_and_signoff, pictures: 3}
-debug_prefixes: [FIRST_CTU, MULTI_CTU, ROW_BOUNDARY]
+  DV-00:
+    status: PASS_STATIC
+    scope: freeze_and_audit
+  DV-01:
+    status: USER_REPORTED_PASS
+    scope: targeted_regression
+    independent_run_logs: false
+  DV-02:
+    status: CAPTURE_DECODE_REPORTED_RECON_MISMATCH_OPEN
+    scope: FULL_I_synthetic
+    pictures: 1
+  DV-03:
+    status: PARENT_FAILED_TU_ID_REPAIR_PENDING_XSIM
+    scope: FULL_IPP_synthetic
+    pictures: 3
+  DV-04:
+    status: NOT_RUN
+    scope: FULL_IPP_natural_and_signoff
+    pictures: 3
+  DV-03-DEBUG-02:
+    status: PASS_HOST_STATIC_MODEL_XSIM_PENDING
+    scope: allocator wrap and targeted regression
+debug_prefixes:
+- FIRST_CTU
+- MULTI_CTU
+- ROW_BOUNDARY
 debug_prefixes_mandatory: false
 mandatory_complete_picture_runs: 3
 mandatory_complete_picture_count: 7
 mandatory_complete_ctus: 945
-required_metrics: [estimated_fps, compression_ratio]
-assumed_clocks_mhz: [100, 150, 200]
+required_metrics:
+- estimated_fps
+- compression_ratio
+assumed_clocks_mhz:
+- 100
+- 150
+- 200
 target_fps: 30
 actual_clock_achieved: null
 test_plan: docs/verification/TEST_PLAN.csv
 evidence: docs/verification/EVIDENCE_REGISTER.csv
-
-next_milestone: DV-02
+next_milestone: DV-03-DEBUG-02 target regression
 dv01_report: docs/verification/DV01_REGRESSION_STATUS.md

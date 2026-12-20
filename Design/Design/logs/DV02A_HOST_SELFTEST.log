@@ -1,0 +1,12 @@
+test_capture (__main__.HostTests.test_capture) ... ok
+test_compare (__main__.HostTests.test_compare) ... ok
+test_decoder_log (__main__.HostTests.test_decoder_log) ... ok
+test_headers (__main__.HostTests.test_headers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.499s
+
+OK
+HOST TCL MOCK ONLY: setup control flow, registered source checks, default define rejection, stale source rejection and pre-run manifest exercised; no Vivado Tcl execution.
+TCL_MOCK_PASS
+DV02A_PREPARE_PASS

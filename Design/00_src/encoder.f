@@ -344,3 +344,7 @@
 00_src/output/VVC_OUTPUT_CHAIN_TOP.sv
 00_src/system/VVC_SYSTEM_CONTROLLER.sv
 00_src/system/VVC_ENCODER_SYSTEM_TOP.sv
+00_src/fpga/VVC_AXI_LITE_SLAVE.sv
+00_src/fpga/VVC_CONTROL_REG_BANK.sv
+00_src/fpga/VVC_HOST_CMD_ADAPTER.sv
+00_src/fpga/VVC_ENCODER_IP_TOP.sv

@@ -1,0 +1,23 @@
+CANDIDATE_SOURCE_IDENTITY_PASS rtl=346
+VERIFICATION_BASELINE_STATIC_PASS rtl=346 tb_files=45 frozen_inputs=419
+Static identity only; check actual Vivado bindings and execute tests.
+PRODUCTION_DELTA_PASS rtl_changed=1 rtl_added=0 rtl_removed=0
+TU_ID_ABSTRACT_MODEL_PASS cus=100000 component_ids=300000 wraps=4 recent_window_cus=512
+NAMED_PORT_STATIC_PASS TB_TU_ID_LIFECYCLE PARTITION_COMPONENT_JOB_GENERATOR 29
+NAMED_PORT_STATIC_PASS TB_TU_ID_DESCRIPTOR_BOUNDARY TU_DESCRIPTOR_JOIN 69
+NAMED_PORT_STATIC_PASS TB_TU_ID_DESCRIPTOR_BOUNDARY CABAC_COEFFICIENT_GROUP_READER 49
+NAMED_PORT_STATIC_PASS TB_TU_ID_RESIDUAL_ADMISSION VVC_RESIDUAL_RECON_TOP 89
+TU_ID_HOST_CHECKS_PASS (no HDL compiler/simulator or VTM execution)
+test_capture_and_metrics (__main__.CheckerTest.test_capture_and_metrics) ... ok
+test_decoder_log (__main__.CheckerTest.test_decoder_log) ... ok
+test_fatal (__main__.CheckerTest.test_fatal) ... ok
+test_missing_ctu (__main__.CheckerTest.test_missing_ctu) ... ok
+test_reconstruction (__main__.CheckerTest.test_reconstruction) ... ok
+test_wrap_markers (__main__.CheckerTest.test_wrap_markers) ... ok
+test_wrong_header (__main__.CheckerTest.test_wrong_header) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.594s
+
+OK
+HOST_VALIDATION_COMPLETE

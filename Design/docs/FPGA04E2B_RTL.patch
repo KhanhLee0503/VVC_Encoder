@@ -1,0 +1,312 @@
+--- a/00_src/cabac/CABAC_COEFFICIENT_GROUP_READER.sv
++++ b/00_src/cabac/CABAC_COEFFICIENT_GROUP_READER.sv
+@@ -95,6 +95,7 @@
+   logic [5:0]  w_sum;
+   logic        w_fire,w_last_word,w_desc_bad,w_rsp_bad;
+   logic [3:0]  w_fault;
++  logic        w_hold_fault;
+   always_comb begin
+     w_luma_lw = 0;
+     w_luma_lh = 0;
+@@ -235,7 +236,14 @@
+       O_COEFF_RSP_READY = r_current_state == ST_WORD;
+     end
+   end
+-  assign O_GROUP_RSP_VALID     = I_RESETN && !I_CANCEL && (r_current_state == ST_HOLD) && w_fault == 0;
++  // While HOLD, no new group request is accepted and no coefficient word
++  // is outstanding. Only faults possible in HOLD may suppress the response.
++  // Do not feed request validation back into response VALID through w_fault.
++  assign w_hold_fault          = I_STORE_ERROR || !I_OWNER_VALID ||
++                                  I_OWNER_BANK != r_bank || I_OWNER_CTU != r_ctu ||
++                                  I_COEFF_RSP_VALID;
++  assign O_GROUP_RSP_VALID     = I_RESETN && !I_CANCEL &&
++                                  (r_current_state == ST_HOLD) && !w_hold_fault;
+   assign O_IDLE                = r_current_state == ST_IDLE;
+   assign O_ERROR               = r_current_state == ST_ERROR;
+   assign O_ERROR_CODE          = r_error;
+--- a/00_src/cabac/CABAC_RECORD_ADAPTER.sv
++++ b/00_src/cabac/CABAC_RECORD_ADAPTER.sv
+@@ -57,6 +57,7 @@
+   logic         w_intra_record, w_node_leaf, w_fire, w_retire, w_legal, w_start_ok;
+   logic [44:0]  w_intra_data;
+   logic [3:0]   w_parse_error, w_fault;
++  logic         w_issue_ack_ok;
+   assign w_start_ok = !r_slice && r_current_state == ST_IDLE && I_PROFILE_VERIFIED &&
+                       PARA_QP_Y_PRIME >= 12 && PARA_QP_Y_PRIME <= 75 &&
+                       PARA_QP_CB_PRIME <= 75 && PARA_QP_CR_PRIME <= 75 &&
+@@ -136,14 +137,19 @@
+       endcase
+     end
+   end
++  // ISSUE and ACK cannot receive a new record. Their fault guard contains
++  // exactly the faults possible in those states; parse/fire faults belong
++  // to IDLE and must not feed back into the upstream record VALID.
++  assign w_issue_ack_ok = I_RESETN && !I_ABORT && !I_CABAC_ERROR &&
++                          !I_SLICE_START && !I_CMD_DONE;
+   // Process 3: handshake and held payload.
+   always_comb begin
+-    O_CMD_VALID     = I_RESETN && !I_ABORT && w_fault == 0 && r_current_state == ST_ISSUE;
++    O_CMD_VALID     = w_issue_ack_ok && r_current_state == ST_ISSUE;
+     O_CMD           = r_cmd;
+     O_CMD_DATA      = r_cmd_data;
+     O_CTU_ID        = r_cmd_ctu;
+     O_CU_ID         = r_cmd_cu;
+-    O_RECORD_DONE   = I_RESETN && !I_ABORT && w_fault == 0 && r_current_state == ST_ACK;
++    O_RECORD_DONE   = w_issue_ack_ok && r_current_state == ST_ACK;
+     O_BUSY          = r_slice || r_current_state != ST_IDLE;
+     O_ERROR         = r_current_state == ST_ERROR;
+     O_ERROR_CODE    = r_error;
+--- a/00_src/cabac/CABAC_TOP.sv
++++ b/00_src/cabac/CABAC_TOP.sv
+@@ -85,6 +85,7 @@
+   logic        w_sys_start_ready, w_sys_busy, w_sys_error, w_sys_invalid;
+   logic        w_sys_abort_all, w_sys_group_req_valid, w_sys_group_rsp_ready;
+   logic [7:0]  w_sys_error_code;
++  logic        w_sys_slice_done_valid;
+ 
+   // No new picture may start until the external reader has drained or cancelled.
+   // A response has minimum one-cycle latency. The producer must hold it until READY.
+@@ -95,11 +96,17 @@
+   assign w_done              = O_SLICE_DONE_VALID && I_SLICE_DONE_READY;
+   assign w_unsolicited       = I_RESETN && r_slice_active && !r_read_pending &&
+                          I_GROUP_RSP_VALID && !I_ABORT && !r_flush_wait && !w_sys_error;
+-  assign w_sys_abort         = I_ABORT || w_unsolicited;
++  // Capture the unsolicited response at the clock edge. The registered
++  // local error drives the coordinated abort, not the raw response VALID
++  // (which depends on lifecycle health and therefore on O_ERROR).
++  assign w_sys_abort         = I_ABORT || r_local_error;
+   assign O_ABORT_ALL         = w_sys_abort_all;
+   assign O_BUSY              = w_sys_busy || r_flush_wait;
+-  assign O_ERROR             = w_sys_error || r_local_error || w_unsolicited;
+-  assign O_ERROR_CODE        = (r_local_error || w_unsolicited) ? 8'hA1 : w_sys_error_code;
++  assign O_ERROR             = w_sys_error || r_local_error;
++  assign O_ERROR_CODE        = r_local_error ? 8'hA1 : w_sys_error_code;
++  // Never advertise a successful slice completion on the malformed edge.
++  // This local completion guard does not drive child error/abort.
++  assign O_SLICE_DONE_VALID  = w_sys_slice_done_valid && !w_unsolicited;
+   assign O_SLICE_ACTIVE      = r_slice_active;
+   assign O_SLICE_INVALID     = r_slice_invalid || w_sys_invalid;
+   assign O_SLICE_INVALID_ID  = r_slice_id;
+@@ -138,17 +145,17 @@
+         r_slice_invalid <= 1'b0;
+         r_slice_id      <= I_SLICE_ID;
+       end
+-      else if (r_slice_active && w_sys_abort_all) begin
++      else if (r_slice_active && (w_sys_abort_all || w_unsolicited)) begin
+         r_slice_active  <= 1'b0;
+         r_slice_invalid <= 1'b1;
+       end
+       else if (w_done) r_slice_active <= 1'b0;
+ 
+-      if (r_slice_active && w_sys_abort_all) r_flush_wait <= 1'b1;
++      if (r_slice_active && (w_sys_abort_all || w_unsolicited)) r_flush_wait <= 1'b1;
+       else if (r_flush_wait && I_FLUSH_DONE && !I_GROUP_RSP_VALID && !I_ABORT)
+         r_flush_wait <= 1'b0;
+ 
+-      if (w_sys_abort_all || w_start) r_read_pending <= 1'b0;
++      if (w_sys_abort_all || w_unsolicited || w_start) r_read_pending <= 1'b0;
+       else if (w_req) begin
+         r_read_pending <= 1'b1;
+         r_read_tag     <= {r_slice_id, O_GROUP_CTU_ID, O_GROUP_CU_ID,
+@@ -168,7 +175,7 @@
+     .I_SLICE_IS_I          (I_SLICE_IS_I),
+     .I_CABAC_INIT_SEL      (I_CABAC_INIT_SEL),
+     .I_CMD_VALID           (I_CMD_VALID),
+-    .I_SLICE_DONE_READY    (I_SLICE_DONE_READY),
++    .I_SLICE_DONE_READY    (I_SLICE_DONE_READY && !w_unsolicited),
+     .I_BYTE_READY          (I_BYTE_READY),
+     .I_SLICE_ID            (I_SLICE_ID),
+     .I_CMD                 (I_CMD),
+@@ -242,7 +249,7 @@
+     .O_INIT_DONE           (O_INIT_DONE),
+     .O_CMD_READY           (O_CMD_READY),
+     .O_CMD_DONE            (O_CMD_DONE),
+-    .O_SLICE_DONE_VALID    (O_SLICE_DONE_VALID),
++    .O_SLICE_DONE_VALID    (w_sys_slice_done_valid),
+     .O_SLICE_DONE_ID       (O_SLICE_DONE_ID),
+     .O_SLICE_INVALID       (w_sys_invalid),
+     .O_ABORT_ALL           (w_sys_abort_all),
+--- a/00_src/entropy/TQ_COEFF_STORE_BANK_MANAGER.sv
++++ b/00_src/entropy/TQ_COEFF_STORE_BANK_MANAGER.sv
+@@ -133,6 +133,7 @@
+   logic                         w_protocol_error;
+   logic [3:0]                   w_protocol_error_code;
+   logic                         w_healthy;
++  logic                         w_close_only_error;
+   logic                         w_abort_match0;
+   logic                         w_abort_match1;
+   logic                         w_abort_fire;
+@@ -218,12 +219,20 @@
+     end
+   end
+ 
+-  // Do not gate READY through w_protocol_error: reserve/commit FIRE
+-  // depends on READY downstream, and such gating forms a combinational
+-  // feedback loop. The independent CLOSE payload check may still
+-  // suppress transfers on a malformed CLOSE cycle.
+-  assign w_healthy = I_RESETN && !I_GLOBAL_FLUSH && !r_error &&
+-                     !w_close_payload_bad;
++  // A CLOSE payload check must not revoke either bank's ownership or
++  // retire handshake combinationally: RETIRED feeds the producer of CLOSE.
++  // Illegal CLOSE cannot handshake because w_close_legal checks its payload.
++  // Record the error at the edge and quiesce all ports on the next cycle.
++  assign w_healthy = I_RESETN && !I_GLOBAL_FLUSH && !r_error;
++
++  // When CLOSE alone is malformed, concurrent legal transfers are still
++  // accepted at this edge. Honor those transfers in the bank bookkeeping;
++  // the registered fatal error prevents future access until GLOBAL_FLUSH.
++  // Preserve the original error priority and freeze on other protocol errors.
++  assign w_close_only_error = w_close_payload_bad &&
++      !(I_TU_RESERVE_FIRE && !w_reserve_legal) &&
++      !(I_TU_COMMIT_FIRE && !w_commit_legal) &&
++      !I_WRITE_ERROR && !I_READ_ERROR;
+ 
+   // Process 1: Store only current bank FSM states.
+   always_ff @(posedge I_CLK or negedge I_RESETN) begin
+@@ -236,7 +245,7 @@
+     end else if (w_abort_fire) begin
+       // No RAM clearing is required: the bank is inaccessible in FREE.
+       r_current_state[w_abort_bank] <= ST_BANK_FREE;
+-    end else if (!r_error && !w_protocol_error) begin
++    end else if (!r_error && (!w_protocol_error || w_close_only_error)) begin
+       r_current_state[0] <= w_next_state[0];
+       r_current_state[1] <= w_next_state[1];
+     end
+@@ -450,7 +459,8 @@
+         if (w_protocol_error) begin
+           r_error      <= 1'b1;
+           r_error_code <= w_protocol_error_code;
+-        end else begin
++        end
++        if (!w_protocol_error || w_close_only_error) begin
+           if (w_open_fire) begin
+             r_write_owner_valid                 <= 1'b1;
+             r_write_owner_bank                  <= r_write_bank_sel;
+--- a/00_src/entropy/TQ_COEFF_STORE_DESCRIPTOR_MANAGER.sv
++++ b/00_src/entropy/TQ_COEFF_STORE_DESCRIPTOR_MANAGER.sv
+@@ -307,7 +307,10 @@
+     O_TU_RESERVE_FIRE       = 1'b0;
+     O_TU_COMMIT_FIRE        = 1'b0;
+     O_DESC_WRITE_IDLE       = 1'b0;
+-    O_ACTIVE_VALID          = 1'b0;
++    // A live reservation is registered ownership, not commit preflight.
++    // In particular, COMMIT_VALID from the writer must not revoke it.
++    O_ACTIVE_VALID          = I_RESETN && !I_GLOBAL_FLUSH && !r_error &&
++                              !w_abort_active && (r_current_state == ST_RESERVED);
+     O_ACTIVE_BANK_ID        = r_active_bank;
+     O_ACTIVE_CTU_ID         = r_active_ctu_id;
+     O_ACTIVE_TU_ID          = r_active_tu_id;
+@@ -333,7 +336,6 @@
+                        w_context_ok && w_geometry_ok && w_sequence_ok;
+       end
+       if (r_current_state == ST_RESERVED) begin
+-        O_ACTIVE_VALID = 1'b1;
+         O_COMMIT_READY = I_TU_COMMIT_ALLOW && w_commit_match &&
+                          I_WRITE_BANK_VALID &&
+                          (I_WRITE_BANK_ID == r_active_bank) &&
+@@ -351,10 +353,13 @@
+     // READY indicates capacity/ownership, not whether the offered
+     // payload is valid. A malformed index can handshake, then be
+     // rejected by w_bad_read without issuing a BRAM access.
+-    // Do NOT gate this READY with w_bad_read (which uses FIRE).
++    // Do not gate read admission with the write-side preflight checks:
++    // READ_IDLE participates in bank retirement and upstream CTU admission.
++    // A concurrent fatal write/init fault still prevents RAM access and
++    // requires coordinated flush; no response is fabricated for that case.
+     O_DESC_RD_READY    = I_RESETN && !I_GLOBAL_FLUSH && !r_error &&
+-                         !w_bad_init && !w_bad_reserve && !w_bad_commit &&
+-                         I_READ_BANK_VALID &&
++                         I_READ_BANK_VALID && !w_abort_response &&
++                         !(I_BANK_ABORT && I_BANK_ABORT_ID == I_READ_BANK_ID) &&
+                          (!r_rsp_valid || I_DESC_RSP_READY);
+     O_DESC_RSP_VALID   = r_rsp_valid && I_RESETN && !I_GLOBAL_FLUSH &&
+                          !r_error && !w_abort_response;
+--- a/00_src/system/ENCODER_MAIN_CONTROLLER.sv
++++ b/00_src/system/ENCODER_MAIN_CONTROLLER.sv
+@@ -113,6 +113,8 @@
+   logic        w_ctu_active;
+   logic        w_descriptor_ok;
+   logic        w_event_error;
++  logic        w_retire_error;
++  logic        w_issue_fault;
+   logic        w_fault;
+ 
+   assign w_start         = I_PICTURE_START_VALID && O_PICTURE_START_READY;
+@@ -122,9 +124,13 @@
+                            (I_INPUT_CTU_META[63:32] == {23'd0, r_ctu_count});
+ 
+   // Done pulses may arrive in different cycles. Never require coincidence.
++  // RETIRED comes from a combinational store retirement handshake, which
++  // depends on CABAC request quiescence and CTU admission. Do not feed its
++  // diagnostic result back into command admission in the same cycle.
++  assign w_retire_error =
++    I_CTU_RETIRED && (!w_ctu_active || r_syntax_done ||
++      (I_CTU_RETIRED_ID != {7'd0, r_ctu_count}));
+   assign w_event_error =
+-    (I_CTU_RETIRED && (!w_ctu_active || r_syntax_done ||
+-      (I_CTU_RETIRED_ID != {7'd0, r_ctu_count}))) ||
+     (I_FILTER_CTU_DONE && (!w_ctu_active || r_filter_done ||
+       (I_NEXT_FILTER_CTU_ID != r_ctu_count))) ||
+     ((r_current_state == ST_OPEN) && !w_descriptor_ok) ||
+@@ -132,7 +138,8 @@
+       (I_INTER_LAST_CTU != (r_ctu_count == 9'd134))) ||
+     ((r_current_state == ST_DRAIN) && I_FILTER_PICTURE_DONE_VALID &&
+       (I_FILTERED_BLOCK_COUNT != 18'd194400));
+-  assign w_fault               = I_SUBSYSTEM_ERROR || w_event_error;
++  assign w_issue_fault         = I_SUBSYSTEM_ERROR || w_event_error;
++  assign w_fault               = w_issue_fault || w_retire_error;
+ 
+   assign O_ACTIVE_PICTURE_ID   = r_picture_id;
+   assign O_ACTIVE_PICTURE_IS_I = r_picture_is_i;
+@@ -249,7 +256,10 @@
+   end
+ 
+   // Process 3: Command decode. Each request is held until accepted.
+-  // A fault stops new commands; the system requires a coordinated reset.
++  // A malformed RETIRED event still enters ST_ERROR on this edge and
++  // blocks picture/DPB completion immediately. Other commands already
++  // offered on that fatal edge may transfer; the picture is discarded.
++  // All admission is stopped by ST_ERROR / the registered system failure.
+   always_comb begin
+     O_PICTURE_START_READY        = 1'b0;
+     O_PICTURE_DONE_VALID         = 1'b0;
+@@ -269,7 +279,7 @@
+     O_CTU_DONE_READY             = 1'b0;
+     O_INPUT_CTU_RELEASE_VALID    = 1'b0;
+     O_FILTER_PICTURE_DONE_READY  = 1'b0;
+-    if (I_RESETN && !w_fault) begin
++    if (I_RESETN && !w_issue_fault) begin
+       unique casez (r_current_state)
+         ST_IDLE: O_PICTURE_START_READY = 1'b1;
+         ST_FILTER_START: O_FILTER_PICTURE_START_VALID = 1'b1;
+@@ -290,10 +300,10 @@
+         ST_INTER_DONE: O_CTU_DONE_READY = 1'b1;
+         ST_RELEASE: O_INPUT_CTU_RELEASE_VALID = !I_PARTITION_BUSY;
+         ST_DRAIN: begin
+-          O_FILTER_PICTURE_DONE_READY = r_issue_done && I_INPUT_FRAME_IDLE &&
++          O_FILTER_PICTURE_DONE_READY = !w_retire_error && r_issue_done && I_INPUT_FRAME_IDLE &&
+                                         (r_ctu_count == 9'd135);
+         end
+-        ST_DONE: O_PICTURE_DONE_VALID = 1'b1;
++        ST_DONE: O_PICTURE_DONE_VALID = !w_retire_error;
+         default: begin end
+       endcase
+     end
+@@ -307,7 +317,7 @@
+       r_reference_id   <= '0;
+       r_picture_cycles <= '0;
+     end
+-    else if (w_start) begin
++    else if (w_start && !w_fault) begin
+       r_picture_id     <= I_PICTURE_ID;
+       r_picture_is_i   <= I_PICTURE_IS_I;
+       r_reference_id   <= I_REFERENCE_ID;
+@@ -327,7 +337,7 @@
+       r_filter_done  <= 1'b0;
+       r_issue_done   <= 1'b0;
+     end
+-    else if (w_start) begin
++    else if (w_start && !w_fault) begin
+       r_ctu_count    <= '0;
+       r_preload_done <= 1'b0;
+       r_syntax_done  <= 1'b0;

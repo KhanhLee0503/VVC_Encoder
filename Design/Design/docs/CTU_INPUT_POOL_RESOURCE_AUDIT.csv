@@ -1,0 +1,10 @@
+metric,observed_pool,observed_system,device_capacity,primary_pool_target,fallback_pool_target,notes
+LUT_total,21924,250696,216960,500-2000,500-2000,targets not measured
+LUT_logic,4260,207440,,,,included in LUT total
+LUTRAM,17664,43256,99840,<=128,<=128,included in LUT total
+FF,81,157114,433920,,,not estimated
+RAMB36,0,66,,0,48,nominal parallel/depth mapping
+RAMB18,0,33,,0,0,nominal
+BRAM_tile_equivalents,0,82.5,480,0,48,not physical site count
+URAM,0,0,64,6,0,nominal
+DSP,0,160,1824,0,0,unchanged
