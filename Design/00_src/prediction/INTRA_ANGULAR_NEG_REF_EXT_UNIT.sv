@@ -7,7 +7,9 @@
 // sample from the side-reference array. The datapath uses three registered
 // pipeline stages. Control and valid registers are reset, while datapath
 // registers are not reset because their contents are meaningful only when
-// the corresponding valid signal is asserted. The side-reference input must
+// the corresponding valid signal is asserted. Completed negative samples
+// remain stable until the next completed transaction or reset; O_ACTIVE
+// remains qualified by the one-cycle O_VALID pulse. The side-reference input must
 // remain stable from an accepted I_VALID transaction until O_VALID is asserted.
 //-----------------------------------------------------------
 `timescale 1ns/1ps
@@ -139,7 +141,9 @@ always_ff @ (posedge I_CLK, negedge I_RESETN) begin
     r_stage2_active <= r_stage1_active;
 
     r_stage3_valid  <= r_stage2_valid;
-    r_stage3_active <= r_stage2_active;
+    // Retain the completed result enable through the consumer bank-load edge.
+    if (r_stage2_valid)
+      r_stage3_active <= r_stage2_active;
   end
 end
 
@@ -163,7 +167,7 @@ assign O_VALID =
   r_stage3_valid;
 
 assign O_ACTIVE =
-  r_stage3_active;
+  r_stage3_valid && r_stage3_active;
 
 assign O_SIDE_INDEX =
   r_side_index_stage3;

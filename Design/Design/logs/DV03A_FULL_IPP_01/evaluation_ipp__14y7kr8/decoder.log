@@ -1,9 +1,0 @@
-
-VVCSoftware: VTM Decoder Version 24.0 [Linux][GCC 13.3.0][64 bit] [SIMD=AVX2] [ENABLE_TRACING] 
-POC    0 LId:  0 TId: 0 ( IDR_N_LP, I-SLICE, QP 22 ) [DT  0.058] [L0] [L1] [:,(unk)] 
-POC    1 LId:  0 TId: 0 ( TRAIL, P-SLICE, QP 22 ) [DT  0.077] [L0 0] [L1] [:,(unk)] 
-POC    2 LId:  0 TId: 0 ( TRAIL, P-SLICE, QP 22 ) [DT  0.056] [L0 1] [L1] [:,(unk)] 
-
-Memory Usage: VmPeak= 247228 KB ( 0.2 GiB ),  VmHWM= 178436 KB ( 0.2 GiB )
-
- Total Time:        0.278 sec.

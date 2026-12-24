@@ -1,21 +1,23 @@
 //-----------------------------------------------------------
-// Description: 4096 x 128 common-clock simple dual port RAM.
-//              Explicit XPM primitive selection; no array reset.
-//              READ_LATENCY_B=1 is a required integration contract.
+// Description: This module implements a 4096 x 128 common-clock SDP RAM.
+// It selects the XPM memory primitive explicitly without resetting the array.
+// The required integration contract is READ_LATENCY_B = 1.
 //-----------------------------------------------------------
-`timescale 1ns / 1ps
+`timescale 1ns/1ps
 
-module CTU_INPUT_SDP_RAM #(
-  parameter PARA_MEMORY_PRIMITIVE = "ultra"
-)(
-  input                I_CLK,
-  input                I_WR_EN,
-  input        [11:0]  I_WR_ADDR,
-  input        [127:0] I_WR_DATA,
-  input                I_RD_EN,
-  input        [11:0]  I_RD_ADDR,
-  output logic [127:0] O_RD_DATA
-);
+module CTU_INPUT_SDP_RAM
+  #(
+    parameter PARA_MEMORY_PRIMITIVE = "ultra"
+  )
+  (
+    input                I_CLK,
+    input                I_WR_EN,
+    input        [11:0]  I_WR_ADDR,
+    input        [127:0] I_WR_DATA,
+    input                I_RD_EN,
+    input        [11:0]  I_RD_ADDR,
+    output logic [127:0] O_RD_DATA
+  );
 
   // XPM is supplied by Vivado (XPM_MEMORY); no behavioral substitute in RTL.
   // The producer/consumer never collide on the same physical address.

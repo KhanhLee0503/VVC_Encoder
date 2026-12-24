@@ -21,6 +21,7 @@ module PARTITION_CONTROL_FSM
   parameter  PARA_CTU_ID_WD   = 9,
   parameter  PARA_CU_ID_WD    = 8,
   parameter  PARA_NODE_WD     = 64,
+  parameter  PARA_IDTV_WD     = 25,
 
   localparam PARA_CU_COUNT_WD = PARA_CU_ID_WD + 1
 )
@@ -69,9 +70,15 @@ module PARTITION_CONTROL_FSM
   output logic                        O_QUERY_START,
   input                               I_QUERY_BUSY,
   input                               I_QUERY_DONE,
+  input                               I_QUERY_ERROR,
 
   // Activity/direction classifier valid qualifier.
   output logic                        O_CLASSIFY_VALID,
+
+  // Forced QT bypass and debug IDTV. No feature result is fabricated.
+  output logic                        O_FORCE_QT,
+  input        [PARA_IDTV_WD-1:0]     I_CLASSIFIER_IDTV,
+  output logic [PARA_IDTV_WD-1:0]     O_CURRENT_IDTV,
 
   // Direct split decision result.
   input                               I_DECISION_VALID,
@@ -181,6 +188,15 @@ logic [1:0]                  r_child_push_index;
 
 logic [PARA_NODE_WD-1:0]     w_selected_child;
 
+logic                        r_force_qt;
+logic                        w_node_inputs_valid;
+logic                        w_force_qt;
+logic                        w_effective_decision_valid;
+logic [2:0]                  w_effective_split_type;
+logic [8:0]                  w_node_width;
+logic [8:0]                  w_node_height;
+logic [8:0]                  w_node_end_x;
+logic [8:0]                  w_node_end_y;
 logic                        w_selected_split_legal;
 logic                        w_leaf_capacity_available;
 logic                        w_child_count_valid;
@@ -219,12 +235,44 @@ always_comb begin
   endcase
 end
 
-// Verify that the direct decision selected a split enabled by the
+// The checker remains the sole authority for split availability.
+// An encoder-only singleton QT does not imply that syntax is inferred.
+// Validate the nominal CTU geometry even when there is no region query.
+assign w_node_width = 9'd4 << I_NODE_DATA[42:40];
+assign w_node_height = 9'd4 << I_NODE_DATA[39:37];
+assign w_node_end_x = {2'b00, I_NODE_DATA[52:48], 2'b00} + w_node_width;
+assign w_node_end_y = {2'b00, I_NODE_DATA[47:43], 2'b00} + w_node_height;
+
+assign w_node_inputs_valid =
+  I_NODE_VALID && I_META_VALID && I_FEATURE_READY &&
+  !I_CHECKER_ERROR &&
+  (I_LEGAL_MASK != 6'b000000) &&
+  ((I_LEGAL_MASK & ~I_NORMATIVE_MASK) == 6'b000000) &&
+  (I_NODE_DATA[42:40] >= 3'd1) && (I_NODE_DATA[42:40] <= 3'd5) &&
+  (I_NODE_DATA[39:37] >= 3'd1) && (I_NODE_DATA[39:37] <= 3'd5) &&
+  !I_NODE_DATA[48] && !I_NODE_DATA[43] &&
+  (w_node_end_x <= 9'd128) && (w_node_end_y <= 9'd128) &&
+  (I_NODE_DATA[36:29] != 8'd0) && (I_NODE_DATA[28:21] != 8'd0) &&
+  ({1'b0, I_NODE_DATA[36:29]} <= w_node_width) &&
+  ({1'b0, I_NODE_DATA[28:21]} <= w_node_height);
+
+assign w_force_qt = w_node_inputs_valid &&
+  (I_LEGAL_MASK == 6'b000010) && I_NORMATIVE_MASK[1] &&
+  (I_NODE_DATA[42:40] == I_NODE_DATA[39:37]) &&
+  (I_NODE_DATA[42:40] >= 3'd2) &&
+  (I_NODE_DATA[17:15] == 3'd0);
+
+assign w_effective_decision_valid = r_force_qt || I_DECISION_VALID;
+assign w_effective_split_type = r_force_qt ? PARA_SPLIT_QT : I_SELECTED_SPLIT_TYPE;
+assign O_FORCE_QT = r_force_qt;
+assign O_CURRENT_IDTV = r_force_qt ? '0 : I_CLASSIFIER_IDTV;
+
+// Verify that the effective decision selected a split enabled by the
 // current legal mask.
 always_comb begin
   w_selected_split_legal = 1'b0;
 
-  unique casez (I_SELECTED_SPLIT_TYPE)
+  unique casez (w_effective_split_type)
     PARA_SPLIT_NONE: w_selected_split_legal = I_LEGAL_MASK[0];
     PARA_SPLIT_QT:   w_selected_split_legal = I_LEGAL_MASK[1];
     PARA_SPLIT_HBT:  w_selected_split_legal = I_LEGAL_MASK[2];
@@ -342,27 +390,36 @@ always_comb begin
     end
 
     ST_QUERY_START: begin
-      if (!I_NODE_VALID)
+      if (!w_node_inputs_valid ||
+          ((I_LEGAL_MASK == 6'b000010) && !w_force_qt))
         w_next_state = ST_ERROR;
-      else if (I_CHECKER_ERROR || (I_LEGAL_MASK == 6'b000000))
-        w_next_state = ST_ERROR;
-      else if (!I_QUERY_BUSY)
-        w_next_state = ST_WAIT_QUERY;
+      else if (!I_QUERY_BUSY) begin
+        if (w_force_qt)
+          w_next_state = ST_DECIDE;
+        else
+          w_next_state = ST_WAIT_QUERY;
+      end
     end
 
     ST_WAIT_QUERY: begin
-      if (I_QUERY_DONE)
+      // RTL-03 error is sticky until a new query is accepted.
+      // Inspect it only after the query has been launched.
+      if (I_QUERY_ERROR || !w_node_inputs_valid)
+        w_next_state = ST_ERROR;
+      else if (I_QUERY_DONE)
         w_next_state = ST_DECIDE;
     end
 
     ST_DECIDE: begin
-      if (I_DECISION_VALID) begin
+      if (!w_node_inputs_valid || (r_force_qt && !w_force_qt))
+        w_next_state = ST_ERROR;
+      else if (w_effective_decision_valid) begin
         if (!w_selected_split_legal)
           w_next_state = ST_ERROR;
-        else if ((I_SELECTED_SPLIT_TYPE == PARA_SPLIT_NONE) &&
+        else if ((w_effective_split_type == PARA_SPLIT_NONE) &&
                  !w_leaf_capacity_available)
           w_next_state = ST_ERROR;
-        else if (I_SELECTED_SPLIT_TYPE == PARA_SPLIT_NONE)
+        else if (w_effective_split_type == PARA_SPLIT_NONE)
           w_next_state = ST_EMIT_SYNTAX;
         else
           w_next_state = ST_CHILD_PREPARE;
@@ -533,8 +590,8 @@ always_comb begin
     ST_QUERY_START: begin
       O_BUSY = 1'b1;
 
-      if (I_NODE_VALID &&
-          (I_LEGAL_MASK != 6'b000000) &&
+      if (w_node_inputs_valid &&
+          (I_LEGAL_MASK != 6'b000010) &&
           !I_QUERY_BUSY)
         O_QUERY_START = 1'b1;
     end
@@ -545,7 +602,7 @@ always_comb begin
 
     ST_DECIDE: begin
       O_BUSY           = 1'b1;
-      O_CLASSIFY_VALID = 1'b1;
+      O_CLASSIFY_VALID = !r_force_qt && w_node_inputs_valid;
     end
 
     ST_CHILD_PREPARE: begin
@@ -602,6 +659,22 @@ always_ff @ (posedge I_CLK) begin
     r_popped_node <= I_STACK_POP_DATA;
 end
 
+// Capture the bypass once per node. Retain it through syntax stalls
+// and child pushes for consistent debug output. No stack changes.
+always_ff @ (posedge I_CLK, negedge I_RESETN) begin
+  if (!I_RESETN)
+    r_force_qt <= 1'b0;
+  else if ((r_current_state == ST_CLEAR) ||
+           (r_current_state == ST_LOAD_NODE) ||
+           (w_next_state == ST_ERROR) ||
+           (w_next_state == ST_DONE) ||
+           (r_current_state == ST_IDLE))
+    r_force_qt <= 1'b0;
+  else if ((r_current_state == ST_QUERY_START) &&
+           !I_QUERY_BUSY && w_force_qt)
+    r_force_qt <= 1'b1;
+end
+
 // Capture the accepted split decision and its corresponding legal
 // mask. These registers keep the syntax payload stable while either
 // syntax FIFO or leaf FIFO applies backpressure.
@@ -617,9 +690,11 @@ always_ff @ (posedge I_CLK, negedge I_RESETN) begin
     r_selected_normative_mask <= 6'b000000;
   end
   else if ((r_current_state == ST_DECIDE) &&
-           I_DECISION_VALID &&
+           w_node_inputs_valid &&
+           (!r_force_qt || w_force_qt) &&
+           w_effective_decision_valid &&
            w_selected_split_legal) begin
-    r_selected_split_type     <= I_SELECTED_SPLIT_TYPE;
+    r_selected_split_type     <= w_effective_split_type;
     r_selected_legal_mask     <= I_LEGAL_MASK;
     r_selected_normative_mask <= I_NORMATIVE_MASK;
   end

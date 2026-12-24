@@ -1,8 +1,0 @@
-REPORT_MCM_LUT {16: 10869, 32: 29831, 4: 884, 8: 3194}
-ARITHMETIC_MODEL_PASS forward N=16 signed_width=18 raw=28 vectors=1038 outputs=8304
-ARITHMETIC_MODEL_PASS inverse N=16 signed_width=16 raw=28 vectors=1038 outputs=8304
-TRANSPOSE_TABLE_PASS N=16 entries=64
-ARITHMETIC_MODEL_PASS forward N=32 signed_width=17 raw=28 vectors=1070 outputs=17120
-ARITHMETIC_MODEL_PASS inverse N=32 signed_width=16 raw=28 vectors=1070 outputs=17120
-TRANSPOSE_TABLE_PASS N=32 entries=256
-HOST_MODEL_PASS vectors=4216 outputs=50848; no HDL simulation or normative oracle

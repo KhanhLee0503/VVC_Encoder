@@ -1,6 +1,0 @@
-local: unique=12288 random_transactions=20000 PASS
-H: unique=1536 random_transactions=20000 PASS
-V: unique=1536 random_transactions=20000 PASS
-above: unique=4096 random_transactions=20000 PASS
-MODEL_PASS mapped_words=19456 random_transactions=80000 masks=16 rows=9
-LIMIT: no RTL, XPM, read latency, collision hardware, reset, ownership or synthesis simulation.

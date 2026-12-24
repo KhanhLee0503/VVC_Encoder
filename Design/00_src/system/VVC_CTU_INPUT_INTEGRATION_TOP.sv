@@ -283,7 +283,7 @@ module VVC_CTU_INPUT_INTEGRATION_TOP #(
   output logic                       O_ORIGINAL_AXI_ARVALID,
   input                              I_ORIGINAL_AXI_ARREADY,
   input               [3:0]          I_ORIGINAL_AXI_RID,
-  input               [127:0]        I_ORIGINAL_AXI_RDATA,
+  input               [511:0]        I_ORIGINAL_AXI_RDATA,
   input               [1:0]          I_ORIGINAL_AXI_RRESP,
   input                              I_ORIGINAL_AXI_RLAST,
   input                              I_ORIGINAL_AXI_RVALID,
@@ -339,13 +339,13 @@ module VVC_CTU_INPUT_INTEGRATION_TOP #(
   logic             w_orig_rd_valid;
   logic [1:0]       w_orig_rd_buffer_id;
   logic [1:0]       w_orig_rd_plane;
-  logic [15:0]      w_orig_rd_addr;
+  logic [16:0]      w_orig_rd_addr;
   logic             w_orig_rd_data_valid;
-  logic [127:0]     w_orig_rd_data;
+  logic [511:0]     w_orig_rd_data;
   logic             w_partition_ctu_rd_req;
   logic [11 - 1:0]  w_partition_ctu_rd_addr;
   logic             w_partition_ctu_rd_valid;
-  logic [128 - 1:0] w_partition_ctu_rd_data;
+  logic [512 - 1:0] w_partition_ctu_rd_data;
   logic             w_ctu_start_ready;
   logic             w_open_ready;
   logic             w_partition_start_ready;

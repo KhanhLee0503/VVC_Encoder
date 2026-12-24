@@ -1,6 +1,0 @@
-LEAF_MATRIX_FALLBACK_PORT_PASS TQ_DCT2_ODD_MCM_16 entries=64
-LEAF_MATRIX_FALLBACK_PORT_PASS TQ_DCT2_ODD_MCM_32 entries=256
-LEAF_MATRIX_FALLBACK_PORT_PASS TQ_IDCT2_ODD_MCM_16 entries=64
-LEAF_MATRIX_FALLBACK_PORT_PASS TQ_IDCT2_ODD_MCM_32 entries=256
-TRANSFORM_STATIC_PASS rtl=363 modified=4 added=1 untouched=358 golden_fixtures=11 tb_port_sets=16
-LIMIT: source-level checks only; no SV compile, elaboration, simulation or synthesis.

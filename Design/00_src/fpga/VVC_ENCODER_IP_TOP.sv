@@ -73,7 +73,7 @@ module VVC_ENCODER_IP_TOP (
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_ORIGINAL RID" *)
   input       [3:0] M_AXI_ORIGINAL_RID,
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_ORIGINAL RDATA" *)
-  input       [127:0] M_AXI_ORIGINAL_RDATA,
+  input       [511:0] M_AXI_ORIGINAL_RDATA,
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_ORIGINAL RRESP" *)
   input       [1:0] M_AXI_ORIGINAL_RRESP,
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_ORIGINAL RLAST" *)
@@ -134,7 +134,7 @@ module VVC_ENCODER_IP_TOP (
   output logic M_AXI_REF_RECON_BREADY,
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_ORIGINAL ARID" *)
   output logic [3:0] M_AXI_ORIGINAL_ARID,
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_ORIGINAL ARADDR", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M_AXI_ORIGINAL, PROTOCOL AXI4, DATA_WIDTH 128, ADDR_WIDTH 32, READ_WRITE_MODE READ_ONLY, ID_WIDTH 4" *)
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_ORIGINAL ARADDR", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M_AXI_ORIGINAL, PROTOCOL AXI4, DATA_WIDTH 512, ADDR_WIDTH 32, READ_WRITE_MODE READ_ONLY, ID_WIDTH 4" *)
   output logic [31:0] M_AXI_ORIGINAL_ARADDR,
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_ORIGINAL ARLEN" *)
   output logic [7:0] M_AXI_ORIGINAL_ARLEN,

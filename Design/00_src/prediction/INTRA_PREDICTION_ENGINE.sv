@@ -1,7 +1,7 @@
 //-----------------------------------------------------------
 // Description:
 // Top-level Intra Prediction Engine with optional CJOB-03 job input.
-// Datapath, cost, winner routing and Intra syntax cores are unchanged.
+// Parameterized native datapath (8/16/32 lanes); V1 controller, reference and syntax retained.
 //
 // Processing order:
 //   Y candidate search -> Winner_Y
@@ -19,7 +19,7 @@
 //   - YUV 4:2:0
 //   - 10-bit active samples in 16-bit storage containers
 //   - Max Leaf CU/TU: 32x32 luma, 16x16 chroma
-//   - Four prediction samples per processing beat
+//   - Configurable native samples per group; four samples per external beat
 //-----------------------------------------------------------
 `timescale 1ns/1ps
 
@@ -43,6 +43,9 @@ module INTRA_PREDICTION_ENGINE #(
   parameter  PARA_TRIAL_MODE_ENABLE        = 0,
   parameter  PARA_FINAL_COMMIT_ENABLE      = PARA_TRIAL_MODE_ENABLE,
   parameter  PARA_TRIAL_OWNER_CHECK_ENABLE = PARA_TRIAL_MODE_ENABLE,
+  parameter int unsigned PARA_NATIVE_LANES  = 8,
+  localparam PARA_NATIVE_DATA_WD            = 10 * PARA_NATIVE_LANES,
+  localparam PARA_GROUP_ID_WD               = 10 - $clog2(PARA_NATIVE_LANES),
   localparam PARA_PRED_DATA_WD             = PARA_PIXEL_WD * PARA_PIXELS_PER_BEAT,
   localparam PARA_SYNTAX_WD                = 31,
   localparam PARA_SYNTAX_COUNT_WD          = (PARA_SYNTAX_FIFO_DEPTH < 1) ? 1 : $clog2(PARA_SYNTAX_FIFO_DEPTH + 1)
@@ -108,8 +111,8 @@ module INTRA_PREDICTION_ENGINE #(
   output logic                             O_ORIG_BUF_RD_VALID,
   output logic [PARA_CTU_BUFFER_ID_WD-1:0] O_ORIG_BUF_RD_BUFFER_ID,
   output logic [1:0]                       O_ORIG_BUF_RD_PLANE,
-  output logic [15:0]                      O_ORIG_BUF_RD_ADDR,
-  input        [127:0]                     I_ORIG_BUF_RD_DATA,
+  output logic [16:0]                      O_ORIG_BUF_RD_ADDR,
+  input        [511:0]                     I_ORIG_BUF_RD_DATA,
   input                                    I_ORIG_BUF_RD_DATA_VALID,
 
   // --------------------------------------------------------
@@ -311,6 +314,7 @@ logic                             w_syntax_leaf_valid;
 logic                             w_syntax_ctu_ready;
 logic                             w_ctu_start_fire;
 logic                             r_ctu_active;
+logic                             w_dp_admit;
 
 assign w_leaf_ctu_id           = (PARA_JOB_AWARE_ENABLE != 0) ? I_JOB_CTU_ID : I_LEAF_CTU_ID;
 assign w_leaf_cu_id            = (PARA_JOB_AWARE_ENABLE != 0) ? I_JOB_CU_ID : I_CU_ID;
@@ -323,27 +327,27 @@ assign w_leaf_second_direction = (PARA_JOB_AWARE_ENABLE != 0) ? I_JOB_SECOND_DIR
 assign w_leaf_buffer_id        = (PARA_JOB_AWARE_ENABLE != 0) ? I_JOB_CTU_BUFFER_ID : I_CTU_BUFFER_ID;
 
 assign O_CU_READY              = (PARA_JOB_AWARE_ENABLE == 0) &&
-  r_ctu_active && w_mode_cu_ready &&
+  r_ctu_active && w_dp_admit && w_mode_cu_ready &&
   ((PARA_TRIAL_MODE_ENABLE != 0) || w_syntax_leaf_ready);
 assign w_mode_cu_valid         = (PARA_JOB_AWARE_ENABLE == 0) &&
-  I_CU_VALID && r_ctu_active &&
+  I_CU_VALID && r_ctu_active && w_dp_admit &&
   ((PARA_TRIAL_MODE_ENABLE != 0) || w_syntax_leaf_ready);
 
 // Atomic first-job fanout: the Y job is admitted only when both the
 // computation and the single-CU Intra syntax consumer can accept it.
-assign O_JOB_READY             = (PARA_JOB_AWARE_ENABLE != 0) && r_ctu_active &&
+assign O_JOB_READY             = (PARA_JOB_AWARE_ENABLE != 0) && r_ctu_active && w_dp_admit &&
   w_mode_job_ready &&
   (!(I_JOB_FIRST && (I_JOB_COMPONENT_ID == PARA_COMPONENT_Y)) ||
    (PARA_TRIAL_MODE_ENABLE != 0) || w_syntax_leaf_ready);
 assign w_mode_job_valid        = (PARA_JOB_AWARE_ENABLE != 0) &&
-  I_JOB_VALID && r_ctu_active &&
+  I_JOB_VALID && r_ctu_active && w_dp_admit &&
   (!(I_JOB_FIRST && (I_JOB_COMPONENT_ID == PARA_COMPONENT_Y)) ||
    (PARA_TRIAL_MODE_ENABLE != 0) || w_syntax_leaf_ready);
 assign w_syntax_leaf_valid     = (PARA_TRIAL_MODE_ENABLE != 0) ? 1'b0 :
   ((PARA_JOB_AWARE_ENABLE != 0) ?
-  (I_JOB_VALID && r_ctu_active && I_JOB_FIRST &&
+  (I_JOB_VALID && r_ctu_active && w_dp_admit && I_JOB_FIRST &&
    (I_JOB_COMPONENT_ID == PARA_COMPONENT_Y) && w_mode_job_ready) :
-  (I_CU_VALID && r_ctu_active && w_mode_cu_ready));
+  (I_CU_VALID && r_ctu_active && w_dp_admit && w_mode_cu_ready));
 assign w_job_fire              = w_mode_job_valid && w_mode_job_ready;
 
 // TU tags are local transaction metadata; prediction sample math is untouched.
@@ -354,7 +358,7 @@ always_ff @(posedge I_CLK, negedge I_RESETN) begin
     r_active_tu_id <= I_JOB_TU_ID;
 end
 
-assign O_CTU_START_READY = w_syntax_ctu_ready && !w_mode_busy && !r_ctu_active;
+assign O_CTU_START_READY = w_syntax_ctu_ready && !w_mode_busy && !r_ctu_active && w_dp_admit;
 assign w_ctu_start_fire  = I_CTU_START && O_CTU_START_READY;
 
 always_ff @ (posedge I_CLK, negedge I_RESETN) begin
@@ -781,576 +785,682 @@ always_ff @ (posedge I_CLK, negedge I_RESETN) begin
 end
 
 // ------------------------------------------------------------
-// Predictor start dispatch and active candidate metadata
+// Native datapath integration. Controller FSM and reference logic above
+// are the original RTL02 instances. External prediction stays 4-lane.
 // ------------------------------------------------------------
-logic w_planar_start_ready;
-logic w_dc_start_ready;
-logic w_ang_h_start_ready;
-logic w_ang_v_start_ready;
-logic w_pdpc_start_ready;
-logic w_selected_core_ready;
-logic w_cand_start_fire;
+logic [7:0] r_epoch;
+logic [44:0] w_component_owner, r_cache_owner, r_store_owner, r_candidate_owner;
+logic [5:0] r_store_width, r_store_height;
+logic r_init_pending, r_store_initialized, r_refs_valid;
+logic r_candidate_live, r_issue_done, r_core_done, r_pdpc_done, r_retire_pending;
+logic [1:0] r_active_candidate_id, r_active_core_select;
+logic [3:0][1:0] r_slot_core;
+logic [3:0][7:0] r_slot_regular, r_slot_mapped;
+logic r_dp_fault, w_dp_fault, w_abort;
+logic w_cand_start_fire, w_start_cr, w_active_cr;
+logic w_desc_pending, w_desc_capture, w_desc_error;
+logic w_desc_capture_allow, w_desc_lease_valid, w_desc_cancel;
+logic w_desc_search_start, w_desc_cr_start;
+logic [44:0] r_ref_owner, w_desc_owner;
+logic [1:0] w_desc_component, w_desc_candidate_id, w_desc_core_select;
+logic [PARA_COORD_WD-1:0] w_desc_cu_x, w_desc_cu_y;
+logic [2:0] w_desc_width_code, w_desc_height_code;
+logic [PARA_MODE_WD-1:0] w_desc_regular_mode;
+logic signed [7:0] w_desc_mapped_mode;
+logic [3:0] w_start, w_core_start_ready, w_core_group_ready;
+logic [3:0] w_core_valid, w_core_ready, w_core_first, w_core_last;
+logic [3:0] w_core_done, w_core_busy, w_core_error;
+logic [3:0][PARA_NATIVE_DATA_WD-1:0] w_core_data;
+logic [3:0][44:0] w_core_owner;
+logic [3:0][1:0] w_core_candidate, w_core_select;
+logic [3:0][PARA_GROUP_ID_WD-1:0] w_core_group;
+logic [3:0][PARA_NATIVE_LANES-1:0] w_core_mask;
+logic w_geom_ready, w_geom_valid, w_geom_group_ready, w_geom_first, w_geom_last;
+logic w_geom_release_ready, w_geom_release_done, w_geom_issue_done, w_geom_busy, w_geom_error;
+logic [44:0] w_geom_owner;
+logic [1:0] w_geom_candidate, w_geom_core;
+logic [PARA_GROUP_ID_WD-1:0] w_geom_group;
+logic [5*PARA_NATIVE_LANES-1:0] w_geom_x, w_geom_y;
+logic [PARA_NATIVE_LANES-1:0] w_geom_mask;
+logic [3:0] w_pdpc_start_ready, w_pdpc_valid, w_pdpc_ready;
+logic [3:0] w_pdpc_first, w_pdpc_last, w_pdpc_busy, w_pdpc_done, w_pdpc_error;
+logic [3:0][PARA_NATIVE_DATA_WD-1:0] w_pdpc_data;
+logic [3:0][44:0] w_pdpc_owner;
+logic [3:0][1:0] w_pdpc_candidate, w_pdpc_core;
+logic [3:0][PARA_GROUP_ID_WD-1:0] w_pdpc_group;
+logic [3:0][PARA_NATIVE_LANES-1:0] w_pdpc_mask;
+logic [3:0][7:0] w_pdpc_mapped;
+logic [14:0] w_pdpc_inv_angle_abs;
+// Registered boundaries carry complete native stream tokens.
+localparam PARA_PRED_TOKEN_WD = PARA_NATIVE_DATA_WD + 45 + 2 + 2 +
+  PARA_GROUP_ID_WD + PARA_NATIVE_LANES + 2;
+localparam PARA_PDPC_TOKEN_WD = PARA_PRED_TOKEN_WD + 8;
 
-always_comb begin
-  unique casez (w_ctrl_cand_core_select)
-    PARA_CORE_PLANAR:    w_selected_core_ready = w_planar_start_ready;
-    PARA_CORE_DC:        w_selected_core_ready = w_dc_start_ready;
-    PARA_CORE_ANGULAR_H: w_selected_core_ready = w_ang_h_start_ready;
-    PARA_CORE_ANGULAR_V: w_selected_core_ready = w_ang_v_start_ready;
-    default:             w_selected_core_ready = 1'b0;
-  endcase
-end
+logic [7:0] r_active_mapped_mode;
+logic w_buffers_empty;
+logic w_pred_buf_in_valid, w_pred_buf_in_ready, w_pred_buf_valid, w_pred_buf_out_ready;
+logic w_pred_buf_empty, w_pred_buf_meta_ok;
+logic [1:0] w_pred_buf_level;
+logic [PARA_PRED_TOKEN_WD-1:0] w_pred_buf_in_payload, w_pred_buf_payload;
+logic [PARA_NATIVE_DATA_WD-1:0] w_pred_buf_data;
+logic [44:0] w_pred_buf_owner;
+logic [1:0] w_pred_buf_candidate, w_pred_buf_core;
+logic [PARA_GROUP_ID_WD-1:0] w_pred_buf_group;
+logic [PARA_NATIVE_LANES-1:0] w_pred_buf_mask;
+logic w_pred_buf_first, w_pred_buf_last;
+logic [3:0] w_pred_to_pdpc_valid, w_pred_to_pdpc_ready;
 
-assign w_ctrl_cand_start_ready = w_selected_core_ready && w_pdpc_start_ready;
-assign w_cand_start_fire       = w_ctrl_cand_start && w_ctrl_cand_start_ready;
+logic [3:0] w_pdpc_src_valid, w_pdpc_src_ready, w_pdpc_src_first, w_pdpc_src_last;
+logic [3:0][PARA_NATIVE_DATA_WD-1:0] w_pdpc_src_data;
+logic [3:0][44:0] w_pdpc_src_owner;
+logic [3:0][1:0] w_pdpc_src_candidate, w_pdpc_src_core;
+logic [3:0][PARA_GROUP_ID_WD-1:0] w_pdpc_src_group;
+logic [3:0][PARA_NATIVE_LANES-1:0] w_pdpc_src_mask;
+logic [3:0][7:0] w_pdpc_src_mapped;
+logic w_pdpc_buf_in_valid, w_pdpc_buf_in_ready, w_pdpc_buf_valid, w_pdpc_buf_out_ready;
+logic w_pdpc_buf_empty;
+logic [1:0] w_pdpc_buf_level;
+logic [PARA_PDPC_TOKEN_WD-1:0] w_pdpc_buf_in_payload, w_pdpc_buf_payload;
+logic [PARA_NATIVE_DATA_WD-1:0] w_pdpc_buf_data;
+logic [44:0] w_pdpc_buf_owner;
+logic [1:0] w_pdpc_buf_candidate, w_pdpc_buf_core;
+logic [PARA_GROUP_ID_WD-1:0] w_pdpc_buf_group;
+logic [PARA_NATIVE_LANES-1:0] w_pdpc_buf_mask;
+logic w_pdpc_buf_first, w_pdpc_buf_last;
+logic [7:0] w_pdpc_buf_mapped;
 
-logic        [1:0]              r_active_candidate_id;
-logic        [1:0]              r_active_component_id;
-logic        [1:0]              r_active_core_select;
-logic        [2:0]              r_active_width_code;
-logic        [2:0]              r_active_height_code;
-logic        [PARA_MODE_WD-1:0] r_active_regular_mode;
-logic signed [7:0]              r_active_mapped_mode;
+logic [3:0] w_cache_wr_en;
+logic [4:0] w_cache_wr_addr;
+logic [PARA_GROUP_ID_WD-1:0] w_cache_rd_group;
+logic [319:0] w_cache_wr_data;
+logic [PARA_NATIVE_DATA_WD-1:0] w_cache_rd_data;
+logic w_cache_valid, w_cache_busy, w_cache_error, w_cache_rd_req, w_cache_rd_valid;
+logic w_loader_ready, w_loader_start, w_store_init, w_store_tu_ready;
+logic w_store_start_ready, w_store_ready, w_store_done, w_store_error, w_store_fire;
+logic w_pred_idle, w_meta_ok, w_search_valid;
+logic [3:0] w_bank_valid, w_retired;
+logic w_cost_valid, w_cost_ready;
+logic [19:0] w_cost_value;
+logic [1:0] w_cost_candidate_id;
+logic w_mem_start, w_mem_ready_start, w_mem_valid, w_mem_ready, w_mem_first, w_mem_last;
+logic w_mem_release, w_router_start_ready, w_router_busy, w_router_error;
+logic w_replay_can_start, r_replay_permission;
+logic [44:0] w_mem_start_owner, w_mem_owner, w_output_owner;
+logic [1:0] w_mem_winner, w_mem_candidate;
+logic [PARA_NATIVE_DATA_WD-1:0] w_mem_data;
+logic [PARA_GROUP_ID_WD-1:0] w_mem_group;
+logic [PARA_NATIVE_LANES-1:0] w_mem_mask;
+logic [3:0] w_cr_valid, w_cr_ready;
+logic [44:0] w_store_owner_input, w_router_owner;
+logic [1:0] w_store_candidate, w_store_core, w_router_candidate, w_router_core;
+logic [7:0] w_router_mode, w_router_mapped;
 
-always_ff @ (posedge I_CLK, negedge I_RESETN) begin
+// All fields from accepted component context, never from a future job.
+assign w_component_owner = {r_epoch, w_ctrl_current_ctu_id[8:0],
+  w_ctrl_current_cu_id[7:0], r_active_tu_id, w_ctrl_orig_buffer_id[1:0],
+  w_ctrl_current_component_id};
+assign w_start_cr = w_desc_pending && w_desc_component == PARA_COMPONENT_CR;
+assign w_active_cr = r_candidate_owner[1:0] == PARA_COMPONENT_CR;
+assign w_abort = r_dp_fault || I_FINAL_FATAL_ABORT;
+assign w_buffers_empty = w_pred_buf_empty && w_pdpc_buf_empty;
+assign w_dp_admit = w_buffers_empty && !w_abort && !w_dp_fault && !r_candidate_live && !w_desc_pending &&
+  !w_router_busy && !r_init_pending && !w_cache_busy;
+assign w_dp_fault = w_desc_error || w_cache_error || w_geom_error || (|w_core_error) ||
+  (|w_pdpc_error) || w_store_error || w_router_error ||
+  ((|w_core_valid) && (!r_candidate_live ||
+    (|(w_core_valid & ~(4'b0001 << r_active_core_select))))) ||
+  ((|w_pdpc_src_valid) && (!r_candidate_live ||
+    (|(w_pdpc_src_valid & ~(4'b0001 << r_active_core_select))))) ||
+  (w_pred_buf_valid && (!r_candidate_live || !w_pred_buf_meta_ok)) ||
+  (w_pdpc_buf_valid && (!r_candidate_live || !w_meta_ok)) ||
+  (w_geom_release_done && !w_buffers_empty) ||
+  (w_mem_start && !w_mem_ready_start) || (w_cache_rd_req && (|w_cache_wr_en));
+assign w_meta_ok = (w_pdpc_owner[r_active_core_select] == r_candidate_owner) &&
+  (w_pdpc_candidate[r_active_core_select] == r_active_candidate_id) &&
+  (w_pdpc_core[r_active_core_select] == r_active_core_select) &&
+  (w_pdpc_mapped[r_active_core_select] == r_active_mapped_mode);
+
+always_ff @(posedge I_CLK or negedge I_RESETN) begin
   if (!I_RESETN) begin
-    r_active_candidate_id <= '0;
-    r_active_component_id <= '0;
-    r_active_core_select  <= '0;
-    r_active_width_code   <= '0;
-    r_active_height_code  <= '0;
-    r_active_regular_mode <= '0;
-    r_active_mapped_mode  <= '0;
+    r_epoch <= '0;
+    r_dp_fault <= 1'b0;
+    r_init_pending <= 1'b0;
+    r_store_initialized <= 1'b0;
+    r_refs_valid <= 1'b0;
+    r_candidate_live <= 1'b0;
+    r_issue_done <= 1'b0;
+    r_core_done <= 1'b0;
+    r_pdpc_done <= 1'b0;
+    r_retire_pending <= 1'b0;
+    r_replay_permission <= 1'b0;
   end
-  else if (w_cand_start_fire) begin
-    r_active_candidate_id <= w_ctrl_candidate_id;
-    r_active_component_id <= w_ctrl_cand_component_id;
-    r_active_core_select  <= w_ctrl_cand_core_select;
-    r_active_width_code   <= w_ctrl_cand_width_code;
-    r_active_height_code  <= w_ctrl_cand_height_code;
-    r_active_regular_mode <= w_ctrl_cand_regular_mode;
-    r_active_mapped_mode  <= w_ctrl_cand_mapped_mode;
-  end
-end
-
-// ------------------------------------------------------------
-// Planar predictor
-// ------------------------------------------------------------
-logic        w_planar_valid;
-logic        w_planar_ready;
-logic [39:0] w_planar_data;
-logic [3:0]  w_planar_lane_valid;
-logic [4:0]  w_planar_x_base;
-logic [4:0]  w_planar_y;
-logic        w_planar_last;
-
-INTRA_PLANAR_PRED_CORE #(
-  .PARA_PIXEL_WD        (PARA_PIXEL_WD),
-  .PARA_CONTAINER_WD    (16),
-  .PARA_REF_STORAGE_NUM (64),
-  .PARA_LANE_NUM        (4)
-) U_INTRA_PLANAR_PRED_CORE (
-  .I_CLK               (I_CLK),
-  .I_RESETN            (I_RESETN),
-  .I_VALID             (w_cand_start_fire && (w_ctrl_cand_core_select == PARA_CORE_PLANAR)),
-  .O_READY             (w_planar_start_ready),
-  .I_TU_WIDTH_CODE     (w_ctrl_cand_width_code),
-  .I_TU_HEIGHT_CODE    (w_ctrl_cand_height_code),
-  .I_COMPONENT_ID      (w_ctrl_cand_component_id),
-  .I_UNFILT_TOP_REF    (r_ref_unfilt_top),
-  .I_UNFILT_LEFT_REF   (r_ref_unfilt_left),
-  .I_FILTERED_VALID    (r_ref_filtered_valid),
-  .I_FILTERED_TOP_REF  (r_ref_filt_top),
-  .I_FILTERED_LEFT_REF (r_ref_filt_left),
-  .O_VALID             (w_planar_valid),
-  .I_READY             (w_planar_ready),
-  .O_PRED_SAMPLE       (w_planar_data),
-  .O_LANE_VALID        (w_planar_lane_valid),
-  .O_X_BASE            (w_planar_x_base),
-  .O_Y                 (w_planar_y),
-  .O_LAST              (w_planar_last)
-);
-
-// ------------------------------------------------------------
-// DC predictor + raster expander
-// INTRA_DC_PRED_CORE calculates one DC value. This top-level adapter repeats
-// it over the full TU so the shared PDPC sees the same four-pixel stream
-// format as Planar and Angular predictors.
-// ------------------------------------------------------------
-logic                     w_dc_value_valid;
-logic                     w_dc_value_ready;
-logic [PARA_PIXEL_WD-1:0] w_dc_value;
-logic                     r_dc_stream_active;
-logic [PARA_PIXEL_WD-1:0] r_dc_value;
-logic [4:0]               r_dc_x_base;
-logic [4:0]               r_dc_y;
-logic [5:0]               w_dc_width;
-logic [5:0]               w_dc_height;
-logic                     w_dc_row_last;
-logic                     w_dc_last;
-logic                     w_dc_stream_fire;
-
-INTRA_DC_PRED_CORE #(
-  .PARA_PIXEL_WD        (PARA_PIXEL_WD),
-  .PARA_CONTAINER_WD    (16),
-  .PARA_REF_STORAGE_NUM (64)
-) U_INTRA_DC_PRED_CORE (
-  .I_CLK             (I_CLK),
-  .I_RESETN          (I_RESETN),
-  .I_VALID           (w_cand_start_fire && (w_ctrl_cand_core_select == PARA_CORE_DC)),
-  .O_READY           (w_dc_start_ready),
-  .I_TU_WIDTH_CODE   (w_ctrl_cand_width_code),
-  .I_TU_HEIGHT_CODE  (w_ctrl_cand_height_code),
-  .I_UNFILT_TOP_REF  (r_ref_unfilt_top),
-  .I_UNFILT_LEFT_REF (r_ref_unfilt_left),
-  .O_VALID           (w_dc_value_valid),
-  .I_READY           (w_dc_value_ready),
-  .O_DC_VAL          (w_dc_value)
-);
-
-assign w_dc_value_ready = !r_dc_stream_active;
-assign w_dc_width       = 6'd1 << r_active_width_code;
-assign w_dc_height      = 6'd1 << r_active_height_code;
-assign w_dc_row_last    = ({1'b0, r_dc_x_base} + 6'd4) >= w_dc_width;
-assign w_dc_last        = w_dc_row_last && ({1'b0, r_dc_y} == (w_dc_height - 6'd1));
-
-always_ff @ (posedge I_CLK, negedge I_RESETN) begin
-  if (!I_RESETN) begin
-    r_dc_stream_active <= 1'b0;
-    r_dc_value         <= '0;
-    r_dc_x_base        <= '0;
-    r_dc_y             <= '0;
+  else if (w_abort || w_dp_fault) begin
+    r_dp_fault <= 1'b1;
+    r_init_pending <= 1'b0;
+    r_store_initialized <= 1'b0;
+    r_refs_valid <= 1'b0;
+    r_candidate_live <= 1'b0;
+    r_issue_done <= 1'b0;
+    r_core_done <= 1'b0;
+    r_pdpc_done <= 1'b0;
+    r_retire_pending <= 1'b0;
+    r_replay_permission <= 1'b0;
   end
   else begin
-    if (w_dc_value_valid && w_dc_value_ready) begin
-      r_dc_stream_active <= 1'b1;
-      r_dc_value         <= w_dc_value;
-      r_dc_x_base        <= '0;
-      r_dc_y             <= '0;
+    if ((w_job_fire && I_JOB_FIRST) || (w_mode_cu_valid && w_mode_cu_ready))
+      r_epoch <= I_TRIAL_ADMIT_EPOCH;
+    if (w_ctrl_cand_buf_start) begin
+      r_init_pending <= 1'b1;
+      r_store_initialized <= 1'b0;
     end
-    else if (w_dc_stream_fire) begin
-      if (w_dc_last) begin
-        r_dc_stream_active <= 1'b0;
-        r_dc_x_base        <= '0;
-        r_dc_y             <= '0;
+    if (w_store_init) begin
+      r_init_pending <= 1'b0;
+      r_store_initialized <= 1'b1;
+    end
+    if (w_mem_release)
+      r_store_initialized <= 1'b0;
+    if (w_ctrl_ref_req_valid && w_ctrl_ref_req_ready)
+      r_refs_valid <= 1'b0;
+    if (w_ref_valid && w_ctrl_ref_ready)
+      r_refs_valid <= 1'b1;
+    if (w_cand_start_fire) begin
+      r_candidate_live <= 1'b1;
+      r_issue_done <= 1'b0;
+      r_core_done <= 1'b0;
+      r_pdpc_done <= 1'b0;
+      r_retire_pending <= 1'b0;
+    end
+    else if (r_candidate_live) begin
+      if (w_geom_issue_done)
+        r_issue_done <= 1'b1;
+      if (w_core_done[r_active_core_select])
+        r_core_done <= 1'b1;
+      if (w_pdpc_done[r_active_core_select])
+        r_pdpc_done <= 1'b1;
+      if ((!w_active_cr && w_store_done) || (w_active_cr && w_cr_output_done))
+        r_retire_pending <= 1'b1;
+      if (w_geom_release_done && w_buffers_empty) begin
+        r_candidate_live <= 1'b0;
+        r_retire_pending <= 1'b0;
       end
-      else if (w_dc_row_last) begin
-        r_dc_x_base <= '0;
-        r_dc_y      <= r_dc_y + 5'd1;
-      end
-      else begin
-        r_dc_x_base <= r_dc_x_base + 5'd4;
-      end
+    end
+    // Register memory permission to break the cross-module read-start
+    // combinational dependency. Owner/winner stable in SELECTED state.
+    r_replay_permission <= w_ctrl_selected_valid && !w_ctrl_cand_rd_start &&
+      !r_candidate_live && w_buffers_empty && (&w_retired) && (&w_bank_valid) && w_mem_ready_start;
+  end
+end
+
+// Payload registers need no reset; valid / ownership fences protect stale data.
+always_ff @(posedge I_CLK) begin
+  if (w_ref_valid && w_ctrl_ref_ready)
+    r_ref_owner <= w_component_owner;
+  if (w_loader_start)
+    r_cache_owner <= w_component_owner;
+  if (w_ctrl_cand_buf_start && !w_abort) begin
+    r_store_owner <= w_component_owner;
+    r_store_width <= 6'd1 << w_ctrl_cand_buf_width_code;
+    r_store_height <= 6'd1 << w_ctrl_cand_buf_height_code;
+  end
+  if (w_cand_start_fire) begin
+    r_candidate_owner <= w_desc_owner;
+    r_active_candidate_id <= w_desc_candidate_id;
+    r_active_core_select <= w_desc_core_select;
+    r_active_mapped_mode <= w_desc_mapped_mode;
+    if (!w_start_cr) begin
+      r_slot_regular[w_desc_candidate_id] <= w_desc_regular_mode;
+      r_slot_mapped[w_desc_candidate_id] <= w_desc_mapped_mode;
+      r_slot_core[w_desc_candidate_id] <= w_desc_core_select;
     end
   end
 end
 
-// ------------------------------------------------------------
-// Angular predictors
-// ------------------------------------------------------------
-logic        w_ang_h_valid;
-logic        w_ang_h_ready;
-logic [39:0] w_ang_h_data;
-logic [3:0]  w_ang_h_lane_valid;
-logic [4:0]  w_ang_h_x_base;
-logic [4:0]  w_ang_h_y;
-logic        w_ang_h_row_last;
-logic        w_ang_h_last;
-
-logic        w_ang_v_valid;
-logic        w_ang_v_ready;
-logic [39:0] w_ang_v_data;
-logic [3:0]  w_ang_v_lane_valid;
-logic [4:0]  w_ang_v_x_base;
-logic [4:0]  w_ang_v_y;
-logic        w_ang_v_row_last;
-logic        w_ang_v_last;
-
-INTRA_ANGULAR_H_PRED_CORE #(
-  .PARA_PIXEL_WD     (PARA_PIXEL_WD),
-  .PARA_CONTAINER_WD (16),
-  .PARA_REF_NUM      (64)
-) U_INTRA_ANGULAR_H_PRED_CORE (
-  .I_CLK               (I_CLK),
-  .I_RESETN            (I_RESETN),
-  .I_VALID             (w_cand_start_fire && (w_ctrl_cand_core_select == PARA_CORE_ANGULAR_H)),
-  .O_READY             (w_ang_h_start_ready),
-  .I_TU_WIDTH_CODE     (w_ctrl_cand_width_code),
-  .I_TU_HEIGHT_CODE    (w_ctrl_cand_height_code),
-  .I_COMPONENT_ID      (w_ctrl_cand_component_id),
-  .I_MAPPED_MODE       (w_ctrl_cand_mapped_mode),
-  .I_UNFILT_TOP_REF    (r_ref_unfilt_top),
-  .I_UNFILT_LEFT_REF   (r_ref_unfilt_left),
-  .I_UNFILT_TL_REF     (r_ref_unfilt_tl),
-  .I_FILTERED_VALID    (r_ref_filtered_valid),
-  .I_FILTERED_TOP_REF  (r_ref_filt_top),
-  .I_FILTERED_LEFT_REF (r_ref_filt_left),
-  .I_FILTERED_TL_REF   (r_ref_filt_tl),
-  .O_BUSY              (),
-  .O_DONE              (),
-  .O_VALID             (w_ang_h_valid),
-  .I_READY             (w_ang_h_ready),
-  .O_PRED_SAMPLE       (w_ang_h_data),
-  .O_LANE_VALID        (w_ang_h_lane_valid),
-  .O_X_BASE            (w_ang_h_x_base),
-  .O_Y                 (w_ang_h_y),
-  .O_ROW_LAST          (w_ang_h_row_last),
-  .O_LAST              (w_ang_h_last)
+// One native cache fill per Y/Cb component; the RTL07 SAD join is the
+// only lookup client. No standalone original-reader join is instantiated.
+assign w_orig_tu_ready = w_buffers_empty && w_loader_ready && !w_abort && !r_candidate_live && !w_desc_pending && !w_router_busy;
+assign w_loader_start = w_ctrl_orig_start && w_orig_tu_ready;
+INTRA_ORIGINAL_CACHE_LOADER U_CACHE_LOADER (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_ABORT(w_abort),
+  .I_TU_START(w_loader_start), .O_TU_READY(w_loader_ready),
+  .I_CTU_BUFFER_ID(w_ctrl_orig_buffer_id), .I_COMPONENT_ID(w_ctrl_orig_component_id),
+  .I_TU_X(w_ctrl_orig_cu_x), .I_TU_Y(w_ctrl_orig_cu_y),
+  .I_WIDTH_CODE(w_ctrl_current_width_code), .I_HEIGHT_CODE(w_ctrl_current_height_code),
+  .I_INVALIDATE(1'b0), .O_CACHE_VALID(w_cache_valid), .O_BUSY(w_cache_busy), .O_ERROR(w_cache_error),
+  .O_BUF_RD_VALID(O_ORIG_BUF_RD_VALID), .O_BUF_RD_BUFFER_ID(O_ORIG_BUF_RD_BUFFER_ID),
+  .O_BUF_RD_PLANE(O_ORIG_BUF_RD_PLANE), .O_BUF_RD_ADDR(O_ORIG_BUF_RD_ADDR),
+  .I_BUF_RD_DATA(I_ORIG_BUF_RD_DATA), .I_BUF_RD_DATA_VALID(I_ORIG_BUF_RD_DATA_VALID),
+  .O_WR_EN(w_cache_wr_en), .O_WR_ADDR(w_cache_wr_addr), .O_WR_DATA(w_cache_wr_data),
+  .O_GROUP_COUNT(), .O_SAMPLE_COUNT()
+);
+INTRA_ORIGINAL_SAMPLE_CACHE #(
+  .PARA_NATIVE_LANES(PARA_NATIVE_LANES)
+) U_ORIGINAL_CACHE (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_ABORT(w_abort),
+  .I_WR_EN(w_cache_wr_en), .I_WR_ADDR(w_cache_wr_addr), .I_WR_DATA(w_cache_wr_data),
+  .I_RD_VALID(w_cache_rd_req), .I_RD_GROUP(w_cache_rd_group),
+  .O_RD_VALID(w_cache_rd_valid), .O_RD_DATA(w_cache_rd_data)
 );
 
-INTRA_ANGULAR_V_PRED_CORE #(
-  .PARA_PIXEL_WD     (PARA_PIXEL_WD),
-  .PARA_CONTAINER_WD (16),
-  .PARA_REF_NUM      (64)
-) U_INTRA_ANGULAR_V_PRED_CORE (
-  .I_CLK               (I_CLK),
-  .I_RESETN            (I_RESETN),
-  .I_VALID             (w_cand_start_fire && (w_ctrl_cand_core_select == PARA_CORE_ANGULAR_V)),
-  .O_READY             (w_ang_v_start_ready),
-  .I_TU_WIDTH_CODE     (w_ctrl_cand_width_code),
-  .I_TU_HEIGHT_CODE    (w_ctrl_cand_height_code),
-  .I_COMPONENT_ID      (w_ctrl_cand_component_id),
-  .I_MAPPED_MODE       (w_ctrl_cand_mapped_mode),
-  .I_UNFILT_TOP_REF    (r_ref_unfilt_top),
-  .I_UNFILT_LEFT_REF   (r_ref_unfilt_left),
-  .I_UNFILT_TL_REF     (r_ref_unfilt_tl),
-  .I_FILTERED_VALID    (r_ref_filtered_valid),
-  .I_FILTERED_TOP_REF  (r_ref_filt_top),
-  .I_FILTERED_LEFT_REF (r_ref_filt_left),
-  .I_FILTERED_TL_REF   (r_ref_filt_tl),
-  .O_BUSY              (),
-  .O_DONE              (),
-  .O_VALID             (w_ang_v_valid),
-  .I_READY             (w_ang_v_ready),
-  .O_PRED_SAMPLE       (w_ang_v_data),
-  .O_LANE_VALID        (w_ang_v_lane_valid),
-  .O_X_BASE            (w_ang_v_x_base),
-  .O_Y                 (w_ang_v_y),
-  .O_ROW_LAST          (w_ang_v_row_last),
-  .O_LAST              (w_ang_v_last)
+// Atomic candidate admission. ST_CAND_BUF_START is captured independently
+// because V1 emits its initialization pulse without a ready port.
+assign w_store_init = w_buffers_empty && r_init_pending && w_store_tu_ready && !r_candidate_live &&
+                      !w_desc_pending && !w_abort;
+
+// Capture only after the component reference transaction and search context
+// are available. Launch subsequently uses the saved descriptor exclusively.
+assign w_desc_capture_allow = w_buffers_empty && !r_candidate_live && !w_router_busy && r_refs_valid &&
+  !w_cache_busy && !r_init_pending &&
+  (w_ctrl_cand_component_id == PARA_COMPONENT_CR ||
+   (r_store_initialized && w_cache_valid));
+assign w_desc_lease_valid = w_buffers_empty && !r_candidate_live && !w_router_busy && r_refs_valid &&
+  r_ref_owner == w_desc_owner && w_desc_component == w_desc_owner[1:0] &&
+  !w_cache_busy && !r_init_pending &&
+  (w_start_cr || (r_store_initialized && w_cache_valid &&
+   r_cache_owner == w_desc_owner && r_store_owner == w_desc_owner));
+
+// A replacement transaction or replay request while pending is illegal.
+// Do not feed live geometry/mode through a compare into the launch cone.
+// The held-request descriptor stability is verified in the integration TB.
+assign w_desc_cancel = w_ctrl_ref_req_valid || (w_ref_valid && w_ctrl_ref_ready) ||
+  w_ctrl_orig_start || w_ctrl_cand_buf_start || w_ctrl_cand_rd_start || w_mem_release;
+
+INTRA_CANDIDATE_DESCRIPTOR #(
+  .PARA_COORD_WD(PARA_COORD_WD),
+  .PARA_MODE_WD(PARA_MODE_WD)
+) U_CANDIDATE_DESCRIPTOR (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_ABORT(w_abort), .I_CANCEL(w_desc_cancel),
+  .I_REQUEST(w_ctrl_cand_start), .I_CAPTURE_ALLOW(w_desc_capture_allow),
+  .I_LEASE_VALID(w_desc_lease_valid), .I_OWNER(w_component_owner),
+  .I_COMPONENT(w_ctrl_cand_component_id), .I_CANDIDATE_ID(w_ctrl_candidate_id),
+  .I_CORE_SELECT(w_ctrl_cand_core_select), .I_CU_X(w_ctrl_cand_cu_x), .I_CU_Y(w_ctrl_cand_cu_y),
+  .I_WIDTH_CODE(w_ctrl_cand_width_code), .I_HEIGHT_CODE(w_ctrl_cand_height_code),
+  .I_REGULAR_MODE(w_ctrl_cand_regular_mode), .I_MAPPED_MODE(w_ctrl_cand_mapped_mode),
+  .I_GEOMETRY_READY(w_geom_ready), .I_CORE_READY(w_core_start_ready),
+  .I_PDPC_READY(w_pdpc_start_ready), .I_SEARCH_READY(w_store_start_ready),
+  .I_CR_READY(w_router_start_ready),
+  .O_PENDING(w_desc_pending), .O_CAPTURE(w_desc_capture),
+  .O_READY(w_ctrl_cand_start_ready), .O_LAUNCH(w_cand_start_fire),
+  .O_CORE_START(w_start), .O_SEARCH_START(w_desc_search_start), .O_CR_START(w_desc_cr_start),
+  .O_ERROR(w_desc_error), .O_OWNER(w_desc_owner), .O_COMPONENT(w_desc_component),
+  .O_CANDIDATE_ID(w_desc_candidate_id), .O_CORE_SELECT(w_desc_core_select),
+  .O_CU_X(w_desc_cu_x), .O_CU_Y(w_desc_cu_y), .O_WIDTH_CODE(w_desc_width_code),
+  .O_HEIGHT_CODE(w_desc_height_code), .O_REGULAR_MODE(w_desc_regular_mode),
+  .O_MAPPED_MODE(w_desc_mapped_mode)
+);
+assign w_geom_group_ready = r_candidate_live && w_core_group_ready[r_active_core_select];
+assign w_pred_idle = w_buffers_empty && r_issue_done && r_core_done && r_pdpc_done &&
+  !w_core_busy[r_active_core_select] && !w_pdpc_busy[r_active_core_select];
+INTRA_PROCESSING_GEOMETRY #(
+  .PARA_NATIVE_LANES(PARA_NATIVE_LANES)
+) U_GEOMETRY (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_ABORT(w_abort),
+  .I_START_VALID(w_cand_start_fire), .O_START_READY(w_geom_ready),
+  .I_OWNER(w_desc_owner), .I_CANDIDATE_ID(w_desc_candidate_id), .I_CORE_SELECT(w_desc_core_select),
+  .I_WIDTH_CODE(w_desc_width_code), .I_HEIGHT_CODE(w_desc_height_code),
+  .I_TU_X(w_desc_cu_x), .I_TU_Y(w_desc_cu_y),
+  .O_VALID(w_geom_valid), .I_READY(w_geom_group_ready), .O_OWNER(w_geom_owner),
+  .O_CANDIDATE_ID(w_geom_candidate), .O_CORE_SELECT(w_geom_core),
+  .O_WIDTH_CODE(), .O_HEIGHT_CODE(), .O_TU_X(), .O_TU_Y(),
+  .O_GROUP_ID(w_geom_group), .O_GROUP_COUNT(), .O_SAMPLE_COUNT(), .O_LANE_MASK(w_geom_mask),
+  .O_LANE_X(w_geom_x), .O_LANE_Y(w_geom_y), .O_FIRST(w_geom_first), .O_LAST(w_geom_last),
+  .O_CACHE_ADDR(), .O_CANDIDATE_ADDR(),
+  .I_RELEASE_VALID(r_retire_pending && w_pred_idle && w_geom_release_ready),
+  .O_RELEASE_READY(w_geom_release_ready), .I_RELEASE_OWNER({r_candidate_owner,r_active_candidate_id,r_active_core_select}),
+  .O_ISSUE_DONE(w_geom_issue_done), .O_RELEASE_DONE(w_geom_release_done),
+  .O_BUSY(w_geom_busy), .O_ERROR(w_geom_error)
 );
 
-// ------------------------------------------------------------
-// Predictor output mux -> shared PDPC
-// ------------------------------------------------------------
-logic                         w_core_pred_valid;
-logic                         w_core_pred_ready;
-logic [PARA_PRED_DATA_WD-1:0] w_core_pred_data;
-logic [4:0]                   w_core_pred_x_base;
-logic [4:0]                   w_core_pred_y;
-logic                         w_core_pred_row_last;
-logic                         w_core_pred_last;
-logic [5:0]                   w_active_width;
+INTRA_PLANAR_PRED_CORE_32 #(
+  .PARA_NATIVE_LANES(PARA_NATIVE_LANES)
+) U_CORE_0 (
+  .I_CLK(I_CLK),
+  .I_RESETN(I_RESETN),
+  .I_ABORT(w_abort),
+  .I_START_VALID(w_start[0]),
+  .O_START_READY(w_core_start_ready[0]),
+  .I_START_OWNER(w_desc_owner),
+  .I_START_CANDIDATE_ID(w_desc_candidate_id),
+  .I_START_CORE_SELECT(w_desc_core_select),
+  .I_WIDTH_CODE(w_desc_width_code),
+  .I_HEIGHT_CODE(w_desc_height_code),
+  .I_UNFILT_TOP_REF(r_ref_unfilt_top),
+  .I_UNFILT_LEFT_REF(r_ref_unfilt_left),
+  .I_FILTERED_VALID(r_ref_filtered_valid),
+  .I_FILTERED_TOP_REF(r_ref_filt_top),
+  .I_FILTERED_LEFT_REF(r_ref_filt_left),
+  .I_GROUP_VALID(w_geom_valid && (r_active_core_select == 2'd0)),
+  .O_GROUP_READY(w_core_group_ready[0]),
+  .I_GROUP_OWNER(w_geom_owner),
+  .I_GROUP_CANDIDATE_ID(w_geom_candidate),
+  .I_GROUP_CORE_SELECT(w_geom_core),
+  .I_GROUP_ID(w_geom_group),
+  .I_GROUP_X_BASE(w_geom_x[4:0]),
+  .I_GROUP_Y_BASE(w_geom_y[4:0]),
+  .I_GROUP_LANE_MASK(w_geom_mask),
+  .I_GROUP_FIRST(w_geom_first),
+  .I_GROUP_LAST(w_geom_last),
+  .O_VALID(w_core_valid[0]),
+  .I_READY(w_core_ready[0]),
+  .O_PRED_SAMPLE(w_core_data[0]),
+  .O_OWNER(w_core_owner[0]),
+  .O_CANDIDATE_ID(w_core_candidate[0]),
+  .O_CORE_SELECT(w_core_select[0]),
+  .O_GROUP_ID(w_core_group[0]),
+  .O_LANE_MASK(w_core_mask[0]),
+  .O_FIRST(w_core_first[0]),
+  .O_LAST(w_core_last[0]),
+  .O_DONE(w_core_done[0]),
+  .O_BUSY(w_core_busy[0]),
+  .O_ERROR(w_core_error[0])
+);
 
-assign w_active_width = 6'd1 << r_active_width_code;
+INTRA_DC_PRED_CORE_32 #(
+  .PARA_NATIVE_LANES(PARA_NATIVE_LANES)
+) U_CORE_1 (
+  .I_CLK(I_CLK),
+  .I_RESETN(I_RESETN),
+  .I_ABORT(w_abort),
+  .I_START_VALID(w_start[1]),
+  .O_START_READY(w_core_start_ready[1]),
+  .I_START_OWNER(w_desc_owner),
+  .I_START_CANDIDATE_ID(w_desc_candidate_id),
+  .I_START_CORE_SELECT(w_desc_core_select),
+  .I_WIDTH_CODE(w_desc_width_code),
+  .I_HEIGHT_CODE(w_desc_height_code),
+  .I_UNFILT_TOP_REF(r_ref_unfilt_top),
+  .I_UNFILT_LEFT_REF(r_ref_unfilt_left),
+  .I_GROUP_VALID(w_geom_valid && (r_active_core_select == 2'd1)),
+  .O_GROUP_READY(w_core_group_ready[1]),
+  .I_GROUP_OWNER(w_geom_owner),
+  .I_GROUP_CANDIDATE_ID(w_geom_candidate),
+  .I_GROUP_CORE_SELECT(w_geom_core),
+  .I_GROUP_ID(w_geom_group),
+  .I_GROUP_X_BASE(w_geom_x[4:0]),
+  .I_GROUP_Y_BASE(w_geom_y[4:0]),
+  .I_GROUP_LANE_MASK(w_geom_mask),
+  .I_GROUP_FIRST(w_geom_first),
+  .I_GROUP_LAST(w_geom_last),
+  .O_VALID(w_core_valid[1]),
+  .I_READY(w_core_ready[1]),
+  .O_PRED_SAMPLE(w_core_data[1]),
+  .O_OWNER(w_core_owner[1]),
+  .O_CANDIDATE_ID(w_core_candidate[1]),
+  .O_CORE_SELECT(w_core_select[1]),
+  .O_GROUP_ID(w_core_group[1]),
+  .O_LANE_MASK(w_core_mask[1]),
+  .O_FIRST(w_core_first[1]),
+  .O_LAST(w_core_last[1]),
+  .O_DONE(w_core_done[1]),
+  .O_BUSY(w_core_busy[1]),
+  .O_ERROR(w_core_error[1])
+);
 
-always_comb begin
-  w_core_pred_valid    = 1'b0;
-  w_core_pred_data     = '0;
-  w_core_pred_x_base   = '0;
-  w_core_pred_y        = '0;
-  w_core_pred_row_last = 1'b0;
-  w_core_pred_last     = 1'b0;
+INTRA_ANGULAR_H_PRED_CORE_32 #(
+  .PARA_NATIVE_LANES(PARA_NATIVE_LANES)
+) U_CORE_2 (
+  .I_CLK(I_CLK),
+  .I_RESETN(I_RESETN),
+  .I_ABORT(w_abort),
+  .I_START_VALID(w_start[2]),
+  .O_START_READY(w_core_start_ready[2]),
+  .I_START_OWNER(w_desc_owner),
+  .I_START_CANDIDATE_ID(w_desc_candidate_id),
+  .I_START_CORE_SELECT(w_desc_core_select),
+  .I_WIDTH_CODE(w_desc_width_code),
+  .I_HEIGHT_CODE(w_desc_height_code),
+  .I_UNFILT_TOP_REF(r_ref_unfilt_top),
+  .I_UNFILT_LEFT_REF(r_ref_unfilt_left),
+  .I_MAPPED_MODE(w_desc_mapped_mode),
+  .I_UNFILT_TL_REF(r_ref_unfilt_tl),
+  .I_FILTERED_VALID(r_ref_filtered_valid),
+  .I_FILTERED_TOP_REF(r_ref_filt_top),
+  .I_FILTERED_LEFT_REF(r_ref_filt_left),
+  .I_FILTERED_TL_REF(r_ref_filt_tl),
+  .I_GROUP_VALID(w_geom_valid && (r_active_core_select == 2'd2)),
+  .O_GROUP_READY(w_core_group_ready[2]),
+  .I_GROUP_OWNER(w_geom_owner),
+  .I_GROUP_CANDIDATE_ID(w_geom_candidate),
+  .I_GROUP_CORE_SELECT(w_geom_core),
+  .I_GROUP_ID(w_geom_group),
+  .I_GROUP_X_BASE(w_geom_x[4:0]),
+  .I_GROUP_Y_BASE(w_geom_y[4:0]),
+  .I_GROUP_LANE_MASK(w_geom_mask),
+  .I_GROUP_FIRST(w_geom_first),
+  .I_GROUP_LAST(w_geom_last),
+  .O_VALID(w_core_valid[2]),
+  .I_READY(w_core_ready[2]),
+  .O_PRED_SAMPLE(w_core_data[2]),
+  .O_OWNER(w_core_owner[2]),
+  .O_CANDIDATE_ID(w_core_candidate[2]),
+  .O_CORE_SELECT(w_core_select[2]),
+  .O_GROUP_ID(w_core_group[2]),
+  .O_LANE_MASK(w_core_mask[2]),
+  .O_FIRST(w_core_first[2]),
+  .O_LAST(w_core_last[2]),
+  .O_DONE(w_core_done[2]),
+  .O_BUSY(w_core_busy[2]),
+  .O_ERROR(w_core_error[2])
+);
 
-  w_planar_ready = 1'b0;
-  w_ang_h_ready  = 1'b0;
-  w_ang_v_ready  = 1'b0;
+INTRA_ANGULAR_V_PRED_CORE_32 #(
+  .PARA_NATIVE_LANES(PARA_NATIVE_LANES)
+) U_CORE_3 (
+  .I_CLK(I_CLK),
+  .I_RESETN(I_RESETN),
+  .I_ABORT(w_abort),
+  .I_START_VALID(w_start[3]),
+  .O_START_READY(w_core_start_ready[3]),
+  .I_START_OWNER(w_desc_owner),
+  .I_START_CANDIDATE_ID(w_desc_candidate_id),
+  .I_START_CORE_SELECT(w_desc_core_select),
+  .I_WIDTH_CODE(w_desc_width_code),
+  .I_HEIGHT_CODE(w_desc_height_code),
+  .I_UNFILT_TOP_REF(r_ref_unfilt_top),
+  .I_UNFILT_LEFT_REF(r_ref_unfilt_left),
+  .I_MAPPED_MODE(w_desc_mapped_mode),
+  .I_UNFILT_TL_REF(r_ref_unfilt_tl),
+  .I_FILTERED_VALID(r_ref_filtered_valid),
+  .I_FILTERED_TOP_REF(r_ref_filt_top),
+  .I_FILTERED_LEFT_REF(r_ref_filt_left),
+  .I_FILTERED_TL_REF(r_ref_filt_tl),
+  .I_GROUP_VALID(w_geom_valid && (r_active_core_select == 2'd3)),
+  .O_GROUP_READY(w_core_group_ready[3]),
+  .I_GROUP_OWNER(w_geom_owner),
+  .I_GROUP_CANDIDATE_ID(w_geom_candidate),
+  .I_GROUP_CORE_SELECT(w_geom_core),
+  .I_GROUP_ID(w_geom_group),
+  .I_GROUP_X_BASE(w_geom_x[4:0]),
+  .I_GROUP_Y_BASE(w_geom_y[4:0]),
+  .I_GROUP_LANE_MASK(w_geom_mask),
+  .I_GROUP_FIRST(w_geom_first),
+  .I_GROUP_LAST(w_geom_last),
+  .O_VALID(w_core_valid[3]),
+  .I_READY(w_core_ready[3]),
+  .O_PRED_SAMPLE(w_core_data[3]),
+  .O_OWNER(w_core_owner[3]),
+  .O_CANDIDATE_ID(w_core_candidate[3]),
+  .O_CORE_SELECT(w_core_select[3]),
+  .O_GROUP_ID(w_core_group[3]),
+  .O_LANE_MASK(w_core_mask[3]),
+  .O_FIRST(w_core_first[3]),
+  .O_LAST(w_core_last[3]),
+  .O_DONE(w_core_done[3]),
+  .O_BUSY(w_core_busy[3]),
+  .O_ERROR(w_core_error[3])
+);
 
-  unique casez (r_active_core_select)
-    PARA_CORE_PLANAR: begin
-      w_core_pred_valid    = w_planar_valid;
-      w_core_pred_data     = w_planar_data;
-      w_core_pred_x_base   = w_planar_x_base;
-      w_core_pred_y        = w_planar_y;
-      w_core_pred_row_last = ({1'b0, w_planar_x_base} + 6'd4) >= w_active_width;
-      w_core_pred_last     = w_planar_last;
-      w_planar_ready       = w_core_pred_ready;
-    end
-    PARA_CORE_DC: begin
-      w_core_pred_valid    = r_dc_stream_active;
-      w_core_pred_data     = {PARA_PIXELS_PER_BEAT{r_dc_value}};
-      w_core_pred_x_base   = r_dc_x_base;
-      w_core_pred_y        = r_dc_y;
-      w_core_pred_row_last = w_dc_row_last;
-      w_core_pred_last     = w_dc_last;
-    end
-    PARA_CORE_ANGULAR_H: begin
-      w_core_pred_valid    = w_ang_h_valid;
-      w_core_pred_data     = w_ang_h_data;
-      w_core_pred_x_base   = w_ang_h_x_base;
-      w_core_pred_y        = w_ang_h_y;
-      w_core_pred_row_last = w_ang_h_row_last;
-      w_core_pred_last     = w_ang_h_last;
-      w_ang_h_ready        = w_core_pred_ready;
-    end
-    PARA_CORE_ANGULAR_V: begin
-      w_core_pred_valid    = w_ang_v_valid;
-      w_core_pred_data     = w_ang_v_data;
-      w_core_pred_x_base   = w_ang_v_x_base;
-      w_core_pred_y        = w_ang_v_y;
-      w_core_pred_row_last = w_ang_v_row_last;
-      w_core_pred_last     = w_ang_v_last;
-      w_ang_v_ready        = w_core_pred_ready;
-    end
-    default: begin
-    end
-  endcase
-end
-
-assign w_dc_stream_fire =
-  (r_active_core_select == PARA_CORE_DC) &&
-  w_core_pred_valid &&
-  w_core_pred_ready;
-
-logic [14:0] w_pdpc_inv_angle_abs;
+// Prediction-to-PDPC: selected producer is retained for the candidate's
+// entire lifetime. Only one FIFO input may handshake per edge.
+assign w_pred_buf_in_valid = r_candidate_live && w_core_valid[r_active_core_select];
+assign w_core_ready = (r_candidate_live && w_pred_buf_in_ready) ?
+  (4'b0001 << r_active_core_select) : 4'b0000;
+assign w_pred_buf_in_payload = {w_core_data[r_active_core_select],
+  w_core_owner[r_active_core_select], w_core_candidate[r_active_core_select],
+  w_core_select[r_active_core_select], w_core_group[r_active_core_select],
+  w_core_mask[r_active_core_select], w_core_first[r_active_core_select],
+  w_core_last[r_active_core_select]};
+INTRA_ELASTIC_BUFFER #(.PARA_PAYLOAD_WD(PARA_PRED_TOKEN_WD)) U_PRED_TO_PDPC_BUFFER (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_ABORT(w_abort),
+  .I_VALID(w_pred_buf_in_valid), .O_READY(w_pred_buf_in_ready),
+  .I_PAYLOAD(w_pred_buf_in_payload), .O_VALID(w_pred_buf_valid),
+  .I_READY(w_pred_buf_out_ready), .O_PAYLOAD(w_pred_buf_payload),
+  .O_EMPTY(w_pred_buf_empty), .O_LEVEL(w_pred_buf_level)
+);
+assign {w_pred_buf_data,w_pred_buf_owner,w_pred_buf_candidate,w_pred_buf_core,
+  w_pred_buf_group,w_pred_buf_mask,w_pred_buf_first,w_pred_buf_last} = w_pred_buf_payload;
+assign w_pred_buf_meta_ok = (w_pred_buf_owner == r_candidate_owner) &&
+  (w_pred_buf_candidate == r_active_candidate_id) &&
+  (w_pred_buf_core == r_active_core_select);
+assign w_pred_to_pdpc_valid = (r_candidate_live && w_pred_buf_meta_ok && w_pred_buf_valid) ?
+  (4'b0001 << r_active_core_select) : 4'b0000;
+assign w_pred_buf_out_ready = r_candidate_live && w_pred_buf_meta_ok &&
+  w_pred_to_pdpc_ready[r_active_core_select];
 
 INTRA_ANGULAR_ANGLE_LUT U_PDPC_ANGLE_LUT (
-  .I_ANGULAR_MODE     (w_ctrl_cand_mapped_mode),
-  .O_MODE_VALID       (),
-  .O_INTRA_PRED_ANGLE (),
-  .O_INV_ANGLE_ABS    (w_pdpc_inv_angle_abs),
-  .O_ANGLE_NEGATIVE   (),
-  .O_ANGLE_ZERO       (),
-  .O_REF_FILTER_FLAG  ()
+  .I_ANGULAR_MODE(w_desc_mapped_mode), .O_MODE_VALID(), .O_INTRA_PRED_ANGLE(),
+  .O_INV_ANGLE_ABS(w_pdpc_inv_angle_abs), .O_ANGLE_NEGATIVE(), .O_ANGLE_ZERO(), .O_REF_FILTER_FLAG()
+);
+INTRA_PDPC_SHARED_32 #(
+  .PARA_NATIVE_LANES(PARA_NATIVE_LANES)
+) U_PDPC (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_ABORT({4{w_abort}}),
+  .I_START_VALID(w_start), .O_START_READY(w_pdpc_start_ready),
+  .I_START_OWNER({4{w_desc_owner}}), .I_START_CANDIDATE_ID({4{w_desc_candidate_id}}),
+  .I_START_CORE_SELECT({4{w_desc_core_select}}),
+  .I_WIDTH_CODE({4{w_desc_width_code}}), .I_HEIGHT_CODE({4{w_desc_height_code}}),
+  .I_MAPPED_MODE({4{w_desc_mapped_mode}}),
+  .I_INV_ANGLE_ABS({4{((w_desc_core_select < 2'd2) ? 15'd0 : w_pdpc_inv_angle_abs)}}),
+  .I_TOP_REF({4{r_ref_unfilt_top}}), .I_LEFT_REF({4{r_ref_unfilt_left}}), .I_TL_REF({4{r_ref_unfilt_tl}}),
+  .I_VALID(w_pred_to_pdpc_valid), .O_READY(w_pred_to_pdpc_ready), .I_PRED_SAMPLE({4{w_pred_buf_data}}),
+  .I_OWNER({4{w_pred_buf_owner}}), .I_CANDIDATE_ID({4{w_pred_buf_candidate}}), .I_CORE_SELECT({4{w_pred_buf_core}}),
+  .I_GROUP_ID({4{w_pred_buf_group}}), .I_LANE_MASK({4{w_pred_buf_mask}}), .I_FIRST({4{w_pred_buf_first}}), .I_LAST({4{w_pred_buf_last}}),
+  .O_VALID(w_pdpc_src_valid), .I_READY(w_pdpc_src_ready), .O_PRED_SAMPLE(w_pdpc_src_data),
+  .O_OWNER(w_pdpc_src_owner), .O_CANDIDATE_ID(w_pdpc_src_candidate), .O_CORE_SELECT(w_pdpc_src_core),
+  .O_GROUP_ID(w_pdpc_src_group), .O_LANE_MASK(w_pdpc_src_mask), .O_FIRST(w_pdpc_src_first), .O_LAST(w_pdpc_src_last),
+  .O_MAPPED_MODE(w_pdpc_src_mapped), .O_BUSY(w_pdpc_busy), .O_DONE(w_pdpc_done), .O_ERROR(w_pdpc_error)
 );
 
-logic                         w_pdpc_valid;
-logic                         w_pdpc_ready;
-logic [PARA_PRED_DATA_WD-1:0] w_pdpc_data;
-logic [4:0]                   w_pdpc_x_base;
-logic [4:0]                   w_pdpc_y;
-logic                         w_pdpc_row_last;
-logic                         w_pdpc_last;
+// PDPC-to-output: all SAD/cache/memory effects occur at FIFO dequeue,
+// never when PDPC writes a token into the registered boundary.
+assign w_pdpc_buf_in_valid = r_candidate_live && w_pdpc_src_valid[r_active_core_select];
+assign w_pdpc_src_ready = (r_candidate_live && w_pdpc_buf_in_ready) ?
+  (4'b0001 << r_active_core_select) : 4'b0000;
+assign w_pdpc_buf_in_payload = {w_pdpc_src_data[r_active_core_select],
+  w_pdpc_src_owner[r_active_core_select], w_pdpc_src_candidate[r_active_core_select],
+  w_pdpc_src_core[r_active_core_select], w_pdpc_src_group[r_active_core_select],
+  w_pdpc_src_mask[r_active_core_select], w_pdpc_src_first[r_active_core_select],
+  w_pdpc_src_last[r_active_core_select], w_pdpc_src_mapped[r_active_core_select]};
+INTRA_ELASTIC_BUFFER #(.PARA_PAYLOAD_WD(PARA_PDPC_TOKEN_WD)) U_PDPC_TO_OUTPUT_BUFFER (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_ABORT(w_abort),
+  .I_VALID(w_pdpc_buf_in_valid), .O_READY(w_pdpc_buf_in_ready),
+  .I_PAYLOAD(w_pdpc_buf_in_payload), .O_VALID(w_pdpc_buf_valid),
+  .I_READY(w_pdpc_buf_out_ready), .O_PAYLOAD(w_pdpc_buf_payload),
+  .O_EMPTY(w_pdpc_buf_empty), .O_LEVEL(w_pdpc_buf_level)
+);
+assign {w_pdpc_buf_data,w_pdpc_buf_owner,w_pdpc_buf_candidate,w_pdpc_buf_core,
+  w_pdpc_buf_group,w_pdpc_buf_mask,w_pdpc_buf_first,w_pdpc_buf_last,
+  w_pdpc_buf_mapped} = w_pdpc_buf_payload;
+// Keep original consumer-facing logical port bundle. Only selected VALID
+// can be high; replicated payload on inactive ports is not a transfer.
+assign w_pdpc_valid = (r_candidate_live && w_pdpc_buf_valid) ?
+  (4'b0001 << r_active_core_select) : 4'b0000;
+assign w_pdpc_data = {4{w_pdpc_buf_data}};
+assign w_pdpc_owner = {4{w_pdpc_buf_owner}};
+assign w_pdpc_candidate = {4{w_pdpc_buf_candidate}};
+assign w_pdpc_core = {4{w_pdpc_buf_core}};
+assign w_pdpc_group = {4{w_pdpc_buf_group}};
+assign w_pdpc_mask = {4{w_pdpc_buf_mask}};
+assign w_pdpc_first = {4{w_pdpc_buf_first}};
+assign w_pdpc_last = {4{w_pdpc_buf_last}};
+assign w_pdpc_mapped = {4{w_pdpc_buf_mapped}};
+assign w_pdpc_buf_out_ready = w_pdpc_ready[r_active_core_select];
 
-INTRA_PDPC #(
-  .PARA_PIXEL_WD     (PARA_PIXEL_WD),
-  .PARA_CONTAINER_WD (16),
-  .PARA_COORD_WD     (5),
-  .PARA_REF_NUM      (64)
-) U_INTRA_PDPC (
-  .I_CLK           (I_CLK),
-  .I_RESETN        (I_RESETN),
-  .I_START         (w_cand_start_fire),
-  .O_START_READY   (w_pdpc_start_ready),
-  .I_WIDTH_CODE    (w_ctrl_cand_width_code),
-  .I_HEIGHT_CODE   (w_ctrl_cand_height_code),
-  .I_COMPONENT_ID  (w_ctrl_cand_component_id),
-  .I_MAPPED_MODE   (w_ctrl_cand_mapped_mode),
-  .I_INV_ANGLE_ABS (w_pdpc_inv_angle_abs),
-  .I_TOP_REF       (r_ref_unfilt_top),
-  .I_LEFT_REF      (r_ref_unfilt_left),
-  .I_TL_REF        (r_ref_unfilt_tl),
-  .I_VALID         (w_core_pred_valid),
-  .O_READY         (w_core_pred_ready),
-  .I_PRED_DATA     (w_core_pred_data),
-  .I_X_BASE        (w_core_pred_x_base),
-  .I_Y             (w_core_pred_y),
-  .I_ROW_LAST      (w_core_pred_row_last),
-  .I_TU_LAST       (w_core_pred_last),
-  .O_VALID         (w_pdpc_valid),
-  .I_READY         (w_pdpc_ready),
-  .O_PRED_DATA     (w_pdpc_data),
-  .O_X_BASE        (w_pdpc_x_base),
-  .O_Y             (w_pdpc_y),
-  .O_ROW_LAST      (w_pdpc_row_last),
-  .O_TU_LAST       (w_pdpc_last),
-  .O_COMPONENT_ID  (),
-  .O_MAPPED_MODE   (),
-  .O_BUSY          (),
-  .O_DONE          ()
+assign w_search_valid = r_candidate_live && !w_active_cr && !w_abort &&
+  w_meta_ok && w_pdpc_valid[r_active_core_select];
+assign w_cr_valid = (r_candidate_live && w_active_cr && !w_abort && w_meta_ok) ?
+  (w_pdpc_valid & (4'b0001 << r_active_core_select)) : 4'b0000;
+always_comb begin
+  w_pdpc_ready = 4'b0000;
+  if (r_candidate_live && !w_abort && w_meta_ok) begin
+    if (w_active_cr)
+      w_pdpc_ready = w_cr_ready;
+    else
+      w_pdpc_ready[r_active_core_select] = w_store_ready;
+  end
+end
+// RTL07 descriptor is used for both start and live store. Keep stable
+// after early store-done even when V1 advances its candidate counter.
+assign w_store_owner_input = r_candidate_live && !w_active_cr ? r_candidate_owner :
+  (w_desc_pending && !w_start_cr ? w_desc_owner : r_store_owner);
+assign w_store_candidate = r_candidate_live && !w_active_cr ? r_active_candidate_id : w_desc_candidate_id;
+assign w_store_core = r_candidate_live && !w_active_cr ? r_active_core_select : w_desc_core_select;
+assign w_candidate_done_id = r_active_candidate_id;
+INTRA_CANDIDATE_STORE_SAD_TOP #(
+  .PARA_NATIVE_LANES(PARA_NATIVE_LANES)
+) U_STORE_SAD (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_ABORT(w_abort),
+  .I_TU_START(w_store_init), .O_TU_READY(w_store_tu_ready),
+  .I_OWNER(w_store_owner_input), .I_CACHE_OWNER(r_cache_owner),
+  .I_WIDTH(r_store_width), .I_HEIGHT(r_store_height), .I_CACHE_VALID(w_cache_valid),
+  .I_START(w_desc_search_start), .O_START_READY(w_store_start_ready),
+  .I_CORE(w_store_core), .I_CANDIDATE(w_store_candidate),
+  .I_VALID(w_search_valid), .O_READY(w_store_ready),
+  .I_PRED_DATA(w_pdpc_data[r_active_core_select]), .I_GROUP(w_pdpc_group[r_active_core_select]),
+  .I_MASK(w_pdpc_mask[r_active_core_select]), .I_FIRST(w_pdpc_first[r_active_core_select]),
+  .I_LAST(w_pdpc_last[r_active_core_select]), .I_STORE_ENABLE(1'b1),
+  .O_STORE_FIRE(w_store_fire), .O_CACHE_RD_VALID(w_cache_rd_req), .O_CACHE_RD_GROUP(w_cache_rd_group),
+  .I_CACHE_RD_VALID(w_cache_rd_valid), .I_CACHE_RD_DATA(w_cache_rd_data),
+  .O_COST_VALID(w_cost_valid), .I_COST_READY(w_cost_ready), .O_COST(w_cost_value),
+  .O_COST_CANDIDATE(w_cost_candidate_id), .I_PRED_IDLE(w_pred_idle),
+  .O_CANDIDATE_DONE(w_candidate_done), .O_DONE(w_store_done),
+  .O_BANK_VALID(w_bank_valid), .O_RETIRED(w_retired),
+  .I_RD_START(w_mem_start), .O_RD_START_READY(w_mem_ready_start),
+  .I_RD_OWNER(w_mem_start_owner), .I_WINNER_ID(w_mem_winner),
+  .O_RD_VALID(w_mem_valid), .I_RD_READY(w_mem_ready),
+  .O_RD_PRED_DATA(w_mem_data), .O_RD_OWNER(w_mem_owner), .O_RD_CANDIDATE_ID(w_mem_candidate),
+  .O_RD_GROUP(w_mem_group), .O_RD_MASK(w_mem_mask), .O_RD_FIRST(w_mem_first), .O_RD_LAST(w_mem_last),
+  .O_RD_DONE(), .I_RELEASE(w_mem_release), .O_ERROR(w_store_error)
 );
 
-// ------------------------------------------------------------
-// Post-PDPC router: Y/Cb -> search paths, Cr -> direct output
-// ------------------------------------------------------------
-logic                         w_router_cand_wr_valid;
-logic                         w_router_cand_wr_ready;
-logic [1:0]                   w_router_cand_wr_id;
-logic [PARA_PRED_DATA_WD-1:0] w_router_cand_wr_data;
-logic                         w_router_cand_wr_last;
-
-logic                         w_router_orig_valid;
-logic                         w_router_orig_ready;
-logic [1:0]                   w_router_orig_candidate_id;
-logic [PARA_PRED_DATA_WD-1:0] w_router_orig_pred_data;
-logic [4:0]                   w_router_orig_x_base;
-logic [4:0]                   w_router_orig_y;
-logic                         w_router_orig_row_last;
-logic                         w_router_orig_last;
-
-logic                         w_router_cr_valid;
-logic                         w_router_cr_ready;
-logic [PARA_PRED_DATA_WD-1:0] w_router_cr_data;
-logic [4:0]                   w_router_cr_x_base;
-logic [4:0]                   w_router_cr_y;
-logic                         w_router_cr_row_last;
-logic                         w_router_cr_last;
-
-INTRA_PREDICTION_RESULT_ROUTER #(
-  .PARA_PIXEL_WD        (PARA_PIXEL_WD),
-  .PARA_PIXELS_PER_BEAT (PARA_PIXELS_PER_BEAT),
-  .PARA_DATA_WD         (PARA_PRED_DATA_WD)
-) U_INTRA_PREDICTION_RESULT_ROUTER (
-  .I_CLK               (I_CLK),
-  .I_RESETN            (I_RESETN),
-  .I_CR_DIRECT_ACTIVE  (w_cr_direct_active),
-  .I_PRED_VALID        (w_pdpc_valid),
-  .O_PRED_READY        (w_pdpc_ready),
-  .I_PRED_CANDIDATE_ID (r_active_candidate_id),
-  .I_PRED_DATA         (w_pdpc_data),
-  .I_PRED_X_BASE       (w_pdpc_x_base),
-  .I_PRED_Y            (w_pdpc_y),
-  .I_PRED_ROW_LAST     (w_pdpc_row_last),
-  .I_PRED_LAST         (w_pdpc_last),
-  .O_CAND_WR_VALID     (w_router_cand_wr_valid),
-  .I_CAND_WR_READY     (w_router_cand_wr_ready),
-  .O_CAND_WR_ID        (w_router_cand_wr_id),
-  .O_CAND_WR_DATA      (w_router_cand_wr_data),
-  .O_CAND_WR_LAST      (w_router_cand_wr_last),
-  .O_ORIG_VALID        (w_router_orig_valid),
-  .I_ORIG_READY        (w_router_orig_ready),
-  .O_ORIG_CANDIDATE_ID (w_router_orig_candidate_id),
-  .O_ORIG_PRED_DATA    (w_router_orig_pred_data),
-  .O_ORIG_X_BASE       (w_router_orig_x_base),
-  .O_ORIG_Y            (w_router_orig_y),
-  .O_ORIG_ROW_LAST     (w_router_orig_row_last),
-  .O_ORIG_LAST         (w_router_orig_last),
-  .O_CR_VALID          (w_router_cr_valid),
-  .I_CR_READY          (w_router_cr_ready),
-  .O_CR_PRED_DATA      (w_router_cr_data),
-  .O_CR_X_BASE         (w_router_cr_x_base),
-  .O_CR_Y              (w_router_cr_y),
-  .O_CR_ROW_LAST       (w_router_cr_row_last),
-  .O_CR_LAST           (w_router_cr_last),
-  .O_CR_OUTPUT_DONE    (w_cr_output_done)
-);
-
-// ------------------------------------------------------------
-// Candidate prediction buffer
-// ------------------------------------------------------------
-logic                         w_cand_rd_valid;
-logic                         w_cand_rd_ready;
-logic [PARA_PRED_DATA_WD-1:0] w_cand_rd_data;
-logic [4:0]                   w_cand_rd_x_base;
-logic [4:0]                   w_cand_rd_y;
-logic                         w_cand_rd_row_last;
-logic                         w_cand_rd_last;
-
-INTRA_CANDIDATE_PRED_BUFFER #(
-  .PARA_PIXEL_WD        (PARA_PIXEL_WD),
-  .PARA_PIXELS_PER_BEAT (PARA_PIXELS_PER_BEAT),
-  .PARA_MAX_TU_WD       (32),
-  .PARA_MAX_TU_HT       (32)
-) U_INTRA_CANDIDATE_PRED_BUFFER (
-  .I_CLK                  (I_CLK),
-  .I_RESETN               (I_RESETN),
-  .I_TU_START             (w_ctrl_cand_buf_start),
-  .I_WIDTH_CODE           (w_ctrl_cand_buf_width_code),
-  .I_HEIGHT_CODE          (w_ctrl_cand_buf_height_code),
-  .I_WR_VALID             (w_router_cand_wr_valid),
-  .O_WR_READY             (w_router_cand_wr_ready),
-  .I_WR_CANDIDATE_ID      (w_router_cand_wr_id),
-  .I_WR_PRED_DATA         (w_router_cand_wr_data),
-  .I_WR_LAST              (w_router_cand_wr_last),
-  .O_BANK_VALID           (),
-  .O_CANDIDATE_DONE       (w_candidate_done),
-  .O_CANDIDATE_DONE_ID    (w_candidate_done_id),
-  .O_ALL_CANDIDATES_READY (),
-  .I_RD_START             (w_ctrl_cand_rd_start),
-  .I_WINNER_ID            (w_ctrl_cand_winner_id),
-  .O_RD_BUSY              (),
-  .O_RD_DONE              (w_cand_rd_done),
-  .O_RD_VALID             (w_cand_rd_valid),
-  .I_RD_READY             (w_cand_rd_ready),
-  .O_RD_PRED_DATA         (w_cand_rd_data),
-  .O_RD_X_BASE            (w_cand_rd_x_base),
-  .O_RD_Y                 (w_cand_rd_y),
-  .O_RD_ROW_LAST          (w_cand_rd_row_last),
-  .O_RD_LAST              (w_cand_rd_last)
-);
-
-// ------------------------------------------------------------
-// Original sample alignment -> SAD -> mode decision
-// ------------------------------------------------------------
-logic                         w_orig_valid;
-logic                         w_orig_ready;
-logic [1:0]                   w_orig_candidate_id;
-logic [PARA_PRED_DATA_WD-1:0] w_orig_pred_data;
-logic [PARA_PRED_DATA_WD-1:0] w_orig_data;
-logic [4:0]                   w_orig_x_base;
-logic [4:0]                   w_orig_y;
-logic                         w_orig_row_last;
-logic                         w_orig_last;
-
-INTRA_ORIGINAL_SAMPLE_READER #(
-  .PARA_PIXEL_WD        (PARA_PIXEL_WD),
-  .PARA_SAMPLE_STORE_WD (16),
-  .PARA_PIXELS_PER_BEAT (PARA_PIXELS_PER_BEAT),
-  .PARA_BUF_DATA_WD     (128),
-  .PARA_BUF_ADDR_WD     (16),
-  .PARA_BUF_ID_WD       (PARA_CTU_BUFFER_ID_WD),
-  .PARA_COMPONENT_WD    (2),
-  .PARA_TU_COORD_WD     (PARA_COORD_WD),
-  .PARA_BEAT_COORD_WD   (5)
-) U_INTRA_ORIGINAL_SAMPLE_READER (
-  .I_CLK               (I_CLK),
-  .I_RESETN            (I_RESETN),
-  .I_TU_START          (w_ctrl_orig_start),
-  .O_TU_READY          (w_orig_tu_ready),
-  .I_CTU_BUFFER_ID     (w_ctrl_orig_buffer_id),
-  .I_COMPONENT_ID      (w_ctrl_orig_component_id),
-  .I_TU_X              (w_ctrl_orig_cu_x),
-  .I_TU_Y              (w_ctrl_orig_cu_y),
-  .I_VALID             (w_router_orig_valid),
-  .O_READY             (w_router_orig_ready),
-  .I_CANDIDATE_ID      (w_router_orig_candidate_id),
-  .I_PRED_DATA         (w_router_orig_pred_data),
-  .I_X_BASE            (w_router_orig_x_base),
-  .I_Y                 (w_router_orig_y),
-  .I_ROW_LAST          (w_router_orig_row_last),
-  .I_LAST              (w_router_orig_last),
-  .O_BUF_RD_VALID      (O_ORIG_BUF_RD_VALID),
-  .O_BUF_RD_BUFFER_ID  (O_ORIG_BUF_RD_BUFFER_ID),
-  .O_BUF_RD_PLANE      (O_ORIG_BUF_RD_PLANE),
-  .O_BUF_RD_ADDR       (O_ORIG_BUF_RD_ADDR),
-  .I_BUF_RD_DATA       (I_ORIG_BUF_RD_DATA),
-  .I_BUF_RD_DATA_VALID (I_ORIG_BUF_RD_DATA_VALID),
-  .O_VALID             (w_orig_valid),
-  .I_READY             (w_orig_ready),
-  .O_CANDIDATE_ID      (w_orig_candidate_id),
-  .O_PRED_DATA         (w_orig_pred_data),
-  .O_ORIG_DATA         (w_orig_data),
-  .O_X_BASE            (w_orig_x_base),
-  .O_Y                 (w_orig_y),
-  .O_ROW_LAST          (w_orig_row_last),
-  .O_LAST              (w_orig_last)
-);
-
-logic                    w_cost_valid;
-logic                    w_cost_ready;
-logic [1:0]              w_cost_candidate_id;
-logic [PARA_COST_WD-1:0] w_cost_value;
-
-INTRA_COST_EVALUATION #(
-  .PARA_PIXEL_WD        (PARA_PIXEL_WD),
-  .PARA_PIXELS_PER_BEAT (PARA_PIXELS_PER_BEAT),
-  .PARA_CANDIDATE_ID_WD (2),
-  .PARA_MAX_TU_WD       (32),
-  .PARA_MAX_TU_HT       (32),
-  .PARA_COST_WD         (PARA_COST_WD)
-) U_INTRA_COST_EVALUATION (
-  .I_CLK               (I_CLK),
-  .I_RESETN            (I_RESETN),
-  .I_VALID             (w_orig_valid),
-  .O_READY             (w_orig_ready),
-  .I_CANDIDATE_ID      (w_orig_candidate_id),
-  .I_PRED_DATA         (w_orig_pred_data),
-  .I_ORIG_DATA         (w_orig_data),
-  .I_LAST              (w_orig_last),
-  .O_COST_VALID        (w_cost_valid),
-  .I_COST_READY        (w_cost_ready),
-  .O_COST_CANDIDATE_ID (w_cost_candidate_id),
-  .O_COST_VALUE        (w_cost_value)
+// Replay descriptor is the winner's saved mode and core. Cr starts its
+// own fresh candidate with candidate ID zero and the Cb regular mode.
+assign w_router_owner = w_start_cr ? w_desc_owner : r_store_owner;
+assign w_router_candidate = w_start_cr ? w_desc_candidate_id : w_ctrl_cand_winner_id;
+assign w_router_core = w_start_cr ? w_desc_core_select : r_slot_core[w_ctrl_cand_winner_id];
+assign w_router_mode = w_start_cr ? w_desc_regular_mode : r_slot_regular[w_ctrl_cand_winner_id];
+assign w_router_mapped = w_start_cr ? w_desc_mapped_mode : r_slot_mapped[w_ctrl_cand_winner_id];
+assign w_replay_can_start = w_buffers_empty && !w_abort && !r_candidate_live && !w_desc_pending &&
+  r_replay_permission && w_router_start_ready;
+INTRA_PRED_OUTPUT_ROUTER_32 #(
+  .PARA_NATIVE_LANES(PARA_NATIVE_LANES)
+) U_OUTPUT_ROUTER (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_ABORT(w_abort),
+  .I_START_VALID(w_ctrl_cand_rd_start || w_desc_cr_start),
+  .O_START_READY(w_router_start_ready),
+  .I_START_OWNER(w_router_owner), .I_WINNER_ID(w_router_candidate), .I_CORE_SELECT(w_router_core),
+  .I_MODE(w_router_mode), .I_MAPPED_MODE(w_router_mapped),
+  .I_CU_X(w_start_cr ? w_desc_cu_x : w_ctrl_current_cu_x),
+  .I_CU_Y(w_start_cr ? w_desc_cu_y : w_ctrl_current_cu_y),
+  .I_WIDTH_CODE(w_start_cr ? w_desc_width_code : w_ctrl_current_width_code),
+  .I_HEIGHT_CODE(w_start_cr ? w_desc_height_code : w_ctrl_current_height_code),
+  .I_NATIVE_MODE(1'b0),
+  .O_MEM_RD_START(w_mem_start), .I_MEM_RD_START_READY(r_replay_permission),
+  .O_MEM_RD_OWNER(w_mem_start_owner), .O_MEM_WINNER_ID(w_mem_winner), .I_MEM_VALID(w_mem_valid),
+  .O_MEM_READY(w_mem_ready), .I_MEM_DATA(w_mem_data), .I_MEM_OWNER(w_mem_owner),
+  .I_MEM_CANDIDATE(w_mem_candidate), .I_MEM_GROUP(w_mem_group), .I_MEM_MASK(w_mem_mask),
+  .I_MEM_FIRST(w_mem_first), .I_MEM_LAST(w_mem_last), .O_MEM_RELEASE(w_mem_release),
+  .I_CR_VALID(w_cr_valid), .O_CR_READY(w_cr_ready), .I_CR_DATA(w_pdpc_data), .I_CR_OWNER(w_pdpc_owner),
+  .I_CR_CANDIDATE(w_pdpc_candidate), .I_CR_CORE(w_pdpc_core), .I_CR_GROUP(w_pdpc_group),
+  .I_CR_MASK(w_pdpc_mask), .I_CR_FIRST(w_pdpc_first), .I_CR_LAST(w_pdpc_last), .I_CR_MAPPED_MODE(w_pdpc_mapped),
+  .O_NATIVE_VALID(), .I_NATIVE_READY(1'b0), .O_NATIVE_DATA(), .O_NATIVE_MASK(),
+  .O_COMPAT_VALID(O_PRED_VALID), .I_COMPAT_READY(I_PRED_READY), .O_COMPAT_DATA(O_PRED_DATA),
+  .O_COMPAT_MASK(O_PRED_LANE_VALID), .O_OWNER(w_output_owner), .O_CANDIDATE_ID(), .O_CORE_SELECT(),
+  .O_MODE(O_PRED_MODE), .O_MAPPED_MODE(), .O_CU_X(O_PRED_CU_X), .O_CU_Y(O_PRED_CU_Y),
+  .O_WIDTH_CODE(O_PRED_WIDTH_CODE), .O_HEIGHT_CODE(O_PRED_HEIGHT_CODE), .O_GROUP_ID(),
+  .O_X_BASE(O_PRED_X_BASE), .O_Y(O_PRED_Y), .O_ROW_LAST(O_PRED_ROW_LAST),
+  .O_TU_START(O_PRED_TU_START), .O_TU_LAST(O_PRED_TU_LAST),
+  .O_NATIVE_SOURCE_DONE(), .O_CAND_RD_DONE(w_cand_rd_done), .O_CR_OUTPUT_DONE(w_cr_output_done),
+  .O_DONE(), .O_BUSY(w_router_busy), .O_ERROR(w_router_error)
 );
 
 INTRA_MODE_DECISION #(
@@ -1402,7 +1512,7 @@ INTRA_SYNTAX_SUBSYSTEM #(
   .I_LEAF_CTU_ID             (w_leaf_ctu_id[8:0]),
   .I_LEAF_CU_ID              (w_leaf_cu_id[7:0]),
   .I_LEAF_NODE_DATA          (w_leaf_node_data[63:0]),
-  .I_SELECTED_VALID          ((PARA_TRIAL_MODE_ENABLE != 0) ? 1'b0 : w_ctrl_selected_valid),
+  .I_SELECTED_VALID          ((PARA_TRIAL_MODE_ENABLE != 0) ? 1'b0 : (w_ctrl_selected_valid && w_replay_can_start)),
   .O_SELECTED_READY          (w_syntax_selected_ready),
   .I_SELECTED_CTU_ID         (w_ctrl_current_ctu_id[8:0]),
   .I_SELECTED_CU_ID          (w_ctrl_current_cu_id[7:0]),
@@ -1451,61 +1561,28 @@ INTRA_SYNTAX_SUBSYSTEM #(
   .O_FINAL_FATAL             (O_FINAL_FATAL)
 );
 
-assign w_ctrl_selected_ready      = (PARA_TRIAL_MODE_ENABLE != 0) ?
-  1'b1 : w_syntax_selected_ready;
+assign w_ctrl_selected_ready = w_replay_can_start &&
+  ((PARA_TRIAL_MODE_ENABLE != 0) || w_syntax_selected_ready);
 // Preserve legacy packet completion semantics; never present either
 // completion token as CABAC syntax.
 assign O_CU_PACKET_GENERATED_DONE = O_CU_SYNTAX_DONE;
 assign O_CU_SE_DRAIN_DONE         = O_INTRA_CU_SE_DONE_VALID && I_INTRA_CU_SE_DONE_READY;
 
-// ------------------------------------------------------------
-// Final prediction output merge
-// ------------------------------------------------------------
-assign w_router_cr_ready          = I_PRED_READY && w_cr_direct_active;
-assign w_cand_rd_ready            = I_PRED_READY && !w_cr_direct_active;
-
-always_comb begin
-  O_PRED_VALID      = 1'b0;
-  O_PRED_DATA       = '0;
-  O_PRED_LANE_VALID = 4'b1111;
-  O_PRED_X_BASE     = '0;
-  O_PRED_Y          = '0;
-  O_PRED_ROW_LAST   = 1'b0;
-  O_PRED_LAST       = 1'b0;
-
-  if (w_cr_direct_active) begin
-    O_PRED_VALID    = w_router_cr_valid;
-    O_PRED_DATA     = w_router_cr_data;
-    O_PRED_X_BASE   = w_router_cr_x_base;
-    O_PRED_Y        = w_router_cr_y;
-    O_PRED_ROW_LAST = w_router_cr_row_last;
-    O_PRED_LAST     = w_router_cr_last;
-  end
-  else begin
-    O_PRED_VALID    = w_cand_rd_valid;
-    O_PRED_DATA     = w_cand_rd_data;
-    O_PRED_X_BASE   = w_cand_rd_x_base;
-    O_PRED_Y        = w_cand_rd_y;
-    O_PRED_ROW_LAST = w_cand_rd_row_last;
-    O_PRED_LAST     = w_cand_rd_last;
-  end
-end
-
-assign O_PRED_COMPONENT_ID = w_ctrl_current_component_id;
-assign O_PRED_MODE         = w_cr_direct_active ? O_WINNER_CHROMA_MODE : w_ctrl_selected_mode;
-assign O_PRED_CTU_ID       = w_ctrl_current_ctu_id;
-assign O_PRED_CU_ID        = w_ctrl_current_cu_id;
-assign O_PRED_CU_X         = w_ctrl_current_cu_x;
-assign O_PRED_CU_Y         = w_ctrl_current_cu_y;
-assign O_PRED_WIDTH_CODE   = w_ctrl_current_width_code;
-assign O_PRED_HEIGHT_CODE  = w_ctrl_current_height_code;
-assign O_PRED_TU_ID        = (PARA_JOB_AWARE_ENABLE != 0) ? r_active_tu_id : 16'd0;
-assign O_PRED_TU_START     = O_PRED_VALID && (O_PRED_X_BASE == 5'd0) && (O_PRED_Y == 5'd0);
-assign O_PRED_TU_LAST      = O_PRED_VALID && O_PRED_LAST;
+// Compatible output is owned by the router until final external transfer.
+assign O_PRED_LAST         = O_PRED_TU_LAST;
+assign O_PRED_COMPONENT_ID = w_output_owner[1:0];
+assign O_PRED_CTU_ID       = w_output_owner[36:28];
+assign O_PRED_CU_ID        = w_output_owner[27:20];
+assign O_PRED_TU_ID        = w_output_owner[19:4];
 
 assign O_INTRA_DONE        = w_ctrl_intra_done;
 assign O_CU_DONE           = w_ctrl_cu_done;
-assign O_BUSY              = w_mode_busy || w_syntax_busy;
-assign O_ERROR             = w_ctrl_input_error || w_syntax_error;
+assign O_BUSY              = w_mode_busy || w_syntax_busy || r_candidate_live || w_router_busy;
+assign O_ERROR             = w_ctrl_input_error || w_syntax_error || r_dp_fault || w_dp_fault;
 
+// Compile-time width contract; external transport remains four samples.
+if ((PARA_NATIVE_LANES != 8) && (PARA_NATIVE_LANES != 16) &&
+    (PARA_NATIVE_LANES != 32)) begin : GEN_INVALID_LANES
+  initial $fatal(1, "PARA_NATIVE_LANES must be 8, 16 or 32");
+end
 endmodule: INTRA_PREDICTION_ENGINE

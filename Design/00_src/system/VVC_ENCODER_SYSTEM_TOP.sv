@@ -41,7 +41,7 @@ module VVC_ENCODER_SYSTEM_TOP (
   input        [1:0]   I_AXI_BRESP,
   input                I_ORIGINAL_AXI_ARREADY,
   input        [3:0]   I_ORIGINAL_AXI_RID,
-  input        [127:0] I_ORIGINAL_AXI_RDATA,
+  input        [511:0] I_ORIGINAL_AXI_RDATA,
   input        [1:0]   I_ORIGINAL_AXI_RRESP,
   input                I_ORIGINAL_AXI_RLAST,
   input                I_ORIGINAL_AXI_RVALID,

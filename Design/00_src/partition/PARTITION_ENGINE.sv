@@ -1,8 +1,8 @@
 //-----------------------------------------------------------
 // Description: Top-level integration of the VVC shared I/P partition
 // engine. The module performs one-CTU-at-a-time feature pre-analysis
-// and coding-tree traversal. Two feature extractors feed even/odd
-// feature banks. The control FSM then traverses the coding tree with
+// and coding-tree traversal. Two feature extractors feed hierarchical
+// feature memories. The control FSM then traverses the coding tree with
 // a DFS node stack, scans the feature banks for each node, classifies
 // activity and direction, selects a legal split, generates children,
 // and writes Leaf-CU and semantic syntax streams. The Leaf FIFO is
@@ -14,7 +14,7 @@
 // - 10-bit luma samples stored in 16-bit memory lanes.
 // - SINGLE_TREE with one shared I/P partition policy.
 // - Feature map: 32x32 4x4 tiles.
-// - Feature banks: even tile_x in bank A, odd tile_x in bank B.
+// - Feature memories: aligned 8, 16 and 32 pixel squares.
 // - Activity thresholds are generated internally from QP + node size.
 // - Maximum Leaf CU = 32x32. No TU generator or TU descriptor stream.
 // - ISP and SBT are disabled; downstream uses Leaf CU geometry directly.
@@ -53,16 +53,15 @@ module PARTITION_ENGINE
   parameter         PARA_ENABLE_TT          = 1,
 
   parameter         PARA_USE_VARIANCE       = 0,
-  parameter  [15:0] PARA_IDTV_BIAS          = 16'd40,
+  parameter  [15:0] PARA_IDTV_BIAS          = 16'd900,
   parameter  [3:0]  PARA_HIGH_SHIFT         = 4'd1,
 
   localparam        PARA_NODE_WD            = 64,
   localparam        PARA_CU_ID_WD           = 8,
   localparam        PARA_FEATURE_DATA_WD    = 96,
   localparam        PARA_TILE_DATA_WD       = 160,
-  localparam        PARA_FEATURE_ADDR_WD    = 9,
   localparam        PARA_CTU_RD_ADDR_WD     = 11,
-  localparam        PARA_CTU_RD_DATA_WD     = 128,
+  localparam        PARA_CTU_RD_DATA_WD     = 512,
 
   localparam        PARA_SUM_WD             = 24,
   localparam        PARA_SUM_SQ_WD          = 34,
@@ -259,20 +258,17 @@ logic                               r_tile_b_valid_d2;
 // Feature-bank write/read interconnect.
 //-----------------------------------------------------------
 
-logic [PARA_FEATURE_ADDR_WD-1:0]    w_feature_bank_a_wr_addr;
-logic [PARA_FEATURE_ADDR_WD-1:0]    w_feature_bank_b_wr_addr;
-logic                               w_feature_bank_a_wr_en;
-logic                               w_feature_bank_b_wr_en;
-
-logic                               w_feature_bank_a_rd_en;
-logic [PARA_FEATURE_ADDR_WD-1:0]    w_feature_bank_a_rd_addr;
-logic                               w_feature_bank_a_rd_valid;
-logic [PARA_FEATURE_DATA_WD-1:0]    w_feature_bank_a_rd_data;
-
-logic                               w_feature_bank_b_rd_en;
-logic [PARA_FEATURE_ADDR_WD-1:0]    w_feature_bank_b_rd_addr;
-logic                               w_feature_bank_b_rd_valid;
-logic [PARA_FEATURE_DATA_WD-1:0]    w_feature_bank_b_rd_data;
+logic r_build_active;
+always_ff @(posedge I_CLK or negedge I_RESETN) begin
+  if (!I_RESETN) r_build_active <= 1'b0;
+  else if (w_start_fire || w_meta_clear) r_build_active <= 1'b0;
+  else if (w_feature_start) r_build_active <= 1'b1;
+end
+logic w_hier_busy, w_hier_done, w_hier_error, w_hier_ready;
+logic w_hier_rd_en, w_hier_rd_valid, w_query_error, w_force_qt;
+logic [1:0] w_hier_rd_level;
+logic [7:0] w_hier_rd_addr;
+logic [149:0] w_hier_rd_data;
 
 //-----------------------------------------------------------
 // DFS node stack.
@@ -559,12 +555,8 @@ assign w_meta_clear =
   I_CLEAR_ERROR &&
   w_fsm_error;
 
-// Feature-ready is asserted on the same edge that stores the final
-// feature entry into bank B. The final logical tile is (31,31).
-assign w_meta_feature_done =
-  w_feature_bank_b_wr_en &&
-  (r_tile_b_x_d2 == 5'd31) &&
-  (r_tile_b_y_d2 == 5'd31);
+// Publish metadata only after all hierarchical writes commit.
+assign w_meta_feature_done = w_hier_done;
 
 //-----------------------------------------------------------
 // Extractor coordinate pipelines.
@@ -610,24 +602,6 @@ always_ff @ (posedge I_CLK) begin
     r_tile_b_y_d2 <= r_tile_b_y_d1;
   end
 end
-
-assign w_feature_bank_a_wr_addr = {
-  r_tile_a_y_d2,
-  r_tile_a_x_d2[4:1]
-};
-
-assign w_feature_bank_b_wr_addr = {
-  r_tile_b_y_d2,
-  r_tile_b_x_d2[4:1]
-};
-
-assign w_feature_bank_a_wr_en =
-  w_feature_a_valid &&
-  r_tile_a_valid_d2;
-
-assign w_feature_bank_b_wr_en =
-  w_feature_b_valid &&
-  r_tile_b_valid_d2;
 
 // Both classifier valid signals are expected to be identical because
 // they are driven by the same classification qualifier.
@@ -700,10 +674,10 @@ assign O_BUSY =
 assign O_DONE               = w_engine_done;
 assign O_ERROR              = w_fsm_error ||
   ((PARA_ENABLE_SE_OUTPUT != 0) && w_interp_error);
-assign O_FEATURE_READY      = w_meta_feature_ready;
+assign O_FEATURE_READY      = w_meta_feature_ready && w_hier_ready;
 assign O_CURRENT_LEGAL_MASK = w_legal_mask;
 assign O_CURRENT_SPLIT_TYPE = w_fsm_selected_split_type;
-assign O_CURRENT_IDTV       = w_idtv;
+
 assign O_LEAF_COUNT         = w_fsm_leaf_count;
 assign O_NEXT_NODE_ID       = w_fsm_next_node_id;
 assign O_STACK_COUNT        = w_stack_count;
@@ -823,49 +797,18 @@ U_FEATURE_EXTRACTOR_B
 );
 
 //-----------------------------------------------------------
-// Feature banks.
+// Hierarchical feature memory.
 //-----------------------------------------------------------
 
-PARTITION_FEATURE_BANK
-#(
-  .PARA_FEATURE_DATA_WD (PARA_FEATURE_DATA_WD),
-  .PARA_DEPTH           (512),
-  .PARA_ADDR_WD         (PARA_FEATURE_ADDR_WD)
-)
-U_FEATURE_BANK_A
-(
-  .I_CLK      (I_CLK),
-  .I_RESETN   (I_RESETN),
-
-  .I_WR_EN    (w_feature_bank_a_wr_en),
-  .I_WR_ADDR  (w_feature_bank_a_wr_addr),
-  .I_WR_DATA  (w_feature_a_data),
-
-  .I_RD_EN    (w_feature_bank_a_rd_en),
-  .I_RD_ADDR  (w_feature_bank_a_rd_addr),
-  .O_RD_VALID (w_feature_bank_a_rd_valid),
-  .O_RD_DATA  (w_feature_bank_a_rd_data)
-);
-
-PARTITION_FEATURE_BANK
-#(
-  .PARA_FEATURE_DATA_WD (PARA_FEATURE_DATA_WD),
-  .PARA_DEPTH           (512),
-  .PARA_ADDR_WD         (PARA_FEATURE_ADDR_WD)
-)
-U_FEATURE_BANK_B
-(
-  .I_CLK      (I_CLK),
-  .I_RESETN   (I_RESETN),
-
-  .I_WR_EN    (w_feature_bank_b_wr_en),
-  .I_WR_ADDR  (w_feature_bank_b_wr_addr),
-  .I_WR_DATA  (w_feature_b_data),
-
-  .I_RD_EN    (w_feature_bank_b_rd_en),
-  .I_RD_ADDR  (w_feature_bank_b_rd_addr),
-  .O_RD_VALID (w_feature_bank_b_rd_valid),
-  .O_RD_DATA  (w_feature_bank_b_rd_data)
+PARTITION_HIERARCHICAL_FEATURE_MEMORY U_HIERARCHICAL_FEATURE_MEMORY (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_START(w_feature_start),
+  .I_PAIR_VALID(w_feature_a_valid && w_feature_b_valid && r_tile_a_valid_d2 && r_tile_b_valid_d2),
+  .I_PAIR_ID({r_tile_a_y_d2, r_tile_a_x_d2[4:1]}),
+  .I_FEATURE_A(w_feature_a_data), .I_FEATURE_B(w_feature_b_data),
+  .O_BUSY(w_hier_busy), .O_DONE(w_hier_done), .O_ERROR(w_hier_error),
+  .O_FEATURE_READY(w_hier_ready), .I_RD_EN(w_hier_rd_en),
+  .I_RD_LEVEL(w_hier_rd_level), .I_RD_ADDR(w_hier_rd_addr),
+  .O_RD_VALID(w_hier_rd_valid), .O_RD_DATA(w_hier_rd_data)
 );
 
 //-----------------------------------------------------------
@@ -978,44 +921,16 @@ U_CONSTRAINT_CHECKER
 // Region-feature scan.
 //-----------------------------------------------------------
 
-PARTITION_REGION_FEATURE_QUERY
-#(
-  .PARA_FEATURE_DATA_WD (PARA_FEATURE_DATA_WD),
-  .PARA_BANK_ADDR_WD    (PARA_FEATURE_ADDR_WD),
-  .PARA_SUM_WD          (PARA_SUM_WD),
-  .PARA_SUM_SQ_WD       (PARA_SUM_SQ_WD),
-  .PARA_DV_WD           (PARA_DV_WD)
-)
-U_REGION_FEATURE_QUERY
-(
-  .I_CLK             (I_CLK),
-  .I_RESETN          (I_RESETN),
-  .I_START           (w_query_start),
-
-  .I_X_UNIT          (w_node_x_unit),
-  .I_Y_UNIT          (w_node_y_unit),
-  .I_WIDTH           (w_node_width),
-  .I_HEIGHT          (w_node_height),
-
-  .O_BANK_A_RD_EN    (w_feature_bank_a_rd_en),
-  .O_BANK_A_RD_ADDR  (w_feature_bank_a_rd_addr),
-  .I_BANK_A_RD_VALID (w_feature_bank_a_rd_valid),
-  .I_BANK_A_RD_DATA  (w_feature_bank_a_rd_data),
-
-  .O_BANK_B_RD_EN    (w_feature_bank_b_rd_en),
-  .O_BANK_B_RD_ADDR  (w_feature_bank_b_rd_addr),
-  .I_BANK_B_RD_VALID (w_feature_bank_b_rd_valid),
-  .I_BANK_B_RD_DATA  (w_feature_bank_b_rd_data),
-
-  .O_BUSY            (w_query_busy),
-  .O_DONE            (w_query_done),
-
-  .O_SUM             (w_region_sum),
-  .O_SUM_SQ          (w_region_sum_sq),
-  .O_DV_H            (w_region_dv_h),
-  .O_DV_V            (w_region_dv_v),
-  .O_DV_DL           (w_region_dv_dl),
-  .O_DV_DR           (w_region_dv_dr)
+PARTITION_REGION_FEATURE_QUERY U_REGION_FEATURE_QUERY (
+  .I_CLK(I_CLK), .I_RESETN(I_RESETN), .I_START(w_query_start),
+  .I_X_UNIT(w_node_x_unit), .I_Y_UNIT(w_node_y_unit),
+  .I_WIDTH(w_node_width), .I_HEIGHT(w_node_height),
+  .I_FEATURE_READY(w_meta_feature_ready && w_hier_ready),
+  .O_RD_EN(w_hier_rd_en), .O_RD_LEVEL(w_hier_rd_level), .O_RD_ADDR(w_hier_rd_addr),
+  .I_RD_VALID(w_hier_rd_valid), .I_RD_DATA(w_hier_rd_data),
+  .O_BUSY(w_query_busy), .O_DONE(w_query_done), .O_ERROR(w_query_error),
+  .O_SUM(w_region_sum), .O_SUM_SQ(w_region_sum_sq), .O_DV_H(w_region_dv_h),
+  .O_DV_V(w_region_dv_v), .O_DV_DL(w_region_dv_dl), .O_DV_DR(w_region_dv_dr)
 );
 
 //-----------------------------------------------------------
@@ -1240,8 +1155,8 @@ U_CONTROL_FSM
   .I_DONE_ACK        (I_DONE_ACK && w_engine_done),
   .I_CLEAR_ERROR     (I_CLEAR_ERROR),
 
-  .I_META_VALID      (w_meta_valid),
-  .I_FEATURE_READY   (w_meta_feature_ready),
+  .I_META_VALID      (w_meta_valid && !(r_build_active && w_hier_error)),
+  .I_FEATURE_READY   (w_meta_feature_ready && w_hier_ready),
   .I_CTU_ID          (w_meta_ctu_id),
   .I_ROOT_NODE       (w_root_node),
 
@@ -1270,6 +1185,10 @@ U_CONTROL_FSM
   .O_QUERY_START              (w_query_start),
   .I_QUERY_BUSY               (w_query_busy),
   .I_QUERY_DONE               (w_query_done),
+  .I_QUERY_ERROR              (w_query_error),
+  .O_FORCE_QT                 (w_force_qt),
+  .I_CLASSIFIER_IDTV          (w_idtv),
+  .O_CURRENT_IDTV             (O_CURRENT_IDTV),
 
   .O_CLASSIFY_VALID           (w_classify_valid),
 

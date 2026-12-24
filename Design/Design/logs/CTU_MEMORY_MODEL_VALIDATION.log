@@ -1,6 +1,0 @@
-SOURCE_IDENTITY_PASS 20
-REPORT_IDENTITY_PASS
-MAP_PASS valid=12288 rejected_aliases=1036288 dense_banks=3 words_per_bank=4096
-PORT_MODEL_PASS {"bubble_edges": 15144, "collision_rejected": 1, "different_bank": 9048, "invalid_reads": 4, "invalid_writes": 4, "owner_FEED": 4116, "owner_NATIVE": 4063, "owner_PART": 4109, "read_edges": 29443, "reset_edges": 1, "same_bank_distinct_word": 4704, "simultaneous": 13752, "write_edges": 28322}
-FULL_HD_MEMORY_MODEL_PASS {"axi_words": 388800, "bottom_pad_words": 25920, "ctus_ready": 135, "ctus_released": 135, "max_occupied": 4, "parallel_edges": 405504, "row_bursts": 32400, "same_bank_parallel_edges": 270336, "words_read": 414720, "words_written": 414720}
-CTU_MEMORY_ARCH_MODEL_PASS (host model only; HDL/XPM simulation, synthesis, timing NOT_RUN)

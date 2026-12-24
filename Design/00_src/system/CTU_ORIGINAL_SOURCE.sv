@@ -44,11 +44,11 @@ module CTU_ORIGINAL_SOURCE (
   input                I_NATIVE_REQ,
   input        [1:0]   I_NATIVE_BUFFER_ID,
   input        [1:0]   I_NATIVE_PLANE,
-  input        [15:0]  I_NATIVE_ADDR,
+  input        [16:0]  I_NATIVE_ADDR,
   output logic         O_PART_VALID,
-  output logic [127:0] O_PART_DATA,
+  output logic [511:0] O_PART_DATA,
   output logic         O_NATIVE_VALID,
-  output logic [127:0] O_NATIVE_DATA,
+  output logic [511:0] O_NATIVE_DATA,
   output logic         O_PRELOAD_VALID,
   output logic [6:0]   O_PRELOAD_X,
   output logic [6:0]   O_PRELOAD_Y,
@@ -78,7 +78,7 @@ module CTU_ORIGINAL_SOURCE (
   output logic         O_AXI_ARVALID,
   input                I_AXI_ARREADY,
   input        [3:0]   I_AXI_RID,
-  input        [127:0] I_AXI_RDATA,
+  input        [511:0] I_AXI_RDATA,
   input        [1:0]   I_AXI_RRESP,
   input                I_AXI_RLAST,
   input                I_AXI_RVALID,
@@ -110,21 +110,18 @@ module CTU_ORIGINAL_SOURCE (
   logic         w_ram_req;
   logic [1:0]   w_ram_buffer_id;
   logic [1:0]   w_ram_plane;
-  logic [15:0]  w_ram_addr;
+  logic [16:0]  w_ram_addr;
   logic         w_ram_valid;
-  logic [127:0] w_ram_data;
+  logic [511:0] w_ram_data;
   logic         w_geometry_ok;
   logic         w_cu_owner_ok;
   logic         w_frame_geometry_ok;
+  logic         w_frame_start;
 
-  // The integration supports full-width CTUs and an eight-aligned bottom edge.
-  // The host must provide nonoverlapping, aligned surfaces and adequate strides.
-  assign w_frame_geometry_ok = (I_FRAME_WIDTH != 16'd0) &&
-                               (I_FRAME_WIDTH <= 16'd1920) &&
-                               (I_FRAME_WIDTH[6:0] == 7'd0) &&
-                               (I_FRAME_HEIGHT != 16'd0) &&
-                               (I_FRAME_HEIGHT <= 16'd1080) &&
-                               (I_FRAME_HEIGHT[2:0] == 3'd0) &&
+  // RTL05 supports exactly Full HD with 128x128 CTUs.
+  // RTL05 additionally checks nonoverlap and 32-bit address range.
+  assign w_frame_geometry_ok = (I_FRAME_WIDTH == 16'd1920) &&
+                               (I_FRAME_HEIGHT == 16'd1080) &&
                                (I_BASE_Y[11:0] == 12'd0) &&
                                (I_BASE_CB[11:0] == 12'd0) &&
                                (I_BASE_CR[11:0] == 12'd0) &&
@@ -144,6 +141,9 @@ module CTU_ORIGINAL_SOURCE (
                                ({23'd0, I_CU_CTU_ID} == r_meta[63:32]);
 
   assign O_ERROR             = r_error || w_mux_error || w_feeder_error;
+  // Allow the core to reject invalid layouts rather than masking its error
+  // with READY. Acceptance remains entirely inside the core.
+  assign w_frame_start       = I_FRAME_START && !O_ERROR && !r_active;
   assign O_FRAME_START_READY = w_frame_ready && w_frame_geometry_ok && !O_ERROR;
   assign O_FRAME_IDLE        = w_frame_ready && !r_active &&
                                w_mux_idle && !O_FEEDER_BUSY && !O_ERROR;
@@ -188,7 +188,7 @@ module CTU_ORIGINAL_SOURCE (
   CTU_INPUT_ENGINE u_ctu_input (
     .I_CLK                   (I_CLK),
     .I_RST_N                 (I_RESETN),
-    .I_FRAME_START           (I_FRAME_START && O_FRAME_START_READY),
+    .I_FRAME_START           (w_frame_start),
     .I_FRAME_WIDTH           (I_FRAME_WIDTH),
     .I_FRAME_HEIGHT          (I_FRAME_HEIGHT),
     .I_BASE_Y                (I_BASE_Y),

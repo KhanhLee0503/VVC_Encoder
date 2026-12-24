@@ -256,9 +256,9 @@ module VVC_PREDICTION_RECON_TOP (
   output logic                   O_ORIG_RD_VALID,
   output logic        [1:0]      O_ORIG_RD_BUFFER_ID,
   output logic        [1:0]      O_ORIG_RD_PLANE,
-  output logic        [15:0]     O_ORIG_RD_ADDR,
+  output logic        [16:0]     O_ORIG_RD_ADDR,
   input                          I_ORIG_RD_DATA_VALID,
-  input               [127:0]    I_ORIG_RD_DATA,
+  input               [511:0]    I_ORIG_RD_DATA,
   output logic                   O_SEMANTIC_INTRA_VALID,
   output logic        [44:0]     O_SEMANTIC_INTRA_DATA,
   output logic        [7:0]      O_SEMANTIC_INTRA_EPOCH,
@@ -300,7 +300,7 @@ module VVC_PREDICTION_RECON_TOP (
   logic          w_pred_o_intra_orig_buf_rd_valid;
   logic [2-1:0]  w_pred_o_intra_orig_buf_rd_buffer_id;
   logic [1:0]    w_pred_o_intra_orig_buf_rd_plane;
-  logic [15:0]   w_pred_o_intra_orig_buf_rd_addr;
+  logic [16:0]   w_pred_o_intra_orig_buf_rd_addr;
   logic [1:0]    w_pred_o_intra_ref_map_query_component_id;
   logic          w_pred_o_intra_ref_top_map_query_valid;
   logic [5-1:0]  w_pred_o_intra_ref_top_map_x_unit;
@@ -391,7 +391,7 @@ module VVC_PREDICTION_RECON_TOP (
   logic          w_original_rsp_valid;
   logic [127:0]  w_original_rsp_data;
   logic          w_intra_rsp_valid;
-  logic [127:0]  w_intra_rsp_data;
+  logic [511:0]  w_intra_rsp_data;
   logic          w_pred_stream_ready;
   logic          w_i_buf_rd_req;
   logic [1:0]    w_i_buf_rd_comp;

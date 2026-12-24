@@ -1,12 +1,12 @@
 //-----------------------------------------------------------
-// Description: Top-level CTU input engine with AXI4 read master.
+// Description: Standalone CTU input engine with an AXI512 read master and XOR banked storage.
 // Data/control path:
 //   Scheduler -> Issue Controller -> Fetch Engine
 //             -> AXI Read Master -> AXI interconnect/DDR controller
 //   Fetch Engine -> Buffer Pool -> downstream CTU consumer
 //   Buffer Manager tracks FREE/RESERVED/FILLING/READY/IN_USE.
 //-----------------------------------------------------------
-`timescale 1ns / 1ps
+`timescale 1ns/1ps
 
 module CTU_INPUT_ENGINE
   #(
@@ -19,10 +19,10 @@ module CTU_INPUT_ENGINE
 
     parameter int PARA_Y_DEPTH          = 2048,
     parameter int PARA_C_DEPTH          = 512,
-    parameter int PARA_BUF_ADDR_WD      = 16,
+    parameter int PARA_BUF_ADDR_WD      = 17,
 
     parameter int PARA_AXI_ADDR_WD      = 32,
-    parameter int PARA_AXI_DATA_WD      = 128,
+    parameter int PARA_AXI_DATA_WD      = 512,
     parameter int PARA_AXI_ID_WD        = 4,
     parameter int PARA_STRB_WD          = PARA_AXI_DATA_WD / 8)
   (
@@ -186,6 +186,143 @@ module CTU_INPUT_ENGINE
   logic                          w_frame_start_ready;
   logic                          w_frame_start_accept;
 
+  logic [39:0] w_surface_last_y;
+  logic [39:0] w_surface_last_u;
+  logic [39:0] w_surface_last_v;
+  logic        w_frame_layout_ok;
+  logic        w_frame_range_ok;
+  logic        w_frame_nonoverlap;
+
+  // Delivered ownership is narrower than the manager's IN_USE state:
+  // READY_TAKE reserves a pending descriptor, but a consumer is not allowed
+  // to read it before the external output handshake. A first read may share
+  // that handshake edge. Release requires previously delivered ownership.
+  logic [PARA_NUM_BUFFERS - 1:0] r_consumer_owned;
+  logic w_pool_rd_valid;
+  logic w_pool_data_valid;
+  logic [PARA_AXI_DATA_WD - 1:0] w_pool_rd_data;
+  logic r_reject_rd_valid;
+  logic w_release_accept;
+  logic w_owner_violation;
+
+  // First-fault diagnostic is sticky until reset or the next accepted frame.
+  // No additional external status port is introduced.
+  logic r_task_axi_seen;
+  (* keep = "true" *) logic r_first_fault_valid;
+  (* keep = "true" *) logic [2:0] r_first_fault_cause;
+  (* keep = "true" *) logic [PARA_CTU_TASK_WD - 1:0] r_first_fault_task;
+  (* keep = "true" *) logic [PARA_BUF_ID_W - 1:0] r_first_fault_buffer_id;
+
+  function automatic logic [39:0] fn_surface_last (
+    input logic [31:0] base,
+    input logic [15:0] stride,
+    input logic        is_luma
+  );
+    logic [39:0] stride_ext;
+    logic [39:0] offset;
+    stride_ext = {24'd0, stride};
+    if (is_luma)
+      offset = (stride_ext << 10) + (stride_ext << 5) +
+               (stride_ext << 4) + (stride_ext << 2) +
+               (stride_ext << 1) + stride_ext + 40'd3839;
+    else
+      offset = (stride_ext << 9) + (stride_ext << 4) +
+               (stride_ext << 3) + (stride_ext << 1) +
+               stride_ext + 40'd1919;
+    return {8'd0, base} + offset;
+  endfunction
+
+  // The external port list is unchanged; only the frozen AXI and read widths
+  // differ from V1. Legacy manager and FIFO use exactly four physical slots.
+  if ((PARA_CTU_SIZE != 128) || (PARA_CTU_SIZE_LOG2 != 7) ||
+      (PARA_NUM_BUFFERS != 4) || (PARA_BUF_ID_W != 2) ||
+      (PARA_TASK_QUEUE_DEPTH != 4) || (PARA_CTU_TASK_WD != 136) ||
+      (PARA_Y_DEPTH != 2048) || (PARA_C_DEPTH != 512) ||
+      (PARA_BUF_ADDR_WD != 17) || (PARA_AXI_ADDR_WD != 32) ||
+      (PARA_AXI_DATA_WD != 512) || (PARA_AXI_ID_WD != 4) ||
+      (PARA_STRB_WD != 64)) begin : G_BAD_CONFIG
+    initial $fatal(1, "CTU_INPUT_ENGINE requires frozen ARCH01B geometry");
+  end
+
+  // No extra register on the valid read-data path. Reject an unauthorized
+  // request with the same normal-latency zero response as an invalid mode.
+  assign w_pool_rd_valid = I_RST_N && I_BUF_RD_VALID &&
+                           (r_consumer_owned[I_BUF_RD_BUFFER_ID] ||
+                            (w_ctu_out_fire &&
+                             (w_ctu_out_fire_buffer_id == I_BUF_RD_BUFFER_ID)));
+  assign O_BUF_RD_DATA_VALID = w_pool_data_valid || r_reject_rd_valid;
+  assign O_BUF_RD_DATA = w_pool_data_valid ? w_pool_rd_data : '0;
+
+  // A prior response is consumed on this edge (there is no response READY).
+  // Do not release a slot if a new request to that slot is sampled here.
+  // An early or duplicate release is ignored; the consumer must retry it.
+  assign w_release_accept = I_RST_N && I_CTU_RELEASE_VALID &&
+                            r_consumer_owned[I_CTU_RELEASE_BUFFER_ID] &&
+                            !(I_BUF_RD_VALID &&
+                              (I_BUF_RD_BUFFER_ID == I_CTU_RELEASE_BUFFER_ID));
+  assign w_owner_violation = (I_BUF_RD_VALID && !w_pool_rd_valid) ||
+                             (I_CTU_RELEASE_VALID && !w_release_accept);
+
+  always_ff @(posedge I_CLK or negedge I_RST_N) begin
+    if (!I_RST_N) begin
+      r_consumer_owned <= '0;
+      r_reject_rd_valid <= 1'b0;
+    end
+    else begin
+      r_reject_rd_valid <= I_BUF_RD_VALID && !w_pool_rd_valid;
+      if (w_release_accept)
+        r_consumer_owned[I_CTU_RELEASE_BUFFER_ID] <= 1'b0;
+      if (w_ctu_out_fire)
+        r_consumer_owned[w_ctu_out_fire_buffer_id] <= 1'b1;
+    end
+  end
+
+  // The AXI master retains the previous burst cause until the next AR.
+  // An AG-rejected task which never sent AR must not inherit that cause.
+  always_ff @(posedge I_CLK or negedge I_RST_N) begin
+    if (!I_RST_N)
+      r_task_axi_seen <= 1'b0;
+    else if (w_buffer_fetch_start_valid)
+      r_task_axi_seen <= 1'b0;
+    else if (O_M_AXI_ARVALID && I_M_AXI_ARREADY)
+      r_task_axi_seen <= 1'b1;
+  end
+
+  // Diagnostic code: 1 response, 2 burst length, 3 ID, 4 task/local
+  // failure, 5 illegal consumer ownership. Legacy AXI flags/pulses remain
+  // unchanged. The failed CTU is never published; subsequent tasks can run.
+  always_ff @(posedge I_CLK or negedge I_RST_N) begin
+    if (!I_RST_N) begin
+      r_first_fault_valid     <= 1'b0;
+      r_first_fault_cause     <= '0;
+      r_first_fault_task      <= '0;
+      r_first_fault_buffer_id <= '0;
+    end
+    else if (w_frame_start_accept) begin
+      r_first_fault_valid     <= 1'b0;
+      r_first_fault_cause     <= '0;
+      r_first_fault_task      <= '0;
+      r_first_fault_buffer_id <= '0;
+    end
+    else if (!r_first_fault_valid) begin
+      if (w_fetch_error_valid) begin
+        r_first_fault_valid     <= 1'b1;
+        r_first_fault_cause     <= (r_task_axi_seen && w_axi_resp_error) ? 3'd1 :
+                                   (r_task_axi_seen && w_axi_burst_len_error) ? 3'd2 :
+                                   (r_task_axi_seen && w_axi_id_error) ? 3'd3 : 3'd4;
+        r_first_fault_task      <= w_fetch_error_task;
+        r_first_fault_buffer_id <= w_fetch_error_buffer_id;
+      end
+      else if (w_owner_violation) begin
+        r_first_fault_valid     <= 1'b1;
+        r_first_fault_cause     <= 3'd5;
+        r_first_fault_task      <= '0;
+        r_first_fault_buffer_id <= I_BUF_RD_VALID && !w_pool_rd_valid ?
+                                  I_BUF_RD_BUFFER_ID : I_CTU_RELEASE_BUFFER_ID;
+      end
+    end
+  end
+
   assign O_BUFFER_FREE_VALID     = w_buffer_free_valid;
   assign O_BUFFER_FREE_ID        = w_buffer_free_id;
   assign O_READY_BUFFER_VALID    = w_ready_buffer_valid;
@@ -204,15 +341,33 @@ module CTU_INPUT_ENGINE
   assign O_FETCH_ERROR_BUFFER_ID = w_fetch_error_buffer_id;
   assign O_FETCH_ERROR_TASK      = w_fetch_error_task;
 
-  assign w_frame_config_ok       = (I_FRAME_WIDTH != 16'd0) &
-                             (I_FRAME_HEIGHT != 16'd0);
+  // Reject invalid frames before queueing tasks. Match RTL02's geometry,
+  // alignment, padded stride, 32-bit overflow and disjoint interval checks.
+  assign w_surface_last_y = fn_surface_last(I_BASE_Y, I_STRIDE_Y, 1'b1);
+  assign w_surface_last_u = fn_surface_last(I_BASE_U, I_STRIDE_U, 1'b0);
+  assign w_surface_last_v = fn_surface_last(I_BASE_V, I_STRIDE_V, 1'b0);
+  assign w_frame_layout_ok = (I_BASE_Y[11:0] == 12'd0) &&
+                             (I_BASE_U[11:0] == 12'd0) &&
+                             (I_BASE_V[11:0] == 12'd0) &&
+                             (I_STRIDE_Y >= 16'd3840) && (I_STRIDE_Y[7:0] == 8'd0) &&
+                             (I_STRIDE_U >= 16'd1920) && (I_STRIDE_U[6:0] == 7'd0) &&
+                             (I_STRIDE_V >= 16'd1920) && (I_STRIDE_V[6:0] == 7'd0);
+  assign w_frame_range_ok = (w_surface_last_y[39:32] == 8'd0) &&
+                            (w_surface_last_u[39:32] == 8'd0) &&
+                            (w_surface_last_v[39:32] == 8'd0);
+  assign w_frame_nonoverlap =
+    ((w_surface_last_y < {8'd0, I_BASE_U}) || (w_surface_last_u < {8'd0, I_BASE_Y})) &&
+    ((w_surface_last_y < {8'd0, I_BASE_V}) || (w_surface_last_v < {8'd0, I_BASE_Y})) &&
+    ((w_surface_last_u < {8'd0, I_BASE_V}) || (w_surface_last_v < {8'd0, I_BASE_U}));
 
-  assign w_frame_start_ready     = (~w_scheduler_busy) &
-                                   (~w_issue_ctrl_busy) &
-                                   (~w_fetch_busy) &
-                                   (~w_axi_busy) &
-                                   (~w_output_ctrl_busy) &
-                                   w_all_buffers_free;
+  assign w_frame_config_ok = (I_FRAME_WIDTH == 16'd1920) &&
+                             (I_FRAME_HEIGHT == 16'd1080) &&
+                             w_frame_layout_ok && w_frame_range_ok && w_frame_nonoverlap;
+
+  assign w_frame_start_ready = I_RST_N &&
+                               !w_scheduler_busy && !w_issue_ctrl_busy &&
+                               !w_fetch_busy && !w_axi_busy && !w_output_ctrl_busy &&
+                               w_all_buffers_free && (r_consumer_owned == '0);
 
   assign w_frame_start_accept    = I_FRAME_START &
                                    w_frame_start_ready &
@@ -295,7 +450,7 @@ module CTU_INPUT_ENGINE
 
   // ------------------------------------------------------------------
   // CTU fetch engine: computes row addresses, receives read beats,
-  // normalizes samples, performs right/bottom padding, writes buffer.
+  // normalizes samples, performs bottom padding, writes buffer.
   // ------------------------------------------------------------------
   CTU_FETCH_ENGINE #(
       .PARA_NUM_BUFFERS     (PARA_NUM_BUFFERS),
@@ -402,12 +557,12 @@ module CTU_INPUT_ENGINE
         .I_BUF_WR_ADDR      (w_buf_wr_addr),
         .I_BUF_WR_DATA      (w_buf_wr_data),
         .I_BUF_WR_STRB      (w_buf_wr_strb),
-        .I_RD_VALID         (I_BUF_RD_VALID),
+        .I_RD_VALID         (w_pool_rd_valid),
         .I_RD_BUFFER_ID     (I_BUF_RD_BUFFER_ID),
         .I_RD_PLANE         (I_BUF_RD_PLANE),
         .I_RD_ADDR          (I_BUF_RD_ADDR),
-        .O_RD_DATA          (O_BUF_RD_DATA),
-        .O_RD_DATA_VALID    (O_BUF_RD_DATA_VALID));
+        .O_RD_DATA          (w_pool_rd_data),
+        .O_RD_DATA_VALID    (w_pool_data_valid));
 
   // ------------------------------------------------------------------
   // Buffer lifecycle manager
@@ -436,7 +591,7 @@ module CTU_INPUT_ENGINE
         .O_READY_BUFFER_META        (w_ready_buffer_meta),
         .I_READY_TAKE_VALID         (w_ready_take_valid),
         .I_READY_TAKE_BUFFER_ID     (w_ready_take_buffer_id),
-        .I_CTU_RELEASE_VALID        (I_CTU_RELEASE_VALID),
+        .I_CTU_RELEASE_VALID        (w_release_accept),
         .I_CTU_RELEASE_BUFFER_ID    (I_CTU_RELEASE_BUFFER_ID),
         .O_ALL_BUFFERS_FREE         (w_all_buffers_free));
 
@@ -463,4 +618,4 @@ module CTU_INPUT_ENGINE
         .O_CTU_OUT_FIRE_BUFFER_ID (w_ctu_out_fire_buffer_id),
         .O_OUTPUT_CTRL_BUSY       (w_output_ctrl_busy));
 
-endmodule : CTU_INPUT_ENGINE
+endmodule: CTU_INPUT_ENGINE

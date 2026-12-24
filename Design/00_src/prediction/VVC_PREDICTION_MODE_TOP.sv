@@ -144,8 +144,8 @@ module VVC_PREDICTION_MODE_TOP #(
   output logic                 O_INTRA_ORIG_BUF_RD_VALID,
   output logic        [2-1:0]  O_INTRA_ORIG_BUF_RD_BUFFER_ID,
   output logic        [1:0]    O_INTRA_ORIG_BUF_RD_PLANE,
-  output logic        [15:0]   O_INTRA_ORIG_BUF_RD_ADDR,
-  input               [127:0]  I_INTRA_ORIG_BUF_RD_DATA,
+  output logic        [16:0]   O_INTRA_ORIG_BUF_RD_ADDR,
+  input               [511:0]  I_INTRA_ORIG_BUF_RD_DATA,
   input                        I_INTRA_ORIG_BUF_RD_DATA_VALID,
   output logic        [1:0]    O_INTRA_REF_MAP_QUERY_COMPONENT_ID,
   output logic                 O_INTRA_REF_TOP_MAP_QUERY_VALID,
@@ -619,7 +619,8 @@ module VVC_PREDICTION_MODE_TOP #(
     .PARA_JOB_AWARE_ENABLE         (1),
     .PARA_TRIAL_MODE_ENABLE        (1),
     .PARA_FINAL_COMMIT_ENABLE      (1),
-    .PARA_TRIAL_OWNER_CHECK_ENABLE (1)
+    .PARA_TRIAL_OWNER_CHECK_ENABLE (1),
+    .PARA_NATIVE_LANES             (8)
   ) u_intra_prediction (
     .O_SEMANTIC_INTRA_VALID           (O_SEMANTIC_INTRA_VALID),
     .O_SEMANTIC_INTRA_DATA            (O_SEMANTIC_INTRA_DATA),

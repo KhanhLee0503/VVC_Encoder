@@ -1,5 +1,0 @@
-python3 tools/check_candidate.py (original baseline): CANDIDATE_SOURCE_IDENTITY_PASS rtl=362
-Archive comparison: ARCHIVE_RTL_IDENTITY_PASS 362
-New TBs: no negedge stimulus, no urandom; two isolated timing sections changed.
-Observed user screenshots: short writeback PASS; AXI negative phase failed;
-metadata slice done missing. New candidate HDL compilation/simulation NOT_RUN.

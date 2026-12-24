@@ -1,4 +1,5 @@
-// Full system pixel-driven testbench, adapted from TB_VVC_ENCODER_PIXEL_12C.
+/// Full system pixel-driven testbench, adapted from TB_VVC_ENCODER_PIXEL_12C.
+// CTU V2 / PART V2 migration: original AXI512, reference AXI256, bitstream AXI128.
 // Filterless integration: compare actual DDR writes to the accepted Recon producer.
 // All protocol samples at posedge before NBA.
 // Host stimulus after #1. Nominal behavioral DDR; not a physical DDR model.
@@ -7,7 +8,43 @@
 `define CLOSURE_BRIDGE U_DUT.u_encoder.u_datapath.u_datapath.u_encoder.u_encoder.u_system.u_syntax.U_CABAC_BRIDGE
 `define DV_RECON U_DUT.u_encoder.u_datapath.u_datapath.u_encoder.u_encoder.u_system.u_prediction_recon.u_datapath.u_recon
 `define DV_SYNTAX U_DUT.u_encoder.u_datapath.u_datapath.u_encoder.u_encoder.u_system.u_syntax.U_CABAC_BRIDGE.U_TOP.u_system
+`define DV_INTRA U_DUT.u_encoder.u_datapath.u_datapath.u_encoder.u_encoder.u_system.u_prediction_recon.u_prediction.u_intra_prediction
 module TB_VVC_ENCODER_SYSTEM;
+  // Observe the actual integrated Intra instance; never override or drive it.
+  integer intra_jobs, intra_b1_in, intra_b1_out, intra_b2_in, intra_b2_out;
+  integer intra_compat_beats;
+  integer prev_jobs, prev_b1_in, prev_b1_out, prev_b2_in, prev_b2_out, prev_compat;
+  always @(posedge i_clk) begin
+    if (!i_resetn) begin
+      intra_jobs <= 0;
+      intra_b1_in <= 0; intra_b1_out <= 0;
+      intra_b2_in <= 0; intra_b2_out <= 0;
+      intra_compat_beats <= 0;
+    end else begin
+      if (`DV_INTRA.I_JOB_VALID && `DV_INTRA.O_JOB_READY) intra_jobs <= intra_jobs+1;
+      if (`DV_INTRA.w_pred_buf_in_valid && `DV_INTRA.w_pred_buf_in_ready) intra_b1_in <= intra_b1_in+1;
+      if (`DV_INTRA.w_pred_buf_valid && `DV_INTRA.w_pred_buf_out_ready) intra_b1_out <= intra_b1_out+1;
+      if (`DV_INTRA.w_pdpc_buf_in_valid && `DV_INTRA.w_pdpc_buf_in_ready) intra_b2_in <= intra_b2_in+1;
+      if (`DV_INTRA.w_pdpc_buf_valid && `DV_INTRA.w_pdpc_buf_out_ready) intra_b2_out <= intra_b2_out+1;
+      if (`DV_INTRA.O_PRED_VALID && `DV_INTRA.I_PRED_READY) intra_compat_beats <= intra_compat_beats+1;
+      if (`DV_INTRA.w_abort) $fatal(1,"Integrated Intra unexpected abort");
+    end
+  end
+
+  task check_intra_picture;
+    if (intra_jobs<=prev_jobs || intra_b1_in<=prev_b1_in ||
+        intra_b2_in<=prev_b2_in ||
+        intra_b1_in-prev_b1_in != intra_b1_out-prev_b1_out ||
+        intra_b2_in-prev_b2_in != intra_b2_out-prev_b2_out ||
+        !`DV_INTRA.w_pred_buf_empty || !`DV_INTRA.w_pdpc_buf_empty ||
+        (pic==0 && intra_compat_beats<=prev_compat))
+      $fatal(1,"Integrated Intra coverage/drain mismatch pic=%0d",pic);
+    $display("ENCODER_INTRA_PICTURE_PASS pic=%0d jobs=%0d b1_in=%0d b1_out=%0d b2_in=%0d b2_out=%0d compat=%0d",
+      pic,intra_jobs-prev_jobs,intra_b1_in-prev_b1_in,intra_b1_out-prev_b1_out,
+      intra_b2_in-prev_b2_in,intra_b2_out-prev_b2_out,intra_compat_beats-prev_compat);
+    prev_jobs=intra_jobs; prev_b1_in=intra_b1_in; prev_b1_out=intra_b1_out;
+    prev_b2_in=intra_b2_in; prev_b2_out=intra_b2_out; prev_compat=intra_compat_beats;
+  endtask
   logic i_clk;
   logic i_resetn;
   logic i_abort;
@@ -43,7 +80,7 @@ module TB_VVC_ENCODER_SYSTEM;
   logic [1:0] i_axi_bresp;
   logic i_original_axi_arready;
   logic [3:0] i_original_axi_rid;
-  logic [127:0] i_original_axi_rdata;
+  logic [511:0] i_original_axi_rdata;
   logic [1:0] i_original_axi_rresp;
   logic i_original_axi_rlast;
   logic i_original_axi_rvalid;
@@ -404,7 +441,7 @@ module TB_VVC_ENCODER_SYSTEM;
   logic fault_test, hold_original;
   integer write_idx, write_off, write_lane, write_address, write_base;
   integer cu_idx;
-  bit original_seen [0:524287];
+  bit original_seen [0:131071];
   integer original_ctu_beats [0:134];
   bit [255:0] cell_seen;
   bit [24575:0] recon_seen;
@@ -420,7 +457,7 @@ module TB_VVC_ENCODER_SYSTEM;
   integer integer_mv_count, fractional_mv_count;
 
   bit [3:0] lane_mask;
-  logic [127:0] orig_payload;
+  logic [511:0] orig_payload;
   logic [255:0] ref_payload, write_line;
   initial i_clk=0;
   always #5 i_clk=~i_clk;
@@ -434,28 +471,28 @@ module TB_VVC_ENCODER_SYSTEM;
   assign i_axi_bresp = 2'b00;
   // A translated deterministic texture. Samples are calculated from the
   // AXI address, not from CU decisions; all three planes are 10-bit.
-  task make_original_beat(input logic [31:0] addr, output logic [127:0] data);
+  task make_original_beat(input logic [31:0] addr, output logic [511:0] data);
     integer off, rel, plane, stride, sx, sy, sample, file_offset, rc;
-    logic [127:0] file_beat;
+    logic [511:0] file_beat;
     begin
       data = '0;
       if (yuv_fd!=0) begin
         off=int'(addr)-PARA_ORIGINAL_BASE;
-        if (off>=0 && off+16<=PARA_Y_BYTES) file_offset=off;
-        else if (off>=PARA_CB_OFFSET && off+16<=PARA_CB_OFFSET+PARA_C_BYTES)
+        if (off>=0 && off+64<=PARA_Y_BYTES) file_offset=off;
+        else if (off>=PARA_CB_OFFSET && off+64<=PARA_CB_OFFSET+PARA_C_BYTES)
           file_offset=PARA_Y_BYTES+off-PARA_CB_OFFSET;
-        else if (off>=PARA_CR_OFFSET && off+16<=PARA_CR_OFFSET+PARA_C_BYTES)
+        else if (off>=PARA_CR_OFFSET && off+64<=PARA_CR_OFFSET+PARA_C_BYTES)
           file_offset=PARA_Y_BYTES+PARA_C_BYTES+off-PARA_CR_OFFSET;
         else $fatal(1,"YUV read out of plane addr=%h",addr);
         rc=$fseek(yuv_fd,pic*(PARA_Y_BYTES+2*PARA_C_BYTES)+file_offset,0);
         if (rc!=0) $fatal(1,"YUV seek failed");
         rc=$fread(file_beat,yuv_fd);
-        if (rc!=16) $fatal(1,"YUV short read");
+        if (rc!=64) $fatal(1,"YUV short read");
         // $fread packs file bytes most-significant first; AXI byte 0 is LSB.
-        for (int lane=0;lane<16;lane=lane+1) data[lane*8 +: 8]=file_beat[127-lane*8 -: 8];
-        for (int lane=0;lane<8;lane=lane+1)
+        for (int lane=0;lane<64;lane=lane+1) data[lane*8 +: 8]=file_beat[511-lane*8 -: 8];
+        for (int lane=0;lane<32;lane=lane+1)
           if (data[lane*16 +: 16]>1023) $fatal(1,"YUV sample not 10-bit");
-      end else for (int lane=0; lane<8; lane=lane+1) begin
+      end else for (int lane=0; lane<32; lane=lane+1) begin
         off = int'(addr) - PARA_ORIGINAL_BASE + 2*lane;
         plane=0; stride=1920; rel=off;
         if (off>=PARA_CB_OFFSET && off<PARA_CB_OFFSET+PARA_C_BYTES) begin
@@ -519,9 +556,20 @@ module TB_VVC_ENCODER_SYSTEM;
         foreach (original_ctu_beats[j]) original_ctu_beats[j]=0;
       end
       if (o_original_axi_arvalid && i_original_axi_arready) begin
-        if (o_original_axi_arsize!=4 || o_original_axi_arburst!=1 || o_original_axi_araddr[3:0]!=0 ||
-            (int'(o_original_axi_araddr[11:0])+(int'(o_original_axi_arlen)+1)*16)>4096)
+        if (o_original_axi_arsize!=6 || o_original_axi_arburst!=1 || o_original_axi_araddr[5:0]!=0 ||
+            (int'(o_original_axi_araddr[11:0])+(int'(o_original_axi_arlen)+1)*64)>4096)
           $fatal(1,"original AR geometry addr=%h len=%0d",o_original_axi_araddr,o_original_axi_arlen);
+        // V2 fetch issues exactly one burst per valid component CTU row.
+        oo=int'(o_original_axi_araddr)-PARA_ORIGINAL_BASE;
+        op=0; os=3840; ow=128;
+        if (oo>=PARA_CB_OFFSET && oo<PARA_CB_OFFSET+PARA_C_BYTES) begin
+          op=1; os=1920; ow=64; oo=oo-PARA_CB_OFFSET;
+        end else if (oo>=PARA_CR_OFFSET && oo<PARA_CR_OFFSET+PARA_C_BYTES) begin
+          op=2; os=1920; ow=64; oo=oo-PARA_CR_OFFSET;
+        end else if (oo<0 || oo>=PARA_Y_BYTES)
+          $fatal(1,"DV original AR outside active planes addr=%h",o_original_axi_araddr);
+        if ((oo%os)%(2*ow)!=0 || o_original_axi_arlen!=((op==0)?3:1))
+          $fatal(1,"DV original row geometry addr=%h len=%0d plane=%0d",o_original_axi_araddr,o_original_axi_arlen,op);
         orig_pending<=1; orig_addr<=o_original_axi_araddr;
         orig_left<={1'b0,o_original_axi_arlen}+9'd1; orig_id<=o_original_axi_arid;
       end
@@ -534,8 +582,8 @@ module TB_VVC_ENCODER_SYSTEM;
         else if (oo<0 || oo>=PARA_Y_BYTES) $fatal(1,"DV original invalid addr=%h",orig_addr);
         ox=(oo%os)/2; oy=oo/os; ow=(op==0)?128:64;
         oc=(oy/ow)*15+ox/ow;
-        oi=(int'(orig_addr)-PARA_ORIGINAL_BASE)/16;
-        if (oc<0 || oc>=135 || oi<0 || oi>=524288 || (ox%ow)+8>ow ||
+        oi=(int'(orig_addr)-PARA_ORIGINAL_BASE)/64;
+        if (oc<0 || oc>=135 || oi<0 || oi>=131072 || (ox%ow)+32>ow ||
             original_seen[oi] || $isunknown(i_original_axi_rdata))
           $fatal(1,"DV original duplicate/range ctu=%0d addr=%h",oc,orig_addr);
         // Response contents are generated from the independent input file/pattern.
@@ -547,7 +595,7 @@ module TB_VVC_ENCODER_SYSTEM;
         orig_words=orig_words+1;
         i_original_axi_rvalid<=0;
         if (orig_left==1) orig_pending<=0;
-        else begin orig_left<=orig_left-1; orig_addr<=orig_addr+16; end
+        else begin orig_left<=orig_left-1; orig_addr<=orig_addr+64; end
       end else if (!i_original_axi_rvalid && orig_pending && !hold_original && lfsr[16:15]!=0) begin
         make_original_beat(orig_addr,orig_payload);
         i_original_axi_rdata<=orig_payload; i_original_axi_rid<=orig_id;
@@ -936,7 +984,7 @@ module TB_VVC_ENCODER_SYSTEM;
             recon_comp_count[0]!=((ctus<120)?16384:7168) ||
             recon_comp_count[1]!=((ctus<120)?4096:1792) ||
             recon_comp_count[2]!=((ctus<120)?4096:1792) ||
-            original_ctu_beats[ctus]!=((ctus<120)?3072:1344) ||
+            original_ctu_beats[ctus]!=((ctus<120)?768:336) ||
             pending_residual || pending_recon || cu_retires!=cu_records || (pic==0 && inter_cus!=0))
           $fatal(1,"DV CTU coverage ctu=%0d cells=%0d recon=%0d original=%0d cu_retire=%0d records=%0d",ctus,cu_area,recon_count,original_ctu_beats[ctus],cu_retires,cu_records);
         $display("DV_CTU_COVERAGE_PASS id=%0d cells=%0d recon=%0d original_beats=%0d coeff_words=%0d groups_total=%0d",ctus,cu_area,recon_count,original_ctu_beats[ctus],coeff_count,groups_checked);
@@ -1181,7 +1229,7 @@ module TB_VVC_ENCODER_SYSTEM;
         slice_ends!=1 || node_records!=node_total || cu_commits!=cu_records ||
         cu_retires!=cu_records || intra_records!=cu_records-inter_cus ||
         write_rows!=PARA_FRAME_ROWS || write_y!=518400 || write_cb!=129600 || write_cr!=129600 ||
-        coeff_total!=777600 || groups_checked==0 || orig_words!=388800 ||
+        coeff_total!=777600 || groups_checked==0 || orig_words!=97200 ||
         (pic==0 && (ref_words!=0 || inter_cus!=0)) || (pic!=0 && (ref_words==0 || inter_cus==0)) ||
         orig_pending || ref_pending || aw_pending || w_pending || i_axi_bvalid ||
         i_axi_rvalid || i_original_axi_rvalid ||
@@ -1191,6 +1239,7 @@ module TB_VVC_ENCODER_SYSTEM;
       $fatal(1,"DV full picture acceptance pic=%0d ctus=%0d blocks=%0d records=%0d inter=%0d bytes=%0d",
         pic,ctus,o_filtered_block_count,cu_records,inter_cus,bs_count);
     if(cbf_cus==0) $fatal(1,"DV coverage no nonzero residual");
+    check_intra_picture();
     if(host_end_cycle<=host_start_cycle) $fatal(1,"DV bad picture timestamp");
     for(int j=0;j<bs_count;j++) $fwrite(bit_fd,"%c",bs_mem[j]);
     capture_recon_plane(0,PARA_Y_BYTES);
@@ -1267,8 +1316,17 @@ module TB_VVC_ENCODER_SYSTEM;
       if(!short_fd) $fatal(1,"DV output open failed");
       $fdisplay(short_fd,"scenario,ctus,cu_records,bins,coeff_words,groups,elapsed_cycles,picture_fps,compression");
     end
-    $display("DV_TB_V1_START scenario=%s target=%0d seed=5bcd1234 cap=%0d",scenario,target_ctus,cap_bytes);
-    repeat(5) tick(); i_resetn=1; repeat(3) tick();
+    $display("DV_TB_AXI512_START scenario=%s target=%0d seed=5bcd1234 cap=%0d",scenario,target_ctus,cap_bytes);
+    prev_jobs=0; prev_b1_in=0; prev_b1_out=0; prev_b2_in=0; prev_b2_out=0; prev_compat=0;
+    repeat(5) tick(); i_resetn=1; repeat(3) tick(); 
+    if (`DV_INTRA.PARA_NATIVE_LANES!=8 ||
+        `DV_INTRA.U_PRED_TO_PDPC_BUFFER.PARA_PAYLOAD_WD!=146 ||
+        `DV_INTRA.U_PDPC_TO_OUTPUT_BUFFER.PARA_PAYLOAD_WD!=154 ||
+        $bits(`DV_INTRA.O_PRED_DATA)!=40)
+      $fatal(1,"Wrong integrated Intra build");
+    $display("ENCODER_INTRA_BUILD lanes=%0d b1=%0d b2=%0d compat_width=%0d",
+      `DV_INTRA.PARA_NATIVE_LANES,`DV_INTRA.U_PRED_TO_PDPC_BUFFER.PARA_PAYLOAD_WD,
+      `DV_INTRA.U_PDPC_TO_OUTPUT_BUFFER.PARA_PAYLOAD_WD,$bits(`DV_INTRA.O_PRED_DATA));
     if(U_DUT.PARA_MTS_MODE!=0 || U_DUT.u_encoder.PARA_MTS_MODE!=0) $fatal(1,"DV wrong profile");
     for(pic=0;pic<picture_limit;pic++) begin
       i_picture_id=16'(pic); i_picture_is_i=(pic==0); i_picture_start_valid=1;
@@ -1315,3 +1373,5 @@ endmodule: TB_VVC_ENCODER_SYSTEM
 `undef CLOSURE_BRIDGE
 `undef DV_RECON
 `undef DV_SYNTAX
+
+`undef DV_INTRA
