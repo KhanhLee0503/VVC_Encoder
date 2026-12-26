@@ -6,6 +6,298 @@
 #include "VTB_VVC_ENCODER_SYSTEM__Syms.h"
 #include "VTB_VVC_ENCODER_SYSTEM___024root.h"
 
+extern const VlUnpacked<CData/*3:0*/, 128> VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hf1fbe4c0_0;
+extern const VlUnpacked<CData/*2:0*/, 128> VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h71387e84_0;
+extern const VlUnpacked<CData/*0:0*/, 128> VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h668fbda3_0;
+extern const VlUnpacked<SData/*14:0*/, 16> VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hd0971676_0;
+
+VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__7(VTB_VVC_ENCODER_SYSTEM___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VTB_VVC_ENCODER_SYSTEM__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__7\n"); );
+    // Init
+    CData/*6:0*/ __Vtableidx107;
+    __Vtableidx107 = 0;
+    CData/*3:0*/ __Vtableidx108;
+    __Vtableidx108 = 0;
+    CData/*6:0*/ __Vtableidx112;
+    __Vtableidx112 = 0;
+    CData/*3:0*/ __Vtableidx113;
+    __Vtableidx113 = 0;
+    // Body
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[0U] 
+        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
+                                                   & ((IData)(0x40U) 
+                                                      + 
+                                                      VL_EXTENDS_II(29,28, 
+                                                                    (0xfffffffU 
+                                                                     & vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[0U])))), 7U));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[1U] 
+        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
+                                                   & ((IData)(0x40U) 
+                                                      + 
+                                                      VL_EXTENDS_II(29,28, 
+                                                                    (0xfffffffU 
+                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[1U] 
+                                                                         << 4U) 
+                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[0U] 
+                                                                           >> 0x1cU)))))), 7U));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[2U] 
+        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
+                                                   & ((IData)(0x40U) 
+                                                      + 
+                                                      VL_EXTENDS_II(29,28, 
+                                                                    (0xfffffffU 
+                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[2U] 
+                                                                         << 8U) 
+                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[1U] 
+                                                                           >> 0x18U)))))), 7U));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[3U] 
+        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
+                                                   & ((IData)(0x40U) 
+                                                      + 
+                                                      VL_EXTENDS_II(29,28, 
+                                                                    (0xfffffffU 
+                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[3U] 
+                                                                         << 0xcU) 
+                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[2U] 
+                                                                           >> 0x14U)))))), 7U));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_extended_input[0U] 
+        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
+                                               & vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[0U])));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_extended_input[1U] 
+        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
+                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[1U] 
+                                                   << 4U) 
+                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[0U] 
+                                                     >> 0x1cU)))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_extended_input[2U] 
+        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
+                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[2U] 
+                                                   << 8U) 
+                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[1U] 
+                                                     >> 0x18U)))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_extended_input[3U] 
+        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
+                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[3U] 
+                                                   << 0xcU) 
+                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[2U] 
+                                                     >> 0x14U)))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__w_col_scale_in_valid 
+        = ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA_VALID) 
+           & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT____VdfgTmp_hbca79e53__0));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_col_raw_fire 
+        = ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA_VALID) 
+           & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__w_col_raw_ready));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__w_it_ready 
+        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_allow_col) 
+           & (IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.I_DATA_READY));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[0U] 
+        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
+                                                   & ((IData)(0x200U) 
+                                                      + 
+                                                      VL_EXTENDS_II(29,28, 
+                                                                    (0xfffffffU 
+                                                                     & vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[0U])))), 0xaU));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[1U] 
+        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
+                                                   & ((IData)(0x200U) 
+                                                      + 
+                                                      VL_EXTENDS_II(29,28, 
+                                                                    (0xfffffffU 
+                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[1U] 
+                                                                         << 4U) 
+                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[0U] 
+                                                                           >> 0x1cU)))))), 0xaU));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[2U] 
+        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
+                                                   & ((IData)(0x200U) 
+                                                      + 
+                                                      VL_EXTENDS_II(29,28, 
+                                                                    (0xfffffffU 
+                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[2U] 
+                                                                         << 8U) 
+                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[1U] 
+                                                                           >> 0x18U)))))), 0xaU));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[3U] 
+        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
+                                                   & ((IData)(0x200U) 
+                                                      + 
+                                                      VL_EXTENDS_II(29,28, 
+                                                                    (0xfffffffU 
+                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[3U] 
+                                                                         << 0xcU) 
+                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[2U] 
+                                                                           >> 0x14U)))))), 0xaU));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_extended_input[0U] 
+        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
+                                               & vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[0U])));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_extended_input[1U] 
+        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
+                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[1U] 
+                                                   << 4U) 
+                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[0U] 
+                                                     >> 0x1cU)))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_extended_input[2U] 
+        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
+                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[2U] 
+                                                   << 8U) 
+                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[1U] 
+                                                     >> 0x18U)))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_extended_input[3U] 
+        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
+                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[3U] 
+                                                   << 0xcU) 
+                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[2U] 
+                                                     >> 0x14U)))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__w_row_scale_in_valid 
+        = ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA_VALID) 
+           & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT____VdfgTmp_hdd45bd79__0));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_row_raw_fire 
+        = ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA_VALID) 
+           & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__w_row_raw_ready));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_mem_read_fire 
+        = ((0U != (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_fifo_count)) 
+           & ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.I_DATA_READY) 
+              & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_allow_row)));
+    if (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_primary_transform.O_TU_START) {
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_is_irap 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__r_is_irap;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_height_size 
+            = vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_primary_transform.__PVT__u_tq_2d_transform_controller__DOT__r_column_height;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_width_size 
+            = vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_primary_transform.__PVT__u_tq_2d_transform_controller__DOT__r_column_width;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_prime 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__r_qp_prime;
+    } else {
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_is_irap 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__r_is_irap;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_height_size 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__r_tu_height_size;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_width_size 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__r_tu_width_size;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_prime 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__r_qp_prime;
+    }
+    if (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_primary_transform.O_TU_START) {
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_is_irap 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__r_is_irap;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_height_size 
+            = vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_primary_transform.__PVT__u_tq_2d_transform_controller__DOT__r_column_height;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_width_size 
+            = vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_primary_transform.__PVT__u_tq_2d_transform_controller__DOT__r_column_width;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_prime 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__r_qp_prime;
+    } else {
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_is_irap 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__r_is_irap;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_height_size 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__r_tu_height_size;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_width_size 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__r_tu_width_size;
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_prime 
+            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__r_qp_prime;
+    }
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_in_fire 
+        = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_quant__DOT__r_valid) 
+            >> 3U) & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__w_it_ready));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_row_first 
+        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_mem_read_fire) 
+           & (0U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_row_state)));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_row_final_input 
+        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_mem_read_fire) 
+           & ((0U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_row_state))
+               ? (1U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_row_first_total_beats))
+               : ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_row_input_count) 
+                  == (0x1ffU & ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_row_total_beats) 
+                                - (IData)(1U))))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_read_issue 
+        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_active) 
+           & (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_issue_count) 
+               < (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_total_beats)) 
+              & (2U > (7U & (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_fifo_count) 
+                              + (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_pipe_valid)) 
+                             - (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_mem_read_fire))))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum 
+        = (0xfU & ((IData)(4U) + ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_width_size) 
+                                  + (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_height_size))));
+    __Vtableidx107 = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_prime;
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_per 
+        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hf1fbe4c0_0
+        [__Vtableidx107];
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_rem 
+        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h71387e84_0
+        [__Vtableidx107];
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_valid 
+        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h668fbda3_0
+        [__Vtableidx107];
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum 
+        = (0xfU & ((IData)(4U) + ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_width_size) 
+                                  + (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_height_size))));
+    __Vtableidx112 = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_prime;
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_per 
+        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hf1fbe4c0_0
+        [__Vtableidx112];
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_rem 
+        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h71387e84_0
+        [__Vtableidx112];
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_valid 
+        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h668fbda3_0
+        [__Vtableidx112];
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_col_first 
+        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_in_fire) 
+           & (0U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_col_state)));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_col_final_input 
+        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_in_fire) 
+           & ((0U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_col_state))
+               ? (1U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_first_total_beats))
+               : ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_col_input_count) 
+                  == (0x1ffU & ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_col_total_beats) 
+                                - (IData)(1U))))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_rd_bank_en[0U] = 0U;
+    if (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_read_issue) 
+         & (~ (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_buffer_id)))) {
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_rd_bank_en[0U] = 0xfU;
+    }
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_rd_bank_en[1U] = 0U;
+    if (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_read_issue) 
+         & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_buffer_id))) {
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_rd_bank_en[1U] = 0xfU;
+    }
+    __Vtableidx108 = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_rem) 
+                       << 1U) | (1U & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum)));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_quant_scale 
+        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hd0971676_0
+        [__Vtableidx108];
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_qbits_wide 
+        = (0x3fU & ((IData)(0xeU) + ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_per) 
+                                     + (0xfU & (((IData)(5U) 
+                                                 - 
+                                                 VL_SHIFTR_III(4,4,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum), 1U)) 
+                                                - (1U 
+                                                   & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum)))))));
+    __Vtableidx113 = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_rem) 
+                       << 1U) | (1U & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum)));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_quant_scale 
+        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hd0971676_0
+        [__Vtableidx113];
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_qbits_wide 
+        = (0x3fU & ((IData)(0xeU) + ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_per) 
+                                     + (0xfU & (((IData)(5U) 
+                                                 - 
+                                                 VL_SHIFTR_III(4,4,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum), 1U)) 
+                                                - (1U 
+                                                   & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum)))))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_round_offset 
+        = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_is_irap)
+             ? 0xabU : 0x55U) << (0x1fU & ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_qbits_wide) 
+                                           - (IData)(9U))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_round_offset 
+        = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_is_irap)
+             ? 0xabU : 0x55U) << (0x1fU & ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_qbits_wide) 
+                                           - (IData)(9U))));
+}
+
 VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__0(VTB_VVC_ENCODER_SYSTEM___024root* vlSelf);
 VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__1(VTB_VVC_ENCODER_SYSTEM___024root* vlSelf);
 VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__2(VTB_VVC_ENCODER_SYSTEM___024root* vlSelf);
@@ -78,7 +370,6 @@ void VTB_VVC_ENCODER_SYSTEM_IME_SAD_TREE__Pa___nba_sequent__TOP__TB_VVC_ENCODER_
 void VTB_VVC_ENCODER_SYSTEM_IME_SAD_TREE__Pa___nba_sequent__TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_inter_prediction__DOT__U_IME_TOP__DOT__u_systolic_bank__DOT__GEN_TILE_ROWS__BRA__3__KET____DOT__GEN_TILE_COLS__BRA__1__KET____DOT__u_tile_tree__2(VTB_VVC_ENCODER_SYSTEM_IME_SAD_TREE__Pa* vlSelf);
 void VTB_VVC_ENCODER_SYSTEM_IME_SAD_TREE__Pa___nba_sequent__TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_inter_prediction__DOT__U_IME_TOP__DOT__u_systolic_bank__DOT__GEN_TILE_ROWS__BRA__3__KET____DOT__GEN_TILE_COLS__BRA__2__KET____DOT__u_tile_tree__2(VTB_VVC_ENCODER_SYSTEM_IME_SAD_TREE__Pa* vlSelf);
 void VTB_VVC_ENCODER_SYSTEM_IME_SAD_TREE__Pa___nba_sequent__TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_inter_prediction__DOT__U_IME_TOP__DOT__u_systolic_bank__DOT__GEN_TILE_ROWS__BRA__3__KET____DOT__GEN_TILE_COLS__BRA__3__KET____DOT__u_tile_tree__2(VTB_VVC_ENCODER_SYSTEM_IME_SAD_TREE__Pa* vlSelf);
-VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__7(VTB_VVC_ENCODER_SYSTEM___024root* vlSelf);
 VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM_TQ_UNIFIED_1D_TRANSFORM_ENGINE___stl_sequent__TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_primary_transform__u_tq_2d_transform_controller__DOT__u_row_transform__2(VTB_VVC_ENCODER_SYSTEM_TQ_UNIFIED_1D_TRANSFORM_ENGINE* vlSelf);
 VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM_TQ_UNIFIED_1D_TRANSFORM_ENGINE___stl_sequent__TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_primary_transform__u_tq_2d_transform_controller__DOT__u_column_transform__2(VTB_VVC_ENCODER_SYSTEM_TQ_UNIFIED_1D_TRANSFORM_ENGINE* vlSelf);
 VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM_TQ_UNIFIED_1D_TRANSFORM_ENGINE___stl_sequent__TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_primary_transform__u_tq_2d_transform_controller__DOT__u_row_transform__2(VTB_VVC_ENCODER_SYSTEM_TQ_UNIFIED_1D_TRANSFORM_ENGINE* vlSelf);

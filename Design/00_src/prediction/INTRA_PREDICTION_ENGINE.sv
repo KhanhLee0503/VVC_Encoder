@@ -43,7 +43,7 @@ module INTRA_PREDICTION_ENGINE #(
   parameter  PARA_TRIAL_MODE_ENABLE        = 0,
   parameter  PARA_FINAL_COMMIT_ENABLE      = PARA_TRIAL_MODE_ENABLE,
   parameter  PARA_TRIAL_OWNER_CHECK_ENABLE = PARA_TRIAL_MODE_ENABLE,
-  parameter int unsigned PARA_NATIVE_LANES  = 8,
+  parameter int unsigned PARA_NATIVE_LANES  = 32,
   localparam PARA_NATIVE_DATA_WD            = 10 * PARA_NATIVE_LANES,
   localparam PARA_GROUP_ID_WD               = 10 - $clog2(PARA_NATIVE_LANES),
   localparam PARA_PRED_DATA_WD             = PARA_PIXEL_WD * PARA_PIXELS_PER_BEAT,
@@ -1316,6 +1316,24 @@ assign w_pred_to_pdpc_valid = (r_candidate_live && w_pred_buf_meta_ok && w_pred_
 assign w_pred_buf_out_ready = r_candidate_live && w_pred_buf_meta_ok &&
   w_pred_to_pdpc_ready[r_active_core_select];
 
+// DEBUG-02B: match Planar's reference-bank policy at atomic admission.
+// The registered descriptor and reference lease are immutable at w_start.
+// No filtered-valid fallback: Planar itself checks filtered availability.
+// Angular/DC/chroma policy is intentionally unchanged in this diagnostic patch.
+logic w_pdpc_use_filtered;
+logic [3:0] w_pdpc_size_sum;
+logic [(64*PARA_CONTAINER_WD)-1:0] w_pdpc_top_ref, w_pdpc_left_ref;
+logic [PARA_CONTAINER_WD-1:0] w_pdpc_tl_ref;
+assign w_pdpc_size_sum = {1'b0,w_desc_width_code} + {1'b0,w_desc_height_code};
+assign w_pdpc_use_filtered = (w_desc_core_select == 2'd0) &&
+  (w_desc_owner[1:0] == PARA_COMPONENT_Y) &&
+  (w_desc_width_code >= 3'd3 && w_desc_width_code <= 3'd5) &&
+  (w_desc_height_code >= 3'd3 && w_desc_height_code <= 3'd5) &&
+  (w_pdpc_size_sum > 4'd5);
+assign w_pdpc_top_ref  = w_pdpc_use_filtered ? r_ref_filt_top  : r_ref_unfilt_top;
+assign w_pdpc_left_ref = w_pdpc_use_filtered ? r_ref_filt_left : r_ref_unfilt_left;
+assign w_pdpc_tl_ref   = w_pdpc_use_filtered ? r_ref_filt_tl   : r_ref_unfilt_tl;
+
 INTRA_ANGULAR_ANGLE_LUT U_PDPC_ANGLE_LUT (
   .I_ANGULAR_MODE(w_desc_mapped_mode), .O_MODE_VALID(), .O_INTRA_PRED_ANGLE(),
   .O_INV_ANGLE_ABS(w_pdpc_inv_angle_abs), .O_ANGLE_NEGATIVE(), .O_ANGLE_ZERO(), .O_REF_FILTER_FLAG()
@@ -1330,7 +1348,8 @@ INTRA_PDPC_SHARED_32 #(
   .I_WIDTH_CODE({4{w_desc_width_code}}), .I_HEIGHT_CODE({4{w_desc_height_code}}),
   .I_MAPPED_MODE({4{w_desc_mapped_mode}}),
   .I_INV_ANGLE_ABS({4{((w_desc_core_select < 2'd2) ? 15'd0 : w_pdpc_inv_angle_abs)}}),
-  .I_TOP_REF({4{r_ref_unfilt_top}}), .I_LEFT_REF({4{r_ref_unfilt_left}}), .I_TL_REF({4{r_ref_unfilt_tl}}),
+  .I_TOP_REF({4{w_pdpc_top_ref}}), .I_LEFT_REF({4{w_pdpc_left_ref}}),
+  .I_TL_REF({4{w_pdpc_tl_ref}}),
   .I_VALID(w_pred_to_pdpc_valid), .O_READY(w_pred_to_pdpc_ready), .I_PRED_SAMPLE({4{w_pred_buf_data}}),
   .I_OWNER({4{w_pred_buf_owner}}), .I_CANDIDATE_ID({4{w_pred_buf_candidate}}), .I_CORE_SELECT({4{w_pred_buf_core}}),
   .I_GROUP_ID({4{w_pred_buf_group}}), .I_LANE_MASK({4{w_pred_buf_mask}}), .I_FIRST({4{w_pred_buf_first}}), .I_LAST({4{w_pred_buf_last}}),

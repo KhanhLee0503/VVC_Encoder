@@ -432,53 +432,53 @@
 %Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1106:21: Cell pin connected by name with empty reference: 'O_CANDIDATE_ADDR'
  1106 |   .O_CACHE_ADDR(), .O_CANDIDATE_ADDR(),
       |                     ^~~~~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1320:41: Cell pin connected by name with empty reference: 'O_MODE_VALID'
- 1320 |   .I_ANGULAR_MODE(w_desc_mapped_mode), .O_MODE_VALID(), .O_INTRA_PRED_ANGLE(),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1338:41: Cell pin connected by name with empty reference: 'O_MODE_VALID'
+ 1338 |   .I_ANGULAR_MODE(w_desc_mapped_mode), .O_MODE_VALID(), .O_INTRA_PRED_ANGLE(),
       |                                         ^~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1320:58: Cell pin connected by name with empty reference: 'O_INTRA_PRED_ANGLE'
- 1320 |   .I_ANGULAR_MODE(w_desc_mapped_mode), .O_MODE_VALID(), .O_INTRA_PRED_ANGLE(),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1338:58: Cell pin connected by name with empty reference: 'O_INTRA_PRED_ANGLE'
+ 1338 |   .I_ANGULAR_MODE(w_desc_mapped_mode), .O_MODE_VALID(), .O_INTRA_PRED_ANGLE(),
       |                                                          ^~~~~~~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1321:44: Cell pin connected by name with empty reference: 'O_ANGLE_NEGATIVE'
- 1321 |   .O_INV_ANGLE_ABS(w_pdpc_inv_angle_abs), .O_ANGLE_NEGATIVE(), .O_ANGLE_ZERO(), .O_REF_FILTER_FLAG()
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1339:44: Cell pin connected by name with empty reference: 'O_ANGLE_NEGATIVE'
+ 1339 |   .O_INV_ANGLE_ABS(w_pdpc_inv_angle_abs), .O_ANGLE_NEGATIVE(), .O_ANGLE_ZERO(), .O_REF_FILTER_FLAG()
       |                                            ^~~~~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1321:65: Cell pin connected by name with empty reference: 'O_ANGLE_ZERO'
- 1321 |   .O_INV_ANGLE_ABS(w_pdpc_inv_angle_abs), .O_ANGLE_NEGATIVE(), .O_ANGLE_ZERO(), .O_REF_FILTER_FLAG()
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1339:65: Cell pin connected by name with empty reference: 'O_ANGLE_ZERO'
+ 1339 |   .O_INV_ANGLE_ABS(w_pdpc_inv_angle_abs), .O_ANGLE_NEGATIVE(), .O_ANGLE_ZERO(), .O_REF_FILTER_FLAG()
       |                                                                 ^~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1321:82: Cell pin connected by name with empty reference: 'O_REF_FILTER_FLAG'
- 1321 |   .O_INV_ANGLE_ABS(w_pdpc_inv_angle_abs), .O_ANGLE_NEGATIVE(), .O_ANGLE_ZERO(), .O_REF_FILTER_FLAG()
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1339:82: Cell pin connected by name with empty reference: 'O_REF_FILTER_FLAG'
+ 1339 |   .O_INV_ANGLE_ABS(w_pdpc_inv_angle_abs), .O_ANGLE_NEGATIVE(), .O_ANGLE_ZERO(), .O_REF_FILTER_FLAG()
       |                                                                                  ^~~~~~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1422:4: Cell pin connected by name with empty reference: 'O_RD_DONE'
- 1422 |   .O_RD_DONE(), .I_RELEASE(w_mem_release), .O_ERROR(w_store_error)
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1441:4: Cell pin connected by name with empty reference: 'O_RD_DONE'
+ 1441 |   .O_RD_DONE(), .I_RELEASE(w_mem_release), .O_ERROR(w_store_error)
       |    ^~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1455:4: Cell pin connected by name with empty reference: 'O_NATIVE_VALID'
- 1455 |   .O_NATIVE_VALID(), .I_NATIVE_READY(1'b0), .O_NATIVE_DATA(), .O_NATIVE_MASK(),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1474:4: Cell pin connected by name with empty reference: 'O_NATIVE_VALID'
+ 1474 |   .O_NATIVE_VALID(), .I_NATIVE_READY(1'b0), .O_NATIVE_DATA(), .O_NATIVE_MASK(),
       |    ^~~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1455:46: Cell pin connected by name with empty reference: 'O_NATIVE_DATA'
- 1455 |   .O_NATIVE_VALID(), .I_NATIVE_READY(1'b0), .O_NATIVE_DATA(), .O_NATIVE_MASK(),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1474:46: Cell pin connected by name with empty reference: 'O_NATIVE_DATA'
+ 1474 |   .O_NATIVE_VALID(), .I_NATIVE_READY(1'b0), .O_NATIVE_DATA(), .O_NATIVE_MASK(),
       |                                              ^~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1455:64: Cell pin connected by name with empty reference: 'O_NATIVE_MASK'
- 1455 |   .O_NATIVE_VALID(), .I_NATIVE_READY(1'b0), .O_NATIVE_DATA(), .O_NATIVE_MASK(),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1474:64: Cell pin connected by name with empty reference: 'O_NATIVE_MASK'
+ 1474 |   .O_NATIVE_VALID(), .I_NATIVE_READY(1'b0), .O_NATIVE_DATA(), .O_NATIVE_MASK(),
       |                                                                ^~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1457:65: Cell pin connected by name with empty reference: 'O_CANDIDATE_ID'
- 1457 |   .O_COMPAT_MASK(O_PRED_LANE_VALID), .O_OWNER(w_output_owner), .O_CANDIDATE_ID(), .O_CORE_SELECT(),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1476:65: Cell pin connected by name with empty reference: 'O_CANDIDATE_ID'
+ 1476 |   .O_COMPAT_MASK(O_PRED_LANE_VALID), .O_OWNER(w_output_owner), .O_CANDIDATE_ID(), .O_CORE_SELECT(),
       |                                                                 ^~~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1457:84: Cell pin connected by name with empty reference: 'O_CORE_SELECT'
- 1457 |   .O_COMPAT_MASK(O_PRED_LANE_VALID), .O_OWNER(w_output_owner), .O_CANDIDATE_ID(), .O_CORE_SELECT(),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1476:84: Cell pin connected by name with empty reference: 'O_CORE_SELECT'
+ 1476 |   .O_COMPAT_MASK(O_PRED_LANE_VALID), .O_OWNER(w_output_owner), .O_CANDIDATE_ID(), .O_CORE_SELECT(),
       |                                                                                    ^~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1458:26: Cell pin connected by name with empty reference: 'O_MAPPED_MODE'
- 1458 |   .O_MODE(O_PRED_MODE), .O_MAPPED_MODE(), .O_CU_X(O_PRED_CU_X), .O_CU_Y(O_PRED_CU_Y),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1477:26: Cell pin connected by name with empty reference: 'O_MAPPED_MODE'
+ 1477 |   .O_MODE(O_PRED_MODE), .O_MAPPED_MODE(), .O_CU_X(O_PRED_CU_X), .O_CU_Y(O_PRED_CU_Y),
       |                          ^~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1459:74: Cell pin connected by name with empty reference: 'O_GROUP_ID'
- 1459 |   .O_WIDTH_CODE(O_PRED_WIDTH_CODE), .O_HEIGHT_CODE(O_PRED_HEIGHT_CODE), .O_GROUP_ID(),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1478:74: Cell pin connected by name with empty reference: 'O_GROUP_ID'
+ 1478 |   .O_WIDTH_CODE(O_PRED_WIDTH_CODE), .O_HEIGHT_CODE(O_PRED_HEIGHT_CODE), .O_GROUP_ID(),
       |                                                                          ^~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1462:4: Cell pin connected by name with empty reference: 'O_NATIVE_SOURCE_DONE'
- 1462 |   .O_NATIVE_SOURCE_DONE(), .O_CAND_RD_DONE(w_cand_rd_done), .O_CR_OUTPUT_DONE(w_cr_output_done),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1481:4: Cell pin connected by name with empty reference: 'O_NATIVE_SOURCE_DONE'
+ 1481 |   .O_NATIVE_SOURCE_DONE(), .O_CAND_RD_DONE(w_cand_rd_done), .O_CR_OUTPUT_DONE(w_cr_output_done),
       |    ^~~~~~~~~~~~~~~~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1463:4: Cell pin connected by name with empty reference: 'O_DONE'
- 1463 |   .O_DONE(), .O_BUSY(w_router_busy), .O_ERROR(w_router_error)
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1482:4: Cell pin connected by name with empty reference: 'O_DONE'
+ 1482 |   .O_DONE(), .O_BUSY(w_router_busy), .O_ERROR(w_router_error)
       |    ^~~~~~
-%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1538:4: Cell pin connected by name with empty reference: 'O_MAP_UPDATE_DONE'
- 1538 |   .O_MAP_UPDATE_DONE         (),
+%Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_PREDICTION_ENGINE.sv:1557:4: Cell pin connected by name with empty reference: 'O_MAP_UPDATE_DONE'
+ 1557 |   .O_MAP_UPDATE_DONE         (),
       |    ^~~~~~~~~~~~~~~~~
 %Warning-PINCONNECTEMPTY: 00_src/prediction/INTRA_SYNTAX_SUBSYSTEM.sv:467:4: Cell pin connected by name with empty reference: 'O_BUSY'
   467 |   .O_BUSY               (),

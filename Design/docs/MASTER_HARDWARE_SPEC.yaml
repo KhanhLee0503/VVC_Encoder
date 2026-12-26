@@ -1,174 +1,210 @@
+# Project-wide hardware specification. YAML 1.2-compatible.
+# Values describe the approved design profile, NOT a measured physical result.
 document:
-  title: H.266/VVC Encoder Master Hardware Specification
-  schema_version: 1
-  revision: '1.7-tu-id-lifecycle-candidate'
-  date: '2026-12-18'
-  status: TU_ID_REPAIR_CANDIDATE_PENDING_XSIM
-  authority: Current production scope; supersedes contradictory historical feature proposals. Exact RTL behavior
-    is determined by the source and discrepancies must be reported.
+  title: H.266/VVC restricted hardware encoder — master specification
+  schema_version: 2
+  revision: DOC-REFRESH-02
+  date: '2026-12-25'
+  status: FUNCTIONAL_CLOSURE_OPEN
+  authority: >
+    Frozen thesis scope and source-inspected INT01 reference. Latest Windows
+    build identity is unverified. Actual RTL governs implemented behavior;
+    discrepancies are blockers, not permission to silently alter scope.
+  project_context: ../PROJECT_CONTEXT.md
+  agent_rules: ../AGENTS.md
+  architecture: ARCHITECTURE.md
+  interface_contract: INTERFACE_CONTRACT.md
+  evidence: ../VVC_CURRENT_EVIDENCE.md
+  source_register: ../VVC_SOURCE_BASELINES.md
+  roadmap: ../VVC_NEXT_STEPS.md
+
 baseline:
-  source_count: 346
   production_top: VVC_ENCODER_SYSTEM_TOP
-  rtl_snapshot: VVC_ENCODER_TU_ID_REPAIR.zip
-  parent_source_archive: VVC_ENCODER_CLEAN02.zip
-  parent_source_manifest: docs/CLEAN02_SOURCE_SHA256.json
-  filelist: 00_src/encoder.f
-  source_hashes: docs/SOURCE_SHA256.json
-  verification_status: docs/VERIFICATION_MATRIX.csv
+  reference_archive: INTRA_V2_INT01_FULL_ENCODER_REGRESSION_V1.zip
+  reference_source_count_sv: 358
+  reference_filelist: Design/00_src/encoder.f
+  reference_filelist_sha256: c6a57f791728eae26fad8c070eb75380c1c645a7b503dfe00eb431e119653440
+  reference_native_lanes: 16
+  functional_delta_archive: BITEXACT_DEBUG02B_REFERENCE_SELECTION_FIRST_CTU_V1.zip
+  functional_delta_file: prediction/INTRA_PREDICTION_ENGINE.sv
+  functional_delta_scope: legal luma Planar with W*H > 32 selects filtered PDPC references
+  latest_short_regression_lanes: 8
+  latest_full_i_actual_build_identity: null
+  merged_snapshot_claimed: false
+  independent_profile_candidates:
+    - TQ_V2_PERF01_BASELINE_PROFILING_V1.zip
+    - SYS_V2_PERF01_FULL_ENCODER_PROFILING_V1.zip
+  automatic_merge_allowed: false
+
 target:
-  fpga_board: PZ-KU5P-KFB
-  fpga_family: Kintex UltraScale+ KU5P
-  frame_rate_fps: 30
-  clock_mhz_candidate: 200
-  clock_achieved_mhz: null
-  performance_verified: false
+  board: PZ-KU5P-KFB
+  device: xcku5p-ffvb676-2-i
+  primary_frame_rate_fps: 30
+  stretch_frame_rate_fps: 60
+  candidate_clock_mhz: 200
+  achieved_clock_mhz: null
+  theoretical_cycles_per_frame:
+    fps30: 6666666.666666667
+    fps60: 3333333.333333333
+  theoretical_cycles_per_ctu_average:
+    fps30: 49382.71604938272
+    fps60: 24691.35802469136
+  physical_throughput_verified: false
+  thesis_physical_evaluation: deferred
+
 picture:
   width: 1920
   height: 1080
-  geometry: fixed_full_hd_only
-  runtime_resolution_switch: false
-  compile_time_other_resolution_required: false
   format: YUV420
   bit_depth: 10
+  sample_min: 0
+  sample_max: 1023
   sample_container_bits: 16
   raw_file_format: yuv420p10le
-  planes:
-  - Y
-  - Cb
-  - Cr
-  frame_samples: 3110400
-  raw_frame_bytes: 6220800
+  plane_order: [Y, Cb, Cr]
   chroma_width: 960
   chroma_height: 540
+  samples_per_plane: {Y: 2073600, Cb: 518400, Cr: 518400}
+  frame_samples: 3110400
+  compact_frame_bytes: 6220800
+  runtime_resolution_switch: false
+
 ctu_partition:
-  ctu_size: 128
-  ctu_columns: 15
-  ctu_rows: 9
-  ctus_per_picture: 135
+  ctu_luma_width: 128
+  ctu_luma_height: 128
+  ctu_chroma_width: 64
+  ctu_chroma_height: 64
+  columns: 15
+  rows: 9
+  count_per_frame: 135
   full_ctus: 120
   partial_ctus: 15
-  last_row_valid_luma_height: 56
-  last_row_valid_chroma_height: 28
+  bottom_valid_luma_height: 56
+  bottom_valid_chroma_height: 28
+  order: raster
   tree: single
-  splits:
-  - QT
-  - BT
-  - TT
+  split_types: [QT, BT, TT]
   max_mtt_depth: 3
-  leaf_luma_dimensions:
-  - 8
-  - 16
-  - 32
-  max_luma_cu_width: 32
-  max_luma_cu_height: 32
-  policy: 'A2-BQT: force legal QT above 32 and on boundary-crossing nodes when QT legal; preserve normative mask;
-    fail closed where forced QT unavailable; retain existing adaptive legal split policy otherwise'
+  leaf_luma_dimensions: [8, 16, 32]
+  rectangular_cu: subject_to_legal_mask
   tu_equals_cu: true
-  sps_min_luma_cb_size: 4
-  sps_min_qt_luma_size: 8
-  note: SPS legal minimum differs from encoder search minimum. Preserve normative eligibility even for unselected
-    options.
+  policy: A2-BQT, preserve legal masks and force only permitted mandatory QT
+  sps_min_cb_size_historical_profile: 4
+  sps_min_qt_luma_historical_profile: 8
+  note: syntax minima differ from encoder search minima; do not change header legality.
+  force_bypass: mandatory_legal_QT
+  feature_tile: [4, 4]
+  feature_extractors: 2
+  luma_tile_group_samples: 32
+  idtv_bias_int01_module_default: 40
+  high_shift_int01_module_default: 1
+  historical_bias_experiments: [292, 1300]
+  current_user_bias: null
+  sys_perf_override: {idtv_bias: 1300, high_shift: 1}
+  bias_change_is_algorithmic: true
+
 sequence:
-  gop: low_delay_P
+  structure: low_delay_IP
   first_picture: IDR_N_LP
-  subsequent_pictures: TRAIL P
+  subsequent_picture_type: TRAIL_P
   slice_per_picture: 1
   tile_per_picture: 1
-  wpp: false
   active_l0: 1
   active_l1: 0
   reference_delta_poc: -1
-  poc_lsb_bits: 8
   picture_id_bits: 16
   first_picture_id: 0
-  picture_id_wrap_supported: false
   max_picture_id: 65535
-  midstream_idr: false
+  picture_id_wrap_supported: false
+  poc_lsb_bits_historical_profile: 8
+  poc_wrap_verified: false
+  max_pictures_in_flight: 1
   long_term_reference: false
-  sps_dpb_max_dec_pic_buffering: 2
+  b_picture: false
+  wpp: false
   reordering: 0
-profile:
-  profile: Main 10
-  general_profile_idc: 1
-  tier: Main
-  level: '4'
-  general_level_idc: 64
-  note: Signaled target; level limits and full conformance not yet verified.
+  signaled_profile_historical: Main 10
+  signaled_tier_historical: Main
+  signaled_level_historical: '4'
+  level_compliance_verified: false
+
+ctu_input:
+  version: V2
+  source_axi_data_bits: 512
+  source_axi_max_outstanding: 1
+  slots: 4
+  slot_id_bits: 2
+  write_lanes_128bit: 4
+  banks: 4
+  bank_word_bits: 128
+  bank_depth_words: 4096
+  array_backend_default: ultra
+  array_backend_fallback_define: VVC_CTU_INPUT_BRAM
+  bank_mapping: XOR
+  command_fifo_depth: 8
+  descriptor_bits: 17
+  full_ctu_input_beats: 768
+  bottom_ctu_input_beats: 336
+  bottom_ctu_padding_beats: 432
+  frame_ddr_input_beats: 97200
+  frame_ddr_input_bytes: 6220800
+  frame_commit_output_beats: 103680
+  padding: replicated_boundary
+  partition_read: {mode: '000', width: 8, height: 4, data_bits: 512}
+  legacy_read: {mode: '110', width: 8, height: 1, data_bits: 128}
+  read_response_slots: 1
+  physical_resource_mapping_verified: false
+
 prediction:
   intra:
     enabled: true
-    scope: existing conventional luma/chroma modes; exact implemented mode set in source
+    candidate_types: [Planar, DC, Angular_H, Angular_V]
+    candidate_policy: implemented_search_and_MPM_not_full_VTM_RDO
+    original_cu_cache: true
+    native_lanes_supported: [8, 16, 32]
+    engine_default_lanes: 32
+    integrated_int01_lanes: 16
+    native_sample_bits: 10
+    compat_samples_per_beat: 4
+    compat_data_bits: 40
+    group_id_bits_formula: '10 - log2(native_lanes)'
+    descriptor_owner_bits: 45
+    descriptor: registered_atomic_admission
+    elastic_boundaries: 2
+    entries_per_boundary: 2
+    b1_payload_bits_by_lane: {8: 146, 16: 233, 32: 408}
+    b2_payload_bits_by_lane: {8: 154, 16: 241, 32: 416}
+    shared_pdpc_sad: true
+    pdpc_patch: filtered_reference_for_legal_luma_planar_area_gt_32_only
+    all_modes_bit_exact_verified: false
     isp: false
-    mrl: false
     mip: false
+    mrl: false
     cclm: false
   inter:
     enabled: true
-    coding: AMVP-only
-    uni_pred_l0: true
-    merge_selected: false
-    skip_selected: false
-    ime:
-      algorithm: full_search_SAD
-      range_pixels: 16
-      candidate_count: 1089
-      architecture: unified_spatial_32x32
-      physical_pe_count: 1024
-      local_tiles: 16
-      tile_size: 8x8
-      extra_column_entries: 32
-      sad_width_bits: 20
-      sad_latency_inclusive_edges: 11
-      initiation_interval_cycles: 1
-      scan_order: vertical_snake
-      geometry_stable_until_job_retire: true
-      rtl_status: implemented_candidate_pending_xsim
-      cu_datapath_sizes:
-      - 8
-      - 16
-      - 32
-    fme:
-      algorithm: SAD-only quadratic surface
-      input_sads: 9
-      precision_luma: quarter-pel
-    mc:
-      interpolation: normative VVC
-      luma_phase_grid: 1/16
-      chroma_phase_grid: 1/32
-      luma_taps: 8
-      chroma_taps: 4
-      boundary: replicated padding
-    amvp:
-      mv_internal_bits: 18
-      mv_unit: 1/16 luma sample
-      spatial_line_depth: 240
-    disabled:
-    - Affine
-    - MMVD
-    - TMVP
-    - SbTMVP
-    - GEO
-    - CIIP
-    - DMVR
-    - BDOF
-    - BCW
-    - SMVD
-    - AMVR_IMV
-    - IBC
-    - bi_prediction
-    - weighted_prediction
-    - reference_wraparound
-    - RPR
+    selection: AMVP_only_unipred_L0
+    ime_range: 16
+    ime_candidate_count: 1089
+    ime_architecture: unified_reconfigurable_32x32_PE_bank
+    fme: SAD_only_quadratic_surface
+    fme_neighbor_sads: 9
+    precision: quarter_pel_luma
+    mv_internal_bits: 18
+    mv_unit: 1/16_luma_sample
+    mc_luma: {taps: 8, lanes: 8, phase_denominator: 16}
+    mc_chroma: {taps: 4, lanes: 4, phase_denominator: 32}
+    boundary: replicated_padding
+    excluded: [Merge, Skip, Affine, MMVD, TMVP, SbTMVP, GEO, CIIP, DMVR, BDOF, BCW, SMVD, AMVR, IMV, IBC, bi_prediction, weighted_prediction, RPR]
+
 transform_quantization:
   forward: DCT-II
   inverse: IDCT-II
-  mts_mode: 0
-  mts: false
-  explicit_intra_mts: false
-  explicit_inter_mts: false
+  mts_mode_at_system_top: 0
   mts_syntax: absent
   mts_candidate_index: 0
-  mts_precheck: false
+  mts_search: false
+  legacy_mts_rtl_retained: true
   lfnst: false
   transform_skip: false
   sbt: false
@@ -176,260 +212,129 @@ transform_quantization:
   joint_cbcr: false
   dependent_quantization: false
   sign_data_hiding: false
-  rice_extension: false
-  persistent_rice_adaptation: false
   slice_qp: 22
-  qp_effective:
-    Y: 22
-    Cb: 23
-    Cr: 24
-  qp_prime:
-    Y: 34
-    Cb: 35
-    Cr: 36
-  chroma_qp_offsets:
-    Cb: 1
-    Cr: 2
-  chroma_qp_mapping: shared_identity
+  qp_effective: {Y: 22, Cb: 23, Cr: 24}
+  qp_prime: {Y: 34, Cb: 35, Cr: 36}
+  chroma_qp_offsets: {Cb: 1, Cr: 2}
+  chroma_mapping: shared_identity
   rate_control: false
+  runtime_qp_demonstrated: false
   cu_qp_delta: false
-  legacy_mts_rtl_retained: true
-filters:
-  dbf: false
-  sao: false
-  alf: false
-  cc_alf: false
-  lmcs: false
-  ladf: false
-  filterless_writeback: true
-  pps_deblocking_filter_control_present_flag: 1
-  pps_deblocking_filter_override_enabled_flag: 0
-  pps_deblocking_filter_disabled_flag: 1
-  final_blocks_per_picture: 194400
-  block_size: 4
-  rows_per_picture: 777600
-  recon_bank_release: only_after_all_successful_reference_write_responses
-  reference_commit: all_ctus_done_reads_idle_cabac_finished_bitstream_commit_permit
-  note: All in-loop filters removed from active hierarchy; legacy DBF signal and transport names retained for compatibility.
+  selected_coefficients_per_beat: 4
+  coefficient_bits: 16
+  coefficient_payload_bits: 64
+  transpose: separable_2D
+  dsp_odd_leaf_backend: RTL_candidate
+  physical_mapping_verified: false
+
+reconstruction:
+  clip_min: 0
+  clip_max: 1023
+  local_reference_banks: 2
+  same_picture_reference: commit_gated_local_edge_above
+  external_reference: previous_committed_picture
+  filters: {DBF: false, SAO: false, ALF: false, CC_ALF: false, LMCS: false}
+  direct_writeback: true
+  legacy_dbf_names_retained: true
+  valid_writeback_blocks_4x4_per_picture: 194400
+  valid_writeback_rows_per_picture: 777600
+  reference_commit: successful_writeback_and_picture_lifecycle
+  no_uncommitted_reference_publication: true
+
 entropy:
   type: CABAC
-  single_bin_transaction: true
-  modes:
-  - regular
-  - bypass
-  - termination
-  arithmetic_range_initial: 510
-  arithmetic_low_initial: 0
-  bits_left_initial: 23
-  profile_authority: internal
-  mts_allowed: false
-  normative_inactive_tool_syntax: emit or infer as required; never omit solely because selection disabled
-  slice_end_sentinel: 135
+  modes: [regular, bypass, termination]
+  syntax: hardware_scheduler_binarization_context_arithmetic
+  context_qp_matches_slice_qp: true
+  coefficient_order: actual_TU_and_CABAC_scan_contract
+  cabac_byte_bits: 8
+  inactive_tool_syntax: emit_or_infer_as_required
+  termination_bin_stats_adapter: one_final_bin_not_duplicated
+
 output:
-  format: Annex B VVC
+  format: Annex_B_VVC
+  first_au_nals: [SPS, PPS, IDR_N_LP]
+  next_au_nals: [TRAIL]
   hardware_hls: true
-  nal_first_au:
-  - SPS
-  - PPS
-  - IDR_N_LP
-  nal_next_au:
-  - TRAIL
-  cabac_bytes_bits: 8
-  stats_adapter_adds_final_termination_bin: true
   emulation_prevention: true
-  cabac_zero_words: true
-  axi_data_bits: 128
-  fifo_beats: 64
-  max_incr_burst_beats: 16
-  max_outstanding: 1
   storage: ping_pong
-  descriptor_publication: after private bitstream commit and encoder/DPB completion
+  byte_packer_data_bits: 128
+  publication: validated_private_descriptor_then_encoder_reference_commit_then_public_descriptor
+  public_descriptor_fields: {base_bits: 64, bytes_bits: 32, nal_count_bits: 32, picture_id_bits: 16, slot_bits: 1}
+  release: host_accept_and_exact_byte_readback_before_release
+
 system:
   clock: I_CLK
-  reset: I_RESETN active low; follow actual per-module reset style
-  max_pictures_in_flight: 1
+  reset: I_RESETN
+  reset_active_low: true
+  per_module_reset_style_must_be_checked: true
   controller: VVC_SYSTEM_CONTROLLER
   commit_guard: 1
   internal_profile: 1
-  external_ddr_interconnect: true
-  error_policy: sticky first fault; registered abort; block publication and next picture; coordinated reset; no
-    rollback
+  physical_ddr_interconnect_verified: false
+  fault_policy: sticky_first_fault_registered_abort_no_rollback_coordinated_drain_reset
+  axi:
+    original: {direction: read, data_bits: 512, address_bits: 32, id_bits: 4}
+    reference_recon: {direction: read_write, data_bits: 256, address_bits: 32, id_bits: 4}
+    bitstream: {direction: write, data_bits: 128, address_bits: 64, id_bits: 1}
+
 memory:
   address_unit: bytes
-  alignment_planes_bytes: 4096
-  ref0_base: 0
-  ref1_base: 8388608
-  original_base: 16777216
+  plane_alignment_bytes: 4096
+  ref0_base: 0x00000000
+  ref1_base: 0x00800000
+  original_base: 0x01000000
   pixel_region_bytes: 8388608
-  plane_offsets:
-    Y: 0
-    Cb: 4149248
-    Cr: 5189632
-  strides:
-    Y: 3840
-    Cb: 1920
-    Cr: 1920
-  frame_extent_bytes: 6226432
-  bitstream_slot0_base: 67108864
-  bitstream_slot1_base: 134217728
+  plane_offsets: {Y: 0, Cb: 4149248, Cr: 5189632}
+  strides_bytes: {Y: 3840, Cb: 1920, Cr: 1920}
+  aligned_frame_extent_bytes: 6226432
+  bitstream_slot0_base: 0x04000000
+  bitstream_slot1_base: 0x08000000
   bitstream_slot_capacity_bytes: 67108864
-  bitstream_capacity_status: implemented candidate, board map and worst-case AU bound unverified
+  worst_case_capacity_verified: false
+
+known_interface_discrepancies:
+  - id: IF-512-PARTITION-WRAPPERS
+    intended_width_bits: 512
+    int01_observed_width_bits: 128
+    observed_ports:
+      - loop/VVC_RECON_DBF_AXI_TOP.sv:I_PARTITION_CTU_RD_DATA
+      - loop/VVC_RECON_DBF_TOP.sv:I_PARTITION_CTU_RD_DATA
+    other_endpoints: 512
+    status: STATIC_MISMATCH_IN_INT01_REFERENCE
+    sys_perf_candidate_has_fix: true
+    latest_windows_build_checked: false
+    disposition: audit_actual_registered_RTL_and_verify_isolated_fix_before_merge
+    root_cause_of_latest_bitexact_failure_proven: false
+
 verification:
-  oracle: VTM-24.0 qualified SW-V3-04 plus documented header-alignment changes
-  golden_output_chain_resolution:
-  - 128
-  - 128
-  golden_payload_not_full_rtl_cabac: true
-  historical_dbf_on_golden_not_filterless_qualification: true
-  full_encoder_oracle: decode actual RTL Annex B and compare decoded samples with actual RTL unfiltered DDR reconstruction,
-    not VTM encoder reconstruction
-  feature_freeze: true
+  oracle: VTM-24.0_decoder_of_same_RTL_bitstream
+  full_i_latest_user_report:
+    y_mismatch: 136484
+    y_samples: 2073600
+    cb_mismatch: 0
+    cb_samples: 518400
+    cr_mismatch: 0
+    cr_samples: 518400
+    failed_ctus: 85
+    bit_exact: false
+    evidence_kind: USER_REPORTED_FAIL
+    latest_cycles: null
+  older_full_i:
+    cycles: 50535666
+    au_bytes: 80966
+    y_mismatch: 842028
+    evidence: historical_run_not_latest_corrected_build
+  full_ipp_corrected: OPEN
+  documented_jvet_case: OPEN
   functional_signoff: false
   implementation_signoff: false
+  physical_resource_results: null
+  measured_rd_results: null
+
 change_control:
-  new_coding_tools: false
-  geometry_expansion: false
-  allow_bug_fixes: true
-  allow_new_verification: true
-  allow_optimization_after_functional_gate: true
-  approval_required_for_scope_changes: true
-
-syntax_metadata:
-  architecture: dual_bank_synchronous_bram_active_cu_cache
-  payload_layout_revision: '0x42324601'
-  token_banks: 2
-  token_depth_per_bank: 2555
-  token_width: 64
-  cu_entries: 512
-  cu_word_width: 439
-  payload_bits: 551808
-  ramb36_tile_estimate: 17
-  physical_ram_verified: false
-  cache_lifetime: through CU_END record DONE
-  read_protocol: registered_one_response_slot_per_kind
-  scope_approved: true
-  rtl_status: implemented_candidate_pending_xsim
-  reference: docs/SYNTAX_METADATA_IMPLEMENTATION.md
-
-ctu_input_memory:
-  scope_approved: true
-  logical_ctu_buffers: 4
-  slot_id_bits: 2
-  y_words_per_slot: 2048
-  cb_words_per_slot: 512
-  cr_words_per_slot: 512
-  word_bits: 128
-  logical_words: 12288
-  logical_capacity_bytes: 196608
-  physical_banks: 3
-  bank_depth: 4096
-  bank_width_bits: 128
-  banking: [Y_slots_0_1, Y_slots_2_3, chroma_all_slots]
-  memory_macro: xpm_memory_sdpram
-  default_memory_primitive: ultra
-  fallback_memory_primitive: block
-  fallback_compile_define: VVC_CTU_INPUT_BRAM
-  uram288_estimate: 6
-  fallback_ramb36_estimate: 48
-  read_latency_cycles: 1
-  read_initiation_interval_cycles: 1
-  write_initiation_interval_cycles: 1
-  concurrent_read_write: different_physical_words
-  clock_mode: common_clock
-  memory_reset: false
-  read_valid_bank_selector_reset: true
-  full_word_write: true
-  ignored_write_strobe_legacy_contract: true
-  invalid_read: valid_zero_no_memory_access
-  invalid_write: suppressed
-  exact_collision: forbidden_both_accesses_suppressed
-  ownership_and_fetch_unchanged: true
-  external_port_list_unchanged: true
-  resource_mapping_verified: false
-  throughput_verified: false
-  rtl_status: implemented_candidate_pending_xsim
-  reference: docs/CTU_INPUT_MEMORY_IMPLEMENTATION.md
-
-reconstruction_reference_memory:
-  scope_approved: true
-  logical_local_banks: 2
-  original_ctu_input_slots_unchanged: 4
-  local_y_depth: 4096
-  local_combined_chroma_depth: 2048
-  h_v_edge_depth_each: 2048
-  above_depth: 4096
-  logical_word_bits: 64
-  container_bits: 16
-  physical_word_bits: 72
-  sample_write_mask_bits: 4
-  xpm_byte_write_width: 9
-  xpm_write_groups: 8
-  macro: xpm_memory_sdpram
-  local_default: ultra
-  local_fallback: block
-  fallback_compile_define: VVC_RECON_LOCAL_BRAM
-  edge_and_above: block
-  estimated_local_uram288: 4
-  estimated_edge_above_ramb36: 16
-  estimated_local_fallback_ramb36: 24
-  read_mode: read_first
-  read_latency_cycles: 1
-  initiation_interval_cycles: 1
-  no_array_reset: true
-  preserve_ownership_and_ports: true
-  actual_resource_verified: false
-  throughput_verified: false
-  rtl_status: implemented_candidate_pending_xsim
-  reference: docs/RECON_REFERENCE_MEMORY_IMPLEMENTATION.md
-
-dsp_transform_optimization:
-  scope_approved: true
-  default_backend: dsp_inference
-  fallback_compile_define: VVC_TRANSFORM_LEGACY_MCM
-  automatic_fallback_data_width_above: 27
-  automatic_fallback_result_width_above: 48
-  coefficient_signed_bits: 8
-  odd_sizes_optimized: [16, 32]
-  odd_input_lanes_per_group: 4
-  group_count_16: 2
-  group_count_32: 4
-  four_1d_engines_preserved: true
-  old_odd_4_8_butterflies_and_combine_preserved: true
-  existing_scaling_quantization_transpose_preserved: true
-  production_data_width_forward_16: 18
-  production_data_width_forward_32: 17
-  production_data_width_inverse_16_32: 16
-  production_raw_result_bits: 28
-  raw_arithmetic: signed_modulo_existing_result_width
-  pipeline_stages_before_accumulator: 5
-  output_valid_after_accept_edge_16: 7
-  output_valid_after_accept_edge_32: 9
-  first_output_sample_edge_16: 8
-  first_output_sample_edge_32: 10
-  no_stall_vector_ii_16: 9
-  no_stall_vector_ii_32: 11
-  nominal_additional_dsp: 384
-  lut_reduction_goal: 20000
-  resource_mapping_verified: false
-  rtl_cycle_equivalence_verified: false
-  throughput_verified: false
-  rtl_status: implemented_candidate_pending_xsim
-  reference: docs/DSP_TRANSFORM_IMPLEMENTATION.md
-
-tu_id_lifecycle:
-  tag_width: 16
-  use: bounded_transaction_tag
-  component_order: [Y, Cb, Cr]
-  base_stride: 3
-  first_base: 0
-  last_base: 65532
-  max_component_tag: 65534
-  reserved_unallocated_tag: 65535
-  cu_tags_per_cycle: 21845
-  advance: successful_CU_retire
-  wrap: last_base_to_zero
-  reset_at_picture_start: false
-  reset_at_ctu_start: false
-  downstream_overflow_guards_unchanged: true
-  source: 00_src/prediction/PARTITION_COMPONENT_JOB_GENERATOR.sv
-  verification: XSIM_PENDING
+  scope_change_requires_user_approval: true
+  debug_and_verification_allowed: true
+  no_silent_profile_merge: true
+  preserve_historical_evidence: true
+  source_hash_and_configuration_required: true

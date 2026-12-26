@@ -1,9 +1,0 @@
-name,banks,depth_per_bank,width_bits,logical_bits,write_event,old_read,proposed_location,proposed_layout
-r_token_mem,2,2555,64,327040,w_node_fire,bank_and_token_index_async,two_token_BRAM_banks,64bit_unchanged
-r_cu_mem,2,256,256,131072,w_commit_metadata,bank_and_cu_index_async,packed_CU_BRAM,438:183
-r_transform_mem,2,256,128,65536,w_commit_metadata,bank_and_cu_index_async,packed_CU_BRAM,182:55
-r_semantic_mem,2,256,45,23040,w_commit_metadata,bank_and_cu_index_async,packed_CU_BRAM,54:10
-r_profile_mem,2,256,10,5120,w_commit_metadata,bank_and_cu_index_async,packed_CU_BRAM,9:0
-r_cu_valid,2,256,1,512,w_commit_metadata,async_map_lookup,register_bitmap,unchanged
-r_leaf_seen,2,256,1,512,w_node_fire_leaf,async_map_and_vector_compare,register_bitmap,unchanged
-r_semantic_map,2,256,1,512,w_commit_metadata,async_map_lookup,register_bitmap,unchanged

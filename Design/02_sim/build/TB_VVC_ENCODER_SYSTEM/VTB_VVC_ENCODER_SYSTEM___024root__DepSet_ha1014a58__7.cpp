@@ -4920,6 +4920,24 @@ VL_INLINE_OPT void VTB_VVC_ENCODER_SYSTEM___024root___nba_sequent__TOP__21(VTB_V
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTB_VVC_ENCODER_SYSTEM___024root___nba_sequent__TOP__21\n"); );
     // Body
     if (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_valid) {
+        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_EXTRACTOR_A__DOT__r_diff_v_02 
+            = (0x3ffU & (((0x3ffU & ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[2U] 
+                                      << 4U) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[1U] 
+                                                >> 0x1cU))) 
+                          >= (0x3ffU & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[0U] 
+                                        >> 0x14U)))
+                          ? (((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[2U] 
+                               << 4U) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[1U] 
+                                         >> 0x1cU)) 
+                             - ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[0U] 
+                                 << 0xcU) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[0U] 
+                                             >> 0x14U)))
+                          : (((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[0U] 
+                               << 0xcU) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[0U] 
+                                           >> 0x14U)) 
+                             - ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[2U] 
+                                 << 4U) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[1U] 
+                                           >> 0x1cU)))));
         vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_EXTRACTOR_A__DOT__r_diff_v_11 
             = (0x3ffU & (((0x3ffU & ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[3U] 
                                       << 6U) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_partition__DOT__U_FEATURE_TILE_LOADER__DOT__r_tile_a_data[2U] 

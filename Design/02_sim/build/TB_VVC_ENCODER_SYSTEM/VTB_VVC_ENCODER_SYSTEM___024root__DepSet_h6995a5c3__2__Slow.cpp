@@ -191,13 +191,79 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
     VlWide<10>/*319:0*/ __Vtemp_12;
     VlWide<6>/*191:0*/ __Vtemp_20;
     VlWide<3>/*95:0*/ __Vtemp_21;
-    VlWide<128>/*4095:0*/ __Vtemp_28;
-    VlWide<128>/*4095:0*/ __Vtemp_29;
-    VlWide<10>/*319:0*/ __Vtemp_34;
-    VlWide<6>/*191:0*/ __Vtemp_41;
+    VlWide<10>/*319:0*/ __Vtemp_32;
+    VlWide<32>/*1023:0*/ __Vtemp_37;
+    VlWide<128>/*4095:0*/ __Vtemp_38;
+    VlWide<32>/*1023:0*/ __Vtemp_39;
+    VlWide<128>/*4095:0*/ __Vtemp_40;
     VlWide<6>/*191:0*/ __Vtemp_43;
-    VlWide<6>/*191:0*/ __Vtemp_44;
+    VlWide<6>/*191:0*/ __Vtemp_45;
+    VlWide<6>/*191:0*/ __Vtemp_46;
     // Body
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__w_window[2U] 
+        = (((0U == (3U & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__r_owner)))
+             ? (2U < ((IData)(8U) + ((IData)(3U) * 
+                                     (0x3fU & ((IData)(1U) 
+                                               << (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__w_col_code))))))
+             : (VL_GTES_III(32, 2U, (0x3fU & ((IData)(1U) 
+                                              << (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__w_col_code)))) 
+                & (2U < ((IData)(8U) + VL_SHIFTL_III(32,32,32, 
+                                                     (0x3fU 
+                                                      & ((IData)(1U) 
+                                                         << (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__w_col_code))), 1U)))))
+            ? ((0x3c9U >= (0x3ffU & ((IData)(0xaU) 
+                                     * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__2__KET____DOT__w_addr))))
+                ? (0x3ffU & (((0U == (0x1fU & ((IData)(0xaU) 
+                                               * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__2__KET____DOT__w_addr))))
+                               ? 0U : (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_BANK__DOT__r_ext_ref[
+                                       (((IData)(9U) 
+                                         + (0x3ffU 
+                                            & ((IData)(0xaU) 
+                                               * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__2__KET____DOT__w_addr)))) 
+                                        >> 5U)] << 
+                                       ((IData)(0x20U) 
+                                        - (0x1fU & 
+                                           ((IData)(0xaU) 
+                                            * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__2__KET____DOT__w_addr)))))) 
+                             | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_BANK__DOT__r_ext_ref[
+                                (0x1fU & (((IData)(0xaU) 
+                                           * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__2__KET____DOT__w_addr)) 
+                                          >> 5U))] 
+                                >> (0x1fU & ((IData)(0xaU) 
+                                             * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__2__KET____DOT__w_addr))))))
+                : 0U) : 0U);
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__w_window[3U] 
+        = (((0U == (3U & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__r_owner)))
+             ? (3U < ((IData)(8U) + ((IData)(3U) * 
+                                     (0x3fU & ((IData)(1U) 
+                                               << (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__w_col_code))))))
+             : (VL_GTES_III(32, 3U, (0x3fU & ((IData)(1U) 
+                                              << (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__w_col_code)))) 
+                & (3U < ((IData)(8U) + VL_SHIFTL_III(32,32,32, 
+                                                     (0x3fU 
+                                                      & ((IData)(1U) 
+                                                         << (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__w_col_code))), 1U)))))
+            ? ((0x3c9U >= (0x3ffU & ((IData)(0xaU) 
+                                     * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__3__KET____DOT__w_addr))))
+                ? (0x3ffU & (((0U == (0x1fU & ((IData)(0xaU) 
+                                               * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__3__KET____DOT__w_addr))))
+                               ? 0U : (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_BANK__DOT__r_ext_ref[
+                                       (((IData)(9U) 
+                                         + (0x3ffU 
+                                            & ((IData)(0xaU) 
+                                               * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__3__KET____DOT__w_addr)))) 
+                                        >> 5U)] << 
+                                       ((IData)(0x20U) 
+                                        - (0x1fU & 
+                                           ((IData)(0xaU) 
+                                            * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__3__KET____DOT__w_addr)))))) 
+                             | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_BANK__DOT__r_ext_ref[
+                                (0x1fU & (((IData)(0xaU) 
+                                           * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__3__KET____DOT__w_addr)) 
+                                          >> 5U))] 
+                                >> (0x1fU & ((IData)(0xaU) 
+                                             * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__GEN_WINDOW__BRA__3__KET____DOT__w_addr))))))
+                : 0U) : 0U);
     vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__U_DATAPATH__DOT__w_window[4U] 
         = (((0U == (3U & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__r_owner)))
              ? (4U < ((IData)(8U) + ((IData)(3U) * 
@@ -2490,16 +2556,16 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                    << 3U)) 
                                        | (0x78U & ((IData)(vlSelf->__Vfunc_TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_original_source__DOT__u_read_mux__DOT__fn_read_desc__33__I_WORD) 
                                                    << 3U))));
-                    goto __Vlabel9;
+                    goto __Vlabel11;
                 } else {
                     vlSelf->__Vfunc_TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_original_source__DOT__u_read_mux__DOT__fn_read_desc__33__Vfuncout 
                         = (0x18000U | ((0x1f80U & ((IData)(vlSelf->__Vfunc_TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_original_source__DOT__u_read_mux__DOT__fn_read_desc__33__I_WORD) 
                                                    << 4U)) 
                                        | (0x38U & ((IData)(vlSelf->__Vfunc_TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_original_source__DOT__u_read_mux__DOT__fn_read_desc__33__I_WORD) 
                                                    << 3U))));
-                    goto __Vlabel9;
+                    goto __Vlabel11;
                 }
-                __Vlabel9: ;
+                __Vlabel11: ;
             }
             vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_original_source__DOT__w_ram_addr 
                 = vlSelf->__Vfunc_TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_original_source__DOT__u_read_mux__DOT__fn_read_desc__33__Vfuncout;
@@ -3088,728 +3154,42 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
     vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CORE_2__DOT__w_next_state 
         = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h89a1d12a_0
         [__Vtableidx36];
-    VL_REPLICATE_WWI(1024, __Vtemp_28, vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top, 4U);
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(1U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[(0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                   >> 5U))] >> (0x1fU 
-                                                & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[1U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(2U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(1U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[2U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(3U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(2U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[3U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(4U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(3U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[4U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(5U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(4U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[5U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(6U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(5U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[6U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(7U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(6U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[7U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(8U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(7U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[8U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(9U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(8U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[9U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0xaU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(9U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xaU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0xbU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0xaU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xbU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0xcU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0xbU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xcU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0xdU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0xcU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xdU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0xeU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0xdU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xeU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0xfU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0xeU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xfU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x10U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0xfU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x10U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x11U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x10U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x11U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x12U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x11U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x12U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x13U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x12U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x13U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x14U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x13U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x14U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x15U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x14U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x15U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x16U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x15U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x16U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x17U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x16U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x17U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x18U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x17U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x18U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x19U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x18U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x19U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x1aU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x19U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1aU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x1bU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x1aU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1bU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x1cU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x1bU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1cU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x1dU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x1cU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1dU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x1eU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x1dU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1eU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x1fU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x1eU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1fU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_28[((IData)(0x20U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_28[((IData)(0x1fU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    VL_REPLICATE_WWI(1024, __Vtemp_29, vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left, 4U);
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(1U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[(0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                   >> 5U))] >> (0x1fU 
-                                                & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[1U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(2U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(1U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[2U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(3U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(2U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[3U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(4U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(3U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[4U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(5U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(4U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[5U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(6U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(5U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[6U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(7U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(6U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[7U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(8U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(7U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[8U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(9U) + (0x7fU 
-                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                   >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(8U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[9U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0xaU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(9U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                  >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xaU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0xbU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0xaU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xbU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0xcU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0xbU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xcU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0xdU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0xcU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xdU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0xeU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0xdU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xeU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0xfU) + (0x7fU 
-                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                     >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0xeU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xfU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x10U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0xfU) + (0x7fU & 
-                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                            >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x10U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x11U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x10U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x11U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x12U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x11U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x12U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x13U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x12U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x13U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x14U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x13U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x14U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x15U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x14U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x15U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x16U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x15U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x16U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x17U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x16U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x17U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x18U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x17U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x18U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x19U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x18U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x19U] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x1aU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x19U) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1aU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x1bU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x1aU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1bU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x1cU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x1bU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1cU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x1dU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x1cU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1dU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x1eU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x1dU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1eU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x1fU) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x1eU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1fU] 
-        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
-             ? 0U : (__Vtemp_29[((IData)(0x20U) + (0x7fU 
-                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                                      >> 5U)))] 
-                     << ((IData)(0x20U) - (0x1fU & 
-                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
-           | (__Vtemp_29[((IData)(0x1fU) + (0x7fU & 
-                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
-                                             >> 5U)))] 
-              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
-    __Vtemp_34[0U] = ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
+    __Vtemp_32[0U] = ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                        << 0x1eU) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U] 
                                     >> 2U));
-    __Vtemp_34[1U] = ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
+    __Vtemp_32[1U] = ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
                        << 0x1eU) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                                     >> 2U));
-    __Vtemp_34[2U] = ((0xffff0000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U] 
+    __Vtemp_32[2U] = ((0xffff0000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U] 
                                       << 0xeU)) | (0xffffU 
                                                    & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
                                                       >> 2U)));
-    __Vtemp_34[3U] = (((0xc000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
+    __Vtemp_32[3U] = (((0xc000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                                    << 0xeU)) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U] 
                                                 >> 0x12U)) 
                       | (0xffff0000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                                         << 0xeU)));
-    __Vtemp_34[4U] = (((0xc000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
+    __Vtemp_32[4U] = (((0xc000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
                                    << 0xeU)) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                                                 >> 0x12U)) 
                       | (0xffff0000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
                                         << 0xeU)));
-    __Vtemp_34[5U] = ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
+    __Vtemp_32[5U] = ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                        << 0x1eU) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U] 
                                     >> 2U));
-    __Vtemp_34[6U] = ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
+    __Vtemp_32[6U] = ((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
                        << 0x1eU) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                                     >> 2U));
-    __Vtemp_34[7U] = ((0xffff0000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U] 
+    __Vtemp_32[7U] = ((0xffff0000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U] 
                                       << 0xeU)) | (0xffffU 
                                                    & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
                                                       >> 2U)));
-    __Vtemp_34[8U] = (((0xc000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
+    __Vtemp_32[8U] = (((0xc000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                                    << 0xeU)) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U] 
                                                 >> 0x12U)) 
                       | (0xffff0000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                                         << 0xeU)));
-    __Vtemp_34[9U] = (((0xc000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
+    __Vtemp_32[9U] = (((0xc000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
                                    << 0xeU)) | (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[3U] 
                                                 >> 0x12U)) 
                       | (0xffff0000U & (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[4U] 
@@ -3817,28 +3197,28 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
     if ((0x13fU >= (0x1ffU & ((IData)(0x50U) * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select))))) {
         vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_PRED_SAMPLE[0U] 
             = (((0U == (0x1fU & ((IData)(0x50U) * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select))))
-                 ? 0U : (__Vtemp_34[((IData)(1U) + 
+                 ? 0U : (__Vtemp_32[((IData)(1U) + 
                                      (0xfU & (((IData)(0x50U) 
                                                * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)) 
                                               >> 5U)))] 
                          << ((IData)(0x20U) - (0x1fU 
                                                & ((IData)(0x50U) 
                                                   * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)))))) 
-               | (__Vtemp_34[(0xfU & (((IData)(0x50U) 
+               | (__Vtemp_32[(0xfU & (((IData)(0x50U) 
                                        * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)) 
                                       >> 5U))] >> (0x1fU 
                                                    & ((IData)(0x50U) 
                                                       * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)))));
         vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_PRED_SAMPLE[1U] 
             = (((0U == (0x1fU & ((IData)(0x50U) * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select))))
-                 ? 0U : (__Vtemp_34[((IData)(2U) + 
+                 ? 0U : (__Vtemp_32[((IData)(2U) + 
                                      (0xfU & (((IData)(0x50U) 
                                                * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)) 
                                               >> 5U)))] 
                          << ((IData)(0x20U) - (0x1fU 
                                                & ((IData)(0x50U) 
                                                   * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)))))) 
-               | (__Vtemp_34[((IData)(1U) + (0xfU & 
+               | (__Vtemp_32[((IData)(1U) + (0xfU & 
                                              (((IData)(0x50U) 
                                                * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)) 
                                               >> 5U)))] 
@@ -3846,7 +3226,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
         vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_PRED_SAMPLE[2U] 
             = (0xffffU & (((0U == (0x1fU & ((IData)(0x50U) 
                                             * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select))))
-                            ? 0U : (__Vtemp_34[((IData)(3U) 
+                            ? 0U : (__Vtemp_32[((IData)(3U) 
                                                 + (0xfU 
                                                    & (((IData)(0x50U) 
                                                        * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)) 
@@ -3855,7 +3235,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                         - (0x1fU & 
                                            ((IData)(0x50U) 
                                             * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)))))) 
-                          | (__Vtemp_34[((IData)(2U) 
+                          | (__Vtemp_32[((IData)(2U) 
                                          + (0xfU & 
                                             (((IData)(0x50U) 
                                               * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)) 
@@ -3867,28 +3247,845 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
         vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_PRED_SAMPLE[1U] = 0U;
         vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_PRED_SAMPLE[2U] = 0U;
     }
-    __Vtemp_41[0U] = (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner);
-    __Vtemp_41[1U] = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
+    if (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__w_pdpc_use_filtered) {
+        __Vtemp_37[0U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0U];
+        __Vtemp_37[1U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[1U];
+        __Vtemp_37[2U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[2U];
+        __Vtemp_37[3U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[3U];
+        __Vtemp_37[4U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[4U];
+        __Vtemp_37[5U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[5U];
+        __Vtemp_37[6U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[6U];
+        __Vtemp_37[7U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[7U];
+        __Vtemp_37[8U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[8U];
+        __Vtemp_37[9U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[9U];
+        __Vtemp_37[0xaU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0xaU];
+        __Vtemp_37[0xbU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0xbU];
+        __Vtemp_37[0xcU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0xcU];
+        __Vtemp_37[0xdU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0xdU];
+        __Vtemp_37[0xeU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0xeU];
+        __Vtemp_37[0xfU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0xfU];
+        __Vtemp_37[0x10U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x10U];
+        __Vtemp_37[0x11U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x11U];
+        __Vtemp_37[0x12U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x12U];
+        __Vtemp_37[0x13U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x13U];
+        __Vtemp_37[0x14U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x14U];
+        __Vtemp_37[0x15U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x15U];
+        __Vtemp_37[0x16U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x16U];
+        __Vtemp_37[0x17U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x17U];
+        __Vtemp_37[0x18U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x18U];
+        __Vtemp_37[0x19U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x19U];
+        __Vtemp_37[0x1aU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x1aU];
+        __Vtemp_37[0x1bU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x1bU];
+        __Vtemp_37[0x1cU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x1cU];
+        __Vtemp_37[0x1dU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x1dU];
+        __Vtemp_37[0x1eU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x1eU];
+        __Vtemp_37[0x1fU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_top[0x1fU];
+        __Vtemp_39[0U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0U];
+        __Vtemp_39[1U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[1U];
+        __Vtemp_39[2U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[2U];
+        __Vtemp_39[3U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[3U];
+        __Vtemp_39[4U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[4U];
+        __Vtemp_39[5U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[5U];
+        __Vtemp_39[6U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[6U];
+        __Vtemp_39[7U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[7U];
+        __Vtemp_39[8U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[8U];
+        __Vtemp_39[9U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[9U];
+        __Vtemp_39[0xaU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0xaU];
+        __Vtemp_39[0xbU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0xbU];
+        __Vtemp_39[0xcU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0xcU];
+        __Vtemp_39[0xdU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0xdU];
+        __Vtemp_39[0xeU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0xeU];
+        __Vtemp_39[0xfU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0xfU];
+        __Vtemp_39[0x10U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x10U];
+        __Vtemp_39[0x11U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x11U];
+        __Vtemp_39[0x12U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x12U];
+        __Vtemp_39[0x13U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x13U];
+        __Vtemp_39[0x14U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x14U];
+        __Vtemp_39[0x15U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x15U];
+        __Vtemp_39[0x16U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x16U];
+        __Vtemp_39[0x17U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x17U];
+        __Vtemp_39[0x18U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x18U];
+        __Vtemp_39[0x19U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x19U];
+        __Vtemp_39[0x1aU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x1aU];
+        __Vtemp_39[0x1bU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x1bU];
+        __Vtemp_39[0x1cU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x1cU];
+        __Vtemp_39[0x1dU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x1dU];
+        __Vtemp_39[0x1eU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x1eU];
+        __Vtemp_39[0x1fU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_filt_left[0x1fU];
+    } else {
+        __Vtemp_37[0U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0U];
+        __Vtemp_37[1U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[1U];
+        __Vtemp_37[2U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[2U];
+        __Vtemp_37[3U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[3U];
+        __Vtemp_37[4U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[4U];
+        __Vtemp_37[5U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[5U];
+        __Vtemp_37[6U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[6U];
+        __Vtemp_37[7U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[7U];
+        __Vtemp_37[8U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[8U];
+        __Vtemp_37[9U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[9U];
+        __Vtemp_37[0xaU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0xaU];
+        __Vtemp_37[0xbU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0xbU];
+        __Vtemp_37[0xcU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0xcU];
+        __Vtemp_37[0xdU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0xdU];
+        __Vtemp_37[0xeU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0xeU];
+        __Vtemp_37[0xfU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0xfU];
+        __Vtemp_37[0x10U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x10U];
+        __Vtemp_37[0x11U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x11U];
+        __Vtemp_37[0x12U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x12U];
+        __Vtemp_37[0x13U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x13U];
+        __Vtemp_37[0x14U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x14U];
+        __Vtemp_37[0x15U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x15U];
+        __Vtemp_37[0x16U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x16U];
+        __Vtemp_37[0x17U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x17U];
+        __Vtemp_37[0x18U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x18U];
+        __Vtemp_37[0x19U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x19U];
+        __Vtemp_37[0x1aU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x1aU];
+        __Vtemp_37[0x1bU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x1bU];
+        __Vtemp_37[0x1cU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x1cU];
+        __Vtemp_37[0x1dU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x1dU];
+        __Vtemp_37[0x1eU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x1eU];
+        __Vtemp_37[0x1fU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_top[0x1fU];
+        __Vtemp_39[0U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0U];
+        __Vtemp_39[1U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[1U];
+        __Vtemp_39[2U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[2U];
+        __Vtemp_39[3U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[3U];
+        __Vtemp_39[4U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[4U];
+        __Vtemp_39[5U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[5U];
+        __Vtemp_39[6U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[6U];
+        __Vtemp_39[7U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[7U];
+        __Vtemp_39[8U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[8U];
+        __Vtemp_39[9U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[9U];
+        __Vtemp_39[0xaU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0xaU];
+        __Vtemp_39[0xbU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0xbU];
+        __Vtemp_39[0xcU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0xcU];
+        __Vtemp_39[0xdU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0xdU];
+        __Vtemp_39[0xeU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0xeU];
+        __Vtemp_39[0xfU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0xfU];
+        __Vtemp_39[0x10U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x10U];
+        __Vtemp_39[0x11U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x11U];
+        __Vtemp_39[0x12U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x12U];
+        __Vtemp_39[0x13U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x13U];
+        __Vtemp_39[0x14U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x14U];
+        __Vtemp_39[0x15U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x15U];
+        __Vtemp_39[0x16U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x16U];
+        __Vtemp_39[0x17U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x17U];
+        __Vtemp_39[0x18U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x18U];
+        __Vtemp_39[0x19U] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x19U];
+        __Vtemp_39[0x1aU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x1aU];
+        __Vtemp_39[0x1bU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x1bU];
+        __Vtemp_39[0x1cU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x1cU];
+        __Vtemp_39[0x1dU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x1dU];
+        __Vtemp_39[0x1eU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x1eU];
+        __Vtemp_39[0x1fU] = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__r_ref_unfilt_left[0x1fU];
+    }
+    VL_REPLICATE_WWI(1024, __Vtemp_38, __Vtemp_37, 4U);
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(1U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[(0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                   >> 5U))] >> (0x1fU 
+                                                & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[1U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(2U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(1U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[2U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(3U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(2U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[3U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(4U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(3U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[4U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(5U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(4U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[5U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(6U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(5U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[6U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(7U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(6U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[7U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(8U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(7U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[8U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(9U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(8U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[9U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0xaU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(9U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xaU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0xbU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0xaU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xbU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0xcU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0xbU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xcU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0xdU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0xcU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xdU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0xeU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0xdU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xeU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0xfU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0xeU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0xfU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x10U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0xfU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x10U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x11U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x10U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x11U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x12U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x11U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x12U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x13U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x12U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x13U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x14U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x13U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x14U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x15U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x14U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x15U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x16U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x15U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x16U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x17U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x16U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x17U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x18U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x17U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x18U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x19U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x18U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x19U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x1aU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x19U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1aU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x1bU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x1aU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1bU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x1cU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x1bU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1cU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x1dU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x1cU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1dU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x1eU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x1dU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1eU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x1fU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x1eU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_TOP_REF[0x1fU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_38[((IData)(0x20U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_38[((IData)(0x1fU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    VL_REPLICATE_WWI(1024, __Vtemp_40, __Vtemp_39, 4U);
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(1U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[(0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                   >> 5U))] >> (0x1fU 
+                                                & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[1U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(2U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(1U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[2U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(3U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(2U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[3U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(4U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(3U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[4U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(5U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(4U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[5U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(6U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(5U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[6U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(7U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(6U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[7U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(8U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(7U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[8U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(9U) + (0x7fU 
+                                                & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                   >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(8U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[9U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0xaU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(9U) + (0x7fU & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                  >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xaU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0xbU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0xaU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xbU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0xcU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0xbU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xcU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0xdU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0xcU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xdU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0xeU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0xdU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xeU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0xfU) + (0x7fU 
+                                                  & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                     >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0xeU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0xfU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x10U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0xfU) + (0x7fU & 
+                                           (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                            >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x10U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x11U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x10U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x11U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x12U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x11U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x12U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x13U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x12U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x13U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x14U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x13U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x14U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x15U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x14U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x15U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x16U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x15U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x16U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x17U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x16U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x17U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x18U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x17U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x18U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x19U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x18U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x19U] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x1aU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x19U) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1aU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x1bU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x1aU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1bU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x1cU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x1bU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1cU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x1dU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x1cU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1dU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x1eU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x1dU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1eU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x1fU) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x1eU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_LEFT_REF[0x1fU] 
+        = (((0U == (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU)))
+             ? 0U : (__Vtemp_40[((IData)(0x20U) + (0x7fU 
+                                                   & (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                                      >> 5U)))] 
+                     << ((IData)(0x20U) - (0x1fU & 
+                                           VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))))) 
+           | (__Vtemp_40[((IData)(0x1fU) + (0x7fU & 
+                                            (VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU) 
+                                             >> 5U)))] 
+              >> (0x1fU & VL_SHIFTL_III(12,12,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select), 0xaU))));
+    __Vtemp_43[0U] = (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner);
+    __Vtemp_43[1U] = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
                        << 0xdU) | (IData)((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner 
                                            >> 0x20U)));
-    __Vtemp_41[2U] = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
+    __Vtemp_43[2U] = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
                        << 0x1aU) | (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
                                      >> 0x13U) | ((IData)(
                                                           (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner 
                                                            >> 0x20U)) 
                                                   << 0xdU)));
-    __Vtemp_41[3U] = ((((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
+    __Vtemp_43[3U] = ((((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
                         >> 6U) | ((IData)((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner 
                                            >> 0x20U)) 
                                   << 0x1aU)) | ((IData)(
                                                         (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner 
                                                          >> 0x20U)) 
                                                 >> 0x13U));
-    __Vtemp_41[4U] = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
+    __Vtemp_43[4U] = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
                        << 7U) | ((IData)((vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner 
                                           >> 0x20U)) 
                                  >> 6U));
-    __Vtemp_41[5U] = (0xfffffU & (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
+    __Vtemp_43[5U] = (0xfffffU & (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner) 
                                    >> 0x19U) | ((IData)(
                                                         (vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_CANDIDATE_DESCRIPTOR__DOT__r_owner 
                                                          >> 0x20U)) 
@@ -3896,7 +4093,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
     vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT____Vcellinp__u_pdpc__I_START_OWNER 
         = ((0xb3U >= (0xffU & ((IData)(0x2dU) * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select))))
             ? (0x1fffffffffffULL & (((QData)((IData)(
-                                                     __Vtemp_41[
+                                                     __Vtemp_43[
                                                      (((IData)(0x2cU) 
                                                        + 
                                                        (0xffU 
@@ -3915,7 +4112,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                 & ((IData)(0x2dU) 
                                                    * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select))))
                                          ? 0ULL : ((QData)((IData)(
-                                                                   __Vtemp_41[
+                                                                   __Vtemp_43[
                                                                    (((IData)(0x1fU) 
                                                                      + 
                                                                      (0xffU 
@@ -3929,7 +4126,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                      & ((IData)(0x2dU) 
                                                         * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)))))) 
                                        | ((QData)((IData)(
-                                                          __Vtemp_41[
+                                                          __Vtemp_43[
                                                           (7U 
                                                            & (((IData)(0x2dU) 
                                                                * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)) 
@@ -4220,7 +4417,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                      - (IData)(2U)))) {
         vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__u_pdpc__DOT__u_control__DOT__w_inv_log2 = 0x10U;
     }
-    __Vtemp_43[2U] = (((IData)((0x1fffffffffffULL & 
+    __Vtemp_45[2U] = (((IData)((0x1fffffffffffULL & 
                                 (((QData)((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U])) 
                                   << 0x2bU) | (((QData)((IData)(
                                                                 vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[1U])) 
@@ -4251,7 +4448,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                                      >> 0x15U)))) 
                                                            >> 0x20U)) 
                                                   << 0xdU)));
-    __Vtemp_43[3U] = ((((IData)((0x1fffffffffffULL 
+    __Vtemp_45[3U] = ((((IData)((0x1fffffffffffULL 
                                  & (((QData)((IData)(
                                                      vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U])) 
                                      << 0x2bU) | (((QData)((IData)(
@@ -4284,7 +4481,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                                    >> 0x15U)))) 
                                                          >> 0x20U)) 
                                                 >> 0x13U));
-    __Vtemp_44[0U] = (IData)((0x1fffffffffffULL & (
+    __Vtemp_46[0U] = (IData)((0x1fffffffffffULL & (
                                                    ((QData)((IData)(
                                                                     vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U])) 
                                                     << 0x2bU) 
@@ -4294,7 +4491,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                       | ((QData)((IData)(
                                                                          vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[0U])) 
                                                          >> 0x15U)))));
-    __Vtemp_44[1U] = (((IData)((0x1fffffffffffULL & 
+    __Vtemp_46[1U] = (((IData)((0x1fffffffffffULL & 
                                 (((QData)((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U])) 
                                   << 0x2bU) | (((QData)((IData)(
                                                                 vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[1U])) 
@@ -4313,9 +4510,9 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                                      vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[0U])) 
                                                      >> 0x15U)))) 
                                            >> 0x20U)));
-    __Vtemp_44[2U] = __Vtemp_43[2U];
-    __Vtemp_44[3U] = __Vtemp_43[3U];
-    __Vtemp_44[4U] = (((IData)((0x1fffffffffffULL & 
+    __Vtemp_46[2U] = __Vtemp_45[2U];
+    __Vtemp_46[3U] = __Vtemp_45[3U];
+    __Vtemp_46[4U] = (((IData)((0x1fffffffffffULL & 
                                 (((QData)((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U])) 
                                   << 0x2bU) | (((QData)((IData)(
                                                                 vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[1U])) 
@@ -4335,7 +4532,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                     >> 0x15U)))) 
                                           >> 0x20U)) 
                                  >> 6U));
-    __Vtemp_44[5U] = (0xfffffU & (((IData)((0x1fffffffffffULL 
+    __Vtemp_46[5U] = (0xfffffU & (((IData)((0x1fffffffffffULL 
                                             & (((QData)((IData)(
                                                                 vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PRED_TO_PDPC_BUFFER__DOT__r_head[2U])) 
                                                 << 0x2bU) 
@@ -4361,7 +4558,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
     vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__u_pdpc__DOT__w_group_ok 
         = ((((0xb3U >= (0xffU & ((IData)(0x2dU) * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select))))
               ? (0x1fffffffffffULL & (((QData)((IData)(
-                                                       __Vtemp_44[
+                                                       __Vtemp_46[
                                                        (((IData)(0x2cU) 
                                                          + 
                                                          (0xffU 
@@ -4381,7 +4578,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                      * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select))))
                                            ? 0ULL : 
                                           ((QData)((IData)(
-                                                           __Vtemp_44[
+                                                           __Vtemp_46[
                                                            (((IData)(0x1fU) 
                                                              + 
                                                              (0xffU 
@@ -4393,7 +4590,7 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
                                                   & ((IData)(0x2dU) 
                                                      * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)))))) 
                                          | ((QData)((IData)(
-                                                            __Vtemp_44[
+                                                            __Vtemp_46[
                                                             (7U 
                                                              & (((IData)(0x2dU) 
                                                                  * (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_PDPC__DOT__w_select)) 
@@ -5746,296 +5943,4 @@ VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__6(VTB_VVC
             = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_INTRA_MODE_DECISION__DOT__w_received_mask_next) 
                | (0xfU & ((IData)(1U) << (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_prediction__DOT__u_intra_prediction__DOT__U_STORE_SAD__DOT__U_SAD__DOT__r_candidate))));
     }
-}
-
-extern const VlUnpacked<CData/*3:0*/, 128> VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hf1fbe4c0_0;
-extern const VlUnpacked<CData/*2:0*/, 128> VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h71387e84_0;
-extern const VlUnpacked<CData/*0:0*/, 128> VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h668fbda3_0;
-extern const VlUnpacked<SData/*14:0*/, 16> VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hd0971676_0;
-
-VL_ATTR_COLD void VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__7(VTB_VVC_ENCODER_SYSTEM___024root* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    VTB_VVC_ENCODER_SYSTEM__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VTB_VVC_ENCODER_SYSTEM___024root___stl_sequent__TOP__7\n"); );
-    // Init
-    CData/*6:0*/ __Vtableidx107;
-    __Vtableidx107 = 0;
-    CData/*3:0*/ __Vtableidx108;
-    __Vtableidx108 = 0;
-    CData/*6:0*/ __Vtableidx112;
-    __Vtableidx112 = 0;
-    CData/*3:0*/ __Vtableidx113;
-    __Vtableidx113 = 0;
-    // Body
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[0U] 
-        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
-                                                   & ((IData)(0x40U) 
-                                                      + 
-                                                      VL_EXTENDS_II(29,28, 
-                                                                    (0xfffffffU 
-                                                                     & vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[0U])))), 7U));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[1U] 
-        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
-                                                   & ((IData)(0x40U) 
-                                                      + 
-                                                      VL_EXTENDS_II(29,28, 
-                                                                    (0xfffffffU 
-                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[1U] 
-                                                                         << 4U) 
-                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[0U] 
-                                                                           >> 0x1cU)))))), 7U));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[2U] 
-        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
-                                                   & ((IData)(0x40U) 
-                                                      + 
-                                                      VL_EXTENDS_II(29,28, 
-                                                                    (0xfffffffU 
-                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[2U] 
-                                                                         << 8U) 
-                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[1U] 
-                                                                           >> 0x18U)))))), 7U));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[3U] 
-        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
-                                                   & ((IData)(0x40U) 
-                                                      + 
-                                                      VL_EXTENDS_II(29,28, 
-                                                                    (0xfffffffU 
-                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[3U] 
-                                                                         << 0xcU) 
-                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[2U] 
-                                                                           >> 0x14U)))))), 7U));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_extended_input[0U] 
-        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
-                                               & vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[0U])));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_extended_input[1U] 
-        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
-                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[1U] 
-                                                   << 4U) 
-                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[0U] 
-                                                     >> 0x1cU)))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_extended_input[2U] 
-        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
-                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[2U] 
-                                                   << 8U) 
-                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[1U] 
-                                                     >> 0x18U)))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_scaling__DOT__u_inv_scaling__DOT__w_extended_input[3U] 
-        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
-                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[3U] 
-                                                   << 0xcU) 
-                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA[2U] 
-                                                     >> 0x14U)))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__w_col_scale_in_valid 
-        = ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA_VALID) 
-           & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT____VdfgTmp_hbca79e53__0));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_col_raw_fire 
-        = ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.O_DATA_VALID) 
-           & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__w_col_raw_ready));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__w_it_ready 
-        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_allow_col) 
-           & (IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_column_1d.I_DATA_READY));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[0U] 
-        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
-                                                   & ((IData)(0x200U) 
-                                                      + 
-                                                      VL_EXTENDS_II(29,28, 
-                                                                    (0xfffffffU 
-                                                                     & vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[0U])))), 0xaU));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[1U] 
-        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
-                                                   & ((IData)(0x200U) 
-                                                      + 
-                                                      VL_EXTENDS_II(29,28, 
-                                                                    (0xfffffffU 
-                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[1U] 
-                                                                         << 4U) 
-                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[0U] 
-                                                                           >> 0x1cU)))))), 0xaU));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[2U] 
-        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
-                                                   & ((IData)(0x200U) 
-                                                      + 
-                                                      VL_EXTENDS_II(29,28, 
-                                                                    (0xfffffffU 
-                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[2U] 
-                                                                         << 8U) 
-                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[1U] 
-                                                                           >> 0x18U)))))), 0xaU));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_rounded_data[3U] 
-        = (0x1fffffffU & VL_SHIFTRS_III(29,29,32, (0x1fffffffU 
-                                                   & ((IData)(0x200U) 
-                                                      + 
-                                                      VL_EXTENDS_II(29,28, 
-                                                                    (0xfffffffU 
-                                                                     & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[3U] 
-                                                                         << 0xcU) 
-                                                                        | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[2U] 
-                                                                           >> 0x14U)))))), 0xaU));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_extended_input[0U] 
-        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
-                                               & vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[0U])));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_extended_input[1U] 
-        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
-                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[1U] 
-                                                   << 4U) 
-                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[0U] 
-                                                     >> 0x1cU)))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_extended_input[2U] 
-        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
-                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[2U] 
-                                                   << 8U) 
-                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[1U] 
-                                                     >> 0x18U)))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_scaling__DOT__u_inv_scaling__DOT__w_extended_input[3U] 
-        = (0x1fffffffU & VL_EXTENDS_II(29,28, (0xfffffffU 
-                                               & ((vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[3U] 
-                                                   << 0xcU) 
-                                                  | (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA[2U] 
-                                                     >> 0x14U)))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__w_row_scale_in_valid 
-        = ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA_VALID) 
-           & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT____VdfgTmp_hdd45bd79__0));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_row_raw_fire 
-        = ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.O_DATA_VALID) 
-           & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__w_row_raw_ready));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_mem_read_fire 
-        = ((0U != (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_fifo_count)) 
-           & ((IData)(vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_row_1d.I_DATA_READY) 
-              & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_allow_row)));
-    if (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_primary_transform.O_TU_START) {
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_is_irap 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__r_is_irap;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_height_size 
-            = vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_primary_transform.__PVT__u_tq_2d_transform_controller__DOT__r_column_height;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_width_size 
-            = vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_primary_transform.__PVT__u_tq_2d_transform_controller__DOT__r_column_width;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_prime 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__r_qp_prime;
-    } else {
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_is_irap 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__r_is_irap;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_height_size 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__r_tu_height_size;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_width_size 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__r_tu_width_size;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_prime 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__r_qp_prime;
-    }
-    if (vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_primary_transform.O_TU_START) {
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_is_irap 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__r_is_irap;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_height_size 
-            = vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_primary_transform.__PVT__u_tq_2d_transform_controller__DOT__r_column_height;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_width_size 
-            = vlSymsp->TOP__TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_primary_transform.__PVT__u_tq_2d_transform_controller__DOT__r_column_width;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_prime 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__r_qp_prime;
-    } else {
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_is_irap 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__r_is_irap;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_height_size 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__r_tu_height_size;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_width_size 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__r_tu_width_size;
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_prime 
-            = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__r_qp_prime;
-    }
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_in_fire 
-        = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_quant__DOT__r_valid) 
-            >> 3U) & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__w_it_ready));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_row_first 
-        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_mem_read_fire) 
-           & (0U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_row_state)));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_row_final_input 
-        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_mem_read_fire) 
-           & ((0U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_row_state))
-               ? (1U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_row_first_total_beats))
-               : ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_row_input_count) 
-                  == (0x1ffU & ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_row_total_beats) 
-                                - (IData)(1U))))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_read_issue 
-        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_active) 
-           & (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_issue_count) 
-               < (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_total_beats)) 
-              & (2U > (7U & (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_fifo_count) 
-                              + (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_pipe_valid)) 
-                             - (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_mem_read_fire))))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum 
-        = (0xfU & ((IData)(4U) + ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_width_size) 
-                                  + (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_tu_height_size))));
-    __Vtableidx107 = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_prime;
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_per 
-        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hf1fbe4c0_0
-        [__Vtableidx107];
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_rem 
-        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h71387e84_0
-        [__Vtableidx107];
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_valid 
-        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h668fbda3_0
-        [__Vtableidx107];
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum 
-        = (0xfU & ((IData)(4U) + ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_width_size) 
-                                  + (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_tu_height_size))));
-    __Vtableidx112 = vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_prime;
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_per 
-        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hf1fbe4c0_0
-        [__Vtableidx112];
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_rem 
-        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h71387e84_0
-        [__Vtableidx112];
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_valid 
-        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_h668fbda3_0
-        [__Vtableidx112];
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_col_first 
-        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_in_fire) 
-           & (0U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_col_state)));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_col_final_input 
-        = ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_in_fire) 
-           & ((0U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_col_state))
-               ? (1U == (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__w_first_total_beats))
-               : ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_col_input_count) 
-                  == (0x1ffU & ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_controller__DOT__r_col_total_beats) 
-                                - (IData)(1U))))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_rd_bank_en[0U] = 0U;
-    if (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_read_issue) 
-         & (~ (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_buffer_id)))) {
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_rd_bank_en[0U] = 0xfU;
-    }
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_rd_bank_en[1U] = 0U;
-    if (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_read_issue) 
-         & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__r_rd_buffer_id))) {
-        vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_inverse_transform__DOT__u_transpose_memory__DOT__w_rd_bank_en[1U] = 0xfU;
-    }
-    __Vtableidx108 = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_rem) 
-                       << 1U) | (1U & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum)));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_quant_scale 
-        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hd0971676_0
-        [__Vtableidx108];
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_qbits_wide 
-        = (0x3fU & ((IData)(0xeU) + ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_qp_per) 
-                                     + (0xfU & (((IData)(5U) 
-                                                 - 
-                                                 VL_SHIFTR_III(4,4,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum), 1U)) 
-                                                - (1U 
-                                                   & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum)))))));
-    __Vtableidx113 = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_rem) 
-                       << 1U) | (1U & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum)));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_quant_scale 
-        = VTB_VVC_ENCODER_SYSTEM__ConstPool__TABLE_hd0971676_0
-        [__Vtableidx113];
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_qbits_wide 
-        = (0x3fU & ((IData)(0xeU) + ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_qp_per) 
-                                     + (0xfU & (((IData)(5U) 
-                                                 - 
-                                                 VL_SHIFTR_III(4,4,32, (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum), 1U)) 
-                                                - (1U 
-                                                   & (IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_log2_sum)))))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_round_offset 
-        = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__w_is_irap)
-             ? 0xabU : 0x55U) << (0x1fU & ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__0__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_qbits_wide) 
-                                           - (IData)(9U))));
-    vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_round_offset 
-        = (((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__w_is_irap)
-             ? 0xabU : 0x55U) << (0x1fU & ((IData)(vlSelf->TB_VVC_ENCODER_SYSTEM__DOT__U_DUT__DOT__u_encoder__DOT__u_datapath__DOT__u_datapath__DOT__u_encoder__DOT__u_encoder__DOT__u_system__DOT__u_prediction_recon__DOT__u_datapath__DOT__u_forward__DOT__gen_branch__BRA__1__KET____DOT__u_quant__DOT__u_tq_quant_param_controller__DOT__w_qbits_wide) 
-                                           - (IData)(9U))));
 }
